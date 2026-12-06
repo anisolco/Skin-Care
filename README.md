@@ -61,7 +61,7 @@ git add -A && git commit -m "SKIN GUIDE update" && git push
   - `index.html` — 제목·설명·OG·트위터·manifest·아이콘·`noscript` 추가
   - `app.js` — `내 기록` 하단 기기 저장 안내(`privacyNote()`), 제품함 안내 문구
   - `styles.css` — `.privacy-note` 스타일 추가
-  - 나머지(`data.js`, 진단 로직, 쿠팡 파트너스 14종 링크, 공정위 대가성 고지 `SHOP_NOTE`)는 원본 그대로
+  - 나머지(`data.js`, 진단 로직, 쿠팡 파트너스 25종 링크, 공정위 대가성 고지 `SHOP_NOTE`)는 원본 그대로
 
 ## 로컬에서 확인
 
