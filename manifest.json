@@ -1,0 +1,36 @@
+{
+  "name": "SKIN GUIDE — 피부 고민 진단",
+  "short_name": "SKIN GUIDE",
+  "description": "오늘 피부 고민을 고르면 연고·성분·홈케어를 한 번에 정리해 주는 3분 피부 진단. 내 제품함과 매일 루틴 체크까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#F7F5F1",
+  "theme_color": "#F7F5F1",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

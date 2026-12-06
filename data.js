@@ -1,0 +1,1374 @@
+/* SKIN GUIDE — 피부 고민 진단 (복수 선택 · 복합 해결책)
+   Q1에서 고민을 여러 개 고르면 세부 질문을 차례로 → 마지막에 복합 해결책.
+   짧은 문장만 담습니다. 진단·처방을 대신하지 않습니다. */
+
+/* ---------------- 질문 흐름 (스텝별 1문항 + 선택지) ---------------- */
+
+var FLOW = {
+  start: 'q1',
+  steps: {
+    /* Q1 — 복수 선택 (체크 토글) */
+    q1: {
+      q: '현재 피부 상태가 어떠신가요?',
+      sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
+      multi: true,
+      /* 목록이 길어져 세 묶음으로 나눕니다 (id 순서는 그대로) */
+      groups: [
+        { id: 'acne', label: '여드름 · 흔적' },
+        { id: 'care', label: '자극 · 건조 · 민감' },
+        { id: 'itch', label: '가려움 · 열감' },
+        { id: 'pore', label: '모공 · 결 · 탄력' },
+        { id: 'body', label: '두피 · 바디 케어' }
+      ],
+      options: [
+        { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', group: 'acne', next: 'q2a' },
+        { id: 'torn', label: '여드름이 터졌어요', short: '터진 상처', icon: 'drop', group: 'acne', next: 'q2b' },
+        { id: 'scar', label: '여드름 자국·색소', short: '자국·색소', icon: 'mark', group: 'acne', next: 'q2c' },
+        { id: 'sting', label: '연고 바르면 따가워요', short: '연고 따가움', icon: 'spark', group: 'care', next: 'q2d' },
+        { id: 'flake', label: '각질이 들떠요', short: '각질', icon: 'flake', group: 'care', next: 'q2e' },
+        { id: 'dryskin', label: '건조하고 속이 당겨요', short: '건조·속당김', icon: 'dry', group: 'care', next: 'q2f' },
+        { id: 'sensitive', label: '붉어지고 민감해요', short: '붉고 민감', icon: 'blush', group: 'care', next: 'q2g' },
+        { id: 'itchy', label: '피부가 간질간질해요', short: '간질간질', icon: 'itch', group: 'itch', next: 'q2h' },
+        { id: 'heat', label: '피부에 열이 나요', short: '열감', icon: 'heat', group: 'itch', next: 'q2i' },
+        { id: 'pore', label: '모공·피지가 신경 쓰여요', short: '모공·피지', icon: 'pores', group: 'pore', next: 'q2j' },
+        { id: 'comedo', label: '블랙헤드·화이트헤드가 있어요', short: '블랙·화이트', icon: 'dots', group: 'pore', next: 'q2k' },
+        { id: 'wrinkle', label: '주름·탄력이 신경 쓰여요', short: '주름·탄력', icon: 'line', group: 'pore', next: 'q2l' },
+        { id: 'peachfuzz', label: '모공 속 털이 신경 쓰여요', short: '모공 속 털', icon: 'fuzz', group: 'pore', next: 'q2m' },
+        { id: 'dandruff', label: '두피 비듬·각질이 있어요', short: '두피 비듬', icon: 'scalp', group: 'body', next: 'q2n' },
+        { id: 'scalpacne', label: '두피에 뾰루지·모낭염이 나요', short: '두피 뾰루지', icon: 'bump', group: 'body', next: 'q2o' },
+        { id: 'kp', label: '팔다리 모공각화증(닭살)이 있어요', short: '모공각화증', icon: 'dots', group: 'body', next: 'q2p' },
+        { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' }
+      ]
+    },
+
+    /* Q2-A — 올라온 여드름의 모습 */
+    q2a: {
+      q: '여드름이 어떤 모습인가요?',
+      sub: '제일 많은 모양 하나를 골라 주세요.',
+      options: [
+        { id: 'blackhead', label: '좁쌀·블랙헤드', short: '좁쌀·블랙헤드', icon: 'dots', next: 'q3a' },
+        { id: 'red', label: '붓고 아픈 빨간 뾰루지', short: '빨간 뾰루지', icon: 'bump', next: 'q3a' },
+        { id: 'pus', label: '노란 고름·화농성', short: '고름·화농성', icon: 'pus', next: 'q3a' },
+        { id: 'mild', label: '살짝 올라온 예민 트러블', short: '예민 트러블', icon: 'spark', hint: '가렵고 오돌토돌하면 모낭염 의심', next: 'q3a' }
+      ]
+    },
+
+    /* Q3-A — 예민도·붉은기 유무 */
+    q3a: {
+      q: '피부 예민도나 붉은기도 같이 있나요?',
+      sub: '볼·이마까지 전체가 붉거나 따가운지 봐 주세요.',
+      options: [
+        {
+          id: 'no', label: '아니요, 그 부위만 신경 쓰여요', short: '그 부위만', icon: 'ring',
+          map: { from: 'q2a', to: { blackhead: 'blackhead', red: 'red', pus: 'pus', mild: 'mild' } }
+        },
+        { id: 'yes', label: '네, 전체적으로 붉고 예민해요', short: '전체 붉고 예민', icon: 'spark', result: 'redness' }
+      ]
+    },
+
+    /* Q2-B — 터진 상처의 상태 */
+    q2b: {
+      q: '지금 상처 상태는 어떤가요?',
+      sub: '피가 나는지, 막 닫혔는지만 봐 주세요.',
+      options: [
+        { id: 'open', label: '피·진물이 나는 열린 상처', short: '열린 상처', icon: 'drop', result: 'open' },
+        { id: 'closed', label: '상처가 막 닫힌 직후', short: '막 닫힘', icon: 'ring', hint: '딱지가 떨어진 뒤', result: 'healed' }
+      ]
+    },
+
+    /* Q2-C — 자국 색 */
+    q2c: {
+      q: '자국이 무슨 색인가요?',
+      sub: '눌러도 색이 그대로면 갈색 쪽이에요.',
+      options: [
+        { id: 'pie', label: '붉은 자국 (PIE)', short: '붉은 자국', icon: 'ring', hint: '볼·이마가 붉게', result: 'pie' },
+        { id: 'pih', label: '갈색·어두운 자국 (PIH)', short: '갈색 자국', icon: 'mark', hint: '갈색·검은 자국', result: 'mark' }
+      ]
+    },
+
+    /* Q2-D — 연고 자극의 정도 */
+    q2d: {
+      q: '불편한 정도가 어떤가요?',
+      sub: '심하면 연고를 씻어내고 진료가 먼저예요.',
+      options: [
+        { id: 'dry', label: '살짝 건조·각질', short: '건조·각질', icon: 'drop', result: 'dry' },
+        { id: 'burn', label: '따갑고 붉고 열감', short: '따갑고 열감', icon: 'spark', result: 'burn' },
+        { id: 'urgent', label: '물집·심한 가려움·붓기', short: '물집·붓기', icon: 'alert', hint: '지금 씻어내기', result: 'urgent' }
+      ]
+    },
+
+    /* Q2-E — 각질의 종류 */
+    q2e: {
+      q: '어떤 각질인가요?',
+      sub: '각질이 생기는 곳과 느낌을 떠올려 주세요.',
+      options: [
+        { id: 'oily', label: '유분 많고 T존·코 주변 각질', short: 'T존 각질', icon: 'dots', hint: '블랙헤드·피지 동반', result: 'flake-oil' },
+        { id: 'white', label: '건조해서 하얗게 뜨는 각질', short: '하얀 각질', icon: 'flake', hint: '당김 동반', result: 'flake-dry' },
+        { id: 'rough', label: '피부결이 거칠고 칙칙한 각질', short: '거친 각질', icon: 'mark', result: 'flake-dull' }
+      ]
+    },
+
+    /* Q2-F — 건조함의 종류 */
+    q2f: {
+      q: '어떤 건조함인가요?',
+      sub: '속이 당기는지, 겉이 갈라지는지 봐 주세요.',
+      options: [
+        { id: 'watery', label: '속은 당기는데 겉은 번들거림', short: '수부지', icon: 'drop', hint: '수부지', result: 'dry-watery' },
+        { id: 'tight', label: '전체적으로 땅기고 갈라지는 건성', short: '땅기는 건성', icon: 'dry', result: 'dry-tight' },
+        { id: 'lift', label: '탄력이 떨어지고 잔주름이 늘었어요', short: '탄력·잔주름', icon: 'line', hint: '주름·탄력', result: 'dry-lift' },
+        { id: 'red', label: '세안 직후 붉어지고 예민한 건조', short: '예민한 건조', icon: 'blush', result: 'dry-red' }
+      ]
+    },
+
+    /* Q2-G — 붉은기의 종류 */
+    q2g: {
+      q: '어떤 붉은기인가요?',
+      sub: '열이 오르는지, 장벽이 상한 건지 봐 주세요.',
+      options: [
+        { id: 'flush', label: '열감이 오르고 홍조가 쉽게 생김', short: '열감 홍조', icon: 'heat', result: 'flush' },
+        { id: 'barrier', label: '장벽이 무너져 따갑고 붉음', short: '장벽 손상', icon: 'ring', hint: '따갑고 붉음', result: 'barrier' }
+      ]
+    },
+
+    /* Q2-H — 간지러움의 양상 */
+    q2h: {
+      q: '어떤 간지러움인가요?',
+      sub: '올라오는지, 당기는지, 닿은 뒤인지 봐 주세요.',
+      options: [
+        { id: 'bumps', label: '톡톡 올라오며 간지러워요', short: '톡톡 올라옴', icon: 'dots', hint: '가렵고 오돌토돌 = 모낭염 의심', result: 'itch-follicle' },
+        { id: 'tight', label: '당기고 건조하며 간지러워요', short: '당기며 가려움', icon: 'dry', hint: '건조·장벽 손상', result: 'itch-dry' },
+        { id: 'contact', label: '새 화장품·마스크 닿은 뒤 간지러워요', short: '접촉 후 가려움', icon: 'alert', hint: '접촉피부염 의심', result: 'itch-contact' }
+      ]
+    },
+
+    /* Q2-J — 넓어진 모공의 양상 */
+    q2j: {
+      q: '넓어진 모공이 어떤 모양인가요?',
+      sub: '피지가 많은 편인지, 탄력이 떨어져 처진 건지 봐 주세요.',
+      options: [
+        { id: 'oily', label: '코·T존이 번들거리고 모공에 피지가 차요', short: '피지형 모공', icon: 'dots', hint: '유분·피지형', result: 'pore-oily' },
+        { id: 'loose', label: '볼 모공이 세로로 길고 처져 보여요', short: '처진 세로 모공', icon: 'line', hint: '탄력 저하형', result: 'pore-loose' }
+      ]
+    },
+
+    /* Q2-K — 블랙헤드 / 화이트헤드 구분 */
+    q2k: {
+      q: '어떤 좁쌀인가요?',
+      sub: '까맣게 박혀 있는지, 살색으로 오돌토돌한지 봐 주세요.',
+      options: [
+        { id: 'black', label: '코·T존에 까맣게 박힌 블랙헤드', short: '블랙헤드', icon: 'dots', hint: '열린 모공 · 피지', result: 'comedo-black' },
+        { id: 'white', label: '턱·볼에 살색으로 오돌토돌한 화이트헤드', short: '화이트헤드', icon: 'bump', hint: '닫힌 모공 · 좁쌀', result: 'comedo-white' }
+      ]
+    },
+
+    /* Q2-L — 주름의 양상 */
+    q2l: {
+      q: '주름이 어디에 어떻게 보이나요?',
+      sub: '마르면 더 보이는지, 처져서 보이는지 봐 주세요.',
+      options: [
+        { id: 'linedry', label: '눈가·입가가 마르면 잔주름이 보여요', short: '건조 잔주름', icon: 'line', hint: '수분 부족형', result: 'wrinkle-dry' },
+        { id: 'sag', label: '볼·팔자 주름이 처지고 모공도 길어졌어요', short: '처진 탄력', icon: 'ring', hint: '탄력·모공 주름', result: 'wrinkle-lift' }
+      ]
+    },
+
+    /* Q2-M — 모공 속 털 (블랙헤드와 헷갈리기 쉬움) */
+    q2m: {
+      q: '모공 속 털이 어떻게 보이나요?',
+      sub: '블랙헤드와 헷갈리기 쉬워요. 짜도 그대로면 털이에요.',
+      options: [
+        { id: 'fuzz', label: '코·볼에 까만 점처럼 보이는데 짜도 안 나와요', short: '잔털·속모증', icon: 'fuzz', hint: '피지가 아니라 털', result: 'pore-hair' },
+        { id: 'shade', label: '면도한 자리가 거뭇하고 모공이 도드라져요', short: '면도 자국', icon: 'mark', hint: '털자리 · 모공', result: 'pore-hair-shave' }
+      ]
+    },
+
+    /* Q2-I — 열감의 양상 */
+    q2i: {
+      q: '열이 오르는 상황은 어떤가요?',
+      sub: '언제 달아오르는지 떠올려 주세요.',
+      options: [
+        { id: 'outside', label: '야외·자외선·운동 후 달아오름', short: '야외·운동 후', icon: 'heat', result: 'heat-sun' },
+        { id: 'indoor', label: '실내 히터·홍조로 화끈거림', short: '화끈거림', icon: 'blush', hint: '쉽게 붉어지고 뜨거움', result: 'heat-flush' },
+        { id: 'inflamed', label: '여드름·염증 부위가 뜨거움', short: '염증 부위 열감', icon: 'bump', hint: '욱신거리고 뜨거움', result: 'heat-inflamed' }
+      ]
+    },
+
+    /* Q2-N — 두피 비듬의 종류 (2026-12-06 추가) */
+    q2n: {
+      q: '두피 비듬이 어떤 모양인가요?',
+      sub: '하얗고 마른지, 노랗고 기름진지 봐 주세요.',
+      options: [
+        { id: 'white', label: '하얀 가루처럼 마른 비듬', short: '마른 비듬', icon: 'flake', hint: '건조한 두피', result: 'scalp-dry' },
+        { id: 'yellow', label: '노랗고 기름진 비듬·각질', short: '기름진 비듬', icon: 'drop', hint: '지루성 두피', result: 'scalp-oily' }
+      ]
+    },
+
+    /* Q2-O — 두피 뾰루지의 모습 */
+    q2o: {
+      q: '두피 뾰루지가 어떤 모습인가요?',
+      sub: '크게 붓는지, 작게 반복되는지 봐 주세요.',
+      options: [
+        { id: 'big', label: '붓고 아픈 큰 뾰루지가 생겨요', short: '큰 뾰루지', icon: 'bump', hint: '곪을 수 있어요', result: 'scalp-bump' },
+        { id: 'repeat', label: '오돌토돌 작은 뾰루지가 반복돼요', short: '반복 모낭염', icon: 'dots', hint: '모낭염 의심', result: 'scalp-folliculitis' }
+      ]
+    },
+
+    /* Q2-P — 팔다리 모공각화증의 모습 */
+    q2p: {
+      q: '팔다리 닭살이 어떤 모습인가요?',
+      sub: '오돌토돌한지, 붉은기·색소가 같이 있는지 봐 주세요.',
+      options: [
+        { id: 'rough', label: '오돌토돌하고 거친 각질', short: '거친 각질형', icon: 'dots', result: 'kp-rough' },
+        { id: 'red', label: '붉은기·갈색 자국이 같이 보여요', short: '붉은기·색소', icon: 'mark', result: 'kp-red' }
+      ]
+    },
+
+    /* Q2-Q — 발바닥 굳은살 / 뒤꿈치 갈라짐 */
+    q2q: {
+      q: '발이 어떤 상태인가요?',
+      sub: '두껍게 굳었는지, 갈라져서 따가운지 봐 주세요.',
+      options: [
+        { id: 'thick', label: '발바닥이 두껍게 굳었어요', short: '두꺼운 굳은살', icon: 'foot', result: 'callus-thick' },
+        { id: 'crack', label: '뒤꿈치가 하얗게 갈라지고 따가워요', short: '갈라진 뒤꿈치', icon: 'dry', result: 'heel-crack' }
+      ]
+    }
+  }
+};
+
+/* ---------------- 결과 (질문 끝에 도착하는 카드) ----------------
+   act  : 성분 계열 (충돌 판별용)
+   am/pm: 복합 루틴에 들어갈 한 단계 (짧게) */
+
+var RESULTS = [
+  {
+    id: 'blackhead', name: '좁쌀·블랙헤드', short: '좁쌀', badge: '일반의약품', status: 'ok',
+    act: 'bha',
+    ing: '살리실산 2%',
+    ingNote: '모공 입구의 각질·피지를 녹여 비워요',
+    prod: '애크린겔', dose: '하루 1번 · 저녁',
+    how: ['세안 후 좁쌀 부위에만 얇게', '건조하면 이틀에 1번으로 줄이기'],
+    bans: ['파티마겔 + 같은 날', '레티노이드 + 같은 날'],
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너·시트 마스크는 피하세요.',
+    am: [], pm: ['좁쌀에 살리실산 (격일)']
+  },
+  {
+    id: 'red', name: '붓고 아픈 빨간 뾰루지', short: '빨간 뾰루지', badge: '일반의약품', status: 'worse',
+    act: 'nsaid',
+    ing: '이부프로펜피코놀 + IPMP',
+    ingNote: '부은 염증을 가라앉히고 균 번식을 막아요',
+    prod: '애크논 크림', dose: '뾰루지에만 콕',
+    how: ['붉게 솟은 곳에만 얇게', '얼굴 전체에는 바르지 않기'],
+    bans: ['열린 상처 + 애크논', '눈·입 주위 + 애크논'],
+    am: ['뾰루지에 애크논 (콕)'], pm: []
+  },
+  {
+    id: 'pus', name: '노란 고름·화농성', short: '고름', badge: '일반의약품', status: 'worse',
+    act: 'bpo',
+    ing: '벤조일퍼옥사이드 2.5%',
+    ingNote: '산소로 여드름균을 줄여 고름을 가라앉혀요',
+    prod: '파티마겔 2.5%', dose: '밤 1번',
+    how: ['고름 올라온 곳에만 콕', '베개·옷·수건 탈색 주의'],
+    bans: ['애크린겔 + 파티마겔', '레티노이드 + 파티마겔'],
+    am: [], pm: ['고름에 파티마겔 (밤)']
+  },
+  {
+    id: 'mild', name: '살짝 올라온 예민 트러블', short: '예민 트러블', badge: '일반의약품', status: 'sensitive',
+    act: 'niacinamide',
+    ing: '니코틴산아미드 4%',
+    ingNote: '자극 적게 피지와 붉은기를 진정해요',
+    prod: '세비타비겔', dose: '하루 2번',
+    how: ['살짝 올라온 부위에 얇게', '따가우면 하루 1번으로 줄이기'],
+    bans: ['열린 상처 + 세비타비', '중증 여드름 + 이것만'],
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너·시트 마스크는 피하세요.',
+    am: ['트러블에 세비타비'], pm: []
+  },
+  {
+    id: 'redness', name: '여드름 + 전체 붉은기', short: '붉은기', badge: '일반의약품', status: 'sensitive',
+    act: 'azelaic',
+    ing: '아젤라산 20%',
+    ingNote: '여드름·각질·붉은기를 한 번에 정리해요',
+    prod: '아젤리아 크림', dose: '하루 2번',
+    how: ['붉은기와 여드름 부위에 얇게', '처음엔 따가울 수 있어 하루 1번부터'],
+    bans: ['애크린겔 + 아젤리아', '필링 + 아젤리아'],
+    alt: '따가우면 니코틴산아미드 4% · 세비타비겔',
+    am: ['아젤리아 (얇게)'], pm: ['아젤리아 (얇게)']
+  },
+  {
+    id: 'open', name: '피·진물 나는 열린 상처', short: '열린 상처', badge: '패치', status: 'worse',
+    act: 'patch',
+    ing: '하이드로콜로이드 패치',
+    ingNote: '진물을 흡수하고 세균을 막아 아물게 해요',
+    prod: '여드름 패치', dose: '12~24시간',
+    how: ['상처에 붙이고 진물 차면 바로 교체', '이 부위엔 여드름 연고 금지!'],
+    bans: ['열린 상처 + 여드름 연고 전부', '손 + 짜기·딱지 떼기'],
+    am: ['터진 곳에 패치'], pm: ['패치 교체']
+  },
+  {
+    id: 'healed', name: '막 닫힌 상처', short: '막 닫힘', badge: '보습 + 차단', status: 'ok',
+    act: 'barrier',
+    ing: '판테놀 · 세라마이드',
+    ingNote: '새로 닫힌 장벽을 채워 자리 잡게 해요',
+    prod: '판테놀 크림', dose: '하루 2번 · 얇게',
+    how: ['닫힌 부위에 얇게 바르고 덮어 두기', '낮에는 선크림 SPF30+ 꼭'],
+    bans: ['여드름 연고 + 이 부위', '각질 제거 + 바로 다음 날'],
+    am: ['판테놀 크림'], pm: ['판테놀 크림']
+  },
+  {
+    id: 'pie', name: '붉은 자국 (PIE)', short: '붉은 자국', badge: '보습 + 차단', status: 'ok',
+    act: 'soothing',
+    ing: '진정 보습 (병풀·판테놀)',
+    ingNote: '염증이 남은 자국 — 진정·차단이 먼저예요',
+    prod: '병풀·판테놀 크림', dose: '하루 2번',
+    how: ['붉은 자국에 보습제를 얇게', '낮에는 선크림 SPF30+ 꼭'],
+    bans: ['색소 연고 + 붉은 자국 (효과 없음)', '각질 제거 + 매일'],
+    alt: '색소 연고는 지금 효과 없어요 · 선크림이 먼저',
+    am: ['보습 크림'], pm: ['병풀 크림']
+  },
+  {
+    id: 'mark', name: '갈색·어두운 자국 (PIH)', short: '갈색 자국', badge: '일반의약품', status: 'ok',
+    act: 'hydroquinone',
+    ing: '히드로퀴논 2% + 선크림',
+    ingNote: '멜라닌 색소를 막아 자국을 옅게 해요',
+    prod: '멜라토닝 크림', dose: '하루 2번 · 자국에만',
+    how: ['낮에는 선크림 SPF30+ 필수', '2개월 써도 그대로면 진료'],
+    bans: ['멜라토닝 + 각질 제거', '자국 + 선크림 없이 외출'],
+    am: ['멜라토닝'], pm: ['멜라토닝']
+  },
+  {
+    id: 'dry', name: '살짝 건조·각질', short: '건조·각질', badge: '보습', status: 'sensitive',
+    act: 'barrier',
+    ing: '세라마이드 · 판테놀',
+    ingNote: '벗겨진 각질 사이를 채워 당김을 줄여요',
+    prod: '세라마이드 보습 크림', dose: '하루 2번',
+    how: ['연고는 이틀에 1번으로 줄이기', '세안 후 3분 안에 보습제 얇게'],
+    bans: ['연고 + 각질 제거 같은 날', '스크럽 + 레티노이드'],
+    am: ['세라마이드 크림'], pm: ['세라마이드 크림']
+  },
+  {
+    id: 'burn', name: '따갑고 붉고 열감', short: '따갑고 열감', badge: '연고 중단', status: 'worse',
+    act: 'barrier',
+    ing: '장벽 회복 4총사',
+    ingNote: '세라마이드·판테놀·히알루론산·스쿠알란으로 채워요',
+    prod: '세라마이드 장벽 크림', dose: '하루 2~3번',
+    how: ['여드름 연고는 일단 멈추기', '미지근한 물로 씻고 바로 보습'],
+    bans: ['연고 + 보습 겹쳐 바르기', '필링·각질 제거 + 2주'],
+    am: ['장벽 크림'], pm: ['장벽 크림'],
+    hold: true
+  },
+  {
+    id: 'urgent', name: '물집·심한 가려움·붓기', short: '물집·붓기', badge: '진료 필요', status: 'alert', tone: 'alert',
+    act: 'none',
+    ing: '지금은 성분보다 진료가 먼저',
+    ingNote: '물집·심한 가려움·붓기는 접촉피부염 신호일 수 있어요',
+    prod: '피부과 진료', dose: '오늘 안에',
+    how: ['미지근한 물로 연고를 씻어내기', '씻은 뒤 아무것도 바르지 말고 진료'],
+    bans: ['연고 + 계속 바르기', '따뜻한 물·사우나'],
+    am: ['연고 씻어내기'], pm: ['피부과 진료']
+  },
+  {
+    id: 'flake-oil', name: '유분 많은 T존 각질', short: 'T존 각질', badge: '각질 케어', status: 'ok', cat: 'flake',
+    act: 'bha',
+    ing: 'BHA(살리실산) · LHA',
+    ingNote: '모공 속 피지와 묵은 각질을 녹여 정돈해요',
+    prod: 'BHA 토너·세럼', dose: '주 2~3회 · 저녁',
+    how: ['T존·코 주변에만 얇게', '레티놀·비타민C는 같은 날 금지'],
+    bans: ['BHA + 레티놀 같은 날', 'BHA + 스크럽 같은 날'],
+    am: [], pm: ['T존 BHA (주 2~3회)']
+  },
+  {
+    id: 'flake-dry', name: '하얗게 뜨는 각질', short: '하얀 각질', badge: '순한 각질 케어', status: 'sensitive', cat: 'flake',
+    act: 'pha',
+    ing: 'PHA(글루코노락톤) + 세라마이드',
+    ingNote: '자극 없이 각질만 정돈하고 보습막을 채워요',
+    prod: 'PHA 토너 + 세라마이드 크림', dose: '주 2~3회 · 밤',
+    how: ['하얗게 뜬 부위에 부드럽게', '바른 뒤 보습 크림으로 덮기'],
+    bans: ['스크럽 + PHA 같은 날', '고농도 AHA + 건조 각질'],
+    am: [], pm: ['PHA 토너 (주 2~3회)']
+  },
+  {
+    id: 'flake-dull', name: '거칠고 칙칙한 각질', short: '거친 각질', badge: '결·광채', status: 'ok', cat: 'flake',
+    act: 'aha',
+    ing: 'AHA(글리콜산·락틱산)',
+    ingNote: '표면 묵은 각질을 정돈해 결·광채를 살려요',
+    prod: 'AHA 토너·세럼', dose: '주 2~3회 · 밤만',
+    how: ['밤에만 얇게 펴 바르기', '다음 날 아침 선크림 SPF30+'],
+    bans: ['AHA + 레티놀 같은 날', 'AHA + 낮 사용'],
+    am: [], pm: ['AHA 토너 (주 2~3회)']
+  },
+  {
+    id: 'dry-watery', name: '수부지 (속당김·번들거림)', short: '수부지', badge: '수분 보습', status: 'sensitive', cat: 'dry',
+    act: 'ha',
+    ing: '히알루론산 + 판테놀 B5',
+    ingNote: '가벼운 수분을 끌어당겨 속당김을 풀어요',
+    prod: '수분 세럼 + 판테놀 로션', dose: '하루 2번',
+    how: ['세안 직후 마르기 전에 바르기', '위에 보습제로 꼭 덮어 두기'],
+    bans: ['알코올 토너 + 수부지', '히알루론산 + 보습제 없이'],
+    am: ['수분 세럼 + 로션'], pm: ['수분 세럼 + 로션']
+  },
+  {
+    id: 'dry-tight', name: '땅기고 갈라지는 건성', short: '땅기는 건성', badge: '장벽 보습', status: 'sensitive', cat: 'dry',
+    act: 'barrier',
+    ing: '세라마이드 + 스쿠알란',
+    ingNote: '장벽 틈새를 메우고 수분 증발을 막아요',
+    prod: '세라마이드 크림 + 스쿠알란 오일', dose: '하루 2~3번',
+    how: ['마지막 단계에서 얇게 덮어 주기', '각질 제거는 2주 쉬기'],
+    bans: ['스쿠알란 + 유분 많은 T존', '각질 제거 + 건성 매일'],
+    am: ['세라마이드 크림'], pm: ['스쿠알란 오일 덮기']
+  },
+  {
+    id: 'dry-lift', name: '탄력 저하·잔주름 동반 건조', short: '탄력·잔주름', badge: '주름·탄력', status: 'sensitive', cat: 'dry',
+    act: 'bakuchiol',
+    ing: '바쿠치올 + EGF',
+    ingNote: '순한 레티놀 대안 + 회복 단백질로 탄력·보습을 같이',
+    prod: '바쿠치올 세럼 + EGF 크림', dose: '하루 2번',
+    how: ['밤에 바쿠치올, 아침엔 EGF 크림 얇게', '레티놀·산 성분과는 같은 날 피하기'],
+    bans: ['레티놀 + 바쿠치올 같은 날', '각질 제거 + 바쿠치올 같은 날'],
+    am: ['EGF 크림'], pm: ['바쿠치올 세럼']
+  },
+  {
+    id: 'dry-red', name: '세안 뒤 붉고 예민한 건조', short: '예민한 건조', badge: '진정 보습', status: 'sensitive', cat: 'dry',
+    act: 'soothing',
+    ing: '마데카소사이드 + 판테놀',
+    ingNote: '자극받은 피부를 진정하고 수분 장벽을 회복해요',
+    prod: '병풀·판테놀 진정 크림', dose: '하루 2번',
+    how: ['세안 후 붉은 부위에 얇게', '향료 없는 제품으로 바르기'],
+    bans: ['향료 제품 + 예민 부위', '고함량 산 성분 + 같은 날'],
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+  {
+    id: 'flush', name: '열감 오르는 홍조', short: '열감 홍조', badge: '홍조 케어', status: 'sensitive', cat: 'sensitive',
+    act: 'azelaic',
+    ing: '아젤라산 10~20% + 병풀',
+    ingNote: '붉은기·열감을 진정하고 피부 톤을 골라요',
+    prod: '아젤라산 크림 + 병풀 세럼', dose: '하루 1~2번',
+    how: ['붉어지는 부위에 얇게', '처음엔 하루 1번부터'],
+    bans: ['뜨거운 물 세안 + 홍조', '고함량 AHA·BHA + 홍조'],
+    am: ['아젤라산 (얇게)'], pm: ['병풀 세럼']
+  },
+  {
+    id: 'barrier', name: '무너진 장벽 (따갑고 붉음)', short: '장벽 손상', badge: '장벽 회복', status: 'worse', cat: 'sensitive',
+    act: 'barrier',
+    ing: '판테놀 + 세라마이드 + 마데카소사이드',
+    ingNote: '무너진 장벽을 지키고 진정에 집중해요',
+    prod: '장벽 크림 + 진정 앰플', dose: '하루 2~3번',
+    how: ['레티놀·비타민C는 잠시 중단', '미지근한 물로 씻고 바로 보습'],
+    bans: ['레티놀·비타민C + 지금', '각질 제거 + 2주'],
+    am: ['장벽 크림'], pm: ['진정 앰플 + 장벽 크림'],
+    hold: true
+  },
+
+  /* ---- 가려움 (간질간질) ---- */
+  {
+    id: 'itch-follicle', name: '간지러운 좁쌀 (모낭염 의심)', short: '가려운 좁쌀', badge: '일반의약품', status: 'sensitive', cat: 'itch',
+    act: 'niacinamide', prodK: '대표 약국 연고',
+    ing: '니코틴산아미드 4%',
+    ingNote: '자극 적게 피지와 붉은기를 진정해요',
+    prod: '세비타비겔', dose: '하루 2번',
+    how: ['가려운 부위에만 얇게', '따가우면 하루 1번으로 줄이기'],
+    bans: ['토너 패드·밀키 토너', '시트 마스크 + 밀폐'],
+    tip: '3일 써도 톡톡 올라오면 모낭염일 수 있어 피부과 상담이 좋아요.',
+    am: ['가려운 곳에 세비타비'], pm: []
+  },
+  {
+    id: 'itch-dry', name: '건조·장벽 손상 간지러움', short: '건조 가려움', badge: '장벽 보습', status: 'sensitive', cat: 'itch',
+    act: 'barrier',
+    ing: '세라마이드 + 판테놀',
+    ingNote: '벗겨진 장벽을 채워 가려움을 줄여요',
+    prod: '세라마이드 크림', dose: '하루 2~3번',
+    how: ['씻고 3분 안에 얇게 덮기', '각질 제거·레티놀은 잠시 쉬기'],
+    bans: ['스크럽 + 각질 제거', '향 강한 제품 + 지금'],
+    am: ['세라마이드 크림'], pm: ['세라마이드 크림']
+  },
+  {
+    id: 'itch-contact', name: '접촉 후 간지러움 (의심)', short: '접촉 후 가려움', badge: '중단 + 진정', status: 'worse', cat: 'itch',
+    act: 'soothing',
+    ing: '병풀·판테놀 진정 크림',
+    ingNote: '자극받은 부위를 진정하고 장벽을 덮어요',
+    prod: '병풀·판테놀 크림', dose: '하루 2번 · 얇게',
+    how: ['새 제품은 바로 중단', '붓기·물집이면 피부과 진료'],
+    bans: ['새 화장품 + 계속 사용', '향료·에센셜 오일'],
+    tip: '2주 안에 새 제품을 더하지 말고, 번지면 진료를 먼저 받으세요.',
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+
+  /* ---- 열감 (달아오름) ---- */
+  {
+    id: 'heat-sun', name: '야외·운동 후 달아오름', short: '야외 후 열감', badge: '쿨링 + 진정', status: 'sensitive', cat: 'heat',
+    act: 'soothing',
+    ing: '병풀·마데카소사이드',
+    ingNote: '열 오른 피부를 빠르게 진정해요',
+    prod: '진정 젤·병풀 세럼', dose: '열 오를 때마다',
+    how: ['차가운 물수건으로 2~3분 식히기', '얼음은 직접 대지 않기'],
+    bans: ['얼음 + 피부에 직접', '뜨거운 물 세안 + 열감'],
+    am: [], pm: ['진정 젤 얇게']
+  },
+  {
+    id: 'heat-flush', name: '히터·홍조로 화끈거림', short: '화끈거림', badge: '홍조 진정', status: 'sensitive', cat: 'heat',
+    act: 'soothing',
+    ing: '판테놀 + 마데카소사이드',
+    ingNote: '화끈거리는 홍조를 가라앉히고 장벽을 덮어요',
+    prod: '진정 크림', dose: '하루 2번',
+    how: ['붉어질 때마다 얇게 덮기', '따가우면 미온수로 씻어내기'],
+    bans: ['뜨거운 물·사우나', '고함량 산 + 홍조 부위'],
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+  {
+    id: 'heat-inflamed', name: '염증 부위가 뜨거움', short: '염증 열감', badge: '일반의약품', status: 'worse', cat: 'heat',
+    act: 'nsaid', prodK: '대표 약국 연고',
+    ing: '이부프로펜피코놀 + IPMP',
+    ingNote: '뜨겁게 부은 염증을 가라앉혀요',
+    prod: '애크논 크림', dose: '뜨거운 곳에만 콕',
+    how: ['열 오른 뾰루지에만 얇게', '얼굴 전체에는 바르지 않기'],
+    bans: ['얼굴 전체 + 애크논', '눈·입 주위 + 애크논'],
+    tip: '붓기가 커지고 열이 나면 집에서 짜지 말고 진료받으세요.',
+    am: ['뜨거운 부위에 애크논 (콕)'], pm: []
+  },
+
+  /* ---- 모공 · 결 · 탄력 (2026-12-06 추가) ---- */
+  {
+    id: 'pore-oily', name: '피지로 넓어진 모공', short: '피지형 모공', badge: '피지·모공 케어', status: 'ok', cat: 'pore',
+    act: 'niacinamide', acts: ['niacinamide', 'bha'],
+    shopIds: ['niacinamide', 'bha'],
+    ing: '나이아신아마이드 + BHA',
+    ingNote: '피지를 줄이고 모공 입구 각질을 비워요',
+    prod: '나이아신아마이드 세럼', dose: '하루 2번 · BHA는 주 2회',
+    how: ['T존·코에 세럼을 얇게 펴 바르기', 'BHA는 저녁에 주 2~3회만'],
+    bans: ['BHA + 레티놀 같은 날', '손으로 짜서 피지 빼기'],
+    tip: '피지가 계속 차오르면 레티놀로 모공 벽을 다스려요.',
+    am: ['나이아신아마이드 세럼'], pm: ['T존 BHA (주 2~3회)']
+  },
+  {
+    id: 'pore-loose', name: '처진 세로 모공', short: '세로 모공', badge: '탄력·모공', status: 'sensitive', cat: 'pore',
+    act: 'bakuchiol', acts: ['bakuchiol', 'niacinamide'],
+    shopIds: ['bakuchiol', 'niacinamide'],
+    ing: '저자극 레티놀 · 바쿠치올',
+    ingNote: '모공 벽을 채워 늘어진 모공을 조여요',
+    prod: '레티놀 시카 모공 앰플', dose: '밤 1번 · 이틀에 하루부터',
+    how: ['볼 모공에 얇게 펴 바르기', '첫 2주는 이틀에 1번만'],
+    bans: ['레티놀 + BHA 같은 날', '낮에 바르고 선크림 없이'],
+    tip: '레티놀은 밤에만 쓰고 다음 날 선크림을 꼭 바르세요.',
+    am: [], pm: ['레티놀 모공 앰플 (격일)']
+  },
+  {
+    id: 'comedo-black', name: 'T존 블랙헤드', short: '블랙헤드', badge: '각질·피지 케어', status: 'ok', cat: 'comedo',
+    act: 'bha', acts: ['bha', 'niacinamide'],
+    shopIds: ['bha', 'niacinamide'],
+    ing: 'BHA (살리실산 2%)',
+    ingNote: '모공 입구의 산화된 피지를 녹여 비워요',
+    prod: 'BHA 세럼 (살리실산 2%)', dose: '주 2~3회 · 저녁',
+    how: ['코·T존에만 화장솜으로 얇게', '바르고 3분 뒤 보습제 덮기'],
+    bans: ['BHA + 레티놀 같은 날', '코팩 뜯기 + 손 압출'],
+    alt: '약국 애크린겔(살리실산 2%)도 같은 계열이에요',
+    tip: '짜도 피지가 아니라 털이면 모공 속 털이에요.',
+    am: [], pm: ['T존 BHA 세럼 (주 2~3회)']
+  },
+  {
+    id: 'comedo-white', name: '닫힌 화이트헤드', short: '화이트헤드', badge: '닫힌 좁쌀 케어', status: 'sensitive', cat: 'comedo',
+    act: 'pha', acts: ['pha', 'azelaic'],
+    shopIds: ['azelaic', 'niacinamide'],
+    ing: 'PHA + 아젤라산',
+    ingNote: '자극 없이 묵은 각질을 풀어 좁쌀을 가라앉혀요',
+    prod: 'PHA 토너 · 아젤라산 크림', dose: 'PHA 주 2회 · 아젤라는 밤',
+    how: ['턱·볼 좁쌀에 부드럽게 펴 바르기', '따가우면 아젤라는 하루 1번부터'],
+    bans: ['바늘로 찔러 짜기', 'PHA + AHA 같은 날'],
+    tip: '좁쌀은 짜면 흉터·모낭염이 되기 쉬워 손대지 마세요.',
+    am: ['아젤라산 (얇게)'], pm: ['PHA 토너 (주 2회)']
+  },
+  {
+    id: 'wrinkle-dry', name: '건조한 잔주름', short: '건조 잔주름', badge: '보습·탄력', status: 'ok', cat: 'wrinkle',
+    act: 'barrier', acts: ['barrier', 'ha'],
+    shopIds: ['ceramide', 'panthenol'],
+    ing: '세라마이드 + 히알루론산',
+    ingNote: '마른 각질 사이를 채워 잔주름을 덜 보이게 해요',
+    prod: '세라마이드 크림 + 수분 세럼', dose: '하루 2~3번 · 얇게',
+    how: ['세안 후 3분 안에 수분 세럼부터', '눈가·입가는 크림으로 한 번 더'],
+    bans: ['각질 제거 + 눈가·입가', '향 강한 제품 + 눈가'],
+    tip: '마르면 깊어 보이는 주름은 보습으로 먼저 달라져요.',
+    am: ['수분 세럼 + 크림'], pm: ['크림 한 번 더 덮기']
+  },
+  {
+    id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
+    act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
+    shopIds: ['bakuchiol'],
+    ing: '저자극 레티놀 · 펩타이드',
+    ingNote: '처진 볼·팔자 주름에 탄력을 채워요',
+    prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
+    how: ['볼·팔자 방향으로 위로 펴 바르기', '다음 날 아침 선크림 SPF30+'],
+    bans: ['레티놀 + BHA 같은 날', '낮 레티놀 + 야외 활동'],
+    tip: '탄력은 하루아침에 안 바뀌어요 — 3개월은 꾸준히.',
+    am: ['EGF 크림'], pm: ['레티놀 모공 앰플 (격일)']
+  },
+  {
+    id: 'pore-hair', name: '모공 속 털 (잔털·속모증)', short: '모공 속 털', badge: '구분이 먼저', status: 'sensitive', cat: 'pore',
+    act: 'pha', acts: ['pha', 'soothing'],
+    shopIds: ['panthenol', 'bha'],
+    ing: 'PHA · 약한 BHA 연화',
+    ingNote: '모공 입구 각질을 풀어 털이 덜 도드라지게',
+    prod: 'PHA 토너 + 오일 클렌저', dose: 'PHA 주 2회 · 오일 1분',
+    how: ['오일 클렌저로 1분 부드럽게 유화', '미온수로 헹구고 바로 보습'],
+    bans: ['쪽집게·핀셋으로 뽑기', '코팩·손 압출로 뜯기'],
+    cmp: {
+      head: '블랙헤드 vs 모공 속 털',
+      rows: [
+        { k: '블랙헤드', v: '짜면 피지가 나오고 모공이 비어요' },
+        { k: '모공 속 털', v: '짜거나 뜯어도 그대로, 모공만 커져요' },
+        { k: '확인법', v: '밝은 빛에 비스듬히 대면 털이 보여요' }
+      ]
+    },
+    tip: '짜거나 코팩으로 뜯어도 피지가 아니라 털이라 안 빠지고 모공만 커져요.',
+    am: [], pm: ['오일 세안 → PHA (주 2회)']
+  },
+  {
+    id: 'pore-hair-shave', name: '면도 자국·거뭇한 털자리', short: '면도 자국', badge: '털자리 케어', status: 'sensitive', cat: 'pore',
+    act: 'soothing', acts: ['soothing', 'pha'],
+    shopIds: ['madecassoside', 'panthenol'],
+    ing: '판테놀 + 마데카소사이드',
+    ingNote: '면도로 예민해진 털자리 모공을 진정해요',
+    prod: '진정 크림 + 순한 PHA 토너', dose: '면도 후 · PHA 주 2회',
+    how: ['면도 직후엔 진정 크림만 얇게', '다음 날부터 PHA 토너 주 2회'],
+    bans: ['면도 직후 + 각질 제거', '뽑기·왁싱 + 같은 날'],
+    tip: '거뭇한 건 털자리가 비쳐 보이는 경우가 많아 뽑기보다 진정이 먼저예요.',
+    am: ['진정 크림'], pm: ['진정 크림 + PHA (주 2회)']
+  },
+
+  /* ---- 두피 · 바디 케어 (2026-12-06 추가) ---- */
+  {
+    id: 'scalp-dry', name: '마른 하얀 비듬 (건조 두피)', short: '마른 비듬', badge: '두피 보습', status: 'sensitive', cat: 'scalp',
+    act: 'scalpbarrier', acts: ['scalpbarrier'],
+    shopIds: ['acid-shampoo'],
+    ing: '약산성 샴푸 + 판테놀 두피 토닉',
+    ingNote: '두피 유분을 빼앗지 않고 수분을 채워 각질을 줄여요',
+    prod: '약산성 샴푸 · 두피 수분 토닉', prodK: '두피 스킨케어', dose: '샴푸 하루 1번 · 토닉 매일',
+    how: ['미온수로 거품 내어 1분 안에 헹구기', '두피에 수분 토닉을 3~4방울'],
+    bans: ['뜨거운 물 + 두피', '두피 스크럽 + 매일'],
+    tip: '긁어서 각질을 떼면 상처·모낭염이 되기 쉬워요.',
+    am: [], pm: ['두피 샴푸 (미온수 1분)']
+  },
+  {
+    id: 'scalp-oily', name: '기름지고 노란 비듬 (지루성 두피)', short: '기름진 비듬', badge: '약국 샴푸', status: 'worse', cat: 'scalp',
+    act: 'ketoconazole', acts: ['ketoconazole', 'scalpbha'],
+    shopIds: [],
+    ing: '케토코나졸 샴푸 (니조랄 등)',
+    ingNote: '비듬 원인 곰팡이를 줄여 노란 각질·가려움을 잡아요',
+    prod: '약국 케토코나졸 샴푸', prodK: '약국 샴푸', dose: '주 2~3회',
+    how: ['거품 내어 두피에 3~5분 두었다 헹구기', '쓰는 날은 일반 샴푸 대신 한 번만'],
+    bans: ['얼굴·목에 거품 묻히기', '매일 쓰기 (두피 건조)'],
+    alt: '아연 피리치온·살리실산 샴푸도 같은 계열이에요',
+    tip: '2~4주 써도 그대로면 피부과에서 두피를 확인받으세요.',
+    am: [], pm: ['케토코나졸 샴푸 (주 2~3회)']
+  },
+  {
+    id: 'scalp-bump', name: '붓고 아픈 두피 뾰루지', short: '큰 뾰루지', badge: '진료 권장', status: 'worse', cat: 'scalp',
+    act: 'scalpcare', acts: ['scalpcare', 'scalpbha'],
+    shopIds: [],
+    ing: '약국·병원 외용액 (항생제 등)',
+    ingNote: '곪은 모낭의 염증을 가라앉혀요 — 성분은 진료 후에',
+    prod: '피부과 진료 · 처방 외용액', prodK: '병원·약국 외용액', dose: '진료 후 안내대로',
+    how: ['손대지 말고 그대로 두기', '린스·오일은 두피에 닿지 않게'],
+    bans: ['손으로 짜거나 긁기', '머리 감고 젖은 채 두기'],
+    tip: '붓기가 커지고 열이 나면 짜지 말고 진료받으세요.',
+    am: [], pm: ['두피 진정 샴푸 (순하게)']
+  },
+  {
+    id: 'scalp-folliculitis', name: '반복되는 두피 모낭염', short: '반복 모낭염', badge: '두피 각질 케어', status: 'sensitive', cat: 'scalp',
+    act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
+    shopIds: ['bha'],
+    ing: '살리실산(BHA) 두피 토너',
+    ingNote: '모공 입구 각질과 피지를 비워 반복되는 뾰루지를 줄여요',
+    prod: '두피 BHA 토너·외용액', prodK: '약국·두피 외용액', dose: '주 2~3회 · 두피에만',
+    how: ['샴푸 후 두피에만 살짝 발라 주기', '린스·오일은 모발 끝에만'],
+    bans: ['얼굴·등에 묻히기', '손으로 딱지 떼기'],
+    alt: '얼굴용 BHA는 두피에 화장솜으로 얇게만 · 약국 두피 외용액이 먼저',
+    tip: '베개커버를 자주 갈고 감은 뒤 두피까지 바로 말리세요.',
+    am: [], pm: ['두피 BHA 토너 (주 2~3회)']
+  },
+  {
+    id: 'kp-rough', name: '오돌토돌 모공각화증 (닭살)', short: '모공각화증', badge: '바디 각질 케어', status: 'ok', cat: 'body',
+    act: 'urea', acts: ['urea', 'barrier'],
+    shopIds: ['urea-lotion', 'ceramide'],
+    ing: '우레아 10% + 락틱애씨드(AHA)',
+    ingNote: '굳은 각질을 불려 풀고 세라마이드로 보습을 채워요',
+    prod: '우레아 10% 바디로션', prodK: '바디 케어', dose: '하루 1~2번 · 샤워 후',
+    how: ['샤워 후 3분 안에 팔다리에 펴 바르기', '붉은 부위엔 우레아 없이 보습만'],
+    bans: ['때수건·거친 스크럽', '손으로 오돌토돌 뜯기'],
+    tip: '우레아 10%는 얼굴에 쓰지 말고 팔다리에만 바르세요.',
+    am: [], pm: ['우레아 바디로션 (샤워 후 3분)']
+  },
+  {
+    id: 'kp-red', name: '붉은기 동반 모공각화증', short: '붉은기 각화증', badge: '순한 바디 각질', status: 'sensitive', cat: 'body',
+    act: 'bodyacid', acts: ['bodyacid', 'barrier'],
+    shopIds: ['ceramide', 'panthenol'],
+    ing: 'PHA·락틱애씨드(AHA) + 세라마이드',
+    ingNote: '자극 적은 PHA·락틱으로 각질을 풀고 붉은기를 진정해요',
+    prod: 'PHA·락틱 바디로션', prodK: '바디 케어', dose: '하루 1번 · 밤',
+    how: ['샤워 후 붉은 부위에 얇게 펴 바르기', '따가우면 이틀에 1번으로 줄이기'],
+    bans: ['고함량 우레아 + 붉은 부위', '때수건·거친 스크럽'],
+    tip: '붉은기가 심하면 각질제보다 진정 보습을 먼저 하세요.',
+    am: [], pm: ['PHA·락틱 바디로션 (얇게)']
+  },
+  {
+    id: 'callus-thick', name: '두꺼운 발바닥 굳은살', short: '두꺼운 굳은살', badge: '풋케어', status: 'ok', cat: 'body',
+    act: 'urea', acts: ['urea'],
+    shopIds: ['urea-foot'],
+    ing: '우레아 10~20% 풋크림',
+    ingNote: '두꺼운 각질을 불려 얇게 만들고 갈라짐을 막아요',
+    prod: '고함량 우레아 풋크림', prodK: '풋크림', dose: '하루 1~2번',
+    how: ['미온수 족욕 5분 뒤 촉촉할 때 바르기', '크림 위에 면양말 신고 자기'],
+    bans: ['마른 발에 칼·면도날 깎기', '과한 버퍼로 매일 밀기'],
+    tip: '당뇨가 있으면 발 각질을 직접 깎지 말고 진료받으세요.',
+    am: [], pm: ['우레아 풋크림 + 면양말']
+  },
+  {
+    id: 'heel-crack', name: '갈라진 뒤꿈치', short: '갈라진 뒤꿈치', badge: '풋 보습', status: 'sensitive', cat: 'body',
+    act: 'occlusive', acts: ['occlusive', 'urea'],
+    shopIds: ['urea-foot', 'vaseline'],
+    ing: '우레아 풋크림 + 바셀린',
+    ingNote: '우레아로 각질을 풀고 바셀린으로 수분을 가둬요',
+    prod: '우레아 풋크림 + 바셀린', prodK: '풋크림', dose: '하루 2번',
+    how: ['족욕 후 크림을 두껍게, 위에 바셀린', '면양말 신고 30분 두기'],
+    bans: ['갈라진 틈 벌려 뜯기', '마른 발에 칼로 각질 깎기'],
+    tip: '틈이 깊어 피가 나거나 아물지 않으면 진료받으세요.',
+    am: [], pm: ['우레아 크림 + 바셀린 덮기']
+  }
+];
+
+/* 내 기록 탭의 '오늘 제일 신경 쓰이는 것' 칩 */
+var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick'];
+
+function resultById(id) {
+  for (var i = 0; i < RESULTS.length; i++) {
+    if (RESULTS[i].id === id) return RESULTS[i];
+  }
+  return null;
+}
+
+/* 결과가 건드리는 성분 계열 전체 — 주 성분(act) + 함께 쓰는 계열(acts) */
+function actsOf(r) {
+  if (!r) return [];
+  if (r.acts && r.acts.length) return r.acts.slice();
+  return (r.act && r.act !== 'none') ? [r.act] : [];
+}
+
+/* 기존 기록(sg_log_*)의 state id도 그대로 찾아진다 */
+function stateById(id) {
+  return resultById(id);
+}
+
+/* ---------------- 홈케어 수칙 (결과 id별 3줄) ----------------
+   성분·연고만으로는 안 되는 실전 행동. 앱은 결과 화면과 복합 해결책에 함께 보여 줍니다. */
+
+var HOME = {
+  blackhead: ['손으로 짜지 말고 패드로 문지르지 않기', '베개커버를 주 1회 갈기', '클렌징은 30초, 미온수로'],
+  red: ['만지지 말고 그대로 두기', '뾰루지엔 생리식염수 팩 5분', '베개커버는 매일 갈기'],
+  pus: ['짠 뒤엔 손 씻고 다시 만지지 않기', '베개커버는 매일 갈기', '더 붓거나 열나면 진료'],
+  mild: ['토너 패드·밀키 토너·시트팩 피하기', '물기만 살짝 닦고 바로 보습', '새 제품은 3일에 하나만'],
+  redness: ['붉은 부위는 문지르지 않기', '낮에는 선크림 SPF30+', '새 제품은 3일에 하나만'],
+  open: ['손대지 말고 패치만 붙이기', '진물 차면 패치 바로 교체', '사우나·운동은 하루 쉬기'],
+  healed: ['딱지는 떼지 말고 기다리기', '그 부위만 자외선 차단 철저히', '보습제는 하루 2번 얇게'],
+  pie: ['낮 선크림, 모자·양산 함께', '자국은 손대지 않기', '새 각질 제품은 추가하지 않기'],
+  mark: ['선크림은 실내에서도 바르기', '자외선 강한 11~15시 피하기', '2개월 써도 그대로면 진료'],
+  dry: ['보습제는 하루 2~3번 얇게 덧바르기', '각질은 손으로 벗기지 않기', '새 각질 제품은 넣지 않기'],
+  burn: ['연고는 씻어내고 아무것도 안 바르기', '생리식염수 냉장 팩으로 진정', '물집이 생기면 진료'],
+  urgent: ['미온수로 남은 연고 씻어내기', '긁거나 문지르지 않기', '오늘 안에 피부과 진료'],
+  'flake-oil': ['T존은 손으로 짜지 않기', '클렌징 오일 과하게 쓰지 않기', '각질 제거는 주 2~3회까지만'],
+  'flake-dry': ['각질은 벗기지 말고 불려서 씻기', '각질 위에 보습제를 덮어 두기', '레티놀·스크럽은 잠시 쉬기'],
+  'flake-dull': ['각질 케어는 밤에만 하기', '문지르는 클렌징은 자제', '주 2~3회 넘기지 않기'],
+  'dry-watery': ['알코올 토너는 쓰지 않기', '기름진 세안제로 두 번 씻기', '수분 세럼 위에 크림으로 덮기'],
+  'dry-tight': ['보습제를 두껍게, 하루 2~3번', '각질은 2주간 건드리지 않기', '목욕은 10분 이내로'],
+  'dry-lift': ['밤 11시 전에 자기', '낮 선크림이 주름 예방 1순위', '새 제품은 3일에 하나만'],
+  'dry-red': ['향료 없는 제품만 쓰기', '붉어지면 바로 씻어내기', '새 제품은 2주 뒤에 하나씩'],
+  flush: ['뜨거운 물·사우나·찜질방 피하기', '술·매운 음식은 잠시 줄이기', '열 오르면 목·손목부터 식히기'],
+  barrier: ['레티놀·비타민C·각질 제거 중단', '새 제품은 2주 뒤에 하나씩', '따가우면 미온수로 씻어내기'],
+  'itch-follicle': ['토너 패드·밀키 토너·시트팩 피하기', '베개커버를 바꾸고 세탁하기', '가려워도 긁지 말고 보습만'],
+  'itch-dry': ['각질 제거·레티놀 잠시 중단', '보습제는 하루 2~3번 두껍게', '긁은 자리는 보습제로 덮기'],
+  'itch-contact': ['새 화장품은 바로 중단', '미온수로 부드럽게 씻어내기', '2주간 새 제품 추가하지 않기'],
+  'heat-sun': ['귀가 후 바로 미지근하게 씻기', '냉장 알로에·수분젤 얇게', '선크림은 2~3시간마다 덧바르기'],
+  'heat-flush': ['히터 바람 피하고 실온 20~22도', '술·매운 음식은 잠시 줄이기', '목·손목을 차갑게 해 열 내리기'],
+  'heat-inflamed': ['뾰루지는 손대지 않기', '생리식염수 냉장 팩으로 5분', '붓고 열 나면 짜지 말고 진료'],
+  'pore-oily': ['손으로 짜서 피지 빼지 않기', 'T존은 세안 30초, 미온수로', '베개커버를 주 1회 갈기'],
+  'pore-loose': ['볼 모공은 위로 밀어 바르기', '낮 선크림이 모공 처짐 예방', '새 레티놀은 이틀에 1번부터'],
+  'comedo-black': ['코팩·손 압출로 뜯지 않기', 'BHA는 저녁에 주 2~3회만', '코 주변은 세안 30초로 짧게'],
+  'comedo-white': ['바늘·손으로 짜지 않기', '따뜻한 물로 1분 불려 씻기', '새 각질 제품은 3일에 하나만'],
+  'wrinkle-dry': ['세안 후 3분 안에 보습 먼저', '눈가·입가는 크림 한 번 더', '겨울엔 가습기로 습도 챙기기'],
+  'wrinkle-lift': ['볼은 위로, 턱은 아래로 밀기', '밤 11시 전에 자기', '낮 선크림이 주름 예방 1순위'],
+  'pore-hair': ['짜거나 쪽집게로 뽑지 않기', '오일 클렌저 1분 유화 후 미온수', '밝은 빛에 비춰 털인지 보기'],
+  'pore-hair-shave': ['면도는 같은 방향으로 한 번만', '면도 직후엔 각질 제거 금지', '뽑기·왁싱은 2주 쉬기'],
+  'scalp-dry': ['샴푸는 미온수, 1분 안에 헹구기', '두피는 손끝으로만 문지르기', '감은 뒤 두피까지 바로 말리기'],
+  'scalp-oily': ['샴푸 거품은 두피에 3~5분 두기', '린스는 모발 끝에만 바르기', '베개커버를 주 1회 갈기'],
+  'scalp-bump': ['뾰루지는 짜거나 긁지 않기', '감은 뒤 두피까지 바로 말리기', '모자·헤드셋은 오늘 쉬기'],
+  'scalp-folliculitis': ['린스·오일은 두피에 닿지 않게', '베개커버를 주 2회 갈기', '샴푸 후 두피까지 바로 말리기'],
+  'kp-rough': ['때수건·거친 스크럽 금지', '샤워 후 3분 안에 바디로션', '오돌토돌 손으로 뜯지 않기'],
+  'kp-red': ['뜨거운 물·사우나 피하기', '샤워 후 3분 안에 얇게 바르기', '각질제는 이틀에 1번부터'],
+  'callus-thick': ['마른 발에 칼·면도날 금지', '미온수 족욕 후 크림 바르기', '크림 위에 면양말 신고 자기'],
+  'heel-crack': ['갈라진 틈 손으로 뜯지 않기', '족욕 후 바셀린 덮고 양말', '맨발로 마른 바닥 다니지 않기']
+};
+
+/* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
+   t: 한 줄 제목, d: 이유·방법 한 줄 */
+var HOMECARE_BASE = [
+  {
+    t: '얼음 대신 생리식염수 냉장 팩',
+    d: '얼음은 모세혈관 자극·홍조 악화 · 약국 생리식염수를 화장솜에 적셔 냉장 5~10분'
+  },
+  {
+    t: '미온수 1분 세안, 아침은 물세안',
+    d: '뜨거운 물은 장벽 지질 손상·유분 폭발 · 미지근하거나 약간 시원하게 1분 이내'
+  },
+  {
+    t: '수건 대신 키친타월, 베개에 수건',
+    d: '젖은 욕실 수건 대신 일회용으로 톡톡 · 베개 위 깨끗한 수건을 매일 덮고 자기'
+  },
+  {
+    t: '실내 습도 45~50% 유지',
+    d: '겨울 난방으로 건조할 땐 가습기나 젖은 수건으로 습도 유지'
+  },
+  {
+    t: '세안 후 3분 안에 얇게 두 번',
+    d: '고농축 앰플·오일 줄이고 수분·판테놀 크림을 얇게 2번 나눠 바르기'
+  }
+];
+
+function homeOf(id) {
+  return HOME[id] || [];
+}
+
+/* ---------------- 성분 충돌 (복합 해결책 ①·④) ----------------
+   a·b: act 이름. 둘 다 선택되면 '같은 날 겹치지 마세요' 태그.
+   line: 루틴 아래에 붙는 한 줄 안내 (첫 번째로 걸린 것만 사용) */
+
+var CONFLICTS = [
+  { a: 'bha', b: ['bpo'], kind: 'schedule', tag: '살리실산 × 파티마겔', line: '살리실산과 파티마겔은 같은 날 쓰지 말고 격일로 나눠 쓰세요.' },
+  { a: 'aha', b: ['bha', 'pha'], kind: 'schedule', tag: 'AHA × BHA·PHA', line: 'AHA와 BHA·PHA는 같은 날 겹치지 말고 하루 하나만 쓰세요.' },
+  { a: 'bha', b: ['pha'], kind: 'schedule', tag: 'BHA × PHA', line: 'BHA와 PHA는 같은 날 겹치지 말고 하루 하나만 쓰세요.' },
+  { a: 'pha', b: ['bpo'], kind: 'schedule', tag: 'PHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 피하고 격일로 쓰세요.' },
+  { a: 'aha', b: ['bpo'], kind: 'schedule', tag: 'AHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 피하고 격일로 쓰세요.' },
+  { a: 'hydroquinone', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '멜라토닝 × 각질 제거', line: '멜라토닝과 각질 제거는 같은 날 금지, 밤에도 겹치지 마세요.' },
+  { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '바쿠치올 × 각질 제거', line: '바쿠치올과 각질 제거는 같은 날 피하고 격일로 나누세요.' },
+  { a: 'azelaic', b: ['bha', 'aha', 'bpo'], tag: '아젤라산 × 산·연고', line: '아젤라산과 산·연고는 아침·저녁으로 시간을 나눠 바르세요.' },
+  { a: 'nsaid', b: ['bpo'], tag: '애크논 × 파티마겔', line: '애크논과 파티마겔은 한 부위에 겹쳐 바르지 마세요.' },
+  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: '패치 × 연고', line: '열린 상처엔 어떤 연고도 바르지 말고 패치만 붙이세요.' }
+];
+
+/* ---------------- 복합 전략 규칙 (위에서부터 우선) ----------------
+   c.has(q1 id) · c.hasRes(결과 id) · c.actCount([act,...]) */
+
+var MIX_RULES = [
+  {
+    id: 'urgent',
+    test: function (c) { return c.hasRes('urgent'); },
+    title: '지금은 진료가 먼저예요',
+    body: ['물집·심한 붓기는 접촉피부염 신호일 수 있어요.', '연고는 전부 멈추고 미지근한 물로 씻어내세요.'],
+    short: '오늘은 연고·산 모두 중단'
+  },
+  {
+    id: 'open-wound',
+    test: function (c) { return c.hasRes('open') && c.otherThan('open'); },
+    title: '터진 곳은 패치로만 막으세요',
+    body: ['진물 나는 부위엔 어떤 연고도 바르지 마세요.', '안 터진 부위에만 연고를 톡톡 발라 주세요.'],
+    short: '열린 상처엔 연고 금지, 패치만'
+  },
+  {
+    id: 'scalp-separate',
+    test: function (c) {
+      return (c.has('dandruff') || c.has('scalpacne')) &&
+        (c.has('up') || c.has('torn') || c.has('flake') || c.has('comedo') || c.has('pore'));
+    },
+    title: '두피 약은 얼굴에 닿지 않게',
+    body: ['두피 샴푸·토닉이 얼굴·등에 닿으면 따가울 수 있어요.', '얼굴 각질제와 두피 제품은 따로, 손도 씻고 쓰세요.'],
+    short: '두피 제품은 얼굴·등에 닿지 않게'
+  },
+  {
+    id: 'body-separate',
+    test: function (c) {
+      return (c.has('kp') || c.has('callus')) &&
+        (c.has('up') || c.has('flake') || c.has('comedo') || c.has('pore') || c.has('wrinkle') || c.has('dryskin'));
+    },
+    title: '바디 각질제는 얼굴과 따로',
+    body: ['우레아·락틱 바디로션은 얼굴에 바르지 마세요.', '얼굴 AHA·BHA와는 다른 제품으로 나눠 쓰세요.'],
+    short: '얼굴·바디 각질제 구분'
+  },
+  {
+    id: 'hair-vs-plug',
+    test: function (c) { return c.has('peachfuzz') && (c.has('comedo') || c.has('pore') || c.has('up')); },
+    title: '털은 짜도 안 빠져요',
+    body: ['블랙헤드와 모공 속 털은 케어가 달라요.', '뽑기·코팩은 멈추고 연화·진정부터 하세요.'],
+    short: '뽑지 말고 구분 → 연화·진정'
+  },
+  {
+    id: 'dry-flake',
+    test: function (c) { return c.has('dryskin') && c.has('flake'); },
+    title: '각질은 벗기지 말고 불려서',
+    body: ['PHA로 주 2회만, 그 뒤엔 보습으로 덮어요.', '스크럽은 지금은 쉬어 주세요.'],
+    short: '각질 제거는 주 2회만'
+  },
+  {
+    id: 'barrier',
+    test: function (c) {
+      return (c.has('up') || c.has('flake')) && (c.has('sting') || c.has('sensitive') || c.has('dryskin'));
+    },
+    title: '장벽 보호가 먼저예요',
+    body: ['보습·진정으로 피부를 채운 뒤에 연고를 써요.', '여드름 연고·각질 케어는 주 2회 이하, 국소로만.'],
+    short: '연고·각질은 주 2회 이하, 국소만'
+  },
+  {
+    id: 'retinol-acne',
+    test: function (c) { return c.has('wrinkle') && (c.has('up') || c.has('flake') || c.has('comedo') || c.has('pore')); },
+    title: '레티놀과 산은 격일로 나눠요',
+    body: ['레티놀·바쿠치올은 밤에만, BHA·AHA는 다른 날에.', '같은 날 겹치면 따갑고 각질이 늘어요.'],
+    short: '레티놀 밤 · 산은 격일'
+  },
+  {
+    id: 'pore-clear-tighten',
+    test: function (c) { return c.has('pore') && c.has('comedo'); },
+    title: '비우는 날과 조이는 날을 나눠요',
+    body: ['BHA로 모공을 비우는 날, 레티놀로 조이는 날을 나눠요.', '같은 날 겹치면 자극만 커져요.'],
+    short: '비우기와 조이기는 격일로'
+  },
+  {
+    id: 'acid',
+    test: function (c) { return c.actCount(['bha', 'aha', 'pha', 'bpo']) > 1; },
+    title: '산·연고는 하루에 하나만',
+    body: ['AHA·BHA·여드름 연고는 같은 날 겹치지 마세요.', '저녁마다 하나씩, 나머지는 격일로 돌려 쓰세요.'],
+    short: '산 성분은 격일로 나눠서'
+  },
+  {
+    id: 'pigment',
+    test: function (c) { return c.has('scar') && (c.has('up') || c.has('flake') || c.has('torn')); },
+    title: '낮엔 선크림이 1순위',
+    body: ['미백·각질 케어는 밤에만, 낮엔 겹치지 마세요.', '자국엔 선크림 SPF30+를 아끼지 않기.'],
+    short: '자국은 밤 케어 + 아침 선크림'
+  },
+  {
+    id: 'acne-red',
+    test: function (c) { return c.has('sensitive') && c.has('up'); },
+    title: '아젤라산 하나로 두 가지',
+    body: ['여드름과 붉은기를 같이 잡을 땐 아젤라산.', '연고를 겹쳐 바르지 말고 하나만 골라요.'],
+    short: '여드름 + 붉은기는 아젤라산 하나로'
+  },
+  {
+    id: 'contact-stop',
+    test: function (c) { return c.hasRes('itch-contact'); },
+    title: '새 제품은 먼저 끊으세요',
+    body: ['원인일 수 있는 화장품·마스크는 바로 중단해요.', '붓기·물집·진물이 있으면 오늘 진료가 먼저예요.'],
+    short: '의심 제품 중단 → 진정 보습'
+  },
+  {
+    id: 'heat-itch',
+    test: function (c) { return c.has('heat') && c.has('itchy'); },
+    title: '먼저 식히고, 긁지 마세요',
+    body: ['차가운 물수건으로 2~3분 식힌 뒤 보습만 발라요.', '얼음을 직접 대거나 손으로 긁으면 더 예민해져요.'],
+    short: '쿨링 → 보습 → 손대지 않기'
+  },
+  {
+    id: 'itch-active',
+    test: function (c) {
+      return c.has('itchy') && (c.has('flake') || c.has('up') || c.has('sting') || c.has('dryskin'));
+    },
+    title: '가려울 땐 자극부터 빼기',
+    body: ['각질 제거·레티놀·고함량 비타민C는 잠시 멈춰요.', '베개커버를 바꾸고 미온수로 1분 안에 씻어요.'],
+    short: '각질·레티놀·비타민C 잠시 중단'
+  },
+  {
+    id: 'heat-acne',
+    test: function (c) { return c.has('heat') && (c.has('up') || c.has('torn')); },
+    title: '열 오른 여드름은 진정이 먼저',
+    body: ['뜨거운 부위엔 연고를 겹치지 말고 하나만 발라요.', '차가운 물수건으로 식힌 뒤 국소에만 바르세요.'],
+    short: '열감 있는 여드름은 진정 후 국소 연고'
+  },
+  {
+    id: 'body-wash-first',
+    test: function (c) { return c.has('dandruff') || c.has('scalpacne') || c.has('kp') || c.has('callus'); },
+    title: '씻고 3분 안이 승부처',
+    body: ['샤워 후 물기를 살짝만 닦고 3분 안에 바르세요.', '발은 족욕 후 촉촉할 때 크림을 두껍게 덮어요.'],
+    short: '씻고 3분 안에 보습'
+  },
+  {
+    id: 'base',
+    test: function (c) { return true; },
+    title: '한 번에 다 쓰지 않기',
+    body: ['새 제품은 3일에 하나씩만 추가해요.', '따갑거나 붉어지면 바로 멈추기.'],
+    short: '새 제품은 3일에 하나씩'
+  }
+];
+
+/* ---------------- 약국 연고 성분표 (탭 2) ---------------- */
+
+var OINTMENTS = [
+  {
+    id: 'acrin',
+    name: '애크린겔',
+    ing: '살리실산 2%',
+    when: '좁쌀·블랙헤드',
+    use: '하루 1번',
+    key: '모공 속 각질·피지를 녹여 배출',
+    ban: '파티마겔·레티노이드'
+  },
+  {
+    id: 'acnon',
+    name: '애크논 크림',
+    ing: '이부프로펜피코놀 3% + IPMP 1%',
+    when: '붉고 아픈 뾰루지',
+    use: '뾰루지에만',
+    key: '붉은 염증 진정 + 여드름균 억제',
+    ban: '아스피린 알레르기·열린 상처'
+  },
+  {
+    id: 'patima',
+    name: '파티마겔 2.5%',
+    ing: '벤조일퍼옥사이드 2.5%',
+    when: '고름·화농성',
+    use: '밤 1번',
+    key: '산소로 여드름균을 직접 제거',
+    ban: '애크린겔·레티노이드'
+  },
+  {
+    id: 'sevita',
+    name: '세비타비겔',
+    ing: '니코틴산아미드 4%',
+    when: '예민한 트러블',
+    use: '하루 2번',
+    key: '자극 적게 피지·붉은기 진정',
+    ban: '열린 상처'
+  },
+  {
+    id: 'azelia',
+    name: '아젤리아 크림',
+    ing: '아젤라산 20%',
+    when: '여드름 + 붉은기',
+    use: '하루 2번',
+    key: '여드름균·각질·붉은기 복합 케어',
+    ban: '애크린겔·필링'
+  },
+  {
+    id: 'melatoning',
+    name: '멜라토닝 크림',
+    ing: '히드로퀴논 2%',
+    when: '갈색 자국',
+    use: '하루 2번',
+    key: '멜라닌 색소 생성 억제로 자국 완화',
+    ban: '각질 제거·필링'
+  },
+  {
+    id: 'patch',
+    name: '여드름 패치',
+    ing: '하이드로콜로이드',
+    when: '터진 상처',
+    use: '12~24시간',
+    key: '진물 흡수 + 외부 자극·세균 차단',
+    ban: '—'
+  }
+];
+
+/* ---------------- 피부 고민별 대표 성분 (탭 2 아래) ---------------- */
+
+var CARE = [
+  {
+    id: 'bha', name: 'BHA · 살리실산', for: 'T존·모공 각질',
+    key: '모공 속 피지·묵은 각질을 녹여 정돈',
+    note: '주 2~3회 · 레티놀·비타민C 같은 날 금지'
+  },
+  {
+    id: 'lha', name: 'LHA', for: '민감한 모공 각질',
+    key: 'BHA보다 자극 적게 모공을 비워요',
+    note: '주 2~3회 · 따가우면 바로 중단'
+  },
+  {
+    id: 'pha', name: 'PHA · 글루코노락톤', for: '하얀 건조 각질',
+    key: '자극 없이 표면 각질만 정돈',
+    note: '주 2~3회 · 스크럽은 같이 쓰지 않기'
+  },
+  {
+    id: 'aha', name: 'AHA · 글리콜산·락틱산', for: '거칠고 칙칙한 결',
+    key: '표면 각질을 정돈해 결·광채 개선',
+    note: '밤에만 · 다음 날 선크림 필수'
+  },
+  {
+    id: 'ha', name: '히알루론산', for: '속당김·수부지',
+    key: '수분을 끌어당겨 채워 줘요',
+    note: '바른 뒤 보습제로 꼭 덮기'
+  },
+  {
+    id: 'panthenol', name: '판테놀 (B5)', for: '붉고 예민한 수분 부족',
+    key: '진정 + 수분 장벽 회복',
+    note: '향료 들어간 제품은 피하기'
+  },
+  {
+    id: 'ceramide', name: '세라마이드', for: '건성·무너진 장벽',
+    key: '장벽 틈새를 채워 수분 증발 차단',
+    note: '세안 후 3분 안에 바르기'
+  },
+  {
+    id: 'squalane', name: '스쿠알란', for: '갈라지는 건성',
+    key: '피지와 비슷한 기름으로 막을 덮어요',
+    note: '유분 많은 부위엔 얇게만'
+  },
+  {
+    id: 'madecassoside', name: '마데카소사이드', for: '붉어지고 따가움',
+    key: '병풀 유래 성분으로 자극받은 피부 진정',
+    note: '고함량 산 성분과 겹쳐 바르지 않기'
+  },
+  {
+    id: 'bakuchiol', name: '바쿠치올', for: '주름·탄력',
+    key: '레티놀보다 순한 식물 유래 성분으로 탄력을 도와요',
+    note: '밤에만 · 레티놀·산 성분과 같은 날 금지'
+  },
+  {
+    id: 'egf', name: 'EGF', for: '보습·피부 회복',
+    key: '피부 세포 성장 관련 단백질 — 회복·보습 크림으로',
+    note: '바쿠치올 다음 단계에서 보습 크림으로 덮기'
+  },
+  {
+    id: 'oatmeal', name: '콜로이달 오트밀', for: '가려움·건조',
+    key: '귀리 유래 성분으로 가려움을 진정',
+    note: '미온수 세안 뒤 5분 안에 보습'
+  },
+  {
+    id: 'allantoin', name: '알란토인·비스아볼롤', for: '따갑고 가려운 진정',
+    key: '자극받은 피부를 가라앉혀요',
+    note: '향료 없는 진정 크림으로'
+  },
+  {
+    id: 'aloe', name: '알로에', for: '열 오른 피부',
+    key: '수분·쿨링으로 열감을 낮춰요',
+    note: '냉장 보관 후 얇게, 얼음 대신'
+  },
+  {
+    id: 'urea', name: '우레아 (10~20%)', for: '모공각화증·굳은살',
+    key: '굳은 각질을 불려 부드럽게 하고 보습까지',
+    note: '팔다리·발에만 · 얼굴엔 쓰지 않기'
+  },
+  {
+    id: 'lactic', name: '락틱애씨드 (AHA)', for: '붉은기 있는 모공각화증',
+    key: '자극 적은 산으로 각질을 풀고 수분을 끌어당겨요',
+    note: '샤워 후 3분 안에 · 갈라진 상처엔 피하기'
+  },
+  {
+    id: 'ketoconazole', name: '케토코나졸', for: '지루성 두피 비듬',
+    key: '비듬 원인 곰팡이를 줄여요',
+    note: '약국 샴푸 · 주 2~3회 3~5분 방치'
+  },
+  {
+    id: 'zincpyrithione', name: '아연 피리치온·살리실산', for: '기름진 비듬·두피 각질',
+    key: '비듬균과 묵은 각질을 함께 정돈해요',
+    note: '두피에만 · 얼굴·목에 닿지 않게'
+  },
+  {
+    id: 'vaseline', name: '바셀린 (오클루시브)', for: '갈라진 뒤꿈치',
+    key: '수분이 빠져나가지 않게 막아요',
+    note: '크림 위에 얇게 덮고 면양말'
+  }
+];
+
+/* 절대 같이 쓰면 안 되는 조합 */
+var BANS = [
+  { a: '애크린겔', b: '파티마겔', why: '건조·각질·따가움 겹침' },
+  { a: '애크린겔', b: '레티노이드·아다팔렌', why: '자극 누적' },
+  { a: '파티마겔', b: '레티노이드', why: '자극 + 효과 감소' },
+  { a: '멜라토닝', b: '각질 제거·필링', why: '색소 부위 자극' },
+  { a: '열린 상처', b: '여드름 연고 전부', why: '염증·흉터 악화' },
+  { a: 'AHA', b: '레티놀', why: '자극 누적·각질 심해짐' },
+  { a: 'BHA', b: '레티놀·바쿠치올', why: '같은 날 겹치면 건조·자극' },
+  { a: '아젤라산', b: 'BHA·AHA', why: '따가움·붉은기 겹침' },
+  { a: 'BHA', b: '고농도 비타민C', why: '같은 날 자극이 겹침' },
+  { a: 'AHA·BHA', b: '다음 날 선크림 없음', why: '색소 침착·붉어짐' },
+  { a: '우레아·락틱 바디로션', b: '얼굴', why: '부위별 제품을 나누기' },
+  { a: '두피 샴푸·토닉', b: '얼굴·등에 남기', why: '닿으면 따갑고 건조해져요' },
+  { a: '굳은살 깎기', b: '마른 발', why: '상처·감염 위험이 커요' }
+];
+
+/* ---------------- 내 제품함 (집에 있는 연고·크림) ----------------
+   acts: 결과 카드의 act 와 같은 이름 — 보유 제품과 추천 성분을 이어 줍니다.
+   group: 제품함에서 묶어 보여 줄 이름, use: 한 줄 용도 */
+
+var PRODUCTS = [
+  { id: 'acnon', name: '애크논 크림', ing: '이부프로펜피코놀', acts: ['nsaid'], group: '약국 연고', use: '붓고 아픈 뾰루지에 콕' },
+  { id: 'acrin', name: '애크린겔', ing: '살리실산 2%', acts: ['bha'], group: '약국 연고', use: '좁쌀·블랙헤드에 얇게' },
+  { id: 'patima', name: '파티마겔 2.5%', ing: '벤조일퍼옥사이드', acts: ['bpo'], group: '약국 연고', use: '고름 올라온 곳에 밤 1번' },
+  { id: 'sevita', name: '세비타비겔', ing: '니코틴산아미드 4%', acts: ['niacinamide'], group: '약국 연고', use: '예민한 트러블에 하루 2번' },
+  { id: 'azelia', name: '아젤리아 크림', ing: '아젤라산 20%', acts: ['azelaic'], group: '약국 연고', use: '여드름 + 붉은기에' },
+  { id: 'melatoning', name: '멜라토닝 크림', ing: '히드로퀴논 2%', acts: ['hydroquinone'], group: '약국 연고', use: '갈색 자국에 자국만' },
+  { id: 'noscarna', name: '노스카나겔', ing: '헤파리노이드', acts: ['soothing'], group: '약국 연고', use: '닫힌 흉터·자국에' },
+  { id: 'acne-patch', name: '여드름 패치', ing: '하이드로콜로이드', acts: ['patch'], group: '약국 연고', use: '터진 상처에 붙이기' },
+  { id: 'panthenol', name: '판테놀(B5) 크림', ing: '판테놀', acts: ['barrier'], group: '스킨케어', use: '건조·따가운 곳에 하루 2번' },
+  { id: 'cica', name: '병풀·시카 크림', ing: '마데카소사이드', acts: ['soothing'], group: '스킨케어', use: '붉어지고 따가운 곳에' },
+  { id: 'ceramide', name: '세라마이드 장벽 크림', ing: '세라마이드', acts: ['barrier'], group: '스킨케어', use: '세안 후 3분 안에 얇게' },
+  { id: 'bha-toner', name: 'BHA 토너·세럼', ing: '살리실산', acts: ['bha'], group: '스킨케어', use: 'T존·모공에 주 2~3회' },
+  { id: 'aha-toner', name: 'AHA 토너·세럼', ing: '글리콜산·락틱산', acts: ['aha'], group: '스킨케어', use: '밤에만 주 2~3회' },
+  { id: 'pha-toner', name: 'PHA 토너', ing: '글루코노락톤', acts: ['pha'], group: '스킨케어', use: '하얀 각질에 부드럽게' },
+  { id: 'niacinamide', name: '나이아신아마이드 세럼', ing: '니코틴산아미드', acts: ['niacinamide'], group: '스킨케어', use: '피지·붉은기에 하루 2번' },
+  { id: 'retinol', name: '레티놀·바쿠치올 세럼', ing: '레티놀·바쿠치올', acts: ['bakuchiol'], group: '스킨케어', use: '밤에만, 산 성분과 격일' },
+  { id: 'vitc', name: '고함량 비타민C 세럼', ing: '아스코빅애씨드', acts: ['vitaminc'], group: '스킨케어', use: '아침에 바르고 선크림' },
+  { id: 'oat', name: '콜로이달 오트밀 로션', ing: '귀리 추출물', acts: ['soothing', 'barrier'], group: '스킨케어', use: '가렵고 건조할 때 하루 2번' },
+  { id: 'aloe', name: '알로에·수분젤', ing: '알로에·히알루론산', acts: ['soothing', 'ha'], group: '스킨케어', use: '열 오를 때 얇게' },
+  { id: 'ha-serum', name: '히알루론산 수분 세럼', ing: '히알루론산', acts: ['ha'], group: '스킨케어', use: '세안 직후 마르기 전에' }
+];
+
+function productById(id) {
+  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+  return null;
+}
+
+/* 직접 추가한 제품 이름에서 성분 계열을 짚어 냅니다 (충돌·추천 연결용) */
+var ACT_WORDS = [
+  { act: 'bha', re: /살리실|BHA|베타인살리실/i },
+  { act: 'aha', re: /AHA|글리콜|락틱|젖산/i },
+  { act: 'pha', re: /PHA|글루코노/i },
+  { act: 'bpo', re: /벤조일|과산화|파티마/i },
+  { act: 'nsaid', re: /이부프로펜|애크논/i },
+  { act: 'azelaic', re: /아젤라/i },
+  { act: 'niacinamide', re: /나이아신|니코틴/i },
+  { act: 'hydroquinone', re: /히드로퀴논|멜라토닝/i },
+  { act: 'bakuchiol', re: /레티놀|바쿠치올|아다팔렌|레티노이드/i },
+  { act: 'vitaminc', re: /비타민\s*C|아스코빅/i },
+  { act: 'barrier', re: /판테놀|세라마이드|장벽|스쿠알란/i },
+  { act: 'soothing', re: /병풀|시카|마데카|알로에|오트밀|진정|노스카나/i },
+  { act: 'ha', re: /히알루론|수분|아쿠아/i },
+  { act: 'patch', re: /패치/i }
+];
+
+function guessActs(name) {
+  var s = String(name || ''), out = [];
+  for (var i = 0; i < ACT_WORDS.length; i++) {
+    if (ACT_WORDS[i].re.test(s) && out.indexOf(ACT_WORDS[i].act) === -1) out.push(ACT_WORDS[i].act);
+  }
+  return out;
+}
+
+/* ---------------- 성분 충돌 경고 (결과 상단 빨간 배지) ----------------
+   a·b 중 양쪽에서 하나씩이라도 성분 계열이 겹치면 경고.
+   why: 이유 한 줄, tip: 격일·아침/저녁 분리 팁 */
+
+var CONFLICT_WARN = [
+  {
+    a: ['bha', 'aha'], b: ['bakuchiol'],
+    tag: 'BHA·AHA × 레티놀/바쿠치올',
+    why: '각질 제거와 레티놀이 겹치면 건조·자극이 커져요.',
+    tip: '격일로 나눠 쓰고, 같은 날엔 하나만 바르세요.'
+  },
+  {
+    a: ['bpo'], b: ['bakuchiol'],
+    tag: '파티마겔 × 레티놀/바쿠치올',
+    why: '과산화벤조일이 레티노이드 효과를 떨어뜨려요.',
+    tip: '아침 파티마겔 · 밤 레티놀처럼 시간을 나누세요.'
+  },
+  {
+    a: ['bpo'], b: ['bha', 'aha', 'vitaminc'],
+    tag: '파티마겔 × 산·비타민C',
+    why: '건조·따가움이 겹쳐 장벽이 상해요.',
+    tip: '같은 날 겹치지 말고 격일로 나눠 쓰세요.'
+  },
+  {
+    a: ['azelaic'], b: ['aha', 'bha'],
+    tag: '아젤라산 × 강한 각질제거',
+    why: '따가움·붉은기가 겹쳐 피부가 예민해져요.',
+    tip: '아침·저녁으로 나눠 얇게만 바르세요.'
+  },
+  {
+    a: ['vitaminc'], b: ['aha', 'bha'],
+    tag: '고함량 비타민C × AHA·BHA',
+    why: '산 성분이 같은 날 겹치면 자극이 커져요.',
+    tip: '아침 비타민C, 밤 각질 제거로 나누세요.'
+  }
+];
+
+/* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
+   2026-12-06 발급한 단축링크 14종. 가격은 발급 시점 기준입니다.
+   약국 전용 일반의약품(애크논·애크린겔·파티마겔·세비타비겔·아젤리아·멜라토닝·노스카나 등)은
+   쿠팡에서 팔지 않으므로 링크를 붙이지 않습니다. (여드름 패치만 일반 제품으로 연결)
+   두피·바디 4종은 파트너스 링크 생성이 제한된 상품(우레온 우레아 바디로션·라보에이치·닥터포헤어 샴푸)을
+   피해, 각 성분을 실제로 담은 상품 중 평점·후기가 많은 것으로 골랐습니다.
+   acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
+
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-06 기준이며 변동될 수 있습니다.';
+
+var SHOP_LINKS = [
+  {
+    id: 'panthenol', ing: '판테놀',
+    product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
+    price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
+    acts: ['barrier'], care: ['panthenol'], kit: ['panthenol']
+  },
+  {
+    id: 'madecassoside', ing: '병풀·마데카소사이드',
+    product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
+    price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
+    acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
+  },
+  {
+    id: 'ceramide', ing: '세라마이드',
+    product: '일리윤 세라마이드 아토 집중크림, 230ml, 1개',
+    price: 11900, url: 'https://link.coupang.com/a/jfYgMDYXnw',
+    acts: ['barrier'], care: ['ceramide'], kit: ['ceramide']
+  },
+  {
+    id: 'niacinamide', ing: '나이아신아마이드',
+    product: '디오디너리 나이아신아마이드 10% + 징크 1% 에센스, 60ml, 1개',
+    price: 14250, url: 'https://link.coupang.com/a/jfYigg0MEK',
+    acts: ['niacinamide'], care: [], kit: ['niacinamide']
+  },
+  {
+    id: 'bha', ing: 'BHA (살리실산)',
+    product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
+    price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
+    acts: ['bha'], care: ['bha'], kit: ['bha-toner']
+  },
+  {
+    id: 'bakuchiol', ing: '바쿠치올·저자극 레티놀',
+    product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
+    price: 20590, url: 'https://link.coupang.com/a/jfYlN3SnS0',
+    acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
+  },
+  {
+    id: 'oatmeal', ing: '콜로이드 오트밀',
+    product: '아비노 스킨 릴리프 로션, 532ml, 1개',
+    price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
+    acts: [], care: ['oatmeal'], kit: ['oat']
+  },
+  {
+    id: 'azelaic', ing: '아젤라산',
+    product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
+    price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
+    acts: ['azelaic'], care: [], kit: []
+  },
+  {
+    id: 'aloe', ing: '알로에·수분 진정 젤',
+    product: '아로마티카 수딩 알로에 베라 젤, 500ml, 1개',
+    price: 10700, url: 'https://link.coupang.com/a/jfYrkVzoo8',
+    acts: [], care: ['aloe'], kit: ['aloe']
+  },
+  {
+    id: 'patch', ing: '하이드로콜로이드 스팟 패치',
+    product: '이지덤 뷰티 스팟패치, 42개입, 1개',
+    price: 7190, url: 'https://link.coupang.com/a/jfYsZPuayG',
+    acts: ['patch'], care: [], kit: []
+  },
+  {
+    id: 'urea-lotion', ing: '우레아 10% 바디로션',
+    product: '파마라인 우레아 10% 바디밀크, 500g, 1개',
+    price: 23800, url: 'https://link.coupang.com/a/jf6Nex3OVg',
+    acts: ['urea'], care: ['urea'], kit: []
+  },
+  {
+    id: 'urea-foot', ing: '우레아 9.8% 풋크림',
+    product: '더마비 우레아 9.8 풋크림, 80ml, 1개',
+    price: 6800, url: 'https://link.coupang.com/a/jf6ajtWYcS',
+    acts: ['urea'], care: ['urea'], kit: []
+  },
+  {
+    id: 'vaseline', ing: '바셀린 (오클루시브)',
+    product: '바세린 프로텍팅 젤리 멀티밤, 오리지널, 100ml, 2개',
+    price: 4330, url: 'https://link.coupang.com/a/jf6b9FN2t2',
+    acts: ['occlusive'], care: ['vaseline'], kit: []
+  },
+  {
+    id: 'acid-shampoo', ing: '약산성 두피 샴푸',
+    product: '편강율 약산성 두피 샴푸, 500ml, 1개',
+    price: 13620, url: 'https://link.coupang.com/a/jf6hQU5FGT',
+    acts: ['scalpbarrier'], care: [], kit: []
+  }
+];
+
+/* 진단 기록이 없는 날의 기본 루틴 */
+var ROUTINE_BASE = {
+  am: ['미지근한 물 세안', '보습 크림', '선크림 SPF30+'],
+  pm: ['세안', '보습 크림']
+};

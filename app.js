@@ -1,0 +1,2158 @@
+/* SKIN GUIDE — 피부 고민 진단 (복수 선택 · 복합 해결책)
+   Q1에서 1개 이상 고르고 → 고른 고민의 세부 질문 → 마지막에 복합 해결책. */
+
+(function () {
+  'use strict';
+
+  var LOG_PREFIX = 'sg_log_';   /* 기존 버전과 같은 키 (호환 유지) */
+  var KIT_PREFIX = 'sg_kit_';   /* 내 제품함 — 제품 하나에 키 하나 */
+  var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
+  var TAB_KEY = 'sg_tab';
+  var TABS = ['pick', 'table', 'kit', 'log'];
+  var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
+
+  var S = {
+    tab: 'pick',
+    picked: [],      /* 고른 Q1 고민 id (Q1 순서대로) */
+    answers: {},     /* stepId -> optionId */
+    idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
+    stage: 'q1',     /* 'q1' | 'ask' | 'result' */
+    saved: [],       /* 이번 진단에서 오늘 기록에 저장한 결과 id들 */
+    viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
+    calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
+    kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
+    toastTimer: null
+  };
+
+  /* ---------------- helpers ---------------- */
+
+  function esc(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function isoOf(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function todayISO() { return isoOf(new Date()); }
+
+  function parseISO(s) {
+    var p = String(s || '').split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  function fmtDate(s) {
+    var d = parseISO(s);
+    if (isNaN(d.getTime())) return s || '';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  function fmtShort(s) {
+    var d = parseISO(s);
+    if (isNaN(d.getTime())) return s || '';
+    return pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+
+  function weekday(s) {
+    var d = parseISO(s);
+    if (isNaN(d.getTime())) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일';
+  }
+
+  function unique(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && out.indexOf(arr[i]) === -1) out.push(arr[i]);
+    }
+    return out;
+  }
+
+  function sameSet(a, b) {
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a.indexOf(b[i]) === -1) return false;
+    return true;
+  }
+
+  function worstStatus(ids) {
+    var rank = -1, out = 'ok';
+    for (var i = 0; i < ids.length; i++) {
+      var st = stateById(ids[i]);
+      var r = st ? (RANK[st.status] === undefined ? 0 : RANK[st.status]) : 0;
+      if (r > rank) { rank = r; out = st ? st.status : 'ok'; }
+    }
+    return out;
+  }
+
+  function catsOf(ids) {
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var st = stateById(ids[i]);
+      out.push(st && st.cat ? st.cat : 'acne');
+    }
+    out = unique(out);
+    return out.length ? out : ['acne'];
+  }
+
+  /* ---------------- storage ---------------- */
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
+  function safeRemove(key) {
+    try { localStorage.removeItem(key); return true; } catch (e) { return false; }
+  }
+
+  /* 체크 항목을 글자 그대로 키에 넣지 않으려고 짧은 해시를 씁니다 */
+  function hashStr(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+
+  function allKeys(prefix) {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(prefix) === 0) out.push(k);
+      }
+    } catch (e) { /* storage unavailable */ }
+    return out;
+  }
+
+  function normRecord(o) {
+    if (!o || !o.id || !o.date) return null;
+    var states = [];
+    if (o.states && o.states.length) states = o.states.slice();
+    else if (o.state) states = [o.state];
+    return {
+      id: o.id,
+      date: o.date,
+      state: o.state || (states[0] || ''),
+      states: states,
+      ointments: o.ointments || [],
+      status: o.status || 'ok',
+      symptoms: o.symptoms || [],
+      products: o.products || [],
+      memo: o.memo || '',
+      src: o.src || 'legacy',
+      savedAt: o.savedAt || ''
+    };
+  }
+
+  function allLogs() {
+    var byDate = {};
+    var keys = allKeys(LOG_PREFIX);
+    for (var i = 0; i < keys.length; i++) {
+      var raw = safeGet(keys[i]);
+      if (!raw) continue;
+      var rec = null;
+      try { rec = normRecord(JSON.parse(raw)); } catch (e) { rec = null; }
+      if (!rec) continue;
+      var prev = byDate[rec.date];
+      /* 같은 날짜면 오늘 상태 기록(src=daily)을 우선 */
+      if (!prev || (rec.src === 'daily' && prev.src !== 'daily')) byDate[rec.date] = rec;
+    }
+    var out = [];
+    for (var d in byDate) { if (byDate.hasOwnProperty(d)) out.push(byDate[d]); }
+    out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    return out;
+  }
+
+  function todayKey() { return LOG_PREFIX + 'd' + todayISO(); }
+
+  function todayRecord() {
+    var raw = safeGet(todayKey());
+    if (raw) {
+      try { var r = normRecord(JSON.parse(raw)); if (r) return r; } catch (e) { /* skip */ }
+    }
+    return null;
+  }
+
+  function saveToday(patch) {
+    var rec = todayRecord() || {
+      id: 'd' + todayISO(),
+      date: todayISO(),
+      state: '', states: [],
+      ointments: [],
+      status: 'ok',
+      symptoms: ['acne'],
+      products: [],
+      memo: '',
+      src: 'daily',
+      savedAt: ''
+    };
+    if (patch.states !== undefined) {
+      rec.states = unique(patch.states);
+      rec.state = rec.states[0] || '';
+    } else if (patch.state !== undefined) {
+      rec.state = patch.state;
+      rec.states = patch.state ? [patch.state] : [];
+    }
+    if (patch.ointments !== undefined) rec.ointments = patch.ointments;
+    if (!rec.states) rec.states = rec.state ? [rec.state] : [];
+    if (!rec.states.length && rec.state) rec.states = [rec.state];
+    rec.symptoms = catsOf(rec.states);
+    rec.status = worstStatus(rec.states);
+    rec.savedAt = new Date().toISOString();
+    var ok = safeSet(todayKey(), JSON.stringify(rec));
+    return ok ? rec : null;
+  }
+
+  /* ---------------- icons ---------------- */
+
+  var ICONS = {
+    dots: '<circle cx="7.6" cy="9" r="2.1" fill="currentColor" stroke="none"/><circle cx="12.2" cy="7.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="16.4" cy="10.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="9.2" cy="14.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="13.6" cy="15.8" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.6" cy="15.4" r="1.1" fill="currentColor" stroke="none"/>',
+    bump: '<path d="M4.2 19.2c1.4-6.2 4.1-9.2 7.8-9.2s6.4 3 7.8 9.2z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M4.2 19.2c1.4-6.2 4.1-9.2 7.8-9.2s6.4 3 7.8 9.2"/>',
+    pus: '<path d="M4.2 19.2c1.4-6.2 4.1-9.2 7.8-9.2s6.4 3 7.8 9.2z" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M4.2 19.2c1.4-6.2 4.1-9.2 7.8-9.2s6.4 3 7.8 9.2"/><circle cx="12" cy="15.4" r="2.4" fill="currentColor" stroke="none"/>',
+    spark: '<path d="M11.6 5.4l1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9L6.1 10.9l3.9-1.6z" fill="currentColor" fill-opacity=".2"/><circle cx="15.8" cy="16.6" r="1.7" fill="currentColor" stroke="none"/>',
+    ring: '<circle cx="12" cy="13" r="3.4" fill="currentColor" fill-opacity=".28" stroke="none"/><circle cx="12" cy="13" r="6.8" stroke-dasharray="1.8 3.4"/>',
+    drop: '<path d="M12 3.8c3 3.8 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5.2 5-9z" fill="currentColor" fill-opacity=".16"/><path d="M12 3.8c3 3.8 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5.2 5-9z"/><path d="M10.2 13.4c.2 1.1 1 1.8 2.1 1.9"/>',
+    mark: '<ellipse cx="8.6" cy="9.8" rx="3.2" ry="2.3" transform="rotate(-16 8.6 9.8)" fill="currentColor" fill-opacity=".7" stroke="none"/><ellipse cx="15.2" cy="14.6" rx="2.6" ry="1.9" transform="rotate(12 15.2 14.6)" fill="currentColor" fill-opacity=".7" stroke="none"/><path d="M4.6 18.8c3.4.8 6.8.5 9.8-1"/>',
+    flake: '<path d="M6.6 6.6c1.5-1.3 3.3-1.2 4.5.3"/><path d="M4.4 11.6c1.9-1.6 4.2-1.5 6 .1"/><path d="M12.4 8.8c1.7-1.3 3.8-1.1 5.1.5"/><path d="M6.2 16.8c1.8-1.4 3.9-1.3 5.5.2"/><path d="M13 15.4c1.5-1.1 3.3-1 4.5.3"/>',
+    dry: '<path d="M12 3.9c2.9 3.7 4.7 6.3 4.7 8.7a4.7 4.7 0 0 1-9.4 0c0-2.4 1.8-5 4.7-8.7z" stroke-dasharray="3.2 2.6"/><path d="M10.2 12.2l1.7 1.4-1.6 1.7"/>',
+    blush: '<circle cx="12" cy="12.4" r="6.9" fill="currentColor" fill-opacity=".07"/><circle cx="12" cy="12.4" r="6.9"/><path d="M9 11.2v1.4M15 11.2v1.4"/><path d="M9.4 15.2c1.5 1.1 3.7 1.1 5.2 0"/><ellipse cx="7.6" cy="13.6" rx="1.5" ry="1" fill="currentColor" stroke="none" fill-opacity=".45"/><ellipse cx="16.4" cy="13.6" rx="1.5" ry="1" fill="currentColor" stroke="none" fill-opacity=".45"/>',
+    heat: '<circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3.9v2.2M12 17.9v2.2M3.9 12h2.2M17.9 12h2.2M6.3 6.3l1.6 1.6M16.1 16.1l1.6 1.6M17.7 6.3l-1.6 1.6M7.9 16.1l-1.6 1.6"/>',
+    alert: '<path d="M12 5.1 20.1 19.3H3.9z" fill="currentColor" fill-opacity=".14"/><path d="M12 5.1 20.1 19.3H3.9z"/><path d="M12 10.2v3.8"/><circle cx="12" cy="16.7" r=".95" fill="currentColor" stroke="none"/>',
+    line: '<path d="M4.6 8.4c2.4-1.9 5-1.9 7.3 0s4.9 1.9 7.3 0"/><path d="M4.6 12.6c2.4-1.9 5-1.9 7.3 0s4.9 1.9 7.3 0"/><path d="M4.6 16.8c2.4-1.9 5-1.9 7.3 0s4.9 1.9 7.3 0"/>',
+    itch: '<path d="M4.4 7.4c1.6-1.8 3.4-1.8 5 0s3.4 1.8 5 0 2.6-1.5 3.8-.4"/><path d="M4.4 12c1.6-1.8 3.4-1.8 5 0s3.4 1.8 5 0 2.6-1.5 3.8-.4"/><path d="M4.4 16.6c1.6-1.8 3.4-1.8 5 0s3.4 1.8 5 0 2.6-1.5 3.8-.4"/><circle cx="7.8" cy="20.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="12.4" cy="19.6" r=".85" fill="currentColor" stroke="none"/><circle cx="16.6" cy="20.4" r="1" fill="currentColor" stroke="none"/>',
+    pores: '<circle cx="8.8" cy="9.2" r="2.3" fill="currentColor" fill-opacity=".18"/><circle cx="15.2" cy="7.8" r="1.6"/><circle cx="12.4" cy="14.8" r="2.7" fill="currentColor" fill-opacity=".18"/><circle cx="6.6" cy="15.6" r="1.3"/><circle cx="17.4" cy="14.2" r="1.1"/>',
+    fuzz: '<path d="M4.8 18.8h14.4"/><path d="M7.4 18.2c.2-2.6 1-4.6 2.4-6"/><path d="M12 18.2c0-2.8.8-5 2.2-6.6"/><path d="M16.6 18.2c-.2-2.4-.9-4.2-2.1-5.4"/><circle cx="7.4" cy="10.6" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.8" r=".9" fill="currentColor" stroke="none"/>',
+    scalp: '<circle cx="12" cy="12.4" r="6.4" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12.4" r="6.4"/><path d="M5.8 10c1.5-2.6 3.5-3.9 6.2-3.9s4.7 1.3 6.2 3.9"/><circle cx="9.6" cy="13.4" r=".95" fill="currentColor" stroke="none"/><circle cx="13.2" cy="15.6" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="12.4" r=".65" fill="currentColor" stroke="none"/>',
+    foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>'
+  };
+
+  function ico(name, cls) {
+    return '<span class="' + (cls || 'ico') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+      (ICONS[name] || ICONS.dots) + '</svg></span>';
+  }
+
+  var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg>';
+  var BACKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>';
+  var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
+  var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
+
+  /* 실버 하트 캐릭터 (ANISOL) — 헤더·시작 카드·완료 배너 */
+  var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
+
+  function mascot(cls) {
+    return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
+      '<img src="silver-heart.jpg" alt="실버 하트 캐릭터" decoding="async"></span>';
+  }
+
+  function sparks() {
+    return '<span class="spark s1">' + SPARK + '</span><span class="spark s2">' + SPARK + '</span>';
+  }
+
+  function mast() {
+    return '<header class="mast mini">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '</header>';
+  }
+
+  function startCard() {
+    return '<section class="hero" aria-label="진단 시작">' + mascot('md') +
+      '<div class="hero-body"><span class="hero-eye">3 MIN SKIN CHECK</span>' +
+      '<p class="hero-t">오늘 피부, 같이 골라볼까요?</p>' +
+      '<p class="hero-s">성분 · 연고 · 홈케어까지 한 번에</p></div>' +
+      sparks() + '</section>';
+  }
+
+  function doneCard(sub) {
+    return '<section class="done" aria-label="진단 완료">' + mascot('md') +
+      '<div class="done-body"><span class="done-eye">CHECK DONE</span>' +
+      '<p class="done-t">진단 완료</p>' +
+      '<p class="done-s">' + esc(sub || '고른 답변에 맞춰 성분과 홈케어를 정리했어요') + '</p></div>' +
+      sparks() + '</section>';
+  }
+
+  /* ---------------- 질문 흐름 ---------------- */
+
+  function q1Options() { return FLOW.steps.q1.options; }
+
+  function q1Option(id) {
+    var opts = q1Options();
+    for (var i = 0; i < opts.length; i++) if (opts[i].id === id) return opts[i];
+    return null;
+  }
+
+  function q1Short(id) { var o = q1Option(id); return o ? o.short : id; }
+
+  function groupLabel(g) {
+    var gs = FLOW.steps.q1.groups || [];
+    for (var i = 0; i < gs.length; i++) if (gs[i].id === g) return gs[i].label;
+    return '';
+  }
+
+  function orderPicks(list) {
+    var order = [];
+    var opts = q1Options();
+    for (var i = 0; i < opts.length; i++) order.push(opts[i].id);
+    return list.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+  }
+
+  /* 첫 선택지를 따라가며 이 스텝에서 끝까지 남은 스텝 id들 */
+  function chainOf(start) {
+    var out = [], id = start;
+    while (id && FLOW.steps[id]) {
+      out.push(id);
+      var step = FLOW.steps[id], next = null;
+      for (var i = 0; i < step.options.length; i++) {
+        if (step.options[i].next) { next = step.options[i].next; break; }
+      }
+      id = next;
+    }
+    return out;
+  }
+
+  /* 고른 고민들의 세부 질문을 순서대로 편 것 */
+  function queueFor(picked) {
+    var out = [];
+    for (var i = 0; i < picked.length; i++) {
+      var o = q1Option(picked[i]);
+      if (!o || !o.next) continue;
+      var ch = chainOf(o.next);
+      for (var k = 0; k < ch.length; k++) out.push({ item: picked[i], step: ch[k] });
+    }
+    return out;
+  }
+
+  function queue() { return queueFor(S.picked); }
+
+  function progress() {
+    var q = queue();
+    var total, index;
+    if (S.stage === 'result') {
+      total = 1 + q.length;
+      index = total;
+    } else if (S.stage === 'ask') {
+      total = 1 + q.length;
+      index = 2 + S.idx;
+    } else {
+      total = 1 + q.length;
+      index = 1;
+    }
+    if (total < 1) total = 1;
+    if (index > total) index = total;
+    return { index: index, total: total };
+  }
+
+  function findOption(stepId, optId) {
+    var step = FLOW.steps[stepId];
+    if (!step) return null;
+    for (var i = 0; i < step.options.length; i++) {
+      if (step.options[i].id === optId) return step.options[i];
+    }
+    return null;
+  }
+
+  function togglePick(id) {
+    if (!q1Option(id)) return;
+    var i = S.picked.indexOf(id);
+    if (i > -1) S.picked.splice(i, 1);
+    else S.picked.push(id);
+    S.picked = orderPicks(S.picked);
+    S.saved = [];
+    render();
+  }
+
+  function goNext() {
+    var q = queue();
+    if (!q.length) { showToast('고민을 하나 이상 골라 주세요'); return; }
+    var first = -1;
+    for (var i = 0; i < q.length; i++) {
+      if (!S.answers[q[i].step]) { first = i; break; }
+    }
+    S.saved = [];
+    if (first === -1) { S.stage = 'result'; }
+    else { S.stage = 'ask'; S.idx = first; }
+    render();
+  }
+
+  function choose(stepId, optId) {
+    var opt = findOption(stepId, optId);
+    if (!opt) return;
+    S.answers[stepId] = optId;
+    S.saved = [];
+    var q = queue();
+    var at = -1;
+    for (var i = 0; i < q.length; i++) if (q[i].step === stepId) at = i;
+    if (at < 0) return;
+    if (at + 1 >= q.length) { S.stage = 'result'; }
+    else { S.stage = 'ask'; S.idx = at + 1; }
+    render();
+  }
+
+  function back() {
+    var q = queue();
+    if (S.stage === 'result') {
+      if (!q.length) { S.stage = 'q1'; render(); return; }
+      S.stage = 'ask';
+      S.idx = q.length - 1;
+      delete S.answers[q[q.length - 1].step];
+      render();
+      return;
+    }
+    if (S.stage === 'ask') {
+      var ask = q[S.idx];
+      if (ask) delete S.answers[ask.step];
+      if (S.idx > 0) S.idx -= 1;
+      else S.stage = 'q1';
+      render();
+      return;
+    }
+  }
+
+  function restart() {
+    S.picked = [];
+    S.answers = {};
+    S.idx = 0;
+    S.stage = 'q1';
+    S.saved = [];
+    render();
+  }
+
+  /* 고른 고민 하나가 도착하는 결과 id */
+  function resolveItem(itemId) {
+    var o = q1Option(itemId);
+    if (!o || !o.next) return '';
+    var stepId = o.next;
+    while (stepId) {
+      var ans = S.answers[stepId];
+      if (!ans) return '';
+      var opt = findOption(stepId, ans);
+      if (!opt) return '';
+      if (opt.result) return opt.result;
+      if (opt.map) return opt.map.to[S.answers[opt.map.from]] || '';
+      stepId = opt.next;
+    }
+    return '';
+  }
+
+  function resolvedList() {
+    var out = [];
+    for (var i = 0; i < S.picked.length; i++) {
+      var id = resolveItem(S.picked[i]);
+      if (!id) continue;
+      out.push({ item: S.picked[i], id: id });
+    }
+    return out;
+  }
+
+  /* ---------------- 복합 전략 · 충돌 · 루틴 ---------------- */
+
+  function ruleCtx(list) {
+    var ids = [], acts = {}, i;
+    for (i = 0; i < list.length; i++) ids.push(list[i].id);
+    for (i = 0; i < list.length; i++) {
+      var ra = actsOf(resultById(list[i].id));
+      for (var ai = 0; ai < ra.length; ai++) acts[ra[ai]] = true;
+    }
+    return {
+      picked: S.picked,
+      list: list,
+      has: function (q) { return S.picked.indexOf(q) > -1; },
+      hasRes: function (id) { return ids.indexOf(id) > -1; },
+      otherThan: function (id) {
+        for (var k = 0; k < ids.length; k++) if (ids[k] !== id) return true;
+        return false;
+      },
+      actCount: function (arr) {
+        var n = 0;
+        for (var k = 0; k < arr.length; k++) if (acts[arr[k]]) n++;
+        return n;
+      }
+    };
+  }
+
+  function strategyFor(ctx) {
+    var hit = [];
+    for (var i = 0; i < MIX_RULES.length; i++) {
+      if (MIX_RULES[i].test(ctx)) hit.push(MIX_RULES[i]);
+    }
+    if (!hit.length) hit = [MIX_RULES[MIX_RULES.length - 1]];
+    return { primary: hit[0], extras: hit.slice(1, 3) };
+  }
+
+  function conflictTags(list) {
+    var acts = {};
+    for (var i = 0; i < list.length; i++) {
+      var ra = actsOf(resultById(list[i].id));
+      for (var j = 0; j < ra.length; j++) acts[ra[j]] = true;
+    }
+    var out = [];
+    for (var c = 0; c < CONFLICTS.length; c++) {
+      var rule = CONFLICTS[c];
+      if (!acts[rule.a]) continue;
+      var b = rule.b, on = false;
+      for (var k = 0; k < b.length; k++) if (acts[b[k]]) on = true;
+      if (!on) continue;
+      var dup = false;
+      for (var o = 0; o < out.length; o++) if (out[o].tag === rule.tag) dup = true;
+      if (!dup) out.push({ tag: rule.tag, line: rule.line });
+    }
+    return out;
+  }
+
+  /* ---------------- 내 제품함 ---------------- */
+
+  function productByName(name) {
+    var n = String(name || '').replace(/\s+/g, '').toLowerCase();
+    if (!n) return null;
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].name.replace(/\s+/g, '').toLowerCase() === n) return PRODUCTS[i];
+    }
+    return null;
+  }
+
+  function kitHas(id) {
+    return safeGet(KIT_PREFIX + id) !== null;
+  }
+
+  /* 보유 제품 목록 — 저장된 키만 읽습니다 (로드 시 쓰기 없음) */
+  function kitOwned() {
+    var keys = allKeys(KIT_PREFIX);
+    var have = {}, customs = [], i;
+    for (i = 0; i < keys.length; i++) {
+      var k = keys[i], tail = k.slice(KIT_PREFIX.length);
+      if (safeGet(k) === null) continue;
+      if (tail.indexOf('c_') === 0) customs.push(tail);
+      else have[tail] = true;
+    }
+    var out = [];
+    for (i = 0; i < PRODUCTS.length; i++) {
+      if (have[PRODUCTS[i].id]) out.push(PRODUCTS[i]);
+    }
+    for (i = 0; i < customs.length; i++) {
+      var raw = safeGet(KIT_PREFIX + customs[i]);
+      if (!raw) continue;
+      var o = null;
+      try { o = JSON.parse(raw); } catch (e) { o = { name: raw }; }
+      if (!o || !o.name) continue;
+      var acts = (o.acts && o.acts.length) ? o.acts.slice() : guessActs(o.name);
+      out.push({
+        id: customs[i], name: String(o.name), ing: '직접 추가',
+        acts: acts, group: '직접 추가', use: o.use || '', custom: true
+      });
+    }
+    return out;
+  }
+
+  function kitToggle(id) {
+    if (!productById(id)) return false;
+    var key = KIT_PREFIX + id;
+    if (safeGet(key) !== null) safeRemove(key);
+    else safeSet(key, '1');
+    return true;
+  }
+
+  /* 직접 추가 — 이름이 같으면 그 제품을 체크하고, 아니면 새 키로 담습니다 */
+  function kitAdd(name) {
+    var clean = String(name === undefined || name === null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 28);
+    if (!clean) return { ok: false, reason: 'empty' };
+    var built = productByName(clean);
+    if (built) {
+      if (!kitHas(built.id)) kitToggle(built.id);
+      return { ok: true, dup: true, name: built.name };
+    }
+    var owned = kitOwned();
+    for (var i = 0; i < owned.length; i++) {
+      if (owned[i].custom && owned[i].name === clean) return { ok: true, dup: true, name: clean };
+    }
+    var base = 'c_' + String(new Date().getTime());
+    var key = KIT_PREFIX + base, n = 1;
+    while (safeGet(key) !== null) { key = KIT_PREFIX + base + '_' + n; n++; }
+    var payload = JSON.stringify({ name: clean, acts: guessActs(clean) });
+    if (!safeSet(key, payload)) return { ok: false, reason: 'storage' };
+    return { ok: true, dup: false, name: clean, key: key };
+  }
+
+  function kitRemove(id) {
+    return safeRemove(KIT_PREFIX + id);
+  }
+
+  /* 추천 결과와 보유 제품을 성분 계열로 이어 줍니다 */
+  function kitMatchProducts(list) {
+    var owned = kitOwned();
+    var out = [], seen = {}, i, k;
+    for (i = 0; i < list.length; i++) {
+      var r = resultById(list[i].id);
+      var ra = actsOf(r);
+      if (!r || !ra.length) continue;
+      for (k = 0; k < owned.length; k++) {
+        var p = owned[k];
+        if (!p.acts) continue;
+        var hit = false;
+        for (var a = 0; a < ra.length; a++) if (p.acts.indexOf(ra[a]) > -1) hit = true;
+        if (!hit) continue;
+        if (seen[p.id]) continue;
+        seen[p.id] = true;
+        out.push({ p: p, r: r });
+      }
+    }
+    return out;
+  }
+
+  function kitBadgeHtml(list) {
+    var hits = kitMatchProducts(list || []);
+    if (!hits.length) return '';
+    var shown = hits.slice(0, 3);
+    var lis = shown.map(function (h) {
+      return '<li><b class="kitnote-name">' + esc(h.p.name) + '</b>' +
+        '<span class="kitnote-use">' + esc(h.r.short + ' · ' + h.r.dose) + '</span></li>';
+    }).join('');
+    var more = hits.length > shown.length
+      ? '<p class="kitnote-more">외 ' + (hits.length - shown.length) + '개 더 있어요</p>' : '';
+    return '<section class="kitnote" aria-label="집에 있는 제품">' +
+      '<div class="kitnote-top"><span class="kitnote-k">MY SHELF</span>' +
+      '<h2 class="kitnote-t">집에 있는 제품 바로 쓰기</h2></div>' +
+      '<ul class="kitnote-list">' + lis + '</ul>' + more +
+      '<button type="button" class="kitnote-go" data-act="go-kit">제품함 보기</button>' +
+      '</section>';
+  }
+
+  /* ---------------- 쿠팡 파트너스 대표 상품 ---------------- */
+
+  /* 22090 → 22,090원 */
+  function won(n) {
+    var s = String(Math.round(Number(n) || 0)), out = '';
+    for (var i = 0; i < s.length; i++) {
+      if (i && (s.length - i) % 3 === 0) out += ',';
+      out += s.charAt(i);
+    }
+    return out + '원';
+  }
+
+  /* 추천 결과에 붙일 대표 상품 — 약국 전용 일반의약품 결과에는 붙이지 않습니다 */
+  function shopLinksForResult(r) {
+    if (!r) return [];
+    if (r.badge === '일반의약품') return [];
+    if (r.shopIds) {
+      var picked = [];
+      for (var s = 0; s < r.shopIds.length; s++) {
+        for (var t = 0; t < SHOP_LINKS.length; t++) {
+          if (SHOP_LINKS[t].id === r.shopIds[s]) picked.push(SHOP_LINKS[t]);
+        }
+      }
+      return picked;
+    }
+    var acts = actsOf(r);
+    if (!acts.length) return [];
+    var out = [];
+    for (var i = 0; i < SHOP_LINKS.length; i++) {
+      for (var a = 0; a < acts.length; a++) {
+        if (SHOP_LINKS[i].acts.indexOf(acts[a]) > -1) { out.push(SHOP_LINKS[i]); break; }
+      }
+    }
+    return out;
+  }
+
+  /* 복합 해결책 — 고른 고민의 대표 상품을 겹치지 않게 모아 앞의 4개만 */
+  function shopLinksForList(list) {
+    var out = [], seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var ls = shopLinksForResult(resultById(list[i].id));
+      for (var k = 0; k < ls.length; k++) {
+        if (seen[ls[k].id]) continue;
+        seen[ls[k].id] = true;
+        out.push(ls[k]);
+      }
+    }
+    return cap(out, 4);
+  }
+
+  function shopLinkBy(field, id) {
+    for (var i = 0; i < SHOP_LINKS.length; i++) {
+      var bag = SHOP_LINKS[i][field];
+      if (bag && bag.indexOf(id) > -1) return SHOP_LINKS[i];
+    }
+    return null;
+  }
+
+  function shopAnchor(l, cls) {
+    return '<a class="' + cls + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+      '<span class="shop-top"><span class="shop-k">쿠팡에서 보기</span>' +
+      '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
+      '<span class="shop-t">· ' + esc(l.product) + ' <b>(' + won(l.price) + ')</b></span>' +
+      '</a>';
+  }
+
+  function shopMini(l) {
+    return '<a class="shop-mini" href="' + esc(l.url) + '" target="_blank" rel="noopener"' +
+      ' aria-label="' + esc(l.product) + ' 쿠팡에서 보기">쿠팡 보기</a>';
+  }
+
+  function shopBlock(links, title) {
+    if (!links || !links.length) return '';
+    return '<section class="shop" aria-label="쿠팡 대표 상품">' +
+      '<div class="shop-head"><span class="shop-hk">COUPANG</span>' +
+      '<h2 class="shop-h">' + esc(title || '이 성분 대표 상품') + '</h2></div>' +
+      links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('') +
+      '</section>';
+  }
+
+  /* 공정위 대가성 고지 — 쿠팡 링크가 보이는 화면 하단에 */
+  function shopNoteHtml() {
+    return '<p class="shop-note">' + esc(SHOP_NOTE) + '</p>';
+  }
+
+  /* ---------------- 성분 충돌 경고 ---------------- */
+
+  function actsInPlay(list) {
+    var acts = {}, i, k, a;
+    for (i = 0; i < list.length; i++) {
+      var ra = actsOf(resultById(list[i].id));
+      for (a = 0; a < ra.length; a++) acts[ra[a]] = true;
+    }
+    var owned = kitOwned();
+    for (i = 0; i < owned.length; i++) {
+      var pa = owned[i].acts || [];
+      for (k = 0; k < pa.length; k++) acts[pa[k]] = true;
+    }
+    return acts;
+  }
+
+  function conflictWarnings(list) {
+    var acts = actsInPlay(list || []);
+    var out = [], pairSeen = {}, tagSeen = {}, i, k, j;
+    for (i = 0; i < CONFLICT_WARN.length; i++) {
+      var w = CONFLICT_WARN[i];
+      var am = [], bm = [];
+      for (k = 0; k < w.a.length; k++) if (acts[w.a[k]]) am.push(w.a[k]);
+      for (k = 0; k < w.b.length; k++) if (acts[w.b[k]]) bm.push(w.b[k]);
+      if (!am.length || !bm.length) continue;
+      if (tagSeen[w.tag]) continue;
+      tagSeen[w.tag] = true;
+      for (k = 0; k < am.length; k++) {
+        for (j = 0; j < bm.length; j++) pairSeen[am[k] + '|' + bm[j]] = true;
+      }
+      out.push({ tag: w.tag, why: w.why, tip: w.tip, kind: 'strong' });
+    }
+    /* 기존 일정 충돌 표도 같은 배지에 합칩니다 (이미 위에서 다룬 짝은 건너뜀) */
+    for (i = 0; i < CONFLICTS.length; i++) {
+      var rule = CONFLICTS[i];
+      if (!acts[rule.a]) continue;
+      var hit = null;
+      for (k = 0; k < rule.b.length; k++) {
+        if (acts[rule.b[k]]) { hit = rule.b[k]; break; }
+      }
+      if (!hit) continue;
+      if (pairSeen[rule.a + '|' + hit] || pairSeen[hit + '|' + rule.a]) continue;
+      if (tagSeen[rule.tag]) continue;
+      tagSeen[rule.tag] = true;
+      out.push({
+        tag: rule.tag,
+        why: rule.line,
+        tip: rule.kind === 'schedule'
+          ? '같은 날 겹치지 말고 격일로 나눠 쓰세요.'
+          : '아침·저녁으로 시간을 나눠 바르세요.',
+        kind: rule.kind === 'schedule' ? 'schedule' : 'care'
+      });
+    }
+    return out;
+  }
+
+  function warnBadgeHtml(list) {
+    var ws = conflictWarnings(list || []);
+    if (!ws.length) return '';
+    var shown = ws.slice(0, 2);
+    var lis = shown.map(function (w) {
+      return '<li><b class="warn-tag">' + esc(w.tag) + '</b>' +
+        '<span class="warn-why">' + esc(w.why) + '</span>' +
+        '<em class="warn-tip">' + esc(w.tip) + '</em></li>';
+    }).join('');
+    var more = ws.length > shown.length
+      ? '<p class="warn-more">외 ' + (ws.length - shown.length) + '개 조합 더 주의</p>' : '';
+    return '<section class="warn" role="alert" aria-label="성분 충돌 경고">' +
+      '<div class="warn-top"><span class="warn-ic" aria-hidden="true">!</span>' +
+      '<b class="warn-h">충돌 주의 · 같이 바르지 마세요</b></div>' +
+      '<ul class="warn-list">' + lis + '</ul>' + more + '</section>';
+  }
+
+  /* ---------------- 루틴 · 홈케어 체크리스트 ---------------- */
+
+  function rtDay() { return S.viewDate || todayISO(); }
+
+  function recordOn(date) {
+    var raw = safeGet(LOG_PREFIX + 'd' + date);
+    if (raw) {
+      try { var r = normRecord(JSON.parse(raw)); if (r) return r; } catch (e) { /* skip */ }
+    }
+    var logs = allLogs();
+    for (var i = 0; i < logs.length; i++) if (logs[i].date === date) return logs[i];
+    return null;
+  }
+
+  function homecareItems() {
+    var out = [];
+    for (var i = 0; i < HOMECARE_BASE.length; i++) {
+      var b = HOMECARE_BASE[i];
+      out.push(typeof b === 'string' ? b : b.t);
+    }
+    return out;
+  }
+
+  /* 그날 기록한 피부 상태로 루틴을 만들고, 기록이 없으면 기본 루틴 */
+  function routineForDate(date) {
+    var rec = recordOn(date);
+    var ids = [];
+    if (rec) ids = (rec.states && rec.states.length) ? rec.states.slice() : (rec.state ? [rec.state] : []);
+    if (!ids.length) {
+      return { am: ROUTINE_BASE.am.slice(), pm: ROUTINE_BASE.pm.slice(), base: true };
+    }
+    var rt = buildRoutine(ids.map(function (id) { return { id: id }; }));
+    rt.base = false;
+    return rt;
+  }
+
+  function rtKey(date, sec, text) {
+    return RT_PREFIX + date + '_' + sec + '_' + hashStr(text);
+  }
+
+  function rtDone(date, sec, text) {
+    return safeGet(rtKey(date, sec, text)) === '1';
+  }
+
+  function rtToggle(date, sec, text) {
+    var key = rtKey(date, sec, text);
+    if (safeGet(key) === '1') safeRemove(key);
+    else safeSet(key, '1');
+  }
+
+  function countDone(date, sec, arr) {
+    var n = 0;
+    for (var i = 0; i < arr.length; i++) if (rtDone(date, sec, arr[i])) n++;
+    return { n: n, total: arr.length };
+  }
+
+  /* 최근 기록 한 줄에 붙일 요약 — 예: '홈케어 3/5 · 아침/저녁 완료' */
+  function rtSummary(date) {
+    var rt = routineForDate(date);
+    var am = countDone(date, 'am', rt.am);
+    var pm = countDone(date, 'pm', rt.pm);
+    var hc = countDone(date, 'hc', homecareItems());
+    function label(cnt, name) {
+      if (!cnt.total) return '';
+      if (cnt.n >= cnt.total) return name + ' 완료';
+      if (cnt.n > 0) return name + ' ' + cnt.n + '/' + cnt.total;
+      return '';
+    }
+    var a = label(am, '아침'), p = label(pm, '저녁');
+    var parts = [];
+    if (hc.n > 0) parts.push('홈케어 ' + hc.n + '/' + hc.total);
+    if (a === '아침 완료' && p === '저녁 완료') parts.push('아침/저녁 완료');
+    else {
+      if (a) parts.push(a);
+      if (p) parts.push(p);
+    }
+    return { am: am, pm: pm, hc: hc, text: parts.join(' · ') };
+  }
+
+  function rtDates() {
+    var keys = allKeys(RT_PREFIX), set = {}, out = [], i;
+    for (i = 0; i < keys.length; i++) {
+      var d = keys[i].slice(RT_PREFIX.length).split('_')[0];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || set[d]) continue;
+      set[d] = true;
+      out.push(d);
+    }
+    return out;
+  }
+
+  /* 달력으로 돌아볼 수 있는 가장 이른 날 — 최근 90일 또는 기록이 있는 가장 오래된 날 */
+  function rtOldest() {
+    var min = lastDays(90)[0];
+    var logs = allLogs(), dts = rtDates(), i;
+    for (i = 0; i < logs.length; i++) if (/^\d{4}-\d{2}-\d{2}$/.test(logs[i].date) && logs[i].date < min) min = logs[i].date;
+    for (i = 0; i < dts.length; i++) if (dts[i] < min) min = dts[i];
+    return min;
+  }
+
+  function shiftDay(step) {
+    var d = parseISO(rtDay());
+    d.setDate(d.getDate() + step);
+    var next = isoOf(d);
+    if (next > todayISO()) next = todayISO();
+    var oldest = rtOldest();
+    if (next < oldest) next = oldest;
+    S.viewDate = next === todayISO() ? '' : next;
+    S.calM = next.slice(0, 7);
+    render();
+  }
+
+  function hasMoist(steps) {
+    for (var i = 0; i < steps.length; i++) {
+      if (/크림|로션|오일|앰플|세럼/.test(steps[i])) return true;
+    }
+    return false;
+  }
+
+  /* 저녁 마무리용 — 세럼만으로는 보습이 안 돼 크림·로션·오일을 따진다 */
+  function hasCream(steps) {
+    for (var i = 0; i < steps.length; i++) {
+      if (/크림|로션|오일|앰플|밤$/.test(steps[i])) return true;
+    }
+    return false;
+  }
+
+  function cap(arr, n) {
+    return arr.length > n ? arr.slice(0, n) : arr;
+  }
+
+  function stripParen(s) {
+    return String(s).replace(/\s*\([^)]*\)\s*$/, '');
+  }
+
+  /* 루틴 단계 이름에서 성분 계열을 짚는 말 — '격일' 표시를 정확히 붙이려고 */
+  var ACT_HINTS = {
+    bha: /BHA|살리실/i,
+    aha: /AHA|글리콜|락틱/i,
+    pha: /PHA|글루코노/i,
+    bpo: /파티마|벤조일/i,
+    bakuchiol: /레티놀|바쿠치올|아다팔렌/i,
+    hydroquinone: /멜라토닝|히드로퀴논/i,
+    vitaminc: /비타민\s*C|아스코빅/i
+  };
+
+  /* 같은 날 겹치면 안 되는(일정 충돌) 단계에 '(격일)'을 붙인다 */
+  function markAlternate(entries) {
+    var acts = {}, out = [], i;
+    for (i = 0; i < entries.length; i++) {
+      var ea = entries[i].acts || (entries[i].act ? [entries[i].act] : []);
+      for (var m = 0; m < ea.length; m++) acts[ea[m]] = true;
+    }
+    var clash = {};
+    for (i = 0; i < CONFLICTS.length; i++) {
+      var rule = CONFLICTS[i];
+      if (rule.kind !== 'schedule') continue;
+      if (!acts[rule.a]) continue;
+      for (var k = 0; k < rule.b.length; k++) {
+        if (acts[rule.b[k]]) { clash[rule.a] = true; clash[rule.b[k]] = true; }
+      }
+    }
+    for (i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var list = e.acts || (e.act ? [e.act] : []);
+      var on = false;
+      for (var n = 0; n < list.length; n++) {
+        var key = list[n];
+        if (!clash[key]) continue;
+        /* 그 단계 이름이 그 성분을 말할 때만 — 보습·세안 단계는 건드리지 않음 */
+        if (ACT_HINTS[key] && ACT_HINTS[key].test(e.t)) on = true;
+      }
+      out.push(on ? stripParen(e.t) + ' (격일)' : e.t);
+    }
+    return out;
+  }
+
+  function buildRoutine(list) {
+    var ids = [], i;
+    for (i = 0; i < list.length; i++) ids.push(list[i].id);
+    if (ids.indexOf('urgent') > -1) {
+      return {
+        am: ['연고 씻어내기'], pm: ['피부과 진료'],
+        note: '오늘은 아무것도 바르지 말고 진료부터 받으세요.'
+      };
+    }
+    var amEnt = [], pmEnt = [];
+    for (i = 0; i < list.length; i++) {
+      var r = resultById(list[i].id);
+      if (!r) continue;
+      var ra = actsOf(r);
+      if (r.am) for (var a = 0; a < r.am.length; a++) amEnt.push({ t: r.am[a], acts: ra });
+      if (r.pm) for (var p = 0; p < r.pm.length; p++) pmEnt.push({ t: r.pm[p], acts: ra });
+    }
+    /* 두피 샴푸는 세안보다 먼저 — 머리를 감고 얼굴을 씻는 순서로 */
+    pmEnt.sort(function (x, y) {
+      var xs = /샴푸/.test(x.t) ? 0 : 1, ys = /샴푸/.test(y.t) ? 0 : 1;
+      return xs - ys;
+    });
+    var am = unique(markAlternate(amEnt));
+    var pm = unique(markAlternate(pmEnt));
+    var amSteps = cap(am, 3);
+    var pmSteps = cap(pm, 3);
+    var amOut = ['미지근한 물 세안'].concat(amSteps);
+    if (!hasMoist(amOut)) amOut.push('보습 크림');
+    amOut.push('선크림 SPF30+');
+    var pmOut;
+    if (pmSteps.length && /샴푸/.test(pmSteps[0])) pmOut = [pmSteps[0], '세안'].concat(pmSteps.slice(1));
+    else pmOut = ['세안'].concat(pmSteps);
+    if (!hasCream(pmOut)) pmOut.push('보습 크림');
+    var tags = conflictTags(list);
+    return {
+      am: amOut,
+      pm: pmOut,
+      note: tags.length ? tags[0].line : '따갑거나 붉어지면 바로 멈추고 보습만 하세요.'
+    };
+  }
+
+  /* ---------------- 공통 조각 ---------------- */
+
+  function answerChips(mode) {
+    var out = [], q = queue(), i;
+    if (mode === 'q1' || mode === 'full') {
+      for (i = 0; i < S.picked.length; i++) {
+        out.push('<span class="pick">' + esc(q1Short(S.picked[i])) + '</span>');
+      }
+    }
+    if (mode === 'full' || mode === 'ask') {
+      for (i = 0; i < q.length; i++) {
+        var a = S.answers[q[i].step];
+        if (!a) continue;
+        var opt = findOption(q[i].step, a);
+        if (opt) out.push('<span class="pick">' + esc(opt.short) + '</span>');
+      }
+    }
+    if (mode === 'resolved') {
+      var list = resolvedList();
+      for (i = 0; i < list.length; i++) {
+        var rr = resultById(list[i].id);
+        if (rr) out.push('<span class="pick">' + esc(rr.short) + '</span>');
+      }
+    }
+    return out.length ? '<div class="picks">' + out.join('') + '</div>' : '';
+  }
+
+  function barHtml() {
+    var p = progress();
+    var segs = [];
+    for (var i = 0; i < p.total; i++) segs.push('<i class="' + (i < p.index ? 'on' : '') + '"></i>');
+    var canBack = S.stage !== 'q1';
+    return '<div class="qbar">' +
+      '<button type="button" class="qback"' + (canBack ? ' data-act="back"' : ' disabled') + ' aria-label="뒤로">' + BACKV + '</button>' +
+      '<div class="prog" role="progressbar" aria-label="진행" aria-valuemin="1" aria-valuemax="' + p.total + '" aria-valuenow="' + p.index + '">' + segs.join('') + '</div>' +
+      '<span class="step-n">' + p.index + ' / ' + p.total + '</span>' +
+      '</div>';
+  }
+
+  function footNote() {
+    return '<p class="foot-note">진단·처방이 아니에요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>';
+  }
+
+  /* 웹 공개용 — 저장 위치 안내 (방문자 브라우저에만 저장) */
+  var LOCKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.4" width="14" height="9.6" rx="2.4"/><path d="M8.4 10.4V8.2a3.6 3.6 0 0 1 7.2 0v2.2"/></svg>';
+
+  function privacyNote() {
+    return '<p class="privacy-note">' + LOCKV +
+      '<span>모든 기록과 제품함은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않습니다.</span></p>';
+  }
+
+  /* ---------------- 홈케어 (성분 옆에 '집에서 할 일') ---------------- */
+
+  function homeItem(it) {
+    if (typeof it === 'string') return { text: it, tag: '' };
+    return it || { text: '', tag: '' };
+  }
+
+  function homesOf(id) {
+    var items = (typeof homeOf === 'function') ? homeOf(id) : [];
+    return items.map(homeItem);
+  }
+
+  function homeHtml(items, title) {
+    if (!items || !items.length) return '';
+    var lis = items.map(function (raw) {
+      var it = homeItem(raw);
+      var tag = it.tag ? '<span class="home-tag">' + esc(it.tag) + '</span>' : '';
+      return '<li>' + tag + '<span class="home-t">' + esc(it.text) + '</span></li>';
+    }).join('');
+    return '<section class="home" aria-label="홈케어">' +
+      '<div class="home-top"><span class="home-k">HOME CARE</span>' +
+      '<h2 class="home-h">' + esc(title || '오늘 집에서 이렇게') + '</h2></div>' +
+      '<ul class="home-list">' + lis + '</ul>' +
+      '</section>';
+  }
+
+  /* 매일 지키는 공통 홈케어 5 — 모든 결과 화면과 성분표 탭에 함께 */
+  function homeBaseHtml(title) {
+    var list = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
+    if (!list.length) return '';
+    var lis = list.map(function (b) {
+      var t = typeof b === 'string' ? b : (b.t || '');
+      var d = typeof b === 'string' ? '' : (b.d || '');
+      return '<li><span class="home-b"><b>' + esc(t) + '</b>' +
+        (d ? '<span>' + esc(d) + '</span>' : '') + '</span></li>';
+    }).join('');
+    return '<section class="home base" aria-label="매일 지키는 홈케어">' +
+      '<div class="home-top"><span class="home-k">EVERY DAY</span>' +
+      '<h2 class="home-h">' + esc(title || '매일 지키는 홈케어 5') + '</h2></div>' +
+      '<ul class="home-list">' + lis + '</ul>' +
+      '</section>';
+  }
+
+  /* 복합 해결책 — 고민별 홈케어를 겹치지 않게 묶고, 앞의 6개만 */
+  function mixHome(list) {
+    var out = [], seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var its = homesOf(list[i].id);
+      for (var k = 0; k < its.length; k++) {
+        var key = its[k].text.replace(/\s+/g, '');
+        if (!key || seen[key]) continue;
+        seen[key] = true;
+        out.push({ tag: q1Short(list[i].item), text: its[k].text });
+      }
+    }
+    return cap(out, 6);
+  }
+
+  function routineHtml(routine, showNote) {
+    function line(steps) {
+      return steps.map(function (s) { return esc(s); }).join('<i class="arw">→</i>');
+    }
+    return '<section class="days" aria-label="아침 저녁 루틴">' +
+      '<h2 class="days-h">아침 · 저녁 루틴</h2>' +
+      '<div class="day-row"><span class="day-k">아침</span><p class="day-v">' + line(routine.am) + '</p></div>' +
+      '<div class="day-row"><span class="day-k">저녁</span><p class="day-v">' + line(routine.pm) + '</p></div>' +
+      (routine.note && showNote !== false ? '<p class="day-note">' + esc(routine.note) + '</p>' : '') +
+      '</section>';
+  }
+
+  /* ---------------- 진단 질문 탭 ---------------- */
+
+  function viewQ1() {
+    var opts = q1Options();
+    var out = [];
+    out.push(mast());
+    out.push(startCard());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
+    out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
+    out.push('<div class="opts dense picklist">');
+    var lastGroup = '';
+    for (var i = 0; i < opts.length; i++) {
+      var o = opts[i];
+      if (o.group && o.group !== lastGroup) {
+        lastGroup = o.group;
+        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) + '</div>');
+      }
+      var on = S.picked.indexOf(o.id) > -1;
+      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + '"' +
+        ' data-act="toggle" data-val="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        ico(o.icon, 'opt-ico') +
+        '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
+        '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>' +
+        '</button>');
+    }
+    out.push('</div>');
+    out.push('</div>');
+    out.push('<div class="cta"><button type="button" class="cta-btn" data-act="next"' +
+      (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>');
+    out.push(footNote());
+    return '<div class="view has-cta">' + out.join('') + '</div>';
+  }
+
+  function viewAsk() {
+    var q = queue();
+    var ask = q[S.idx];
+    if (!ask) return viewQ1();
+    var step = FLOW.steps[ask.step];
+    if (!step) return viewQ1();
+    var out = [];
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push('<div class="ask-tag"><b>' + esc(q1Short(ask.item)) + '</b>' +
+      (S.picked.length > 1 ? '<em>고민 ' + (S.picked.indexOf(ask.item) + 1) + ' / ' + S.picked.length + '</em>' : '') + '</div>');
+    out.push('<h1 class="qh">' + esc(step.q) + '</h1>');
+    if (step.sub) out.push('<p class="qsub">' + esc(step.sub) + '</p>');
+    out.push(answerChips('ask'));
+    out.push('<div class="opts' + (step.options.length > 4 ? ' dense' : '') + '">');
+    for (var i = 0; i < step.options.length; i++) {
+      var o = step.options[i];
+      var tone = o.id === 'urgent' ? ' alert' : '';
+      out.push('<button type="button" class="opt' + tone + '" data-act="ans" data-step="' + esc(ask.step) + '" data-val="' + esc(o.id) + '">' +
+        ico(o.icon, 'opt-ico') +
+        '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span>' +
+        (o.hint ? '<span class="opt-hint">' + esc(o.hint) + '</span>' : '') +
+        '</span>' +
+        '<span class="opt-go">' + CHEV + '</span>' +
+        '</button>');
+    }
+    out.push('</div>');
+    out.push('</div>');
+    if (S.idx === 0) out.push(footNote());
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  /* 블랙헤드 vs 모공 속 털 — 눈으로 구분하는 표 (해당 결과에만) */
+  function cmpHtml(r) {
+    if (!r || !r.cmp) return '';
+    return '<section class="cmp" aria-label="' + esc(r.cmp.head) + '">' +
+      '<div class="cmp-top"><span class="cmp-k">DIFFERENCE</span>' +
+      '<h2 class="cmp-h">' + esc(r.cmp.head) + '</h2></div>' +
+      '<ul class="cmp-list">' + r.cmp.rows.map(function (row) {
+        return '<li><b class="cmp-i">' + esc(row.k) + '</b><span class="cmp-v">' + esc(row.v) + '</span></li>';
+      }).join('') + '</ul></section>';
+  }
+
+  function resultHtml(r) {
+    var tone = r.tone === 'alert' ? ' alert' : '';
+    var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    return '<section class="rx' + tone + '" aria-label="' + esc(r.name) + ' 추천">' +
+      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
+      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 성분</div>' +
+      '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b><span class="rx-note">' + esc(r.ingNote) + '</span></div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>' + esc(r.prodK || (r.cat ? '대표 스킨케어' : '대표 약국 연고')) + '</div>' +
+      '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b><span class="dose">' + esc(r.dose) + '</span></div>' +
+      (r.alt ? '<p class="rx-alt">' + esc(r.alt) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>3</i>사용법</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>4</i>같이 쓰면 안 됨</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      '</div>' +
+      cmpHtml(r) +
+      '</section>';
+  }
+
+  function viewResult() {
+    var list = resolvedList();
+    if (!list.length) return viewAsk();
+    if (list.length === 1) return viewResultOne(list[0]);
+    return viewResultMix(list);
+  }
+
+  function viewResultOne(item) {
+    var r = resultById(item.id);
+    if (!r) return viewAsk();
+    var saved = sameSet(S.saved, [r.id]);
+    var routine = buildRoutine([item]);
+    var out = [];
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push(doneCard());
+    out.push('<h1 class="qh">이 조합으로 바르세요</h1>');
+    out.push('<p class="qsub">지금 상태에 맞춘 성분 · 연고 · 홈케어예요.</p>');
+    out.push(answerChips('full'));
+    out.push(warnBadgeHtml([item]));
+    out.push(kitBadgeHtml([item]));
+    out.push(resultHtml(r));
+    var shops = shopLinksForResult(r);
+    out.push(shopBlock(shops));
+    out.push(homeHtml(homesOf(r.id)));
+    out.push(homeBaseHtml());
+    out.push(routineHtml(routine));
+    out.push(actsHtml(saved, [r.id]));
+    out.push('</div>');
+    out.push(footNote());
+    if (shops.length) out.push(shopNoteHtml());
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  function mixCard(item) {
+    var r = resultById(item.id);
+    if (!r) return '';
+    var ban = r.bans.length ? '<p class="mix-ban"><i>✕</i>' + esc(r.bans[0]) + '</p>' : '';
+    var tip = r.tip ? '<p class="mix-tip"><b>!</b>' + esc(r.tip) + '</p>' : '';
+    return '<article class="mix-i">' +
+      '<div class="mix-head"><span class="mix-tag">' + esc(q1Short(item.item)) + '</span>' +
+      '<b class="mix-name">' + esc(r.name) + '</b></div>' +
+      '<p class="mix-ing"><b>' + esc(r.ing) + '</b>' + esc(' — ' + r.ingNote) + '</p>' +
+      '<p class="mix-prod">' + esc(r.prod) + '<em>' + esc(r.dose) + '</em></p>' +
+      ban +
+      tip +
+      '</article>';
+  }
+
+  function viewResultMix(list) {
+    var ctx = ruleCtx(list);
+    var strat = strategyFor(ctx);
+    var tags = conflictTags(list);
+    var routine = buildRoutine(list);
+    var ids = list.map(function (x) { return x.id; });
+    var saved = sameSet(S.saved, ids);
+    var shops = shopLinksForList(list);
+    var out = [];
+
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push(doneCard('고른 고민을 한 번에 정리했어요'));
+    out.push('<h1 class="qh">복합 해결책</h1>');
+    out.push('<p class="qsub">고른 고민 ' + list.length + '가지를 한 번에 정리했어요.</p>');
+    out.push(answerChips('q1'));
+    out.push(warnBadgeHtml(list));
+    out.push(kitBadgeHtml(list));
+    out.push('<section class="strat" aria-label="핵심 복합 전략">' +
+      '<div class="strat-k">핵심 복합 전략</div>' +
+      '<h2 class="strat-t">' + esc(strat.primary.title) + '</h2>' +
+      '<ul class="strat-b">' + strat.primary.body.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      (strat.extras.length ? '<div class="strat-x">' + strat.extras.map(function (e) {
+        return '<p><b>' + esc(e.title) + '</b><span>' + esc(e.short) + '</span></p>';
+      }).join('') + '</div>' : '') +
+      '</section>');
+
+    /* ② 아침 / 저녁 루틴 (충돌 안내는 아래 금지 조합에서) */
+    out.push(routineHtml(routine, false));
+
+    /* ②-1 홈케어 — 고민마다 할 일을 겹치지 않게 모아 + 매일 지키는 5 */
+    out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
+    out.push(homeBaseHtml());
+
+    /* ③ 고민별 추천 */
+    out.push('<section class="mix">' +
+      '<h2 class="mix-h">고민별 추천</h2>' +
+      list.map(mixCard).join('') +
+      '</section>');
+
+    /* ③-1 고른 고민의 쿠팡 대표 상품 */
+    out.push(shopBlock(shops, '고른 고민 대표 상품'));
+
+    /* ④ 통합 금지 조합 */
+    if (tags.length) {
+      out.push('<section class="mix-bans" aria-label="같이 쓰면 안 됨">' +
+        '<h2 class="mb-h">같이 쓰면 안 됨</h2>' +
+        '<div class="tags">' + tags.map(function (t) {
+          return '<span class="tag-x">' + esc(t.tag) + '</span>';
+        }).join('') + '</div>' +
+        '<p class="mb-note">' + esc(tags[0].line) + '</p>' +
+        '</section>');
+    }
+
+    out.push(actsHtml(saved, ids));
+    out.push('</div>');
+    out.push(footNote());
+    if (shops.length) out.push(shopNoteHtml());
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  function actsHtml(saved, ids) {
+    return '<div class="acts">' +
+      '<button type="button" class="btn ghost" data-act="restart">처음부터 다시 하기</button>' +
+      '<button type="button" class="btn solid' + (saved ? ' done' : '') + '" data-act="save" data-val="' + esc(ids.join(',')) + '">' +
+      (saved ? '오늘 기록에 저장됨' : '오늘 기록에 저장') + '</button>' +
+      '</div>';
+  }
+
+  /* ---------------- ointment table tab ---------------- */
+
+  function viewTable() {
+    var out = [];
+    out.push('<header class="mast small">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<h1 class="mast-h">연고·성분표</h1>' +
+      '<p class="mast-p">약국 연고와 피부 고민별 성분, 한눈에.</p>' +
+      '</header>');
+
+    out.push('<div class="ong-list">');
+    for (var i = 0; i < OINTMENTS.length; i++) {
+      var o = OINTMENTS[i];
+      out.push('<article class="ong' + (o.id === 'patch' ? ' soft' : '') + '">' +
+        '<div class="ong-top"><h2 class="ong-name">' + esc(o.name) + '</h2><span class="ong-use">' + esc(o.use) + '</span></div>' +
+        '<p class="ong-ing">' + esc(o.ing) + '</p>' +
+        '<div class="ong-grid">' +
+        '<div><span class="ong-k">언제</span><span class="ong-v">' + esc(o.when) + '</span></div>' +
+        '<div><span class="ong-k">역할</span><span class="ong-v">' + esc(o.key) + '</span></div>' +
+        '</div>' +
+        (o.ban !== '—' ? '<p class="ong-ban"><i>✕</i>' + esc(o.ban) + '</p>' : '') +
+        '</article>');
+    }
+    out.push('</div>');
+
+    out.push('<section class="care">' +
+      '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
+      '<div class="care-list">' +
+      CARE.map(function (c) {
+        var l = shopLinkBy('care', c.id);
+        return '<article class="care-i">' +
+          '<div class="care-top"><b class="care-n">' + esc(c.name) + '</b><span class="care-for">' + esc(c.for) + '</span></div>' +
+          '<p class="care-key">' + esc(c.key) + '</p>' +
+          '<p class="care-note">' + esc(c.note) + '</p>' +
+          (l ? shopAnchor(l, 'shop-link') : '') +
+          '</article>';
+      }).join('') +
+      '</div></section>');
+
+    out.push(homeBaseHtml('매일 지키는 홈케어 5'));
+
+    out.push('<section class="bans">' +
+      '<h2 class="bans-h">같이 쓰면 안 됨</h2>' +
+      BANS.map(function (b) {
+        return '<div class="ban-row"><span class="ban-x">✕</span><span class="ban-txt"><span class="ban-combo"><b>' + esc(b.a) + '</b><em>+</em><b>' + esc(b.b) + '</b></span><span class="ban-why">' + esc(b.why) + '</span></span></div>';
+      }).join('') +
+      '</section>');
+
+    out.push('<p class="foot-note">연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.</p>');
+    out.push(shopNoteHtml());
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  /* ---------------- 내 제품함 탭 ---------------- */
+
+  function kitCheckbox(on) {
+    return '<span class="kit-box">' +
+      (on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') +
+      '</span>';
+  }
+
+  function kitRow(p, on) {
+    var sub = p.ing + (p.use ? ' · ' + p.use : '');
+    var shop = p.group === '스킨케어' ? shopLinkBy('kit', p.id) : null;
+    var row = '<button type="button" class="kit-i' + (on ? ' on' : '') + '"' +
+      ' data-act="kit" data-val="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      kitCheckbox(on) +
+      '<span class="kit-body"><b>' + esc(p.name) + '</b><span>' + esc(sub) + '</span></span>' +
+      '</button>';
+    if (!shop) return row;
+    /* 체크 버튼과 겹치지 않게 아래에 작은 링크 버튼으로 */
+    return '<div class="kit-cell">' + row + shopMini(shop) + '</div>';
+  }
+
+  function kitCustomRow(p) {
+    var sub = p.acts && p.acts.length ? '직접 추가 · ' + p.acts.join(' / ') : '직접 추가 · 성분 미인식';
+    return '<div class="kit-c">' +
+      '<span class="kit-i on custom">' + kitCheckbox(true) +
+      '<span class="kit-body"><b>' + esc(p.name) + '</b><span>' + esc(sub) + '</span></span></span>' +
+      '<button type="button" class="kit-del" data-act="kit-del" data-val="' + esc(p.id) + '"' +
+      ' aria-label="' + esc(p.name) + ' 삭제">✕</button>' +
+      '</div>';
+  }
+
+  function viewKit() {
+    var owned = kitOwned();
+    var counts = {};
+    for (var i = 0; i < owned.length; i++) {
+      var g = owned[i].group || '직접 추가';
+      counts[g] = (counts[g] || 0) + 1;
+    }
+    var out = [];
+    out.push('<header class="mast small">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<h1 class="mast-h">내 제품함</h1>' +
+      '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 진단 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
+      '</header>');
+
+    out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
+      '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
+
+    /* 보유 제품끼리 벌써 충돌하는 조합이 있으면 여기서도 경고 */
+    out.push(warnBadgeHtml([]));
+
+    var groups = ['약국 연고', '스킨케어'];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var list = [], k;
+      for (k = 0; k < PRODUCTS.length; k++) {
+        if ((PRODUCTS[k].group || '스킨케어') === groups[gi]) list.push(PRODUCTS[k]);
+      }
+      if (!list.length) continue;
+      out.push('<section class="kit-grp" aria-label="' + esc(groups[gi]) + '">' +
+        '<div class="kit-grp-h"><b>' + esc(groups[gi]) + '</b><span>' + (counts[groups[gi]] || 0) + '/' + list.length + '</span></div>' +
+        '<div class="kit-grid">' + list.map(function (p) { return kitRow(p, kitHas(p.id)); }).join('') + '</div>' +
+        '</section>');
+    }
+
+    var customs = owned.filter(function (p) { return !!p.custom; });
+    if (customs.length) {
+      out.push('<section class="kit-grp" aria-label="직접 추가한 제품">' +
+        '<div class="kit-grp-h"><b>직접 추가</b><span>' + customs.length + '개</span></div>' +
+        '<div class="kit-custom">' + customs.map(kitCustomRow).join('') + '</div>' +
+        '</section>');
+    }
+
+    out.push('<section class="kit-add" aria-label="제품 추가">' +
+      '<label class="kit-add-k" for="kitNew">목록에 없는 제품</label>' +
+      '<div class="kit-add-row">' +
+      '<input id="kitNew" class="kit-input" type="text" maxlength="28" autocomplete="off"' +
+      ' placeholder="예) 병풀 크림, 아젤라산 크림" value="' + esc(S.kitDraft) + '">' +
+      '<button type="button" class="btn solid" data-act="kit-add">추가</button>' +
+      '</div></section>');
+
+    out.push('<p class="foot-note">제품함은 내 기기(브라우저)에만 저장돼요. 성분표는 참고용이고 진단·처방이 아니에요.</p>');
+    out.push(shopNoteHtml());
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  /* ---------------- my log tab ---------------- */
+
+  function lastDays(n) {
+    var out = [];
+    var base = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      out.push(isoOf(d));
+    }
+    return out;
+  }
+
+  /* ---------------- 내 기록 달력 ---------------- */
+
+  /* 증상 → 이모티콘. 달력 칸·범례·선택한 날 카드가 같은 규칙을 씁니다. */
+  var SYM = {
+    blackhead: '🔍', red: '🔴', pus: '🔴', mild: '🔴', redness: '🔴',
+    open: '🩹', healed: '🩹',
+    pie: '✨', mark: '✨',
+    dry: '💧', 'flake-oil': '💧', 'flake-dry': '💧', 'flake-dull': '💧',
+    'dry-watery': '💧', 'dry-tight': '💧', 'dry-lift': '💧', 'dry-red': '💧',
+    burn: '🌡️', barrier: '🌡️', flush: '🌡️',
+    'heat-sun': '🌡️', 'heat-flush': '🌡️', 'heat-inflamed': '🌡️',
+    'itch-follicle': '🌿', 'itch-dry': '🌿', 'itch-contact': '🌿',
+    'pore-oily': '🔍', 'pore-loose': '🔍', 'comedo-black': '🔍', 'comedo-white': '🔍',
+    'wrinkle-dry': '🔍', 'wrinkle-lift': '🔍', 'pore-hair': '🔍', 'pore-hair-shave': '🔍',
+    'scalp-dry': '🧴', 'scalp-oily': '🧴', 'scalp-bump': '🧴', 'scalp-folliculitis': '🧴',
+    'kp-rough': '🧴', 'kp-red': '🧴', 'callus-thick': '🧴', 'heel-crack': '🧴',
+    urgent: '🚨'
+  };
+
+  /* 새 상태 id가 늘어도 달력이 비지 않도록 고민 묶음별 기본값 */
+  var SYM_CAT = {
+    acne: '🔴', flake: '💧', dry: '💧', sensitive: '🌡️', heat: '🌡️',
+    itch: '🌿', pore: '🔍', comedo: '🔍', wrinkle: '🔍', scalp: '🧴', body: '🧴'
+  };
+
+  var SYM_LEGEND = [
+    ['🔴', '여드름·뾰루지'], ['🩹', '터진 상처'], ['✨', '자국·색소'],
+    ['🌡️', '자극·열감'], ['💧', '건조·각질'], ['🌿', '가려움'],
+    ['🔍', '모공·결'], ['🧴', '두피·바디'], ['🚨', '진료 먼저']
+  ];
+
+  var STATUS_LABEL = { ok: '좋음', sensitive: '민감', worse: '나빠짐', alert: '진료 필요' };
+
+  function symOf(id) {
+    if (SYM[id]) return SYM[id];
+    var st = stateById(id);
+    var cat = st && st.cat ? st.cat : 'acne';
+    return SYM_CAT[cat] || '🔴';
+  }
+
+  function stateIds(rec) {
+    if (!rec) return [];
+    if (rec.states && rec.states.length) return rec.states.slice();
+    return rec.state ? [rec.state] : [];
+  }
+
+  function logsMap(logs) {
+    var m = {};
+    for (var i = 0; i < logs.length; i++) m[logs[i].date] = logs[i];
+    return m;
+  }
+
+  /* 그날 루틴 체크가 하나라도 있으면 달력 칸 아래 점을 찍습니다 */
+  function rtMarked(date) {
+    var keys = allKeys(RT_PREFIX + date + '_');
+    for (var i = 0; i < keys.length; i++) if (safeGet(keys[i]) === '1') return true;
+    return false;
+  }
+
+  function calMonth() { return S.calM || todayISO().slice(0, 7); }
+
+  function monthShift(m, step) {
+    var p = String(m).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1 + step, 1);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1);
+  }
+
+  function monthLabel(m) {
+    var p = String(m).split('-');
+    return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+
+  /* 일요일 시작 7열 — 앞뒤 빈칸은 null */
+  function monthCells(m) {
+    var p = String(m).split('-');
+    var y = Number(p[0]), mo = Number(p[1]) - 1;
+    var out = [];
+    var pad0 = new Date(y, mo, 1).getDay();
+    var days = new Date(y, mo + 1, 0).getDate();
+    for (var i = 0; i < pad0; i++) out.push(null);
+    for (var d = 1; d <= days; d++) out.push(isoOf(new Date(y, mo, d)));
+    while (out.length % 7) out.push(null);
+    return out;
+  }
+
+  function calCellHtml(date, rec, sel, td) {
+    if (!date) return '<span class="cal-b" aria-hidden="true"></span>';
+    var ids = stateIds(rec);
+    var syms = unique(ids.map(symOf));
+    var shown = syms.slice(0, 2);
+    var marked = rtMarked(date);
+    var future = date > td;
+    var cls = 'cal-c' + (date === td ? ' today' : '') + (date === sel ? ' sel' : '') +
+      (syms.length ? ' has' : '') + (future ? ' fut' : '');
+    var names = [];
+    for (var i = 0; i < ids.length; i++) {
+      var st = stateById(ids[i]);
+      names.push(st ? st.name : ids[i]);
+    }
+    var label = Number(date.slice(5, 7)) + '월 ' + Number(date.slice(8, 10)) + '일';
+    label += names.length ? ' · ' + names.join(', ') : ' · 기록 없음';
+    if (marked) label += ' · 루틴 체크';
+    var inner = '<span class="cal-n">' + Number(date.slice(8, 10)) + '</span>' +
+      '<span class="cal-e">' + shown.map(function (s) { return '<i>' + s + '</i>'; }).join('') +
+      (syms.length > 2 ? '<b class="p2">+' + (syms.length - 2) + '</b>' : '') +
+      (syms.length > 1 ? '<b class="p1">+' + (syms.length - 1) + '</b>' : '') + '</span>' +
+      (marked ? '<span class="cal-rt" aria-hidden="true"></span>' : '');
+    /* 아직 오지 않은 날은 고를 수 없음 (미리 루틴 체크가 쌓이지 않게) */
+    if (future) {
+      return '<button type="button" class="' + cls + '" data-val="' + date + '" disabled aria-disabled="true" aria-label="' +
+        esc(label) + '">' + inner + '</button>';
+    }
+    return '<button type="button" class="' + cls + '" data-act="cal-day" data-val="' + date + '"' +
+      ' aria-pressed="' + (date === sel ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
+      inner + '</button>';
+  }
+
+  function calHtml(logs) {
+    var m = calMonth();
+    var map = logsMap(logs);
+    var sel = rtDay();
+    var td = todayISO();
+    var canNext = m < td.slice(0, 7);
+    var cells = monthCells(m).map(function (d) { return calCellHtml(d, d ? map[d] : null, sel, td); }).join('');
+    var wk = ['일', '월', '화', '수', '목', '금', '토'];
+    var out = [];
+    out.push('<section class="cal" aria-label="기록 달력">');
+    out.push('<div class="cal-top">' +
+      '<button type="button" class="cal-nav" data-act="cal-prev" aria-label="이전 달">' + BACKV + '</button>' +
+      '<span class="cal-m">' + monthLabel(m) + '</span>' +
+      '<button type="button" class="cal-nav" data-act="cal-next" aria-label="다음 달"' +
+      (canNext ? '' : ' disabled') + '>' + CHEV + '</button>' +
+      '<button type="button" class="cal-today' + (sel === td ? ' on' : '') + '" data-act="cal-today">오늘</button>' +
+      '</div>');
+    out.push('<div class="cal-w">' + wk.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>');
+    out.push('<div class="cal-grid">' + cells + '</div>');
+    out.push('<div class="cal-leg">' + SYM_LEGEND.map(function (l) {
+      return '<span><em>' + l[0] + '</em>' + l[1] + '</span>';
+    }).join('') + '</div>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  /* 그날 실제로 체크한 루틴 — 문장 한 줄씩 */
+  function rtLineHtml(date) {
+    var rt = routineForDate(date);
+    var sum = rtSummary(date);
+    var am = [], pm = [], i;
+    for (i = 0; i < rt.am.length; i++) if (rtDone(date, 'am', rt.am[i])) am.push(rt.am[i]);
+    for (i = 0; i < rt.pm.length; i++) if (rtDone(date, 'pm', rt.pm[i])) pm.push(rt.pm[i]);
+    if (!am.length && !pm.length && !sum.hc.n) return '<p class="d-none">아직 루틴 체크가 없어요.</p>';
+    var out = [];
+    if (am.length) out.push('<div class="d-line"><b>아침</b>' + am.map(esc).join(' · ') + '</div>');
+    if (pm.length) out.push('<div class="d-line"><b>저녁</b>' + pm.map(esc).join(' · ') + '</div>');
+    if (sum.hc.n) out.push('<div class="d-line"><b>홈케어</b>' + sum.hc.n + '/' + sum.hc.total + '</div>');
+    return out.join('');
+  }
+
+  /* 그날 증상에 맞는 케어 + 제품함 매칭 (이미 바른 연고는 빼고) */
+  function dayCareHtml(ids, ong) {
+    if (!ids.length) return '';
+    var applied = {};
+    for (var a = 0; a < (ong || []).length; a++) applied[ointName(ong[a])] = true;
+    var care = [], seen = {}, i;
+    for (i = 0; i < ids.length; i++) {
+      var r = resultById(ids[i]);
+      if (!r || !r.prod || seen[r.prod]) continue;
+      seen[r.prod] = true;
+      care.push({ name: r.prod, dose: r.dose || '' });
+    }
+    var rest = care.filter(function (c) { return !applied[c.name]; });
+    if (rest.length) care = rest;
+    var out = [];
+    if (care.length) {
+      out.push('<div class="t-label">이 고민엔 이걸 발라요</div>' +
+        '<ul class="d-list">' + care.slice(0, 2).map(function (c) {
+          return '<li><b>' + esc(c.name) + '</b>' + (c.dose ? '<span>' + esc(c.dose) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>');
+    }
+    var hits = kitMatchProducts(ids.map(function (id) { return { id: id }; }));
+    if (hits.length) {
+      var names = unique(hits.map(function (h) { return h.p.name; }));
+      out.push('<div class="t-label">제품함에 있어요</div>' +
+        '<p class="d-kit">' + names.slice(0, 3).map(esc).join(' · ') + '</p>');
+    }
+    return out.join('');
+  }
+
+  function ointName(id) {
+    for (var i = 0; i < OINTMENTS.length; i++) if (OINTMENTS[i].id === id) return OINTMENTS[i].name;
+    return id;
+  }
+
+  /* 달력에서 고른 날의 기록 — 오늘이면 바로 체크, 지난 날이면 읽기 */
+  function dayCardHtml(date) {
+    var rec = recordOn(date);
+    var ids = stateIds(rec);
+    var ong = rec ? (rec.ointments || []) : [];
+    var isToday = date === todayISO();
+    var status = rec ? (rec.status || 'ok') : '';
+    var out = [];
+
+    out.push('<section class="today dayrec' + (isToday ? '' : ' past') + '" aria-label="' +
+      (isToday ? '오늘 체크' : fmtShort(date) + ' 기록') + '">');
+    out.push('<div class="t-head"><h2>' + (isToday ? '오늘 체크' : fmtShort(date) + ' 체크') + '</h2>' +
+      (isToday
+        ? '<span class="t-saved' + (ids.length || ong.length ? ' on' : '') + '">' +
+          (ids.length || ong.length ? '저장됨' : '탭하면 바로 저장돼요') + '</span>'
+        : (rec ? '<span class="d-badge s-' + esc(status) + '">' + esc(STATUS_LABEL[status] || '기록') + '</span>'
+               : '<span class="d-badge">기록 없음</span>')) +
+      '</div>');
+    out.push('<p class="t-sub">' + fmtDate(date) + ' ' + weekday(date) +
+      (isToday ? '<em>오늘</em>' : '<em class="past">지난 기록</em>') + '</p>');
+
+    if (isToday) {
+      var chipIds = LOG_STATES.slice();
+      for (var c = 0; c < ids.length; c++) if (chipIds.indexOf(ids[c]) === -1) chipIds.push(ids[c]);
+      out.push('<div class="t-label">오늘 신경 쓰이는 것 <em>(여러 개 가능)</em></div>');
+      out.push('<div class="chips">' + chipIds.map(function (id) {
+        var s = stateById(id);
+        if (!s) return '';
+        var on = ids.indexOf(id) > -1;
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="log-state" data-val="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s.short) + '</button>';
+      }).join('') + '</div>');
+      out.push('<div class="t-label">오늘 바른 연고</div>');
+      out.push('<div class="checks">' + OINTMENTS.map(function (o) {
+        var on = ong.indexOf(o.id) > -1;
+        return '<button type="button" class="chk' + (on ? ' on' : '') + '" data-act="log-ong" data-val="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="box">' + (on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') + '</span>' +
+          '<span class="chk-name">' + esc(o.name) + '</span></button>';
+      }).join('') + '</div>');
+    } else {
+      out.push('<div class="t-label">이 날의 증상</div>');
+      if (ids.length) {
+        out.push('<div class="d-pills">' + ids.map(function (id) {
+          var s = stateById(id);
+          return '<span class="d-pill"><em>' + symOf(id) + '</em>' + esc(s ? s.short : id) + '</span>';
+        }).join('') + '</div>');
+      } else {
+        out.push('<p class="d-none">이 날은 아직 기록이 없어요. 아래 루틴 체크로 바른 것만 남길 수 있어요.</p>');
+      }
+      if (ong.length) {
+        out.push('<div class="t-label">바른 연고</div>');
+        out.push('<ul class="d-list">' + ong.map(function (id) {
+          return '<li><b>' + esc(ointName(id)) + '</b></li>';
+        }).join('') + '</ul>');
+      }
+    }
+
+    out.push('<div class="t-label">' + (isToday ? '오늘 바른 루틴' : '바른 루틴') + '</div>');
+    out.push('<div class="d-rt">' + rtLineHtml(date) + '</div>');
+
+    out.push(dayCareHtml(ids, ong));
+
+    if (rec && rec.src === 'analysis') out.push('<p class="d-src">진단 질문에서 저장한 기록이에요.</p>');
+    if (!isToday) out.push('<button type="button" class="d-go" data-act="cal-today">오늘 기록하기</button>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  function recentHtml(logs) {
+    var logMap = logsMap(logs);
+    var dates = [], ri;
+    for (ri = 0; ri < logs.length; ri++) dates.push(logs[ri].date);
+    var rtOnly = rtDates();
+    for (ri = 0; ri < rtOnly.length; ri++) dates.push(rtOnly[ri]);
+    dates = unique(dates).sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; }).slice(0, 7);
+    if (!dates.length) return '<p class="empty">아직 기록이 없어요. 오늘 하나만 눌러 보세요.</p>';
+    return '<section class="recent"><h2 class="recent-h">최근 기록</h2><div class="rows">' +
+      dates.map(function (d) {
+        var r = logMap[d] || null;
+        var ids = stateIds(r);
+        var st = ids.length ? stateById(ids[0]) : null;
+        var label = st ? st.name : (r && r.memo ? r.memo.slice(0, 24) : '루틴만 체크');
+        if (ids.length > 1) label += ' 외 ' + (ids.length - 1);
+        var extra = r && r.ointments && r.ointments.length ? '연고 ' + r.ointments.length : '';
+        var sum = rtSummary(d);
+        return '<div class="row row-go" data-act="cal-day" data-val="' + d + '">' +
+          '<div class="row-main">' +
+          '<span class="row-d">' + fmtShort(d) + '<i>' + weekday(d).charAt(0) + '</i></span>' +
+          '<span class="row-s">' + (st ? '<em class="row-e">' + symOf(ids[0]) + '</em>' : '') + esc(label) + '</span>' +
+          (extra ? '<span class="row-x">' + esc(extra) + '</span>' : '') +
+          '</div>' +
+          (sum.text ? '<div class="row-r"><span class="row-rk">루틴</span>' + esc(sum.text) + '</div>' : '') +
+          '</div>';
+      }).join('') +
+      '</div></section>';
+  }
+
+  function rtCheckHtml(date) {
+    var rt = routineForDate(date);
+    var sum = rtSummary(date);
+    var hc = homecareItems();
+    var isToday = date === todayISO();
+    var oldest = rtOldest();
+    var out = [];
+
+    function grp(sec, title, arr, cnt) {
+      var full = cnt.total > 0 && cnt.n >= cnt.total;
+      var lis = arr.map(function (t) {
+        var on = rtDone(date, sec, t);
+        return '<li><button type="button" class="rt-i' + (on ? ' on' : '') + '"' +
+          ' data-act="rt" data-sec="' + sec + '" data-val="' + esc(t) + '"' +
+          ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="rt-box">' +
+          (on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') +
+          '</span><span class="rt-t">' + esc(t) + '</span></button></li>';
+      }).join('');
+      return '<div class="rt-grp' + (full ? ' full' : '') + '">' +
+        '<div class="rt-h"><b>' + esc(title) + '</b>' +
+        '<span class="rt-n">' + (full ? '완료' : cnt.n + '/' + cnt.total) + '</span></div>' +
+        '<ul class="rt-list">' + lis + '</ul></div>';
+    }
+
+    out.push('<section class="rt" aria-label="루틴 홈케어 체크">');
+    out.push('<div class="rt-top">' +
+      '<button type="button" class="rt-arrow" data-act="rt-prev"' +
+      (date > oldest ? '' : ' disabled') + ' aria-label="이전 날">' + BACKV + '</button>' +
+      '<span class="rt-day">' + fmtShort(date) + ' <i>' + weekday(date).charAt(0) + '</i>' +
+      (isToday ? '<em>오늘</em>' : '<em class="past">지난 날</em>') + '</span>' +
+      '<button type="button" class="rt-arrow" data-act="rt-next"' +
+      (isToday ? ' disabled' : '') + ' aria-label="다음 날">' + CHEV + '</button>' +
+      '</div>');
+    out.push(grp('am', (isToday ? '오늘 ' : '') + '아침 루틴', rt.am, sum.am));
+    out.push(grp('pm', (isToday ? '오늘 ' : '') + '저녁 루틴', rt.pm, sum.pm));
+    out.push(grp('hc', '매일 지키는 홈케어 5', hc, sum.hc));
+    if (rt.base) out.push('<p class="rt-note">진단 결과를 저장하면 그 고민에 맞춘 루틴으로 바뀌어요.</p>');
+    else if (rt.note) out.push('<p class="rt-note">' + esc(rt.note) + '</p>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  function viewLog() {
+    var logs = allLogs();
+    var out = [];
+
+    out.push('<header class="mast small">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<h1 class="mast-h">내 기록</h1>' +
+      '<p class="mast-p">' + fmtDate(todayISO()) + ' ' + weekday(todayISO()) + '</p>' +
+      '</header>');
+
+    /* 달력에서 날을 고르면 그 날 카드와 루틴 체크리스트가 따라갑니다 */
+    out.push(calHtml(logs));
+    out.push(dayCardHtml(rtDay()));
+    out.push(rtCheckHtml(rtDay()));
+    out.push(recentHtml(logs));
+
+    out.push(privacyNote());
+    out.push('<p class="foot-note">진단·처방이 아니에요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>');
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
+  /* ---------------- render ---------------- */
+
+  function viewHtml() {
+    if (S.tab === 'table') return viewTable();
+    if (S.tab === 'kit') return viewKit();
+    if (S.tab === 'log') return viewLog();
+    if (S.stage === 'result') return viewResult();
+    if (S.stage === 'ask') return viewAsk();
+    return viewQ1();
+  }
+
+  function appEl() {
+    return typeof document !== 'undefined' ? document.getElementById('app') : null;
+  }
+
+  function render(keepScroll) {
+    var app = appEl();
+    if (!app) return;
+    var y = 0;
+    if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
+    app.innerHTML = viewHtml();
+    syncNav();
+    if (typeof window === 'undefined' || !window.scrollTo) return;
+    if (keepScroll && y) window.scrollTo(0, y);
+    else if (!keepScroll) window.scrollTo(0, 0);
+  }
+
+  function syncNav() {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-tab') === S.tab) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+    }
+  }
+
+  function showToast(msg) {
+    var el = typeof document !== 'undefined' ? document.getElementById('toast') : null;
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast show';
+    if (typeof setTimeout !== 'function') return;
+    if (S.toastTimer && typeof clearTimeout === 'function') clearTimeout(S.toastTimer);
+    S.toastTimer = setTimeout(function () { el.className = 'toast'; }, 2000);
+  }
+
+  function goTab(tab) {
+    if (TABS.indexOf(tab) === -1) return;
+    S.tab = tab;
+    try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
+    render();
+  }
+
+  /* ---------------- events ---------------- */
+
+  function onClick(e) {
+    var node = e.target;
+    while (node && node !== document && !(node.getAttribute && node.getAttribute('data-act'))) {
+      node = node.parentNode;
+    }
+    if (!node || !node.getAttribute) return;
+    var act = node.getAttribute('data-act');
+    if (!act) return;
+    var val = node.getAttribute('data-val');
+
+    if (act === 'toggle') {
+      if (S.stage !== 'q1') { restart(); }
+      togglePick(val);
+      return;
+    }
+    if (act === 'next') {
+      goNext();
+      return;
+    }
+    if (act === 'ans') {
+      choose(node.getAttribute('data-step'), val);
+      return;
+    }
+    if (act === 'back') {
+      back();
+      return;
+    }
+    if (act === 'restart') {
+      restart();
+      return;
+    }
+    if (act === 'save') {
+      var ids = String(val || '').split(',').filter(function (x) { return !!x; });
+      if (!ids.length) return;
+      if (!saveToday({ states: ids })) { showToast('저장하지 못했어요'); return; }
+      S.saved = ids;
+      render();
+      showToast('오늘 기록에 저장했어요');
+      return;
+    }
+    if (act === 'log-state') {
+      var rec = todayRecord();
+      var list = rec && rec.states ? rec.states.slice() : (rec && rec.state ? [rec.state] : []);
+      var at = list.indexOf(val);
+      if (at > -1) list.splice(at, 1);
+      else list.push(val);
+      saveToday({ states: list });
+      render(true);
+      return;
+    }
+    if (act === 'log-ong') {
+      var r2 = todayRecord();
+      var list2 = r2 ? r2.ointments.slice() : [];
+      var i2 = list2.indexOf(val);
+      if (i2 > -1) list2.splice(i2, 1);
+      else list2.push(val);
+      saveToday({ ointments: list2 });
+      render(true);
+      return;
+    }
+    if (act === 'kit') {
+      kitToggle(val);
+      render();
+      return;
+    }
+    if (act === 'kit-add') {
+      addFromInput();
+      return;
+    }
+    if (act === 'kit-del') {
+      kitRemove(val);
+      render();
+      showToast('제품함에서 뺐어요');
+      return;
+    }
+    if (act === 'go-kit') {
+      goTab('kit');
+      return;
+    }
+    if (act === 'rt') {
+      rtToggle(rtDay(), node.getAttribute('data-sec'), val);
+      render(true);
+      return;
+    }
+    if (act === 'rt-prev') { shiftDay(-1); return; }
+    if (act === 'rt-next') { shiftDay(1); return; }
+    if (act === 'rt-today') {
+      S.viewDate = '';
+      S.calM = '';
+      render();
+      return;
+    }
+    if (act === 'cal-prev') {
+      S.calM = monthShift(calMonth(), -1);
+      render(true);
+      return;
+    }
+    if (act === 'cal-next') {
+      var nm = monthShift(calMonth(), 1);
+      if (nm <= todayISO().slice(0, 7)) S.calM = nm;
+      render(true);
+      return;
+    }
+    if (act === 'cal-today') {
+      S.viewDate = '';
+      S.calM = '';
+      render();
+      return;
+    }
+    if (act === 'cal-day') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) return;
+      if (val > todayISO()) return;
+      S.viewDate = val === todayISO() ? '' : val;
+      S.calM = String(val).slice(0, 7);
+      render();
+      return;
+    }
+  }
+
+  function addFromInput() {
+    var el = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('kitNew') : null;
+    var raw = el && el.value ? el.value : S.kitDraft;
+    var res = kitAdd(raw);
+    if (!res.ok) {
+      showToast(res.reason === 'storage' ? '저장하지 못했어요' : '제품 이름을 적어 주세요');
+      return;
+    }
+    S.kitDraft = '';
+    if (el) el.value = '';
+    render();
+    showToast(res.dup ? res.name + ' — 이미 제품함에 있어요' : res.name + ' 담았어요');
+  }
+
+  /* ---------------- boot ---------------- */
+
+  function onInput(e) {
+    var t = e && e.target;
+    if (t && t.id === 'kitNew') S.kitDraft = t.value || '';
+  }
+
+  function onKey(e) {
+    var t = e && e.target;
+    if (!t || t.id !== 'kitNew') return;
+    if (e.key === 'Enter' || e.keyCode === 13) addFromInput();
+  }
+
+  function init() {
+    var app = appEl();
+    if (app && !app.sgBound) {
+      app.sgBound = true;
+      app.addEventListener('click', onClick);
+      app.addEventListener('input', onInput);
+      app.addEventListener('keydown', onKey);
+    }
+    if (typeof document !== 'undefined' && document.querySelectorAll) {
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () { goTab(btn.getAttribute('data-tab')); });
+        })(tabs[i]);
+      }
+    }
+    var saved = null;
+    try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
+    if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
+    render();
+  }
+
+  window.SG = {
+    init: init,
+    render: render,
+    goTab: goTab,
+    viewHtml: viewHtml,
+    toggle: togglePick,
+    next: goNext,
+    choose: choose,
+    back: back,
+    restart: restart,
+    progress: progress,
+    queue: queue,
+    resolved: resolvedList,
+    routine: function () { return buildRoutine(resolvedList()); },
+    conflicts: function () { return conflictTags(resolvedList()); },
+    state: S,
+    todayRecord: todayRecord,
+    allLogs: allLogs,
+    saveToday: saveToday,
+    todayISO: todayISO,
+    kit: {
+      products: function () { return PRODUCTS.slice(); },
+      owned: kitOwned,
+      has: kitHas,
+      toggle: kitToggle,
+      add: kitAdd,
+      remove: kitRemove,
+      match: kitMatchProducts
+    },
+    warnings: conflictWarnings,
+    shop: shopLinksForResult,
+    shopNote: shopNoteHtml,
+    routineFor: routineForDate,
+    recordOn: recordOn,
+    rtSummary: rtSummary,
+    rtDone: rtDone,
+    rtToggle: rtToggle,
+    rtDay: rtDay,
+    shiftDay: shiftDay,
+    rtOldest: rtOldest,
+    cal: {
+      html: calHtml,
+      month: calMonth,
+      shiftMonth: monthShift,
+      cells: monthCells,
+      sym: symOf,
+      legend: function () { return SYM_LEGEND.slice(); },
+      label: function (st) { return STATUS_LABEL[st] || ''; }
+    },
+    dayCard: dayCardHtml,
+    view: { kit: viewKit, log: viewLog },
+    data: {
+      FLOW: FLOW,
+      RESULTS: RESULTS,
+      LOG_STATES: LOG_STATES,
+      OINTMENTS: OINTMENTS,
+      CARE: CARE,
+      BANS: BANS,
+      CONFLICTS: CONFLICTS,
+      MIX_RULES: MIX_RULES,
+      stateById: stateById,
+      resultById: resultById,
+      HOME: HOME,
+      HOMECARE_BASE: HOMECARE_BASE,
+      homeOf: homeOf,
+      PRODUCTS: PRODUCTS,
+      CONFLICT_WARN: CONFLICT_WARN,
+      ROUTINE_BASE: ROUTINE_BASE,
+      SHOP_LINKS: SHOP_LINKS,
+      SHOP_NOTE: SHOP_NOTE,
+      guessActs: guessActs
+    }
+  };
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+})();

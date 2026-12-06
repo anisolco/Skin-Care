@@ -1,0 +1,73 @@
+# SKIN GUIDE — 웹 공개용 패키지
+
+`miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
+**정적 웹사이트**로 옮긴 패키지입니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
+
+## 구성
+
+| 파일 | 역할 |
+| --- | --- |
+| `index.html` | 화면 뼈대 + 메타 태그(OG·트위터·홈 화면 추가·파비콘) |
+| `styles.css` | 디자인 (라이트/다크 자동) |
+| `app.js` | 진단·성분표·제품함·내 기록 로직 |
+| `data.js` | 진단 질문·성분·연고·제품·쿠팡 파트너스 링크·공정위 고지 |
+| `silver-heart.jpg` | 실버 하트 캐릭터 (화면 안에서 사용) |
+| `manifest.json` | 홈 화면에 추가할 때 쓰는 앱 정보 |
+| `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) |
+| `og-image.png` | 링크 미리보기 카드 (1200×630) |
+| `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
+
+## 기록 저장 방식
+
+모든 기록·제품함·루틴 체크는 **방문자 각자의 브라우저 `localStorage`** 에만 저장됩니다.
+서버로 보내는 코드는 한 줄도 없습니다(`fetch`·`XMLHttpRequest` 없음). 그래서
+
+- 방문자마다 자기 기록만 보이고, 기기를 바꾸거나 브라우저 데이터를 지우면 사라집니다.
+- 같은 링크를 열어도 운영자(건민 님)의 기록은 보이지 않습니다.
+- `내 기록` 탭 하단에 "모든 기록과 제품함은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않습니다." 안내가 있습니다.
+
+## 배포 (GitHub Pages)
+
+이 패키지는 **https://anisolco.github.io/skin-guide/** 로 배포되어 있습니다.
+저장소: https://github.com/anisolco/skin-guide (public · `main` 브랜치 루트 = GitHub Pages)
+
+수정한 뒤에는 이 폴더에서 아래만 실행하면 1~2분 후 사이트에 반영됩니다.
+
+```bash
+cd releases/skin-guide-web
+git add -A && git commit -m "SKIN GUIDE update" && git push
+```
+
+> 모든 경로가 상대 경로(`./`)라서 하위 폴더 주소(`/skin-guide/`)에서도 그대로 동작합니다.
+> `index.html`의 `og:url`·`og:image`·`twitter:image`는 위 주소의 절대 URL로 맞춰 두었습니다.
+
+### 처음부터 새 주소로 배포한다면
+
+1. 새 저장소를 만들고 이 폴더의 **내용물을 저장소 루트에** 올립니다.
+2. 저장소 → Settings → Pages → **Source: Deploy from a branch**, **Branch: main / (root)**.
+3. `index.html`의 `og:url`·`og:image`·`twitter:image`를 새 주소의 절대 URL로 바꿉니다.
+
+## 인스타에서 홈 화면에 추가
+
+- **안드로이드 Chrome**: 주소창 오른쪽 ⋮ → "앱 설치" 또는 "홈 화면에 추가".
+- **아이폰 Safari**: 공유 → "홈 화면에 추가". (인스타 인앱 브라우저에서는 오른쪽 위 ⋯ → "브라우저에서 열기" 후 진행)
+- 홈 화면 아이콘·이름·시작 화면 색은 `manifest.json`과 `icons/`에서 나옵니다.
+
+## 원본과의 관계
+
+- 원본은 `miniapps/skin-guide/`(피클 미니앱 `8f1e0050-05a0-4d1c-8c23-4944f365082d`)이며 **이 패키지는 복사본**입니다. 원본을 고쳐도 여기에는 자동 반영되지 않습니다.
+- 웹 공개용으로만 바뀐 부분:
+  - `index.html` — 제목·설명·OG·트위터·manifest·아이콘·`noscript` 추가
+  - `app.js` — `내 기록` 하단 기기 저장 안내(`privacyNote()`), 제품함 안내 문구
+  - `styles.css` — `.privacy-note` 스타일 추가
+  - 나머지(`data.js`, 진단 로직, 쿠팡 파트너스 14종 링크, 공정위 대가성 고지 `SHOP_NOTE`)는 원본 그대로
+
+## 로컬에서 확인
+
+```bash
+cd releases/skin-guide-web
+python3 -m http.server 8080
+# http://localhost:8080/
+```
+
+검수 기록(스크린샷·콘솔 로그)은 `work/skin-guide-web/checks/`에 있습니다.
