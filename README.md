@@ -38,7 +38,8 @@ cd releases/skin-guide-web
 git add -A && git commit -m "SKIN GUIDE update" && git push
 ```
 
-> 모든 경로가 상대 경로(`./`)라서 하위 폴더 주소(`/skin-guide/`)에서도 그대로 동작합니다.
+> 모든 경로가 상대 경로(`./`)라서 하위 폴더 주소에서도 그대로 동작합니다.
+> 저장소 이름이 `Skin-Care`라 **주소의 대소문자까지 그대로** 써야 합니다(`/skin-care/`는 404).
 > `index.html`의 `og:url`·`og:image`·`twitter:image`는 위 주소의 절대 URL로 맞춰 두었습니다.
 
 ### 처음부터 새 주소로 배포한다면
