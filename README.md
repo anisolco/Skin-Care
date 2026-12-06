@@ -28,8 +28,8 @@
 
 ## 배포 (GitHub Pages)
 
-이 패키지는 **https://anisolco.github.io/skin-guide/** 로 배포되어 있습니다.
-저장소: https://github.com/anisolco/skin-guide (public · `main` 브랜치 루트 = GitHub Pages)
+이 패키지는 **https://anisolco.github.io/Skin-Care/** 로 배포되어 있습니다.
+저장소: https://github.com/anisolco/Skin-Care (public · `main` 브랜치 루트 = GitHub Pages)
 
 수정한 뒤에는 이 폴더에서 아래만 실행하면 1~2분 후 사이트에 반영됩니다.
 
