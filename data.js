@@ -315,6 +315,7 @@ var RESULTS = [
   {
     id: 'pie', name: '붉은 자국 (PIE)', short: '붉은 자국', badge: '보습 + 차단', status: 'ok',
     act: 'soothing',
+    shopIds: ['madecassoside', 'sun-cream'],
     ing: '진정 보습 (병풀·판테놀)',
     ingNote: '염증이 남은 자국 — 진정·차단이 먼저예요',
     prod: '병풀·판테놀 크림', dose: '하루 2번',
@@ -377,6 +378,7 @@ var RESULTS = [
   {
     id: 'flake-dry', name: '하얗게 뜨는 각질', short: '하얀 각질', badge: '순한 각질 케어', status: 'sensitive', cat: 'flake',
     act: 'pha',
+    shopIds: ['pha-toner', 'lha-pad'],
     ing: 'PHA(글루코노락톤) + 세라마이드',
     ingNote: '자극 없이 각질만 정돈하고 보습막을 채워요',
     prod: 'PHA 토너 + 세라마이드 크림', dose: '주 2~3회 · 밤',
@@ -387,6 +389,7 @@ var RESULTS = [
   {
     id: 'flake-dull', name: '거칠고 칙칙한 각질', short: '거친 각질', badge: '결·광채', status: 'ok', cat: 'flake',
     act: 'aha',
+    shopIds: ['aha-toner', 'sun-cream'],
     ing: 'AHA(글리콜산·락틱산)',
     ingNote: '표면 묵은 각질을 정돈해 결·광채를 살려요',
     prod: 'AHA 토너·세럼', dose: '주 2~3회 · 밤만',
@@ -407,6 +410,7 @@ var RESULTS = [
   {
     id: 'dry-tight', name: '땅기고 갈라지는 건성', short: '땅기는 건성', badge: '장벽 보습', status: 'sensitive', cat: 'dry',
     act: 'barrier',
+    shopIds: ['panthenol', 'ceramide', 'squalane'],
     ing: '세라마이드 + 스쿠알란',
     ingNote: '장벽 틈새를 메우고 수분 증발을 막아요',
     prod: '세라마이드 크림 + 스쿠알란 오일', dose: '하루 2~3번',
@@ -447,6 +451,7 @@ var RESULTS = [
   {
     id: 'barrier', name: '무너진 장벽 (따갑고 붉음)', short: '장벽 손상', badge: '장벽 회복', status: 'worse', cat: 'sensitive',
     act: 'barrier',
+    shopIds: ['panthenol', 'ceramide', 'egf-cream'],
     ing: '판테놀 + 세라마이드 + 마데카소사이드',
     ingNote: '무너진 장벽을 지키고 진정에 집중해요',
     prod: '장벽 크림 + 진정 앰플', dose: '하루 2~3번',
@@ -494,6 +499,7 @@ var RESULTS = [
   {
     id: 'heat-sun', name: '야외·운동 후 달아오름', short: '야외 후 열감', badge: '쿨링 + 진정', status: 'sensitive', cat: 'heat',
     act: 'soothing',
+    shopIds: ['madecassoside', 'allantoin', 'sun-cream'],
     ing: '병풀·마데카소사이드',
     ingNote: '열 오른 피부를 빠르게 진정해요',
     prod: '진정 젤·병풀 세럼', dose: '열 오를 때마다',
@@ -527,7 +533,7 @@ var RESULTS = [
   {
     id: 'pore-oily', name: '피지로 넓어진 모공', short: '피지형 모공', badge: '피지·모공 케어', status: 'ok', cat: 'pore',
     act: 'niacinamide', acts: ['niacinamide', 'bha'],
-    shopIds: ['niacinamide', 'bha'],
+    shopIds: ['niacinamide', 'bha', 'cleansing-oil'],
     ing: '나이아신아마이드 + BHA',
     ingNote: '피지를 줄이고 모공 입구 각질을 비워요',
     prod: '나이아신아마이드 세럼', dose: '하루 2번 · BHA는 주 2회',
@@ -551,7 +557,7 @@ var RESULTS = [
   {
     id: 'comedo-black', name: 'T존 블랙헤드', short: '블랙헤드', badge: '각질·피지 케어', status: 'ok', cat: 'comedo',
     act: 'bha', acts: ['bha', 'niacinamide'],
-    shopIds: ['bha', 'niacinamide'],
+    shopIds: ['bha', 'niacinamide', 'cleansing-oil'],
     ing: 'BHA (살리실산 2%)',
     ingNote: '모공 입구의 산화된 피지를 녹여 비워요',
     prod: 'BHA 세럼 (살리실산 2%)', dose: '주 2~3회 · 저녁',
@@ -564,7 +570,7 @@ var RESULTS = [
   {
     id: 'comedo-white', name: '닫힌 화이트헤드', short: '화이트헤드', badge: '닫힌 좁쌀 케어', status: 'sensitive', cat: 'comedo',
     act: 'pha', acts: ['pha', 'azelaic'],
-    shopIds: ['azelaic', 'niacinamide'],
+    shopIds: ['azelaic', 'niacinamide', 'pha-toner'],
     ing: 'PHA + 아젤라산',
     ingNote: '자극 없이 묵은 각질을 풀어 좁쌀을 가라앉혀요',
     prod: 'PHA 토너 · 아젤라산 크림', dose: 'PHA 주 2회 · 아젤라는 밤',
@@ -576,7 +582,7 @@ var RESULTS = [
   {
     id: 'wrinkle-dry', name: '건조한 잔주름', short: '건조 잔주름', badge: '보습·탄력', status: 'ok', cat: 'wrinkle',
     act: 'barrier', acts: ['barrier', 'ha'],
-    shopIds: ['ceramide', 'panthenol'],
+    shopIds: ['ceramide', 'panthenol', 'sun-cream'],
     ing: '세라마이드 + 히알루론산',
     ingNote: '마른 각질 사이를 채워 잔주름을 덜 보이게 해요',
     prod: '세라마이드 크림 + 수분 세럼', dose: '하루 2~3번 · 얇게',
@@ -588,7 +594,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol'],
+    shopIds: ['bakuchiol', 'sun-cream', 'egf-cream'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: '처진 볼·팔자 주름에 탄력을 채워요',
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
@@ -600,7 +606,7 @@ var RESULTS = [
   {
     id: 'pore-hair', name: '모공 속 털 (잔털·속모증)', short: '모공 속 털', badge: '구분이 먼저', status: 'sensitive', cat: 'pore',
     act: 'pha', acts: ['pha', 'soothing'],
-    shopIds: ['panthenol', 'bha'],
+    shopIds: ['panthenol', 'bha', 'cleansing-oil'],
     ing: 'PHA · 약한 BHA 연화',
     ingNote: '모공 입구 각질을 풀어 털이 덜 도드라지게',
     prod: 'PHA 토너 + 오일 클렌저', dose: 'PHA 주 2회 · 오일 1분',
@@ -671,7 +677,7 @@ var RESULTS = [
   {
     id: 'scalp-folliculitis', name: '반복되는 두피 모낭염', short: '반복 모낭염', badge: '두피 각질 케어', status: 'sensitive', cat: 'scalp',
     act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
-    shopIds: ['bha'],
+    shopIds: ['bha', 'dandruff-shampoo'],
     ing: '살리실산(BHA) 두피 토너',
     ingNote: '모공 입구 각질과 피지를 비워 반복되는 뾰루지를 줄여요',
     prod: '두피 BHA 토너·외용액', prodK: '약국·두피 외용액', dose: '주 2~3회 · 두피에만',
@@ -1271,14 +1277,17 @@ var CONFLICT_WARN = [
 ];
 
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
-   2026-12-06 발급한 단축링크 14종. 가격은 발급 시점 기준입니다.
+   2026-12-06 발급 14종 + 2026-12-07 발급 11종 = 단축링크 25종. 가격은 발급 시점 기준입니다.
+   신규 11종: 히알루론산 세럼·EGF 재생 크림·스쿠알란·알란토인 진정 크림·비타민C 세럼·AHA 토너·PHA 토너·
+   LHA 모공 패드·블랙헤드 클렌징 오일·순한 선크림·지루성 두피 샴푸(살리실산).
+   링크 생성이 제한된 상품(헤드앤숄더 등)은 피해 같은 성분의 대체 상품으로 골랐습니다.
    약국 전용 일반의약품(애크논·애크린겔·파티마겔·세비타비겔·아젤리아·멜라토닝·노스카나 등)은
    쿠팡에서 팔지 않으므로 링크를 붙이지 않습니다. (여드름 패치만 일반 제품으로 연결)
    두피·바디 4종은 파트너스 링크 생성이 제한된 상품(우레온 우레아 바디로션·라보에이치·닥터포헤어 샴푸)을
    피해, 각 성분을 실제로 담은 상품 중 평점·후기가 많은 것으로 골랐습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-06 기준이며 변동될 수 있습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-07 기준이며 변동될 수 있습니다.';
 
 var SHOP_LINKS = [
   {
@@ -1364,6 +1373,72 @@ var SHOP_LINKS = [
     product: '편강율 약산성 두피 샴푸, 500ml, 1개',
     price: 13620, url: 'https://link.coupang.com/a/jf6hQU5FGT',
     acts: ['scalpbarrier'], care: [], kit: []
+  },
+  {
+    id: 'ha-serum', ing: '히알루론산 수분 세럼',
+    product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
+    price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
+    acts: ['ha'], care: ['ha'], kit: ['ha-serum']
+  },
+  {
+    id: 'egf-cream', ing: 'EGF 재생·보습 크림',
+    product: '피부과 EGF 자생크림 그링드 어성초 시카 크림, 80ml, 1개',
+    price: 19400, url: 'https://link.coupang.com/a/jgBnxSE4I0',
+    acts: [], care: ['egf'], kit: []
+  },
+  {
+    id: 'squalane', ing: '스쿠알란 보습',
+    product: '에스네이처 아쿠아 스쿠알란 세럼, 70ml, 1개',
+    price: 19360, url: 'https://link.coupang.com/a/jgBo8Ak8Mm',
+    acts: [], care: ['squalane'], kit: []
+  },
+  {
+    id: 'allantoin', ing: '알란토인 진정 크림',
+    product: '엘릭서랩 엑소 베리어 엑토인 크림, 50g, 1개',
+    price: 13500, url: 'https://link.coupang.com/a/jgBqNUevrU',
+    acts: ['soothing'], care: ['allantoin'], kit: []
+  },
+  {
+    id: 'vitaminc', ing: '고함량 비타민C 세럼',
+    product: '코스알엑스 어드밴스드 더 비타민C 23 세럼, 20ml, 1개',
+    price: 17130, url: 'https://link.coupang.com/a/jgBsv4xhls',
+    acts: ['vitaminc'], care: [], kit: ['vitc']
+  },
+  {
+    id: 'aha-toner', ing: 'AHA 토너',
+    product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
+    price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
+    acts: ['aha'], care: ['aha'], kit: ['aha-toner']
+  },
+  {
+    id: 'pha-toner', ing: 'PHA 토너',
+    product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
+    price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
+    acts: ['pha'], care: ['pha'], kit: ['pha-toner']
+  },
+  {
+    id: 'lha-pad', ing: 'LHA 모공 패드',
+    product: '아비브 그린 LHA 모공 패드 클리어 터치, 70매입, 230ml, 1개',
+    price: 14680, url: 'https://link.coupang.com/a/jgBxmqs8OW',
+    acts: [], care: ['lha'], kit: []
+  },
+  {
+    id: 'cleansing-oil', ing: '블랙헤드 클렌징 오일',
+    product: '한스킨 클렌징오일 앤 블랙헤드 PHA, 300ml, 1개',
+    price: 18390, url: 'https://link.coupang.com/a/jgBy7BdQxo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-cream', ing: '순한 선크림 SPF50+',
+    product: '라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개',
+    price: 13990, url: 'https://link.coupang.com/a/jgBAL95MqG',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'dandruff-shampoo', ing: '지루성 두피 샴푸',
+    product: '메르필 지루성 두피 약산성 샴푸, 310ml, 1개',
+    price: 13630, url: 'https://link.coupang.com/a/jgBGx5mydw',
+    acts: [], care: ['zincpyrithione'], kit: []
   }
 ];
 
