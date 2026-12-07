@@ -1783,7 +1783,7 @@
 
   var PRO_KEY = 'sg_pro';                 /* 이 브라우저의 이용권 기록(JSON) */
   var PRO_USED_KEY = 'sg_pro_used';       /* 이 브라우저에서 이미 쓴 코드 해시 */
-  var PRO_BUY_URL = '';                   /* 판매 페이지 주소 — 비워 두면 '준비 중' 안내 */
+  var PRO_BUY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdKUp-lNpK5C1aID9OyNCUhElJXFdWHbr5l5f0JXuoeOWem3g/viewform';  /* PRO 이용권 신청 폼(구글 폼) — 비워 두면 '준비 중' 안내 */
   var PRO_CONTACT_URL = 'https://instagram.com/minune_living';
   var PRO_CONTACT_NAME = '@minune_living';
   var PRO_TERM_DAYS = 90;                 /* 3개월 = 90일 */
@@ -2190,7 +2190,7 @@
 
     out.push('<div class="pro-buy">');
     if (PRO_BUY_URL) {
-      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">이용권 구매하기</a>');
+      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 5,900원)</a>');
     } else {
       out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
         '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +
