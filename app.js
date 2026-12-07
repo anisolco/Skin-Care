@@ -241,7 +241,8 @@
     fuzz: '<path d="M4.8 18.8h14.4"/><path d="M7.4 18.2c.2-2.6 1-4.6 2.4-6"/><path d="M12 18.2c0-2.8.8-5 2.2-6.6"/><path d="M16.6 18.2c-.2-2.4-.9-4.2-2.1-5.4"/><circle cx="7.4" cy="10.6" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.8" r=".9" fill="currentColor" stroke="none"/>',
     scalp: '<circle cx="12" cy="12.4" r="6.4" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12.4" r="6.4"/><path d="M5.8 10c1.5-2.6 3.5-3.9 6.2-3.9s4.7 1.3 6.2 3.9"/><circle cx="9.6" cy="13.4" r=".95" fill="currentColor" stroke="none"/><circle cx="13.2" cy="15.6" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="12.4" r=".65" fill="currentColor" stroke="none"/>',
     foam: '<circle cx="9" cy="10.2" r="3.3" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10.2" r="3.3"/><circle cx="15.4" cy="8.8" r="1.9"/><circle cx="14.6" cy="15.2" r="2.7" fill="currentColor" fill-opacity=".14"/><circle cx="14.6" cy="15.2" r="2.7"/><circle cx="7.4" cy="16.6" r="1.25"/>',
-    foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>'
+    foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>',
+    eye: '<path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z" fill="currentColor" fill-opacity=".1"/><path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z"/><circle cx="12" cy="12.1" r="2.9" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12.1" r="2.9"/><path d="M12 19.9c1.6 1.1 2.4 2 2.4 3"/>'
   };
 
   function ico(name, cls) {
@@ -310,7 +311,7 @@
   /* ---------------- Q1 잠금 (무료 3 · PRO 15) --------------
 
      FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-     무료는 여드름·흔적(acne) 3개, 나머지 5묶음 15개는 PRO입니다. */
+     무료는 여드름·흔적(acne) 3개, 나머지 6묶음 16개는 PRO입니다. */
 
   function groupIsPro(g) {
     var gs = FLOW.steps.q1.groups || [];
@@ -1326,6 +1327,7 @@
 
   function resultHtml(r) {
     if (r.kind === 'wash') return washResultHtml(r);
+    if (r.kind === 'eye') return eyeResultHtml(r);
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
@@ -1372,19 +1374,22 @@
     out.push(barHtml());
     out.push(doneCard());
     var isWash = r.kind === 'wash';
-    out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요' : '이 조합으로 바르세요') + '</h1>');
+    var isEye = r.kind === 'eye';
+    out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요'
+      : isEye ? '눈가는 이렇게 케어하세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isWash
       ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
+      : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
     out.push(resultHtml(r));
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops));
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : ''));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml());
-    if (!isWash) out.push(routineHtml(routine));
+    if (!isWash && !isEye) out.push(routineHtml(routine));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
     out.push(footNote());
@@ -1511,6 +1516,37 @@
       '</div>' +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>4</i>세안 팁</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
+      '</section>';
+  }
+
+  /* 안구건조 결과 카드 — 추천 케어법 · 케어 도구 · 피할 것 · 케어 팁
+     약국·처방 제품 대신 생활 케어 중심, 같은 rx 카드 틀을 씁니다. */
+  function eyeResultHtml(r) {
+    var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    return '<section class="rx eye-rx" aria-label="' + esc(r.name) + ' 케어">' +
+      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
+      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 케어법</div>' +
+      '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
+      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>' + esc(r.prodK || '케어 도구') + '</div>' +
+      '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b>' +
+      (r.dose ? '<span class="dose">' + esc(r.dose) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>3</i>피할 것</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      (r.why ? '<p class="rx-alt">' + esc(r.why) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>4</i>케어 팁</div>' +
       '<ul class="rx-how">' + how + '</ul>' +
       (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
       '</div>' +
@@ -1692,7 +1728,7 @@
 
   var PRO_FEATURES = [
     { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
-      body: '자극·건조·민감(세안제 추천 포함), 가려움·열감, 모공·결·탄력, 두피·바디까지 15가지 고민을 함께 골라 볼 수 있어요.' },
+      body: '자극·건조·민감(세안제 추천 포함), 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가(안구건조)까지 16가지 고민을 함께 골라 볼 수 있어요.' },
     { tab: 'kit', title: '내 제품함',
       body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',
@@ -1974,13 +2010,14 @@
     'wrinkle-dry': '🔍', 'wrinkle-lift': '🔍', 'pore-hair': '🔍', 'pore-hair-shave': '🔍',
     'scalp-dry': '🧴', 'scalp-oily': '🧴', 'scalp-bump': '🧴', 'scalp-folliculitis': '🧴',
     'kp-rough': '🧴', 'kp-red': '🧴', 'callus-thick': '🧴', 'heel-crack': '🧴',
+    'eye-mgd': '💧', 'eye-lid': '💧',
     urgent: '🚨'
   };
 
   /* 새 상태 id가 늘어도 달력이 비지 않도록 고민 묶음별 기본값 */
   var SYM_CAT = {
     acne: '🔴', flake: '💧', dry: '💧', sensitive: '🌡️', heat: '🌡️',
-    itch: '🌿', pore: '🔍', comedo: '🔍', wrinkle: '🔍', scalp: '🧴', body: '🧴'
+    itch: '🌿', pore: '🔍', comedo: '🔍', wrinkle: '🔍', scalp: '🧴', body: '🧴', eye: '💧'
   };
 
   var SYM_LEGEND = [
@@ -2132,7 +2169,12 @@
     if (rest.length) care = rest;
     var out = [];
     if (care.length) {
-      out.push('<div class="t-label">이 고민엔 이걸 발라요</div>' +
+      var careLabel = '이 고민엔 이걸 발라요';
+      for (var e = 0; e < ids.length; e++) {
+        var er = resultById(ids[e]);
+        if (er && er.kind === 'eye') { careLabel = '이 고민엔 이렇게 케어해요'; break; }
+      }
+      out.push('<div class="t-label">' + careLabel + '</div>' +
         '<ul class="d-list">' + care.slice(0, 2).map(function (c) {
           return '<li><b>' + esc(c.name) + '</b>' + (c.dose ? '<span>' + esc(c.dose) + '</span>' : '') + '</li>';
         }).join('') + '</ul>');

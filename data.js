@@ -12,9 +12,10 @@ var FLOW = {
       q: '현재 피부 상태가 어떠신가요?',
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
-      /* 목록이 길어져 여섯 묶음으로 나눕니다 (id 순서는 그대로)
+      /* 목록이 길어져 일곱 묶음으로 나눕니다 (id 순서는 그대로)
          pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 15개는 PRO입니다.
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 16개는 PRO입니다.
+         '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음이고,
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
@@ -22,6 +23,7 @@ var FLOW = {
         { id: 'itch', label: '가려움 · 열감', pro: true },
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
         { id: 'body', label: '두피 · 바디 케어', pro: true },
+        { id: 'eye', label: '눈 · 눈가 케어', pro: true },
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
@@ -42,6 +44,7 @@ var FLOW = {
         { id: 'scalpacne', label: '두피에 뾰루지·모낭염이 나요', short: '두피 뾰루지', icon: 'bump', group: 'body', next: 'q2o' },
         { id: 'kp', label: '팔다리 모공각화증(닭살)이 있어요', short: '모공각화증', icon: 'dots', group: 'body', next: 'q2p' },
         { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' },
+        { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -247,6 +250,17 @@ var FLOW = {
       options: [
         { id: 'thick', label: '발바닥이 두껍게 굳었어요', short: '두꺼운 굳은살', icon: 'foot', result: 'callus-thick' },
         { id: 'crack', label: '뒤꿈치가 하얗게 갈라지고 따가워요', short: '갈라진 뒤꿈치', icon: 'dry', result: 'heel-crack' }
+      ]
+    },
+
+    /* Q2-ED — 안구건조 케어 (2026-12-07 추가)
+       기름막 부족(온찜질)과 눈꺼풀 위생(세정) 중 어느 쪽이 더 불편한지로 나눕니다. */
+    q2ed: {
+      q: '어떤 쪽이 더 신경 쓰이시나요?',
+      sub: '아침·밤에 뻑뻑한지, 화면 볼 때 피로한지 떠올려 주세요.',
+      options: [
+        { id: 'mgd', label: '아침·밤 뻑뻑하고 눈이 시림 (마이봄샘·기름막 부족)', short: '뻑뻑·시림', icon: 'heat', hint: '온찜질 중심', result: 'eye-mgd' },
+        { id: 'lid', label: '오후·화면 볼 때 잦은 피로·눈곱·충혈 (눈꺼풀 세정·건조 환경)', short: '피로·눈곱', icon: 'eye', hint: '눈꺼풀 세정', result: 'eye-lid' }
       ]
     }
   }
@@ -756,6 +770,7 @@ var RESULTS = [
   {
     id: 'wash-oily', name: '여드름 · 지성 · T존 피지 세안제', short: '세안제 · 지성', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-oily',
+    shopIds: ['cleanser-acne'],
     ing: '약산성~중성 젤·약산성 폼',
     ingNote: '아미노산계 계면활성제로 순하게',
     prod: '살리실산(BHA) 소량 · 판테놀 · 녹차·병풀', dose: '하루 2회 · 30초',
@@ -768,6 +783,7 @@ var RESULTS = [
   {
     id: 'wash-dry', name: '건조 · 각질 들뜸 · 속당김 세안제', short: '세안제 · 건조', badge: '세안제 가이드', status: 'sensitive', kind: 'wash', cat: 'dry',
     act: 'cleanser-dry',
+    shopIds: ['cleanser-dry'],
     ing: '약산성 pH 5.5 밀크·크림 클렌저',
     ingNote: '거품이 거의 없는 제형',
     prod: '글리세린 · 세라마이드 · 히알루론산', dose: '하루 1~2회',
@@ -780,6 +796,7 @@ var RESULTS = [
   {
     id: 'wash-sensitive', name: '민감 · 붉어짐 · 열감 세안제', short: '세안제 · 민감', badge: '세안제 가이드', status: 'sensitive', kind: 'wash', cat: 'heat',
     act: 'cleanser-sensitive',
+    shopIds: ['cleanser-dry'],
     ing: '무향 · 무색소 약산성 젤',
     ingNote: '거품 적은 젤 · 노워시 워터도 가능',
     prod: '판테놀 · 마데카소사이드 · 알란토인', dose: '하루 1회',
@@ -805,7 +822,7 @@ var RESULTS = [
   {
     id: 'wash-body', name: '몸 · 두피 세안제', short: '세안제 · 몸·두피', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'body',
     act: 'cleanser-body',
-    shopIds: ['acid-shampoo', 'dandruff-shampoo'],
+    shopIds: ['body-wash', 'acid-shampoo', 'dandruff-shampoo'],
     ing: '약산성 바디워시 · 두피 샴푸',
     ingNote: '부위별로 따로 고르세요',
     prod: '몸 판테놀·세라미드 / 두피 아연·살리실산', dose: '하루 1회',
@@ -814,11 +831,37 @@ var RESULTS = [
     why: '문지르면 모공 주변이 더 붉어져요',
     tip: '씻고 나서 물기를 바로 닦고 3분 안에 보습해요.',
     am: [], pm: []
+  },
+  {
+    id: 'eye-mgd', name: '아침·밤 뻑뻑한 안구건조 (온찜질 케어)', short: '뻑뻑한 눈', badge: '눈가 케어 가이드', status: 'sensitive', kind: 'eye', cat: 'eye',
+    act: 'eyecare',
+    shopIds: ['eye-warm-mask', 'eye-lid-cleanser'],
+    ing: '40도 온찜질 10~15분',
+    ingNote: '마이봄샘 기름막을 녹여 눈물이 마르는 걸 줄여요',
+    prod: '온열 안대 + 리드 클리너', prodK: '케어 도구', dose: '하루 1~2회 · 아침·밤',
+    how: ['온열 안대는 40도로 10~15분 찜질', '찜질 뒤 면봉으로 눈꺼풀 테두리만 닦기', '바람·히터는 눈에 직접 쐬지 않기'],
+    bans: ['수돗물로 눈꺼풀 씻어내기', '눈 비비기 · 뜨거운 찜질'],
+    why: '눈물 기름층이 부족하면 밤새 눈이 마르고 아침에 뻑뻑해져요',
+    tip: '무방부제 1회용 인공눈물은 약국·처방 영역이라 링크를 붙이지 않았어요. 눈곱이 심하거나 시력이 흐려지면 안과 진료가 먼저예요.',
+    am: [], pm: []
+  },
+  {
+    id: 'eye-lid', name: '오후·화면 볼 때 피로한 눈 (눈꺼풀 세정)', short: '피로·눈곱', badge: '눈가 케어 가이드', status: 'sensitive', kind: 'eye', cat: 'eye',
+    act: 'eyecare',
+    shopIds: ['eye-warm-mask', 'eye-lid-cleanser'],
+    ing: '눈꺼풀 세정 + 환경 케어',
+    ingNote: '속눈썹 뿌리 노폐물·눈곱을 닦아 자극을 줄여요',
+    prod: '리드 클리너 + 온열 안대', prodK: '케어 도구', dose: '하루 1번 · 저녁',
+    how: ['리드 클리너로 속눈썹 뿌리를 닦기', '20분마다 먼 곳 보며 완전 깜빡임 5회', '실내 습도는 45~50%로 맞추기'],
+    bans: ['방부제 다회용 안약 남용', '눈 비비기 · 수돗물 세안'],
+    why: '눈꺼풀에 쌓인 노폐물과 건조한 실내 공기가 피로를 키워요',
+    tip: '무방부제 1회용 인공눈물은 약국·처방 영역이라 쿠팡 링크로 연결하지 않았어요. 충혈·눈곱이 2주 넘게 계속되면 안과 진료를 받으세요.',
+    am: [], pm: []
   }
 ];
 
 /* 내 기록 탭의 '오늘 제일 신경 쓰이는 것' 칩 */
-var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick'];
+var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid'];
 
 function resultById(id) {
   for (var i = 0; i < RESULTS.length; i++) {
@@ -890,6 +933,8 @@ var HOME = {
   'wash-sensitive': ['향료 없는 세안제만 쓰기', '물은 32~34도로 맞추기', '씻고 3분 안에 진정 보습'],
   'wash-blackhead': ['선크림 바른 날만 오일 세안', '오일은 마른 손에 2~3펌프', '2차 세안은 10초로 짧게'],
   'wash-body': ['때수건 대신 손으로 씻기', '샤워 후 3분 안에 보습', '린스는 귀 아래 머리끝에만'],
+  'eye-mgd': ['온찜질은 40도 안팎으로 15분까지', '찜질 뒤엔 눈꺼풀 테두리만 닦기', '히터 바람이 눈에 닿지 않게 하기'],
+  'eye-lid': ['20분마다 먼 곳 보고 깜빡이기', '눈 화장은 저녁에 깨끗이 지우기', '습도 45~50%로 건조함 막기'],
   'heel-crack': ['갈라진 틈 손으로 뜯지 않기', '족욕 후 바셀린 덮고 양말', '맨발로 마른 바닥 다니지 않기']
 };
 
@@ -1362,7 +1407,7 @@ var CONFLICT_WARN = [
 ];
 
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
-   2026-12-06 발급 14종 + 2026-12-07 발급 11종 = 단축링크 25종. 가격은 발급 시점 기준입니다.
+   2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 = 단축링크 30종. 가격은 발급 시점 기준입니다.
    신규 11종: 히알루론산 세럼·EGF 재생 크림·스쿠알란·알란토인 진정 크림·비타민C 세럼·AHA 토너·PHA 토너·
    LHA 모공 패드·블랙헤드 클렌징 오일·순한 선크림·지루성 두피 샴푸(살리실산).
    링크 생성이 제한된 상품(헤드앤숄더 등)은 피해 같은 성분의 대체 상품으로 골랐습니다.
@@ -1370,6 +1415,9 @@ var CONFLICT_WARN = [
    쿠팡에서 팔지 않으므로 링크를 붙이지 않습니다. (여드름 패치만 일반 제품으로 연결)
    두피·바디 4종은 파트너스 링크 생성이 제한된 상품(우레온 우레아 바디로션·라보에이치·닥터포헤어 샴푸)을
    피해, 각 성분을 실제로 담은 상품 중 평점·후기가 많은 것으로 골랐습니다.
+   추가 5종은 세안제 3종(여드름·지성 젤 폼, 순한 밀크 클렌저, 등드름 SA 바디워시)과
+   안구건조 케어 2종(무선 온열 안대, 아이클린 리드클리너)이며, 무방부제 1회용 인공눈물은
+   약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
 var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-07 기준이며 변동될 수 있습니다.';
@@ -1524,6 +1572,36 @@ var SHOP_LINKS = [
     product: '메르필 지루성 두피 약산성 샴푸, 310ml, 1개',
     price: 13630, url: 'https://link.coupang.com/a/jgBGx5mydw',
     acts: [], care: ['zincpyrithione'], kit: []
+  },
+  {
+    id: 'cleanser-acne', ing: '여드름·지성 약산성 젤 클렌저',
+    product: '닥터지 약산성 클렌징 젤 폼, 200ml, 1개',
+    price: 11330, url: 'https://link.coupang.com/a/jh51TnV1Wu',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleanser-dry', ing: '건조·속당김·민감용 순한 밀크 클렌저',
+    product: '세타필 젠틀 스킨 클렌저, 473ml, 1개',
+    price: 9490, url: 'https://link.coupang.com/a/jh5SMKWkjQ',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-wash', ing: '등드름·모공각화증 각질제거 바디워시',
+    product: '세타필 등드름 각질제거 SA 바디워시, 473ml, 1개',
+    price: 17760, url: 'https://link.coupang.com/a/jh5Ts34poW',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'eye-warm-mask', ing: '마이봄샘 온찜질용 온열 안대',
+    product: '모레아 C타입 무선 온열 안대 (충전기 포함 구성), gray, MOR01',
+    price: 36800, url: 'https://link.coupang.com/a/jh5XP841Bc',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'eye-lid-cleanser', ing: '눈꺼풀 세정 티슈·리드 클리너',
+    product: '바이오옵틱스 아이클린 리드클리너 눈꺼풀세정제 30p, 60ml, 1개',
+    price: 14690, url: 'https://link.coupang.com/a/jh5Yzp0SiW',
+    acts: [], care: [], kit: []
   }
 ];
 
