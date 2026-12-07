@@ -21,6 +21,7 @@
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
+    washOpen: '',    /* 세안제 가이드에서 펼친 카드 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proDraft: '',    /* 이용권 코드 입력 초안 */
     proMsg: '',      /* 코드 확인 안내 문구 */
@@ -1474,14 +1475,68 @@
 
   /* ---------------- ointment table tab ---------------- */
 
+  /* ---------------- 피부 상태별 세안제 고르는 법 ---------------- */
+
+  function shopById(id) {
+    for (var i = 0; i < SHOP_LINKS.length; i++) if (SHOP_LINKS[i].id === id) return SHOP_LINKS[i];
+    return null;
+  }
+
+  /* 한 상태의 4줄 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁 */
+  function washRowsHtml(p) {
+    var rows = '';
+    if (p.form) rows += '<div class="wash-row"><dt>추천 제형</dt><dd>' + esc(p.form) +
+      (p.formNote ? '<em>' + esc(p.formNote) + '</em>' : '') + '</dd></div>';
+    if (p.help) rows += '<div class="wash-row"><dt>도움 성분</dt><dd>' + esc(p.help) + '</dd></div>';
+    if (p.avoid) rows += '<div class="wash-row bad"><dt>피할 것</dt><dd>' + esc(p.avoid) +
+      (p.why ? '<span class="wash-why">' + esc(p.why) + '</span>' : '') + '</dd></div>';
+    if (p.tip) rows += '<div class="wash-row tip"><dt>세안 팁</dt><dd>' + esc(p.tip) + '</dd></div>';
+    return '<dl class="wash-rows">' + rows + '</dl>';
+  }
+
+  function washCardHtml(c, n) {
+    var open = S.washOpen === c.id;
+    var links = '';
+    if (open && c.shop && c.shop.length) {
+      for (var s = 0; s < c.shop.length; s++) {
+        var l = shopById(c.shop[s]);
+        if (l) links += shopAnchor(l, 'shop-link');
+      }
+    }
+    return '<article class="wash-i' + (open ? ' open' : '') + '">' +
+      '<button type="button" class="wash-btn" data-act="wash" data-val="' + esc(c.id) + '"' +
+      ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="wash-no">0' + (n + 1) + '</span>' +
+      '<span class="wash-lab"><b>' + esc(c.name) + '</b><span>' + esc(c.short || c.form) + '</span></span>' +
+      '<span class="wash-cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5 12 15l5.5-5.5"/></svg></span>' +
+      '</button>' +
+      (open ? '<div class="wash-bd">' +
+        (c.parts ? c.parts.map(function (p) {
+          return '<div class="wash-part"><span class="wash-part-k">' + esc(p.label) + '</span>' + washRowsHtml(p) + '</div>';
+        }).join('') : washRowsHtml(c)) +
+        links + '</div>' : '') +
+      '</article>';
+  }
+
+  function washSectionHtml() {
+    return '<section class="wash" aria-label="피부 상태별 세안제 고르는 법">' +
+      '<div class="wash-hd"><span class="wash-k">CLEANSER</span>' +
+      '<h2 class="wash-h">피부 상태별 세안제 고르는 법</h2>' +
+      '<p class="wash-p">제형과 성분만 바꿔도 속당김과 트러블이 줄어요. 내 상태를 눌러 펼쳐 보세요.</p></div>' +
+      '<div class="wash-list">' + WASH.map(washCardHtml).join('') + '</div>' +
+      '</section>';
+  }
+
   function viewTable() {
     var out = [];
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
       '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
       '<h1 class="mast-h">연고·성분표</h1>' +
-      '<p class="mast-p">약국 연고와 피부 고민별 성분, 한눈에.</p>' +
+      '<p class="mast-p">약국 연고와 성분, 세안제까지 한눈에.</p>' +
       '</header>');
+
+    out.push(washSectionHtml());
 
     out.push('<div class="ong-list">');
     for (var i = 0; i < OINTMENTS.length; i++) {
@@ -2414,6 +2469,11 @@
       render(true);
       return;
     }
+    if (act === 'wash') {
+      S.washOpen = S.washOpen === val ? '' : val;
+      render(true);
+      return;
+    }
     if (act === 'kit') {
       kitToggle(val);
       render();
@@ -2609,6 +2669,7 @@
       RESULTS: RESULTS,
       LOG_STATES: LOG_STATES,
       OINTMENTS: OINTMENTS,
+      WASH: WASH,
       CARE: CARE,
       BANS: BANS,
       CONFLICTS: CONFLICTS,
