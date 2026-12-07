@@ -1,4 +1,4 @@
-/* SKIN GUIDE — 피부 고민 진단 (복수 선택 · 복합 해결책)
+/* SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
    Q1에서 1개 이상 고르고 → 고른 고민의 세부 질문 → 마지막에 복합 해결책. */
 
 (function () {
@@ -17,11 +17,10 @@
     answers: {},     /* stepId -> optionId */
     idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
     stage: 'q1',     /* 'q1' | 'ask' | 'result' */
-    saved: [],       /* 이번 진단에서 오늘 기록에 저장한 결과 id들 */
+    saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
-    washOpen: '',    /* 세안제 가이드에서 펼친 카드 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proDraft: '',    /* 이용권 코드 입력 초안 */
     proMsg: '',      /* 코드 확인 안내 문구 */
@@ -30,7 +29,7 @@
     lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save' | 'concern') */
     lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
     lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
-    lockQuiz: false, /* 진단 잠금 화면을 보는 중 */
+    lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
     toastTimer: null
   };
 
@@ -241,6 +240,7 @@
     pores: '<circle cx="8.8" cy="9.2" r="2.3" fill="currentColor" fill-opacity=".18"/><circle cx="15.2" cy="7.8" r="1.6"/><circle cx="12.4" cy="14.8" r="2.7" fill="currentColor" fill-opacity=".18"/><circle cx="6.6" cy="15.6" r="1.3"/><circle cx="17.4" cy="14.2" r="1.1"/>',
     fuzz: '<path d="M4.8 18.8h14.4"/><path d="M7.4 18.2c.2-2.6 1-4.6 2.4-6"/><path d="M12 18.2c0-2.8.8-5 2.2-6.6"/><path d="M16.6 18.2c-.2-2.4-.9-4.2-2.1-5.4"/><circle cx="7.4" cy="10.6" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.8" r=".9" fill="currentColor" stroke="none"/>',
     scalp: '<circle cx="12" cy="12.4" r="6.4" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12.4" r="6.4"/><path d="M5.8 10c1.5-2.6 3.5-3.9 6.2-3.9s4.7 1.3 6.2 3.9"/><circle cx="9.6" cy="13.4" r=".95" fill="currentColor" stroke="none"/><circle cx="13.2" cy="15.6" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="12.4" r=".65" fill="currentColor" stroke="none"/>',
+    foam: '<circle cx="9" cy="10.2" r="3.3" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10.2" r="3.3"/><circle cx="15.4" cy="8.8" r="1.9"/><circle cx="14.6" cy="15.2" r="2.7" fill="currentColor" fill-opacity=".14"/><circle cx="14.6" cy="15.2" r="2.7"/><circle cx="7.4" cy="16.6" r="1.25"/>',
     foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>'
   };
 
@@ -269,12 +269,12 @@
   function mast() {
     return '<header class="mast mini">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '</header>';
   }
 
   function startCard() {
-    return '<section class="hero" aria-label="진단 시작">' + mascot('md') +
+    return '<section class="hero" aria-label="고민 질문 시작">' + mascot('md') +
       '<div class="hero-body"><span class="hero-eye">3 MIN SKIN CHECK</span>' +
       '<p class="hero-t">오늘 피부, 같이 골라볼까요?</p>' +
       '<p class="hero-s">성분 · 연고 · 홈케어까지 한 번에</p></div>' +
@@ -282,9 +282,9 @@
   }
 
   function doneCard(sub) {
-    return '<section class="done" aria-label="진단 완료">' + mascot('md') +
+    return '<section class="done" aria-label="고민 확인 완료">' + mascot('md') +
       '<div class="done-body"><span class="done-eye">CHECK DONE</span>' +
-      '<p class="done-t">진단 완료</p>' +
+      '<p class="done-t">고민 확인 완료</p>' +
       '<p class="done-s">' + esc(sub || '고른 답변에 맞춰 성분과 홈케어를 정리했어요') + '</p></div>' +
       sparks() + '</section>';
   }
@@ -1150,7 +1150,7 @@
   }
 
   function footNote() {
-    return '<p class="foot-note">진단·처방이 아니에요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>';
+    return '<p class="foot-note">의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>';
   }
 
   /* 웹 공개용 — 저장 위치 안내 (방문자 브라우저에만 저장) */
@@ -1231,7 +1231,7 @@
       '</section>';
   }
 
-  /* ---------------- 진단 질문 탭 ---------------- */
+  /* ---------------- 고민 질문 탭 ---------------- */
 
   function viewQ1() {
     var opts = q1Options();
@@ -1247,7 +1247,7 @@
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
     out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
     if (!isPro() && proN) {
-      out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 진단할 수 있어요. 나머지 ' + proN +
+      out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 볼 수 있어요. 나머지 ' + proN +
         '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
     }
     out.push('<div class="opts dense picklist">');
@@ -1325,6 +1325,7 @@
   }
 
   function resultHtml(r) {
+    if (r.kind === 'wash') return washResultHtml(r);
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
@@ -1370,8 +1371,11 @@
     out.push('<div class="quiz">');
     out.push(barHtml());
     out.push(doneCard());
-    out.push('<h1 class="qh">이 조합으로 바르세요</h1>');
-    out.push('<p class="qsub">지금 상태에 맞춘 성분 · 연고 · 홈케어예요.</p>');
+    var isWash = r.kind === 'wash';
+    out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요' : '이 조합으로 바르세요') + '</h1>');
+    out.push('<p class="qsub">' + (isWash
+      ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
+      : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
@@ -1380,7 +1384,7 @@
     out.push(shopBlock(shops));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml());
-    out.push(routineHtml(routine));
+    if (!isWash) out.push(routineHtml(routine));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
     out.push(footNote());
@@ -1475,55 +1479,41 @@
 
   /* ---------------- ointment table tab ---------------- */
 
-  /* ---------------- 피부 상태별 세안제 고르는 법 ---------------- */
+  /* ---------------- 세안제 추천 결과 카드 (고민 질문 안에서) ---------------- */
 
   function shopById(id) {
     for (var i = 0; i < SHOP_LINKS.length; i++) if (SHOP_LINKS[i].id === id) return SHOP_LINKS[i];
     return null;
   }
 
-  /* 한 상태의 4줄 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁 */
-  function washRowsHtml(p) {
-    var rows = '';
-    if (p.form) rows += '<div class="wash-row"><dt>추천 제형</dt><dd>' + esc(p.form) +
-      (p.formNote ? '<em>' + esc(p.formNote) + '</em>' : '') + '</dd></div>';
-    if (p.help) rows += '<div class="wash-row"><dt>도움 성분</dt><dd>' + esc(p.help) + '</dd></div>';
-    if (p.avoid) rows += '<div class="wash-row bad"><dt>피할 것</dt><dd>' + esc(p.avoid) +
-      (p.why ? '<span class="wash-why">' + esc(p.why) + '</span>' : '') + '</dd></div>';
-    if (p.tip) rows += '<div class="wash-row tip"><dt>세안 팁</dt><dd>' + esc(p.tip) + '</dd></div>';
-    return '<dl class="wash-rows">' + rows + '</dl>';
-  }
-
-  function washCardHtml(c, n) {
-    var open = S.washOpen === c.id;
-    var links = '';
-    if (open && c.shop && c.shop.length) {
-      for (var s = 0; s < c.shop.length; s++) {
-        var l = shopById(c.shop[s]);
-        if (l) links += shopAnchor(l, 'shop-link');
-      }
-    }
-    return '<article class="wash-i' + (open ? ' open' : '') + '">' +
-      '<button type="button" class="wash-btn" data-act="wash" data-val="' + esc(c.id) + '"' +
-      ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
-      '<span class="wash-no">0' + (n + 1) + '</span>' +
-      '<span class="wash-lab"><b>' + esc(c.name) + '</b><span>' + esc(c.short || c.form) + '</span></span>' +
-      '<span class="wash-cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5 12 15l5.5-5.5"/></svg></span>' +
-      '</button>' +
-      (open ? '<div class="wash-bd">' +
-        (c.parts ? c.parts.map(function (p) {
-          return '<div class="wash-part"><span class="wash-part-k">' + esc(p.label) + '</span>' + washRowsHtml(p) + '</div>';
-        }).join('') : washRowsHtml(c)) +
-        links + '</div>' : '') +
-      '</article>';
-  }
-
-  function washSectionHtml() {
-    return '<section class="wash" aria-label="피부 상태별 세안제 고르는 법">' +
-      '<div class="wash-hd"><span class="wash-k">CLEANSER</span>' +
-      '<h2 class="wash-h">피부 상태별 세안제 고르는 법</h2>' +
-      '<p class="wash-p">제형과 성분만 바꿔도 속당김과 트러블이 줄어요. 내 상태를 눌러 펼쳐 보세요.</p></div>' +
-      '<div class="wash-list">' + WASH.map(washCardHtml).join('') + '</div>' +
+  /* 세안제 결과 카드 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁
+     같은 rx 카드 틀을 그대로 써서 다른 고민 결과와 모양을 맞춥니다. */
+  function washResultHtml(r) {
+    var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    return '<section class="rx wash-rx" aria-label="' + esc(r.name) + ' 추천">' +
+      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
+      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 제형</div>' +
+      '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
+      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>도움 성분</div>' +
+      '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b>' +
+      (r.dose ? '<span class="dose">' + esc(r.dose) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>3</i>피할 것</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      (r.why ? '<p class="rx-alt">' + esc(r.why) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>4</i>세안 팁</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
       '</section>';
   }
 
@@ -1531,12 +1521,10 @@
     var out = [];
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">연고·성분표</h1>' +
-      '<p class="mast-p">약국 연고와 성분, 세안제까지 한눈에.</p>' +
+      '<p class="mast-p">약국 연고와 성분을 한눈에.</p>' +
       '</header>');
-
-    out.push(washSectionHtml());
 
     out.push('<div class="ong-list">');
     for (var i = 0; i < OINTMENTS.length; i++) {
@@ -1622,9 +1610,9 @@
     var out = [];
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">내 제품함</h1>' +
-      '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 진단 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
+      '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
       '</header>');
 
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
@@ -1662,12 +1650,12 @@
       '<button type="button" class="btn solid" data-act="kit-add">추가</button>' +
       '</div></section>');
 
-    out.push('<p class="foot-note">제품함은 내 기기(브라우저)에만 저장돼요. 성분표는 참고용이고 진단·처방이 아니에요.</p>');
+    out.push('<p class="foot-note">제품함은 내 기기(브라우저)에만 저장돼요. 성분표는 참고용이고 처방을 대신하지 않아요.</p>');
     out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
-  /* ---------------- PRO 이용권 (진단 일부 · 제품함 · 내 기록 잠금) ----------------
+  /* ---------------- PRO 이용권 (고민 질문 일부 · 제품함 · 내 기록 잠금) ----------------
 
      공개 저장소(GitHub)에 코드 원문이 남지 않도록 이 파일에는 SHA-256 해시만 둡니다.
      코드 원본은 저장소 밖(downloads/skin_guide_pro_codes.md)에서만 관리합니다.
@@ -1694,7 +1682,7 @@
     '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
   ];
 
-  var PRO_TITLES = { quiz: '심화 피부 고민 진단', kit: '내 제품함', log: '내 기록' };
+  var PRO_TITLES = { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' };
 
   var PRO_ICONS = {
     quiz: '<circle cx="12" cy="12" r="8.2"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17v.1"/>',
@@ -1703,10 +1691,10 @@
   };
 
   var PRO_FEATURES = [
-    { tab: 'quiz', title: '심화 피부·두피·바디 진단',
-      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디까지 14가지 고민을 함께 골라 진단해요.' },
+    { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
+      body: '자극·건조·민감(세안제 추천 포함), 가려움·열감, 모공·결·탄력, 두피·바디까지 15가지 고민을 함께 골라 볼 수 있어요.' },
     { tab: 'kit', title: '내 제품함',
-      body: '집에 있는 연고·크림을 등록해 두면, 진단 결과에 바로 쓸 제품을 짚어 드려요.' },
+      body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',
       body: '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.' }
   ];
@@ -1897,18 +1885,18 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
       '<p class="mast-p">' + (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.') + '</p>' +
       '</header>');
 
     if (S.lockHint === 'save') {
-      out.push('<p class="lock-hint">진단 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
+      out.push('<p class="lock-hint">고민 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
     }
     if (isQuiz) {
       out.push('<p class="lock-hint">' +
         (S.lockConcern ? '‘' + esc(S.lockConcern) + '’ 고민은 ' : '') +
-        'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 진단할 수 있어요.</p>');
+        'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 볼 수 있어요.</p>');
     }
 
     /* 이미 이 브라우저에 쌓아 둔 기록·제품이 있으면 이어서 볼 수 있다고 알려 줍니다 */
@@ -1952,8 +1940,8 @@
     }
     out.push('</div>');
 
-    out.push('<button type="button" class="pro-back" data-act="go-free">무료 진단으로 돌아가기</button>');
-    out.push('<p class="foot-note">여드름·흔적 3가지 진단과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
+    out.push('<button type="button" class="pro-back" data-act="go-free">무료 고민 질문으로 돌아가기</button>');
+    out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
     out.push('</section>');
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -2224,7 +2212,7 @@
 
     out.push(dayCareHtml(ids, ong));
 
-    if (rec && rec.src === 'analysis') out.push('<p class="d-src">진단 질문에서 저장한 기록이에요.</p>');
+    if (rec && rec.src === 'analysis') out.push('<p class="d-src">고민 질문에서 저장한 기록이에요.</p>');
     if (!isToday) out.push('<button type="button" class="d-go" data-act="cal-today">오늘 기록하기</button>');
     out.push('</section>');
     return out.join('');
@@ -2296,7 +2284,7 @@
     out.push(grp('am', (isToday ? '오늘 ' : '') + '아침 루틴', rt.am, sum.am));
     out.push(grp('pm', (isToday ? '오늘 ' : '') + '저녁 루틴', rt.pm, sum.pm));
     out.push(grp('hc', '매일 지키는 홈케어 5', hc, sum.hc));
-    if (rt.base) out.push('<p class="rt-note">진단 결과를 저장하면 그 고민에 맞춘 루틴으로 바뀌어요.</p>');
+    if (rt.base) out.push('<p class="rt-note">고민 결과를 저장하면 그 고민에 맞춘 루틴으로 바뀌어요.</p>');
     else if (rt.note) out.push('<p class="rt-note">' + esc(rt.note) + '</p>');
     out.push('</section>');
     return out.join('');
@@ -2308,7 +2296,7 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">내 기록</h1>' +
       '<p class="mast-p">' + fmtDate(todayISO()) + ' ' + weekday(todayISO()) + '</p>' +
       '</header>');
@@ -2320,7 +2308,7 @@
     out.push(recentHtml(logs));
 
     out.push(privacyNote());
-    out.push('<p class="foot-note">진단·처방이 아니에요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>');
+    out.push(footNote());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -2466,11 +2454,6 @@
       if (i2 > -1) list2.splice(i2, 1);
       else list2.push(val);
       saveToday({ ointments: list2 });
-      render(true);
-      return;
-    }
-    if (act === 'wash') {
-      S.washOpen = S.washOpen === val ? '' : val;
       render(true);
       return;
     }
@@ -2669,7 +2652,6 @@
       RESULTS: RESULTS,
       LOG_STATES: LOG_STATES,
       OINTMENTS: OINTMENTS,
-      WASH: WASH,
       CARE: CARE,
       BANS: BANS,
       CONFLICTS: CONFLICTS,

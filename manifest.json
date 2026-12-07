@@ -1,7 +1,7 @@
 {
-  "name": "SKIN GUIDE — 피부 고민 진단",
+  "name": "SKIN GUIDE — 피부 고민 가이드",
   "short_name": "SKIN GUIDE",
-  "description": "오늘 피부 고민을 고르면 연고·성분·홈케어를 한 번에 정리해 주는 3분 피부 진단. 내 제품함과 매일 루틴 체크까지.",
+  "description": "오늘 피부 고민을 고르면 연고·성분·홈케어를 한 번에 정리해 주는 3분 피부 고민 가이드. 내 제품함과 매일 루틴 체크까지.",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",

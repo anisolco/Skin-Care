@@ -1,4 +1,4 @@
-/* SKIN GUIDE — 피부 고민 진단.
+/* SKIN GUIDE — 피부 고민 질문.
    Shell·Stone·Sky·Honeydew·Viridian 5색 팔레트.
    플랫한 종이 카드 + 비리디안 2px 하드 엣지/베벨 + 실버 하트 캐릭터(ANISOL). */
 
@@ -527,135 +527,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .ban-combo em { font-style: normal; color: var(--red); font-weight: 500; }
 
 .ban-why { font-size: 11px; color: var(--red); }
-
-/* ---------------- 피부 상태별 세안제 ---------------- */
-
-.wash { margin-top: 18px; }
-
-.wash-hd { margin: 0 2px 9px; }
-
-.wash-k {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .14em;
-  color: var(--muted);
-}
-
-.wash-h {
-  margin: 2px 0 0;
-  font-family: var(--round);
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.32;
-  word-break: keep-all;
-}
-
-.wash-p { margin: 5px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
-
-.wash-list { display: flex; flex-direction: column; gap: 6px; }
-
-.wash-i {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.wash-i.open { border-color: var(--accent-line); }
-
-.wash-btn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.wash-btn:active { background: var(--accent-soft); }
-
-.wash-no {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  background: var(--accent-wash);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: .02em;
-}
-
-.wash-i.open .wash-no { background: var(--accent); color: var(--on-accent); }
-
-.wash-lab { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
-
-.wash-lab b { font-family: var(--round); font-size: 13px; font-weight: 400; line-height: 1.35; word-break: keep-all; }
-
-.wash-lab span { font-size: 10.5px; line-height: 1.35; color: var(--muted); word-break: keep-all; }
-
-.wash-cv { flex: none; display: block; color: var(--muted); transition: transform .18s ease; }
-
-.wash-cv svg {
-  display: block;
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.wash-i.open .wash-cv { transform: rotate(180deg); }
-
-.wash-bd { padding: 10px 12px 12px; border-top: 1px dashed var(--line-soft); }
-
-.wash-part + .wash-part { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
-
-.wash-part-k {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 1px 7px 2px;
-  border-radius: 5px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 10px;
-}
-
-.wash-rows { margin: 0; display: flex; flex-direction: column; gap: 7px; }
-
-.wash-row { display: grid; grid-template-columns: 50px 1fr; gap: 8px; align-items: start; }
-
-.wash-row dt {
-  padding-top: 2px;
-  font-size: 9.5px;
-  letter-spacing: .04em;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.wash-row dd { margin: 0; font-size: 12px; line-height: 1.45; word-break: keep-all; }
-
-.wash-row dd em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); }
-
-.wash-row.bad dt { color: var(--red); }
-
-.wash-row.bad dd { color: var(--red); }
-
-.wash-why { display: block; margin-top: 1px; font-size: 10.5px; opacity: .82; }
-
-.wash-bd .shop-link { margin-top: 9px; }
-
-.wash-bd .shop-link .shop-t { font-size: 10.5px; }
 
 /* ---------------- log ---------------- */
 
@@ -1739,7 +1610,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* 푸상되지 않는 장식 반짝임 — 카드 밖으로 새어나가지 않게 정리 */
 .spark { display: none; }
 
-/* --- 진단 시작 / 완료 배너 --- */
+/* --- 고민 질문 시작 / 완료 배너 --- */
 
 .hero,
 .done {
