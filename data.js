@@ -12,15 +12,17 @@ var FLOW = {
       q: '현재 피부 상태가 어떠신가요?',
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
-      /* 목록이 길어져 다섯 묶음으로 나눕니다 (id 순서는 그대로)
+      /* 목록이 길어져 여섯 묶음으로 나눕니다 (id 순서는 그대로)
          pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 15개는 PRO입니다. */
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 15개는 PRO입니다.
+         맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
         { id: 'care', label: '자극 · 건조 · 민감', pro: true },
         { id: 'itch', label: '가려움 · 열감', pro: true },
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
-        { id: 'body', label: '두피 · 바디 케어', pro: true }
+        { id: 'body', label: '두피 · 바디 케어', pro: true },
+        { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
         { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', group: 'acne', next: 'q2a' },
@@ -30,7 +32,6 @@ var FLOW = {
         { id: 'flake', label: '각질이 들떠요', short: '각질', icon: 'flake', group: 'care', next: 'q2e' },
         { id: 'dryskin', label: '건조하고 속이 당겨요', short: '건조·속당김', icon: 'dry', group: 'care', next: 'q2f' },
         { id: 'sensitive', label: '붉어지고 민감해요', short: '붉고 민감', icon: 'blush', group: 'care', next: 'q2g' },
-        { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'care', next: 'q2w' },
         { id: 'itchy', label: '피부가 간질간질해요', short: '간질간질', icon: 'itch', group: 'itch', next: 'q2h' },
         { id: 'heat', label: '피부에 열이 나요', short: '열감', icon: 'heat', group: 'itch', next: 'q2i' },
         { id: 'pore', label: '모공·피지가 신경 쓰여요', short: '모공·피지', icon: 'pores', group: 'pore', next: 'q2j' },
@@ -40,7 +41,8 @@ var FLOW = {
         { id: 'dandruff', label: '두피 비듬·각질이 있어요', short: '두피 비듬', icon: 'scalp', group: 'body', next: 'q2n' },
         { id: 'scalpacne', label: '두피에 뾰루지·모낭염이 나요', short: '두피 뾰루지', icon: 'bump', group: 'body', next: 'q2o' },
         { id: 'kp', label: '팔다리 모공각화증(닭살)이 있어요', short: '모공각화증', icon: 'dots', group: 'body', next: 'q2p' },
-        { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' }
+        { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' },
+        { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
 

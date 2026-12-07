@@ -307,10 +307,10 @@
     return '';
   }
 
-  /* ---------------- Q1 잠금 (무료 3 · PRO 14) --------------
+  /* ---------------- Q1 잠금 (무료 3 · PRO 15) --------------
 
      FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-     무료는 여드름·흔적(acne) 3개, 나머지 4묶음 14개는 PRO입니다. */
+     무료는 여드름·흔적(acne) 3개, 나머지 5묶음 15개는 PRO입니다. */
 
   function groupIsPro(g) {
     var gs = FLOW.steps.q1.groups || [];
