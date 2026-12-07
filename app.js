@@ -1718,6 +1718,16 @@
       out.push('<p class="lock-hint">진단 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
     }
 
+    /* 이미 이 브라우저에 쌓아 둔 기록·제품이 있으면 이어서 볼 수 있다고 알려 줍니다 */
+    if (tab === 'log' && allLogs().length) {
+      out.push('<p class="lock-hint">이 브라우저에 저장해 둔 기록이 ' + allLogs().length +
+        '일 있어요. 코드를 등록하면 그대로 이어서 볼 수 있어요.</p>');
+    }
+    if (tab === 'kit' && kitOwned().length) {
+      out.push('<p class="lock-hint">이 브라우저 제품함에 담아 둔 제품이 ' + kitOwned().length +
+        '개 있어요. 코드를 등록하면 그대로 이어서 쓸 수 있어요.</p>');
+    }
+
     out.push('<section class="lock" aria-label="PRO 이용권 안내">');
     out.push('<span class="lock-badge">' + LOCKV + '</span>');
     out.push('<span class="lock-k">PRO ACCESS</span>');
