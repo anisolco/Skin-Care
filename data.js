@@ -541,7 +541,7 @@ var RESULTS = [
   {
     id: 'heat-sun', name: '야외·운동 후 달아오름', short: '야외 후 열감', badge: '쿨링 + 진정', status: 'sensitive', cat: 'heat',
     act: 'soothing',
-    shopIds: ['madecassoside', 'allantoin', 'sun-cream'],
+    shopIds: ['madecassoside', 'allantoin', 'sun-cream', 'cotton-pad'],
     ing: '병풀·마데카소사이드',
     ingNote: '열 오른 피부를 빠르게 진정해요',
     prod: '진정 젤·병풀 세럼', dose: '열 오를 때마다',
@@ -576,7 +576,7 @@ var RESULTS = [
   {
     id: 'pore-oily', name: '피지로 넓어진 모공', short: '피지형 모공', badge: '피지·모공 케어', status: 'ok', cat: 'pore',
     act: 'niacinamide', acts: ['niacinamide', 'bha'],
-    shopIds: ['niacinamide', 'bha', 'cleansing-oil'],
+    shopIds: ['niacinamide', 'bha', 'cleansing-oil', 'pillowcase'],
     ing: '나이아신아마이드 + BHA',
     ingNote: '피지를 줄이고 모공 입구 각질을 비워요',
     prod: '나이아신아마이드 세럼', dose: '하루 2번 · BHA는 주 2회',
@@ -625,7 +625,7 @@ var RESULTS = [
   {
     id: 'wrinkle-dry', name: '건조한 잔주름', short: '건조 잔주름', badge: '보습·탄력', status: 'ok', cat: 'wrinkle',
     act: 'barrier', acts: ['barrier', 'ha'],
-    shopIds: ['ceramide', 'panthenol', 'sun-cream'],
+    shopIds: ['ceramide', 'panthenol', 'sun-cream', 'humidifier'],
     ing: '세라마이드 + 히알루론산',
     ingNote: '마른 각질 사이를 채워 잔주름을 덜 보이게 해요',
     prod: '세라마이드 크림 + 수분 세럼', dose: '하루 2~3번 · 얇게',
@@ -649,7 +649,7 @@ var RESULTS = [
   {
     id: 'pore-hair', name: '모공 속 털 (잔털·속모증)', short: '모공 속 털', badge: '구분이 먼저', status: 'sensitive', cat: 'pore',
     act: 'pha', acts: ['pha', 'soothing'],
-    shopIds: ['panthenol', 'bha', 'cleansing-oil'],
+    shopIds: ['panthenol', 'bha', 'cleansing-oil', 'face-towel'],
     ing: 'PHA · 약한 BHA 연화',
     ingNote: '모공 입구 각질을 풀어 털이 덜 도드라지게',
     prod: 'PHA 토너 + 오일 클렌저', dose: 'PHA 주 2회 · 오일 1분',
@@ -669,7 +669,7 @@ var RESULTS = [
   {
     id: 'pore-hair-shave', name: '면도 자국·거뭇한 털자리', short: '면도 자국', badge: '털자리 케어', status: 'sensitive', cat: 'pore',
     act: 'soothing', acts: ['soothing', 'pha'],
-    shopIds: ['madecassoside', 'panthenol'],
+    shopIds: ['madecassoside', 'panthenol', 'shave-gel'],
     ing: '판테놀 + 마데카소사이드',
     ingNote: '면도로 예민해진 털자리 모공을 진정해요',
     prod: '진정 크림 + 순한 PHA 토너', dose: '면도 후 · PHA 주 2회',
@@ -985,7 +985,8 @@ var HOME = {
 var HOMECARE_BASE = [
   {
     t: '얼음 대신 생리식염수 냉장 팩',
-    d: '얼음은 모세혈관 자극·홍조 악화 · 약국 생리식염수를 화장솜에 적셔 냉장 5~10분'
+    d: '얼음은 모세혈관 자극·홍조 악화 · 약국 생리식염수를 화장솜에 적셔 냉장 5~10분',
+    shops: ['cotton-pad']
   },
   {
     t: '미온수 1분 세안, 아침은 물세안',
@@ -993,11 +994,13 @@ var HOMECARE_BASE = [
   },
   {
     t: '수건 대신 키친타월, 베개에 수건',
-    d: '젖은 욕실 수건 대신 일회용으로 톡톡 · 베개 위 깨끗한 수건을 매일 덮고 자기'
+    d: '젖은 욕실 수건 대신 일회용으로 톡톡 · 베개 위 깨끗한 수건을 매일 덮고 자기',
+    shops: ['face-towel', 'pillowcase']
   },
   {
     t: '실내 습도 45~50% 유지',
-    d: '겨울 난방으로 건조할 땐 가습기나 젖은 수건으로 습도 유지'
+    d: '겨울 난방으로 건조할 땐 가습기나 젖은 수건으로 습도 유지',
+    shops: ['humidifier']
   },
   {
     t: '세안 후 3분 안에 얇게 두 번',
@@ -1491,7 +1494,9 @@ var CONFLICT_WARN = [
 ];
 
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
-   2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 = 단축링크 30종. 가격은 발급 시점 기준입니다.
+   2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 + 2026-12-08 홈케어·모공털 생활템 5종 = 단축링크 35종. 가격은 발급 시점 기준입니다.
+   생활템 5종은 HOMECARE_BASE(매일 지키는 홈케어)와 모공 속 털·면도 자국·열감·피지형 모공·건조 잔주름
+   결과 카드에만 붙습니다(성분이 아니라 생활용품이라 care·kit 에는 넣지 않음).
    신규 11종: 히알루론산 세럼·EGF 재생 크림·스쿠알란·알란토인 진정 크림·비타민C 세럼·AHA 토너·PHA 토너·
    LHA 모공 패드·블랙헤드 클렌징 오일·순한 선크림·지루성 두피 샴푸(살리실산).
    링크 생성이 제한된 상품(헤드앤숄더 등)은 피해 같은 성분의 대체 상품으로 골랐습니다.
@@ -1504,7 +1509,7 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-07 기준이며 변동될 수 있습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-08 기준이며 변동될 수 있습니다.';
 
 var SHOP_LINKS = [
   {
@@ -1685,6 +1690,39 @@ var SHOP_LINKS = [
     id: 'eye-lid-cleanser', ing: '눈꺼풀 세정 티슈·리드 클리너',
     product: '바이오옵틱스 아이클린 리드클리너 눈꺼풀세정제 30p, 60ml, 1개',
     price: 14690, url: 'https://link.coupang.com/a/jh5Yzp0SiW',
+    acts: [], care: [], kit: []
+  },
+
+  /* ---- 2026-12-08 홈케어·모공털 생활템 5종 ----
+     home: true → 결과 카드에서 '성분' 대신 '생활템'으로 묶어 보여 줍니다. */
+  {
+    id: 'face-towel', ing: '일회용 순면 페이스 타월', tag: '일회용 타월', home: true,
+    product: '탐사 일회용 순면 페이스타올, 100매입, 2개',
+    price: 9120, url: 'https://link.coupang.com/a/jig780dL52',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cotton-pad', ing: '순면 5겹 화장솜', tag: '5겹 화장솜', home: true,
+    product: '비타할로 5겹 멀티 화장솜, 80개입, 2개',
+    price: 5740, url: 'https://link.coupang.com/a/jiheVQGA7o',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'humidifier', ing: '탁상용 미니 가습기', tag: '미니 가습기', home: true,
+    product: '홈플래닛 무드 라이팅 미스트 분사 USB 미니 가습기 600ml, 화이트, LLD-J261',
+    price: 9990, url: 'https://link.coupang.com/a/jihgwZNLYy',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'pillowcase', ing: '순면 베개커버', tag: '베개커버', home: true,
+    product: '퓨리리 지퍼형 순면 양면 베개커버 2p',
+    price: 10900, url: 'https://link.coupang.com/a/jihh1wsYKq',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'shave-gel', ing: '순한 저자극 쉐이빙 젤', tag: '쉐이빙 젤', home: true,
+    product: '질레트 정품 시리즈젤 센서티브 스킨 쉐이빙 젤, 195g, 1개',
+    price: 5890, url: 'https://link.coupang.com/a/jihjDHDrVs',
     acts: [], care: [], kit: []
   }
 ];

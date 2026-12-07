@@ -1463,6 +1463,39 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--muted);
 }
 
+/* 매일 홈케어 — 생활템 쿠팡 링크 */
+
+.home-shops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+  font-style: normal;
+}
+
+.home-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.home-shop-k {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.home-shop:active { transform: translateY(1px); }
+
 /* Q1 고민 묶음 라벨 */
 
 .pick-group {

@@ -823,6 +823,42 @@
     return '<p class="shop-note">' + esc(SHOP_NOTE) + '</p>';
   }
 
+  /* 매일 홈케어 항목에 붙는 생활템 링크 — 상품명 대신 짧은 tag 로 표시 */
+  function homeShopHtml(ids) {
+    if (!ids || !ids.length) return '';
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var l = shopById(ids[i]);
+      if (!l) continue;
+      out.push('<a class="home-shop" href="' + esc(l.url) + '" target="_blank" rel="noopener"' +
+        ' aria-label="' + esc(l.product) + ' 쿠팡에서 보기">' +
+        '<i class="home-shop-k">쿠팡</i>' + esc(l.tag || l.ing) + '</a>');
+    }
+    return out.length ? '<em class="home-shops">' + out.join('') + '</em>' : '';
+  }
+
+  /* 결과 카드 상품 중 생활용품이 섞였는지 — 묶음 제목을 바꿀 때 */
+  function anyHomeLink(links) {
+    for (var i = 0; i < (links || []).length; i++) if (links[i].home) return true;
+    return false;
+  }
+
+  /* 약국 연고·병원 안내가 중심인 화면엔 생활템 링크를 붙이지 않는다 */
+  function noShopScreen(r) {
+    if (!r) return true;
+    if (r.status === 'alert') return true;
+    return ['일반의약품', '약국 샴푸', '진료 필요', '진료 권장', '연고 중단'].indexOf(r.badge) > -1;
+  }
+
+  /* 홈케어에 생활템 링크가 하나라도 보이면 대가성 고지를 한다 */
+  function homeBaseHasShop() {
+    var list = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].shops && list[i].shops.length) return true;
+    }
+    return false;
+  }
+
   /* ---------------- 성분 충돌 경고 ---------------- */
 
   function actsInPlay(list) {
@@ -1191,14 +1227,15 @@
   }
 
   /* 매일 지키는 공통 홈케어 5 — 모든 결과 화면과 성분표 탭에 함께 */
-  function homeBaseHtml(title) {
+  function homeBaseHtml(title, withShop) {
     var list = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
     if (!list.length) return '';
     var lis = list.map(function (b) {
       var t = typeof b === 'string' ? b : (b.t || '');
       var d = typeof b === 'string' ? '' : (b.d || '');
       return '<li><span class="home-b"><b>' + esc(t) + '</b>' +
-        (d ? '<span>' + esc(d) + '</span>' : '') + '</span></li>';
+        (d ? '<span>' + esc(d) + '</span>' : '') +
+        (typeof b === 'string' || withShop === false ? '' : homeShopHtml(b.shops)) + '</span></li>';
     }).join('');
     return '<section class="home base" aria-label="매일 지키는 홈케어">' +
       '<div class="home-top"><span class="home-k">EVERY DAY</span>' +
@@ -1450,15 +1487,17 @@
     out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
     out.push(resultHtml(r));
+    /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
+    var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : ''));
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
     out.push(homeHtml(homesOf(r.id)));
-    out.push(homeBaseHtml());
+    out.push(homeBaseHtml('', homeShop));
     if (!isWash && !isEye) out.push(routineHtml(routine));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
     out.push(footNote());
-    if (shops.length) out.push(shopNoteHtml());
+    if (shops.length || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -1512,7 +1551,7 @@
 
     /* ②-1 홈케어 — 고민마다 할 일을 겹치지 않게 모아 + 매일 지키는 5 */
     out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
-    out.push(homeBaseHtml());
+    out.push(homeBaseHtml('', false));
 
     /* ③ 고민별 추천 */
     out.push('<section class="mix">' +
