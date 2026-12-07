@@ -22,6 +22,8 @@
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
+    proInfo: null,   /* 이용권 기록 { v, m:'term'|'master', a:시작시각, e:만료시각 } */
+    proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
     proDraft: '',    /* 이용권 코드 입력 초안 */
     proMsg: '',      /* 코드 확인 안내 문구 */
     proMsgType: '',  /* 'err' | '' */
@@ -1242,6 +1244,7 @@
     }
     var out = [];
     out.push(mast());
+    out.push(proBannerHtml());
     out.push(startCard());
     out.push('<div class="quiz">');
     out.push(barHtml());
@@ -1628,6 +1631,8 @@
       '<p class="mast-p">약국 연고와 성분을 한눈에.</p>' +
       '</header>');
 
+    out.push(proBannerHtml());
+
     out.push('<div class="ong-list">');
     for (var i = 0; i < OINTMENTS.length; i++) {
       var o = OINTMENTS[i];
@@ -1724,6 +1729,8 @@
       '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
       '</header>');
 
+    out.push(proBannerHtml());
+
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
       '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
 
@@ -1766,14 +1773,24 @@
 
   /* ---------------- PRO 이용권 (고민 질문 일부 · 제품함 · 내 기록 잠금) ----------------
 
+     이용 기간은 3개월(90일)입니다. 코드를 등록한 시각을 activatedAt,
+     90일 뒤를 expiresAt으로 저장하고, expiresAt이 지나면 다시 잠급니다.
+     마스터 코드는 기간 제한 없이 계속 열려 있습니다.
+
      공개 저장소(GitHub)에 코드 원문이 남지 않도록 이 파일에는 SHA-256 해시만 둡니다.
      코드 원본은 저장소 밖(downloads/skin_guide_pro_codes.md)에서만 관리합니다.
      입력한 코드는 공백 제거 + 대문자 변환 후 해시를 비교합니다. */
 
-  var PRO_KEY = 'sg_pro';                 /* 이 브라우저에서 PRO가 열렸음을 기억 */
+  var PRO_KEY = 'sg_pro';                 /* 이 브라우저의 이용권 기록(JSON) */
+  var PRO_USED_KEY = 'sg_pro_used';       /* 이 브라우저에서 이미 쓴 코드 해시 */
   var PRO_BUY_URL = '';                   /* 판매 페이지 주소 — 비워 두면 '준비 중' 안내 */
   var PRO_CONTACT_URL = 'https://instagram.com/minune_living';
   var PRO_CONTACT_NAME = '@minune_living';
+  var PRO_TERM_DAYS = 90;                 /* 3개월 = 90일 */
+  var PRO_TERM_MS = PRO_TERM_DAYS * 24 * 60 * 60 * 1000;
+  var PRO_DAY_MS = 24 * 60 * 60 * 1000;
+  var PRO_MSG_EXPIRED = '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.';
+  var PRO_MSG_EXPIRED_SHORT = '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요';
 
   var PRO_HASHES = [
     '724f626bbd2f723185061120fa63e4914b7cfaa2da9ee47f7b6ae1a06bdc4037', 'b8dc7063d03b88ed64331a779a92f6031274c7a690ab541ea3442cd329d42567', 'a9b18d09d2df5084015a1b1b4b09c48cd97ae03c9a615f313cc57d08c3f89544', 'eb4ed135807166eb068233afe7e375bcc78b0fd14f2ef324b6434a535fbc70d2',
@@ -1790,6 +1807,9 @@
     'ce6d81b6dffca4d354dc0274a4683a742662dd23ada0bc61665d8ac20a4a456f', 'd6240997dc6ef79d805808461f12375c879b4015ae69b4800ccccfcc516fdf7d', '4aec414c30b5f3bb100a2daa0ca3c619021d8701b904bcee8948b2ac66f9490c', 'e1c1fd56b82d7205ca292a7b14748ec950f8a8ec613d3daf111412b03feb4710',
     '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
   ];
+
+  /* 마스터 코드(ANISOL-MASTER-2026) — 기간 제한 없이 계속 열립니다. */
+  var PRO_MASTER_HASH = PRO_HASHES[0];
 
   var PRO_TITLES = { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' };
 
@@ -1816,14 +1836,123 @@
     else document.body.classList.remove('is-pro');
   }
 
-  function loadPro() {
-    S.pro = safeGet(PRO_KEY) === '1';
+  function nowMs() {
+    return (typeof Date !== 'undefined' && Date.now) ? Date.now() : new Date().getTime();
+  }
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v) && v > 0; }
+
+  /* 저장된 이용권 기록을 읽습니다.
+     · { v:1, m:'term', a, e }   — 3개월(90일) 이용권
+     · { v:1, m:'master' }      — 마스터 코드(기간 제한 없음)
+     · '1'                      — 기간 개념이 없던 예전 버전: 읽은 시점부터 90일로 옮깁니다. */
+  function readProRecord() {
+    var raw = safeGet(PRO_KEY);
+    if (!raw) return null;
+    if (raw === '1') {
+      var t0 = nowMs();
+      var migrated = { v: 1, m: 'term', a: t0, e: t0 + PRO_TERM_MS };
+      safeSet(PRO_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') return null;
+    if (o.m === 'master') return { v: 1, m: 'master', a: isNum(o.a) ? o.a : nowMs(), e: 0 };
+    if (o.m === 'term' && isNum(o.e)) {
+      return { v: 1, m: 'term', a: isNum(o.a) ? o.a : o.e - PRO_TERM_MS, e: o.e };
+    }
+    return null;
+  }
+
+  /* 남은 일수 — 오늘 포함해 올림(D-90 → D-1). 만료됐으면 0. */
+  function proDaysLeft(rec) {
+    if (!rec || rec.m !== 'term') return null;
+    var left = rec.e - nowMs();
+    return left > 0 ? Math.ceil(left / PRO_DAY_MS) : 0;
+  }
+
+  function proIsExpired(rec) {
+    return !!(rec && rec.m === 'term' && rec.e <= nowMs());
+  }
+
+  /* 기록을 상태에 반영합니다. 기간이 끝났으면 pro=false + 만료 안내로 돌아갑니다. */
+  function applyProRecord(rec) {
+    if (rec && rec.m === 'master') {
+      S.pro = true;
+      S.proInfo = rec;
+      S.proNotice = '';
+    } else if (rec && rec.m === 'term' && !proIsExpired(rec)) {
+      S.pro = true;
+      S.proInfo = rec;
+      S.proNotice = '';
+    } else if (proIsExpired(rec)) {
+      S.pro = false;
+      S.proInfo = rec;
+      S.proNotice = PRO_MSG_EXPIRED;
+    } else {
+      S.pro = false;
+      S.proInfo = null;
+      S.proNotice = '';
+    }
     syncProBody();
+  }
+
+  function loadPro() {
+    applyProRecord(readProRecord());
+  }
+
+  /* 기간이 화면을 켜 둔 사이에 끝날 수 있으니 그릴 때마다 확인합니다.
+     방금 만료됐으면 true 를 돌려 주어 바깥에서 안내를 띄울 수 있게 합니다. */
+  function proCheck() {
+    if (!S.pro || !S.proInfo || !proIsExpired(S.proInfo)) return false;
+    applyProRecord(S.proInfo);
+    return true;
+  }
+
+  /* 화면 맨 위 배너 — PRO면 남은 기간, 기간이 끝났으면 새 이용권 안내 */
+  function proBannerHtml() {
+    if (S.pro) return proStatusHtml();
+    if (S.proNotice) return '<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>';
+    return '';
+  }
+
+  /* 남은 기간 표시 — "PRO 이용 중 (남은 기간: D-90)" */
+  function proStatusHtml() {
+    if (!S.pro) return '';
+    var line;
+    if (S.proInfo && S.proInfo.m === 'master') {
+      line = '<b>PRO</b> 이용 중 (기간 제한 없음) — 마스터 이용권';
+    } else {
+      line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
+    }
+    return '<p class="pro-status" role="status">' + line + '</p>';
   }
 
   /* 코드 정규화 — 앞뒤·중간 공백 제거, 대문자 (예: " sg-abcd-efgh " → "SG-ABCD-EFGH") */
   function normCode(v) {
     return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toUpperCase();
+  }
+
+  /* 이 브라우저에서 이미 등록한 코드 해시 — 기간이 끝난 뒤 같은 코드를 다시 넣어
+     90일을 또 받는 일을 막습니다. 연장은 새 코드로만 됩니다. */
+  function usedCodes() {
+    var raw = safeGet(PRO_USED_KEY);
+    var o = null;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    return (o && typeof o === 'object') ? o : {};
+  }
+
+  function codeAlreadyUsed(hex) {
+    return !!usedCodes()[hex];
+  }
+
+  function markCodeUsed(hex, at) {
+    var o = usedCodes();
+    if (o[hex]) return false;
+    o[hex] = at;
+    safeSet(PRO_USED_KEY, JSON.stringify(o));
+    return true;
   }
 
   function utf8Bytes(str) {
@@ -1950,9 +2079,22 @@
         fail('코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.');
         return;
       }
+      /* 마스터 코드는 기간 제한 없이, 판매용 코드는 등록 시점부터 90일. */
+      var startedAt = nowMs();
+      var isMaster = hex === PRO_MASTER_HASH;
+      if (!isMaster && codeAlreadyUsed(hex)) {
+        fail('이미 이 기기에서 사용한 코드예요. 기간이 끝난 뒤에는 새 이용권 코드로 등록해 주세요.');
+        return;
+      }
+      var rec = isMaster
+        ? { v: 1, m: 'master', a: startedAt, e: 0 }
+        : { v: 1, m: 'term', a: startedAt, e: startedAt + PRO_TERM_MS };
+      var kept = safeSet(PRO_KEY, JSON.stringify(rec));
+      if (!isMaster) markCodeUsed(hex, startedAt);
       S.proBusy = false;
       S.pro = true;
-      var kept = safeSet(PRO_KEY, '1');
+      S.proInfo = rec;
+      S.proNotice = '';
       S.proDraft = '';
       S.proMsg = '';
       S.proMsgType = '';
@@ -1970,7 +2112,9 @@
       }
       syncProBody();
       render();
-      showToast(kept ? 'PRO 이용권이 열렸어요' : 'PRO 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
+      showToast(isMaster ? 'PRO 마스터 이용권이 열렸어요 · 기간 제한 없음'
+        : (kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
+                : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요'));
     }, function () {
       fail('코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     });
@@ -1999,6 +2143,10 @@
       '<p class="mast-p">' + (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.') + '</p>' +
       '</header>');
 
+    if (S.proNotice) {
+      out.push('<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>');
+    }
+
     if (S.lockHint === 'save') {
       out.push('<p class="lock-hint">고민 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
     }
@@ -2021,8 +2169,8 @@
     out.push('<section class="lock" aria-label="PRO 이용권 안내">');
     out.push('<span class="lock-badge">' + LOCKV + '</span>');
     out.push('<span class="lock-k">PRO ACCESS</span>');
-    out.push('<h2 class="lock-h">PRO 이용권으로 열려요</h2>');
-    out.push('<p class="lock-p">코드를 한 번 등록하면 이 기기에서는 계속 열려 있어요.</p>');
+    out.push('<h2 class="lock-h">' + (S.proNotice ? '새 이용권을 입력해 주세요' : 'PRO 이용권으로 열려요') + '</h2>');
+    out.push('<p class="lock-p">코드를 등록하면 이 기기에서 3개월(90일) 동안 열려 있어요.</p>');
     out.push(proBenefitsHtml(tab));
 
     out.push('<div class="pro-code">' +
@@ -2038,6 +2186,8 @@
       esc(S.proMsg) + '</p>' +
       '</div>');
 
+    out.push('<p class="pro-term">이용 기간: 3개월(90일) · 코드 1개</p>');
+
     out.push('<div class="pro-buy">');
     if (PRO_BUY_URL) {
       out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">이용권 구매하기</a>');
@@ -2050,7 +2200,7 @@
     out.push('</div>');
 
     out.push('<button type="button" class="pro-back" data-act="go-free">무료 고민 질문으로 돌아가기</button>');
-    out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
+    out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.</p>');
     out.push('</section>');
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -2416,6 +2566,8 @@
       '<p class="mast-p">' + fmtDate(todayISO()) + ' ' + weekday(todayISO()) + '</p>' +
       '</header>');
 
+    out.push(proBannerHtml());
+
     /* 달력에서 날을 고르면 그 날 카드와 루틴 체크리스트가 따라갑니다 */
     out.push(calHtml(logs));
     out.push(dayCardHtml(rtDay()));
@@ -2446,10 +2598,12 @@
   function render(keepScroll) {
     var app = appEl();
     if (!app) return;
+    var justExpired = proCheck();
     var y = 0;
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
     app.innerHTML = viewHtml();
     syncNav();
+    if (justExpired) showToast(PRO_MSG_EXPIRED_SHORT);
     if (typeof window === 'undefined' || !window.scrollTo) return;
     if (keepScroll && y) window.scrollTo(0, y);
     else if (!keepScroll) window.scrollTo(0, 0);
@@ -2697,6 +2851,19 @@
         }
       });
     }
+    /* 3개월 이용권은 화면을 켜 둔 사이에도 만료될 수 있어 주기적으로 다시 확인합니다. */
+    if (typeof window !== 'undefined') {
+      if (window.setInterval) {
+        window.setInterval(function () {
+          if (S.pro && proCheck()) render(true);
+        }, 30000);
+      }
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden && S.pro && proCheck()) render(true);
+        });
+      }
+    }
     render();
   }
 
@@ -2734,11 +2901,18 @@
       isPro: isPro,
       unlock: submitProCode,
       hashes: PRO_HASHES,
+      masterHash: PRO_MASTER_HASH,
       norm: normCode,
       sha: sha256Hex,
       fallbackSha: function (s) { return sha256Fallback(utf8Bytes(s)); },
       buyUrl: PRO_BUY_URL,
       key: PRO_KEY,
+      termDays: PRO_TERM_DAYS,
+      msgExpired: PRO_MSG_EXPIRED,
+      record: readProRecord,
+      daysLeft: function () { return proDaysLeft(S.proInfo); },
+      check: proCheck,
+      status: proStatusHtml,
       lock: viewLock
     },
     shop: shopLinksForResult,
