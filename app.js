@@ -1325,6 +1325,66 @@
       }).join('') + '</ul></section>';
   }
 
+  /* ---------------- 안전 안내 (레드 플래그 · 연고 안전 정보) ---------------- */
+
+  function redFlagBlock(kind) {
+    var f = (typeof RED_FLAGS !== 'undefined') ? RED_FLAGS[kind] : null;
+    if (!f) return '';
+    var lis = f.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    return '<section class="flags' + (kind === 'eye' ? ' eye' : '') + '" role="note" aria-label="' + esc(f.t) + '">' +
+      '<div class="flags-top"><span class="flags-k">' + esc(f.k) + '</span>' +
+      '<b class="flags-h">' + esc(f.t) + '</b></div>' +
+      '<ul class="flags-list">' + lis + '</ul>' +
+      '<p class="flags-sub">' + esc(f.sub) + '</p>' +
+      '</section>';
+  }
+
+  /* 고른 고민에 눈가가 섞여 있으면 눈 레드 플래그를 함께 */
+  function redFlagsFor(list) {
+    var out = '', eye = false, skin = false;
+    for (var i = 0; i < list.length; i++) {
+      var r = resultById(list[i].id);
+      if (r && r.kind === 'eye') eye = true; else skin = true;
+    }
+    if (skin) out += redFlagBlock('skin');
+    if (eye) out += redFlagBlock('eye');
+    return out;
+  }
+
+  function ointById(id) {
+    if (typeof OINTMENTS === 'undefined') return null;
+    for (var i = 0; i < OINTMENTS.length; i++) if (OINTMENTS[i].id === id) return OINTMENTS[i];
+    return null;
+  }
+
+  /* 결과 카드 — 추천 연고의 분류·부위·기간·주의를 한 블록으로 */
+  function ointSafetyHtml(r) {
+    var o = (r && r.oint) ? ointById(r.oint) : null;
+    if (!o) return '';
+    function row(k, v) {
+      return v ? '<div class="os-row"><span class="os-k">' + esc(k) + '</span><span class="os-v">' + esc(v) + '</span></div>' : '';
+    }
+    return '<div class="oint-safe" role="note" aria-label="연고 안전 정보">' +
+      '<div class="oint-safe-h"><span>SAFETY</span><b>연고 안전 정보</b></div>' +
+      row('분류', o.cls) + row('부위', o.area) + row('기간', o.term) + row('주의', o.warn) +
+      '<p class="os-foot">2주 써도 좋아지지 않거나 심해지면 진료받으세요.</p>' +
+      '</div>';
+  }
+
+  function ointRulesHtml() {
+    if (typeof OINT_RULES === 'undefined' || !OINT_RULES.length) return '';
+    return '<section class="orules" aria-label="연고 사용 원칙">' +
+      '<h2 class="orules-h">연고, 이렇게만 쓰세요</h2>' +
+      '<ul class="orules-list">' + OINT_RULES.map(function (x) {
+        return '<li><b>' + esc(x.k) + '</b>' + esc(x.v) + '</li>';
+      }).join('') + '</ul></section>';
+  }
+
+  function reviewNoteHtml() {
+    if (typeof REVIEW_NOTE === 'undefined') return '';
+    return '<p class="review-note">' + esc(REVIEW_NOTE) + '</p>';
+  }
+
   function resultHtml(r) {
     if (r.kind === 'wash') return washResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
@@ -1352,6 +1412,7 @@
       '<div class="rx-k"><i>4</i>같이 쓰면 안 됨</div>' +
       '<div class="tags">' + bans + '</div>' +
       '</div>' +
+      ointSafetyHtml(r) +
       cmpHtml(r) +
       '</section>';
   }
@@ -1382,6 +1443,7 @@
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
+    out.push(redFlagBlock(isEye ? 'eye' : 'skin'));
     out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
     out.push(resultHtml(r));
@@ -1407,6 +1469,7 @@
       '<b class="mix-name">' + esc(r.name) + '</b></div>' +
       '<p class="mix-ing"><b>' + esc(r.ing) + '</b>' + esc(' — ' + r.ingNote) + '</p>' +
       '<p class="mix-prod">' + esc(r.prod) + '<em>' + esc(r.dose) + '</em></p>' +
+      (r.oint && ointById(r.oint) ? '<p class="mix-safe">' + esc(ointById(r.oint).cls) + ' · ' + esc(ointById(r.oint).term) + '</p>' : '') +
       ban +
       tip +
       '</article>';
@@ -1429,6 +1492,7 @@
     out.push('<h1 class="qh">복합 해결책</h1>');
     out.push('<p class="qsub">고른 고민 ' + list.length + '가지를 한 번에 정리했어요.</p>');
     out.push(answerChips('q1'));
+    out.push(redFlagsFor(list));
     out.push(warnBadgeHtml(list));
     out.push(kitBadgeHtml(list));
     out.push('<section class="strat" aria-label="핵심 복합 전략">' +
@@ -1533,12 +1597,14 @@
       '<div class="rx-item">' +
       '<div class="rx-k"><i>1</i>추천 케어법</div>' +
       '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
-      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') +
+      (r.diff ? '<p class="rx-diff">' + esc(r.diff) + '</p>' : '') + '</div>' +
       '</div>' +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>2</i>' + esc(r.prodK || '케어 도구') + '</div>' +
       '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b>' +
       (r.dose ? '<span class="dose">' + esc(r.dose) + '</span>' : '') + '</div>' +
+      (r.device ? '<p class="rx-alt">' + esc(r.device) + '</p>' : '') +
       '</div>' +
       '<div class="rx-item banned">' +
       '<div class="rx-k"><i>3</i>피할 것</div>' +
@@ -1568,14 +1634,20 @@
       out.push('<article class="ong' + (o.id === 'patch' ? ' soft' : '') + '">' +
         '<div class="ong-top"><h2 class="ong-name">' + esc(o.name) + '</h2><span class="ong-use">' + esc(o.use) + '</span></div>' +
         '<p class="ong-ing">' + esc(o.ing) + '</p>' +
+        (o.cls ? '<span class="ong-cls">' + esc(o.cls) + '</span>' : '') +
         '<div class="ong-grid">' +
         '<div><span class="ong-k">언제</span><span class="ong-v">' + esc(o.when) + '</span></div>' +
         '<div><span class="ong-k">역할</span><span class="ong-v">' + esc(o.key) + '</span></div>' +
+        (o.area ? '<div><span class="ong-k">바를 곳</span><span class="ong-v">' + esc(o.area) + '</span></div>' : '') +
+        (o.term ? '<div><span class="ong-k">사용 기간</span><span class="ong-v">' + esc(o.term) + '</span></div>' : '') +
         '</div>' +
+        (o.warn ? '<p class="ong-warn"><b>!</b>' + esc(o.warn) + '</p>' : '') +
         (o.ban !== '—' ? '<p class="ong-ban"><i>✕</i>' + esc(o.ban) + '</p>' : '') +
         '</article>');
     }
     out.push('</div>');
+
+    out.push(ointRulesHtml());
 
     out.push('<section class="care">' +
       '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
@@ -1601,6 +1673,7 @@
       '</section>');
 
     out.push('<p class="foot-note">연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.</p>');
+    out.push(reviewNoteHtml());
     out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -2708,6 +2781,9 @@
       ROUTINE_BASE: ROUTINE_BASE,
       SHOP_LINKS: SHOP_LINKS,
       SHOP_NOTE: SHOP_NOTE,
+      REVIEW_NOTE: REVIEW_NOTE,
+      OINT_RULES: OINT_RULES,
+      RED_FLAGS: RED_FLAGS,
       guessActs: guessActs
     }
   };

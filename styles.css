@@ -2833,3 +2833,272 @@ body.is-pro .tab-lock { display: none; }
 @media (min-width: 700px) {
   .lock-h { font-size: 21px; }
 }
+
+/* ---------------- 안전 안내 (레드 플래그 · 연고 안전 정보) ----------------
+   2026-12-08 의학적 안전성 보강: 병원 진료가 먼저인 신호, 연고 분류·부위·기간·주의,
+   근거·검토일 표기. 라이트/다크 모두 기존 팔레트 변수만 씁니다. */
+
+.flags {
+  margin: 12px 0 10px;
+  padding: 11px 13px 12px;
+  border: 2px solid var(--red-line);
+  border-radius: 14px;
+  background: var(--red-soft);
+  animation: rise .18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flags { animation: none; }
+}
+
+.flags {
+  overflow: hidden;
+  padding: 0 13px 12px;
+}
+
+.flags-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 -13px 9px;
+  padding: 7px 13px;
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.flags-k {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: var(--on-red);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  opacity: .85;
+}
+
+.flags-h {
+  font-family: var(--round);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--on-red);
+  word-break: keep-all;
+}
+
+.flags-list {
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+
+.flags-list li {
+  position: relative;
+  padding-left: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.flags-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.flags-sub {
+  margin: 7px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--red);
+  word-break: keep-all;
+}
+
+/* 결과 카드 안 — 연고 분류·부위·기간·주의 */
+
+.oint-safe {
+  margin: 10px 0 2px;
+  padding: 9px 10px 10px;
+  border: 1px solid var(--honey-line);
+  border-radius: 11px;
+  background: var(--accent-wash);
+}
+
+.oint-safe-h {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.oint-safe-h span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.oint-safe-h b {
+  font-family: var(--round);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.os-row {
+  display: flex;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.os-k {
+  flex: none;
+  width: 24px;
+  color: var(--muted);
+}
+
+.os-v {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.os-foot {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed var(--honey-line);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 복합 카드 — 연고 분류·기간 한 줄 */
+
+.mix-safe {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 눈가 카드 — 건성형과의 구분 */
+
+.rx-diff {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 성분표 — 연고 카드 보강 */
+
+.ong-cls {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--honey-line);
+  border-radius: 5px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .02em;
+  line-height: 1.5;
+}
+
+.ong-warn {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--amber);
+  word-break: keep-all;
+}
+
+.ong-warn b {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--honey-line);
+  border-radius: 50%;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 11px;
+}
+
+/* 연고 사용 원칙 */
+
+.orules {
+  margin: 14px 0 0;
+  padding: 12px 13px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.orules-h {
+  margin: 0 0 7px;
+  font-family: var(--round);
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.orules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+
+.orules-list li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.orules-list b {
+  display: block;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+/* 근거·검토일 */
+
+.review-note {
+  margin: 10px 2px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
