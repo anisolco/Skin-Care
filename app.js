@@ -26,7 +26,10 @@
     proMsg: '',      /* 코드 확인 안내 문구 */
     proMsgType: '',  /* 'err' | '' */
     proBusy: false,  /* 코드 확인 중 */
-    lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save') */
+    lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save' | 'concern') */
+    lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
+    lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
+    lockQuiz: false, /* 진단 잠금 화면을 보는 중 */
     toastTimer: null
   };
 
@@ -303,6 +306,99 @@
     return '';
   }
 
+  /* ---------------- Q1 잠금 (무료 3 · PRO 14) --------------
+
+     FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
+     무료는 여드름·흔적(acne) 3개, 나머지 4묶음 14개는 PRO입니다. */
+
+  function groupIsPro(g) {
+    var gs = FLOW.steps.q1.groups || [];
+    for (var i = 0; i < gs.length; i++) if (gs[i].id === g) return !!gs[i].pro;
+    return false;
+  }
+
+  function concernLocked(id) {
+    var o = q1Option(id);
+    return !!(o && groupIsPro(o.group) && !isPro());
+  }
+
+  /* 잠긴 고민을 눌렀을 때(또는 내부 경로로 들어왔을 때) PRO 안내 화면으로 */
+  function openConcernLock(id) {
+    var o = q1Option(id);
+    S.lockConcernId = o ? o.id : '';
+    S.lockConcern = o ? o.label : '';
+    S.lockHint = o ? 'concern' : '';
+    S.lockQuiz = true;
+    S.tab = 'pick';
+    render();
+  }
+
+  /* 진입 가드 — 비PRO 상태에서 주소 해시·내부 호출로 잠긴 고민/결과에
+     바로 들어오려 하면 PRO 안내로 보냅니다. */
+
+  function chainResultIds(start) {
+    var out = [], seen = {};
+    function walk(stepId) {
+      if (!stepId || !FLOW.steps[stepId] || seen[stepId]) return;
+      seen[stepId] = true;
+      var step = FLOW.steps[stepId];
+      for (var i = 0; i < step.options.length; i++) {
+        var o = step.options[i];
+        if (typeof o.result === 'string') out.push(o.result);
+        if (o.map && o.map.to) {
+          for (var k in o.map.to) { if (o.map.to[k]) out.push(o.map.to[k]); }
+        }
+        if (o.next) walk(o.next);
+      }
+    }
+    walk(start);
+    return unique(out);
+  }
+
+  function resultGroups() {
+    var map = {}, opts = q1Options();
+    for (var i = 0; i < opts.length; i++) {
+      var ids = chainResultIds(opts[i].next);
+      for (var k = 0; k < ids.length; k++) {
+        if (!map[ids[k]]) map[ids[k]] = [];
+        if (map[ids[k]].indexOf(opts[i].group) === -1) map[ids[k]].push(opts[i].group);
+      }
+    }
+    return map;
+  }
+
+  function hashLockedTarget() {
+    var h = (typeof location !== 'undefined' && location.hash) ? String(location.hash) : '';
+    if (!h) return '';
+    var m = h.replace(/^#\/?/, '').match(/^(?:q1|q|concern|pick|result|r)\s*[=\/:]\s*([a-z0-9_-]+)/i);
+    if (!m) return '';
+    var key = String(m[1]).toLowerCase();
+    var o = q1Option(key);
+    if (o) return groupIsPro(o.group) ? key : '';
+    var groups = resultGroups()[key];
+    if (!groups || !groups.length) return '';
+    for (var i = 0; i < groups.length; i++) if (groupIsPro(groups[i])) return key;
+    return '';
+  }
+
+  function guardEntry() {
+    if (isPro()) return false;
+    var key = hashLockedTarget();
+    if (!key) return false;
+    var o = q1Option(key);
+    S.lockConcernId = o ? o.id : '';
+    S.lockConcern = o ? o.label : '';
+    S.lockHint = o ? 'concern' : 'result';
+    S.lockQuiz = true;
+    S.tab = 'pick';
+    try {
+      if (typeof history !== 'undefined' && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch (e) { /* 주소를 못 바꿔도 잠금 화면은 그대로 */ }
+    return true;
+  }
+
   function orderPicks(list) {
     var order = [];
     var opts = q1Options();
@@ -328,6 +424,7 @@
   function queueFor(picked) {
     var out = [];
     for (var i = 0; i < picked.length; i++) {
+      if (concernLocked(picked[i])) continue;
       var o = q1Option(picked[i]);
       if (!o || !o.next) continue;
       var ch = chainOf(o.next);
@@ -367,6 +464,7 @@
 
   function togglePick(id) {
     if (!q1Option(id)) return;
+    if (concernLocked(id)) { openConcernLock(id); return; }
     var i = S.picked.indexOf(id);
     if (i > -1) S.picked.splice(i, 1);
     else S.picked.push(id);
@@ -376,6 +474,11 @@
   }
 
   function goNext() {
+    var locked = '';
+    for (var li = 0; li < S.picked.length; li++) {
+      if (concernLocked(S.picked[li])) { locked = S.picked[li]; break; }
+    }
+    if (locked) { openConcernLock(locked); return; }
     var q = queue();
     if (!q.length) { showToast('고민을 하나 이상 골라 주세요'); return; }
     var first = -1;
@@ -433,6 +536,7 @@
 
   /* 고른 고민 하나가 도착하는 결과 id */
   function resolveItem(itemId) {
+    if (concernLocked(itemId)) return '';
     var o = q1Option(itemId);
     if (!o || !o.next) return '';
     var stepId = o.next;
@@ -1130,6 +1234,10 @@
 
   function viewQ1() {
     var opts = q1Options();
+    var freeN = 0, proN = 0, i;
+    for (i = 0; i < opts.length; i++) {
+      if (groupIsPro(opts[i].group)) proN++; else freeN++;
+    }
     var out = [];
     out.push(mast());
     out.push(startCard());
@@ -1137,20 +1245,30 @@
     out.push(barHtml());
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
     out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
+    if (!isPro() && proN) {
+      out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 진단할 수 있어요. 나머지 ' + proN +
+        '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
+    }
     out.push('<div class="opts dense picklist">');
     var lastGroup = '';
-    for (var i = 0; i < opts.length; i++) {
+    for (i = 0; i < opts.length; i++) {
       var o = opts[i];
       if (o.group && o.group !== lastGroup) {
         lastGroup = o.group;
-        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) + '</div>');
+        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) +
+          (groupIsPro(o.group) && !isPro() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
       }
       var on = S.picked.indexOf(o.id) > -1;
-      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + '"' +
-        ' data-act="toggle" data-val="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      var locked = concernLocked(o.id);
+      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + (locked ? ' locked' : '') + '"' +
+        ' data-act="' + (locked ? 'pro-concern' : 'toggle') + '" data-val="' + esc(o.id) + '"' +
+        (locked ? ' aria-label="' + esc(o.label) + ' — PRO 이용권 필요"'
+               : ' aria-pressed="' + (on ? 'true' : 'false') + '"') + '>' +
         ico(o.icon, 'opt-ico') +
         '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
-        '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>' +
+        (locked
+          ? '<span class="pro-badge" aria-hidden="true">' + LOCKV + '<span>PRO</span></span>'
+          : '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>') +
         '</button>');
     }
     out.push('</div>');
@@ -1494,7 +1612,7 @@
     return '<div class="view">' + out.join('') + '</div>';
   }
 
-  /* ---------------- PRO 이용권 (제품함 · 내 기록 잠금) ----------------
+  /* ---------------- PRO 이용권 (진단 일부 · 제품함 · 내 기록 잠금) ----------------
 
      공개 저장소(GitHub)에 코드 원문이 남지 않도록 이 파일에는 SHA-256 해시만 둡니다.
      코드 원본은 저장소 밖(downloads/skin_guide_pro_codes.md)에서만 관리합니다.
@@ -1521,14 +1639,17 @@
     '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
   ];
 
-  var PRO_TITLES = { kit: '내 제품함', log: '내 기록' };
+  var PRO_TITLES = { quiz: '심화 피부 고민 진단', kit: '내 제품함', log: '내 기록' };
 
   var PRO_ICONS = {
+    quiz: '<circle cx="12" cy="12" r="8.2"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17v.1"/>',
     kit: '<path d="M4.6 8.4h14.8v10.2H4.6z"/><path d="M4.6 8.4 6.6 4.4h10.8l2 4"/><path d="M10 12.2h4"/>',
     log: '<rect x="4.4" y="5.6" width="15.2" height="14.4" rx="2.6"/><path d="M8.2 3.8v3.6M15.8 3.8v3.6M4.4 10.6h15.2"/><path d="M9 15l2 2 4-4"/>'
   };
 
   var PRO_FEATURES = [
+    { tab: 'quiz', title: '심화 피부·두피·바디 진단',
+      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디까지 14가지 고민을 함께 골라 진단해요.' },
     { tab: 'kit', title: '내 제품함',
       body: '집에 있는 연고·크림을 등록해 두면, 진단 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',
@@ -1684,6 +1805,17 @@
       S.proMsg = '';
       S.proMsgType = '';
       S.lockHint = '';
+      var pending = S.lockConcernId;
+      S.lockConcern = '';
+      S.lockConcernId = '';
+      S.lockQuiz = false;
+      if (pending) {
+        S.picked = [pending];
+        S.answers = {};
+        S.idx = 0;
+        S.stage = 'q1';
+        S.tab = 'pick';
+      }
       syncProBody();
       render();
       showToast(kept ? 'PRO 이용권이 열렸어요' : 'PRO 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
@@ -1705,17 +1837,23 @@
   /* 잠긴 탭을 누르면 열리는 PRO 이용권 안내 + 코드 입력 화면 */
   function viewLock(tab) {
     var title = PRO_TITLES[tab] || 'PRO 이용권';
+    var isQuiz = tab === 'quiz';
     var out = [];
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
       '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
       '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
-      '<p class="mast-p">이 화면은 PRO 이용권으로 열려요.</p>' +
+      '<p class="mast-p">' + (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.') + '</p>' +
       '</header>');
 
     if (S.lockHint === 'save') {
       out.push('<p class="lock-hint">진단 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
+    }
+    if (isQuiz) {
+      out.push('<p class="lock-hint">' +
+        (S.lockConcern ? '‘' + esc(S.lockConcern) + '’ 고민은 ' : '') +
+        'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 진단할 수 있어요.</p>');
     }
 
     /* 이미 이 브라우저에 쌓아 둔 기록·제품이 있으면 이어서 볼 수 있다고 알려 줍니다 */
@@ -1760,7 +1898,7 @@
     out.push('</div>');
 
     out.push('<button type="button" class="pro-back" data-act="go-free">무료 진단으로 돌아가기</button>');
-    out.push('<p class="foot-note">진단 질문·연고·성분표는 무료로 그대로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
+    out.push('<p class="foot-note">여드름·흔적 3가지 진단과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
     out.push('</section>');
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -2135,6 +2273,7 @@
 
   function viewHtml() {
     if (S.tab === 'table') return viewTable();
+    if (S.lockQuiz) return viewLock('quiz');
     if (S.tab === 'kit') return S.pro ? viewKit() : viewLock('kit');
     if (S.tab === 'log') return S.pro ? viewLog() : viewLock('log');
     if (S.stage === 'result') return viewResult();
@@ -2186,6 +2325,9 @@
   function goTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
+    S.lockConcern = '';
+    S.lockConcernId = '';
+    S.lockQuiz = false;
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
     render();
   }
@@ -2205,6 +2347,10 @@
     if (act === 'toggle') {
       if (S.stage !== 'q1') { restart(); }
       togglePick(val);
+      return;
+    }
+    if (act === 'pro-concern') {
+      openConcernLock(val);
       return;
     }
     if (act === 'next') {
@@ -2378,6 +2524,21 @@
     var saved = null;
     try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
     if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
+    /* 잠금 우회 진입(주소 해시) 가드 */
+    guardEntry();
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('hashchange', function () {
+        if (guardEntry()) { render(); return; }
+        /* 잠금 화면을 띄워 둔 채 무료 해시로 옮겨 가면 원래 화면으로 */
+        if (S.lockQuiz && S.lockHint !== 'save' && !hashLockedTarget()) {
+          S.lockQuiz = false;
+          S.lockConcern = '';
+          S.lockConcernId = '';
+          S.lockHint = '';
+          render();
+        }
+      });
+    }
     render();
   }
 

@@ -12,13 +12,15 @@ var FLOW = {
       q: '현재 피부 상태가 어떠신가요?',
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
-      /* 목록이 길어져 세 묶음으로 나눕니다 (id 순서는 그대로) */
+      /* 목록이 길어져 다섯 묶음으로 나눕니다 (id 순서는 그대로)
+         pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 14개는 PRO입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
-        { id: 'care', label: '자극 · 건조 · 민감' },
-        { id: 'itch', label: '가려움 · 열감' },
-        { id: 'pore', label: '모공 · 결 · 탄력' },
-        { id: 'body', label: '두피 · 바디 케어' }
+        { id: 'care', label: '자극 · 건조 · 민감', pro: true },
+        { id: 'itch', label: '가려움 · 열감', pro: true },
+        { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
+        { id: 'body', label: '두피 · 바디 케어', pro: true }
       ],
       options: [
         { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', group: 'acne', next: 'q2a' },
