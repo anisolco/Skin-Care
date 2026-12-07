@@ -2438,3 +2438,316 @@ button { -webkit-tap-highlight-color: transparent; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* ================= PRO 이용권 (제품함 · 내 기록 잠금) ================= */
+
+/* --- 탭바 자물쇠 표시 --- */
+
+.tab { position: relative; }
+
+.tab-lock {
+  position: absolute;
+  top: 1px;
+  left: calc(50% + 7px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  border: 1px solid var(--honey-line);
+  color: var(--ink);
+}
+
+.tab-lock svg {
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.is-pro .tab-lock { display: none; }
+
+.pro-chip {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 2px 6px 2px;
+  border: 1px solid var(--honey-line);
+  border-radius: 6px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  vertical-align: 5px;
+}
+
+/* --- 잠금 안내 카드 --- */
+
+.lock-hint {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--honey-line);
+  border-radius: 12px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.lock {
+  margin: 2px 0 0;
+  padding: 22px 16px 18px;
+  background: var(--surface);
+  border: 2px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--accent-wash);
+  border: 2px solid var(--honey-line);
+  color: var(--ink);
+}
+
+.lock-badge svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-k {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .18em;
+  color: var(--chrome-lo);
+}
+
+.lock-h {
+  margin: 4px 0 0;
+  font-family: var(--pixel);
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.lock-p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* --- PRO 혜택 목록 --- */
+
+.pro-list {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.pro-li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  opacity: .72;
+}
+
+.pro-li.on {
+  border-color: var(--honey-line);
+  background: var(--accent-wash);
+  opacity: 1;
+}
+
+.pro-ic {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pro-ic svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pro-tx b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.pro-tx span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.pro-tx em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--amber);
+}
+
+/* --- 코드 입력 --- */
+
+.pro-code {
+  margin: 16px 0 0;
+  padding: 13px 13px 12px;
+  border: 1px dashed var(--honey-line);
+  border-radius: 15px;
+  background: var(--accent-wash);
+  text-align: left;
+}
+
+.pro-code-k {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.pro-code-row { display: flex; gap: 6px; }
+
+.pro-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: .06em;
+}
+
+.pro-input::placeholder { color: var(--muted); opacity: .75; }
+
+.pro-input:focus { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+
+.pro-submit {
+  flex: none;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.pro-submit:disabled { opacity: .6; }
+
+.pro-msg {
+  margin: 7px 2px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.pro-msg:empty { display: none; }
+
+.pro-msg.err { color: var(--red); }
+
+/* --- 구매 안내 --- */
+
+.pro-buy {
+  margin: 14px 0 0;
+  padding: 13px 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.pro-buy-t {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.pro-buy-p {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.pro-buy-a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pro-buy-btn {
+  display: block;
+  padding: 12px 8px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pro-back {
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--round);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.pro-back:active { background: var(--accent-soft); }
+
+.lock .foot-note { text-align: left; word-break: keep-all; }
+
+@media (min-width: 700px) {
+  .lock-h { font-size: 21px; }
+}

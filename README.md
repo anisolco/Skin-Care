@@ -26,6 +26,23 @@
 - 같은 링크를 열어도 운영자(건민 님)의 기록은 보이지 않습니다.
 - `내 기록` 탭 하단에 "모든 기록과 제품함은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않습니다." 안내가 있습니다.
 
+## PRO 이용권 (제품함 · 내 기록 잠금)
+
+| 구분 | 내용 |
+| --- | --- |
+| **무료** | `진단 질문` 전체, `연고·성분표` 탭 — 코드 없이 바로 사용 |
+| **PRO** | `제품함`, `내 기록` 탭 — 이용권 코드를 넣으면 이 브라우저에서 계속 열림 |
+
+- 잠긴 탭에는 자물쇠 표시가 붙고, 누르면 PRO 안내 + 코드 입력 화면이 열립니다.
+- 코드 확인은 `app.js`의 `PRO_HASHES`(SHA-256 해시 목록)와 비교합니다.
+  **코드 원문은 이 저장소에 없습니다.** 원본은 `downloads/skin_guide_pro_codes.md`(저장소 밖)에만 있습니다.
+- 입력 코드는 공백 제거 + 대문자 변환 뒤 해시합니다(`normCode`). `crypto.subtle.digest`를 쓰고,
+  비보안 컨텍스트에서는 같은 결과를 내는 내장 SHA-256(`sha256Fallback`)으로 대체합니다.
+- 해제 상태는 `localStorage`의 `sg_pro` 키에 저장됩니다(기기·브라우저별).
+- 판매 페이지 주소가 생기면 `app.js`의 `PRO_BUY_URL`에 넣으세요. 비어 있으면 "판매 페이지 준비 중" 안내가 뜨고,
+  문의 링크는 `PRO_CONTACT_URL`(현재 인스타그램 `@minune_living`)입니다.
+- 코드를 추가·폐기하려면 새 해시를 `PRO_HASHES`에 넣거나 빼고 재배포하면 됩니다.
+
 ## 배포 (GitHub Pages)
 
 이 패키지는 **https://anisolco.github.io/Skin-Care/** 로 배포되어 있습니다.
@@ -59,8 +76,10 @@ git add -A && git commit -m "SKIN GUIDE update" && git push
 - 원본은 `miniapps/skin-guide/`(피클 미니앱 `8f1e0050-05a0-4d1c-8c23-4944f365082d`)이며 **이 패키지는 복사본**입니다. 원본을 고쳐도 여기에는 자동 반영되지 않습니다.
 - 웹 공개용으로만 바뀐 부분:
   - `index.html` — 제목·설명·OG·트위터·manifest·아이콘·`noscript` 추가
-  - `app.js` — `내 기록` 하단 기기 저장 안내(`privacyNote()`), 제품함 안내 문구
-  - `styles.css` — `.privacy-note` 스타일 추가
+  - `app.js` — `내 기록` 하단 기기 저장 안내(`privacyNote()`), 제품함 안내 문구,
+    **PRO 이용권 잠금(제품함·내 기록) + 코드 해시 검증**
+  - `styles.css` — `.privacy-note`, PRO 잠금 화면(`.lock`·`.pro-*`) 스타일 추가
+  - `index.html` — 잠긴 탭(제품함·내 기록)에 자물쇠 표시 `<i class="tab-lock">` 추가
   - 나머지(`data.js`, 진단 로직, 쿠팡 파트너스 25종 링크, 공정위 대가성 고지 `SHOP_NOTE`)는 원본 그대로
 
 ## 로컬에서 확인

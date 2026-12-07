@@ -21,6 +21,12 @@
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
+    pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
+    proDraft: '',    /* 이용권 코드 입력 초안 */
+    proMsg: '',      /* 코드 확인 안내 문구 */
+    proMsgType: '',  /* 'err' | '' */
+    proBusy: false,  /* 코드 확인 중 */
+    lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save') */
     toastTimer: null
   };
 
@@ -1488,6 +1494,267 @@
     return '<div class="view">' + out.join('') + '</div>';
   }
 
+  /* ---------------- PRO 이용권 (제품함 · 내 기록 잠금) ----------------
+
+     공개 저장소(GitHub)에 코드 원문이 남지 않도록 이 파일에는 SHA-256 해시만 둡니다.
+     코드 원본은 저장소 밖(downloads/skin_guide_pro_codes.md)에서만 관리합니다.
+     입력한 코드는 공백 제거 + 대문자 변환 후 해시를 비교합니다. */
+
+  var PRO_KEY = 'sg_pro';                 /* 이 브라우저에서 PRO가 열렸음을 기억 */
+  var PRO_BUY_URL = '';                   /* 판매 페이지 주소 — 비워 두면 '준비 중' 안내 */
+  var PRO_CONTACT_URL = 'https://instagram.com/minune_living';
+  var PRO_CONTACT_NAME = '@minune_living';
+
+  var PRO_HASHES = [
+    '724f626bbd2f723185061120fa63e4914b7cfaa2da9ee47f7b6ae1a06bdc4037', 'b8dc7063d03b88ed64331a779a92f6031274c7a690ab541ea3442cd329d42567', 'a9b18d09d2df5084015a1b1b4b09c48cd97ae03c9a615f313cc57d08c3f89544', 'eb4ed135807166eb068233afe7e375bcc78b0fd14f2ef324b6434a535fbc70d2',
+    'f0bbed1844625324aa8e02e40c5fa2e11b2f91631ca05ebad363b01f8d9bc885', 'b1d9e8e763ea278938e12e64fd4f26a461c9dcfac0dc953fa2b6dc376b9be0c2', 'bfeb72893b7660aeacfb0d8d42f89968f82d1b91234c7ca59b378df657a320ae', 'a141602c5dd051a17d6c781354a954ef0c4a47ea78c4ddb8726e0d4afcbd8095',
+    '4e471c64a7441ccd612e4fe1e4795abd094e721eabb2bd86072949d3e6999c6e', '3ab6b8361ceff7ec12bc4565a9ebd0480335028a81bb011335d46c4cbf600ee0', '9da11c58c4204cd0745bb671f8ae297484b5f286a3c1e1b3ee306f4290c13c98', 'cbe7d12eea81a54c4ce753f76eccc213288a0782d1231082d140d1902e0472d5',
+    'e6c94f413d8109783a7fe6d65d3263de3670be8bfd4f80fa213f23e02cd04489', 'c7094342ceaa17fffc5d26b4abca18e47caaa17325fd0242627bfc963ba6221e', '81d59dc508f60aab4b2108ca59ef3e49c6bacd28f0590ecb710cc1113387eac9', '05468980051b4715792e3841fc11044b4222b26a5c80aa1f2c0bd1e2e2fdd649',
+    '4605c61df9744874df12f3ecde387a23d81ca31fcfe1cff48295d3585ab0fbca', '354ebe7ccacd8469ee57904e62634de237c6708344cb89be405bceb174fe3d1c', 'a7d5c254fff94c57a9cfa2b150b7a3cbeba9a1f3c57932fa487ef3f81dbbd749', '42c303937a5414a1749da24061b48ed92abcc3e5d39955c8b098ea8305a81159',
+    'e13b13bf1756678f088683ac6a5706480da21cd1dd72ba05bef72e7e608260cd', '5e8d946587ad21d642bcde3c04b59229a36e6e0ad3e778599aa6eef488da1d63', '6f671a48c387410657c42c023d334f5a3c052686731c6f81a3f3b6cb67fa84a5', '0dd6d95d49c516dce8b39c1f338193f26d033fb59b95cc79f7c5c03cf7f13c6a',
+    'b23020af1c8d959ecec6960f7fa160f54fdd9f60524382525c7efbc0e99eb172', 'b0d26fd6d1f142754b17d08dcd52219800f2c19584c3a48497adca90c57f978e', '561bf621cd9d111108407c6117c39fbfa303de777573bf620b7725a850e7569b', 'ce3335bdea564bb6536cfde37a410825de8f4c6b83c0bc3161aac72f81d7de79',
+    '3383d8bf9d2b443a3ded09ad08de4033bf63ab9a67d923dde35307784af04ac3', '5255c1976a579bd4659179e74207f025cf949a6a1f456c085b88b1c9f5c4f0c7', 'df4beb632bb7894890d216084629bc736fa2e77cd5a7684f810042e8410e7240', '11f6899d22944eeb144333cb856ccfb870fa1b543aed9ee3f2cf0cb1eb082de8',
+    'd4863c349155a1d4b84dfd5a0d0a0d703464c187254a14a06a958f77ebec60d1', '175b8fb243a8106a5d142729d506013463376ec8b9304405b7d10e1cbdeedb1d', '578fb9d76fce2126039c5a8c077198c4faad07d33a75e428fd8fce96ecf6edd2', 'f8fa99a0adbc07130e2bcf9efb4a906abe0a985a78acc963a10304a35e1ae632',
+    '37e76daf0ca20efaaeb0740fe162369b638767000ab5ab792510b03515b3fbf9', 'f0808450cb955f001627632bd56f34f051f40b6bcdbb1d64755a722a2dffc844', 'd7b42095a502c99cbdf63f805033dbcc4886afc7198e9117bf4d6711c47c2d2c', 'eb9dd46100e0ccdfe25b6c4c0e87d0db906d1db50aea0fa9659ab117a722d7ba',
+    'f9be60a5a829a76101ba55bdfa9b360131b119fe86b0cd16613c78b88c977e30', '7d25d96bfd94bd60924410fe117b8eda8ae7e7458c29956859ee6698e0b34d78', '9a2f80c8483ed8c31be8ef15e43112f5d87776f54876762ea10ab299b5ba617e', '159ef18214e5278039cc5dd436b5beb0e6d8aeb24abe0a9d8a8184bf2d84b277',
+    'ce6d81b6dffca4d354dc0274a4683a742662dd23ada0bc61665d8ac20a4a456f', 'd6240997dc6ef79d805808461f12375c879b4015ae69b4800ccccfcc516fdf7d', '4aec414c30b5f3bb100a2daa0ca3c619021d8701b904bcee8948b2ac66f9490c', 'e1c1fd56b82d7205ca292a7b14748ec950f8a8ec613d3daf111412b03feb4710',
+    '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
+  ];
+
+  var PRO_TITLES = { kit: '내 제품함', log: '내 기록' };
+
+  var PRO_ICONS = {
+    kit: '<path d="M4.6 8.4h14.8v10.2H4.6z"/><path d="M4.6 8.4 6.6 4.4h10.8l2 4"/><path d="M10 12.2h4"/>',
+    log: '<rect x="4.4" y="5.6" width="15.2" height="14.4" rx="2.6"/><path d="M8.2 3.8v3.6M15.8 3.8v3.6M4.4 10.6h15.2"/><path d="M9 15l2 2 4-4"/>'
+  };
+
+  var PRO_FEATURES = [
+    { tab: 'kit', title: '내 제품함',
+      body: '집에 있는 연고·크림을 등록해 두면, 진단 결과에 바로 쓸 제품을 짚어 드려요.' },
+    { tab: 'log', title: '내 기록',
+      body: '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.' }
+  ];
+
+  function isPro() { return !!S.pro; }
+
+  function syncProBody() {
+    if (typeof document === 'undefined' || !document.body || !document.body.classList) return;
+    if (S.pro) document.body.classList.add('is-pro');
+    else document.body.classList.remove('is-pro');
+  }
+
+  function loadPro() {
+    S.pro = safeGet(PRO_KEY) === '1';
+    syncProBody();
+  }
+
+  /* 코드 정규화 — 앞뒤·중간 공백 제거, 대문자 (예: " sg-abcd-efgh " → "SG-ABCD-EFGH") */
+  function normCode(v) {
+    return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toUpperCase();
+  }
+
+  function utf8Bytes(str) {
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length &&
+               (c2 = str.charCodeAt(i + 1)) >= 0xDC00 && c2 <= 0xDFFF) {
+        cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        i++;
+      } else {
+        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+    }
+    return out;
+  }
+
+  /* crypto.subtle을 못 쓰는 환경(비보안 컨텍스트)을 위한 SHA-256 대체 구현 */
+  var K256 = [
+    0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
+    0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
+    0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
+    0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967,
+    0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85,
+    0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
+    0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
+    0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2
+  ];
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256Fallback(bytes) {
+    var H = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19];
+    var msg = bytes.slice();
+    var len = msg.length;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    var bits = len * 8;
+    var hi = Math.floor(bits / 4294967296) >>> 0;
+    var lo = bits >>> 0;
+    msg.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+    msg.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+
+    var w = new Array(64), i, t, a, b, c, d, e, f, g, h, s0, s1, t1, t2, ch, maj;
+    for (i = 0; i < msg.length; i += 64) {
+      for (t = 0; t < 16; t++) {
+        w[t] = (msg[i + t * 4] << 24) | (msg[i + t * 4 + 1] << 16) |
+               (msg[i + t * 4 + 2] << 8) | msg[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3];
+      e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + s1 + ch + K256[t] + w[t]) | 0;
+        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (s0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0;
+      H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0;
+      H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  function sha256Hex(str) {
+    var bytes = utf8Bytes(str);
+    var subtle = (typeof crypto !== 'undefined' && crypto && crypto.subtle) ? crypto.subtle : null;
+    if (subtle && typeof subtle.digest === 'function' && typeof Promise === 'function') {
+      try {
+        return subtle.digest('SHA-256', new Uint8Array(bytes)).then(function (buf) {
+          var arr = new Uint8Array(buf), out = '';
+          for (var i = 0; i < arr.length; i++) out += (arr[i] < 16 ? '0' : '') + arr[i].toString(16);
+          return out;
+        }, function () { return sha256Fallback(bytes); });
+      } catch (e) { /* 아래 대체 구현으로 */ }
+    }
+    if (typeof Promise === 'function') return Promise.resolve(sha256Fallback(bytes));
+    return { then: function (fn) { fn(sha256Fallback(bytes)); } };
+  }
+
+  function submitProCode() {
+    var el = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('proCode') : null;
+    var raw = (el && el.value !== undefined) ? el.value : S.proDraft;
+    var code = normCode(raw);
+    S.proDraft = raw || '';
+    if (!code) {
+      S.proMsg = '이용권 코드를 입력해 주세요.';
+      S.proMsgType = 'err';
+      render(true);
+      return;
+    }
+    if (S.proBusy) return;
+    S.proBusy = true;
+    S.proMsg = '';
+    S.proMsgType = '';
+    render(true);
+
+    function fail(msg) {
+      S.proBusy = false;
+      S.proMsg = msg;
+      S.proMsgType = 'err';
+      render(true);
+      var box = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('proCode') : null;
+      if (box && box.focus) { try { box.focus(); } catch (e) { /* ignore */ } }
+    }
+
+    sha256Hex(code).then(function (hex) {
+      if (PRO_HASHES.indexOf(hex) === -1) {
+        fail('코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.');
+        return;
+      }
+      S.proBusy = false;
+      S.pro = true;
+      var kept = safeSet(PRO_KEY, '1');
+      S.proDraft = '';
+      S.proMsg = '';
+      S.proMsgType = '';
+      S.lockHint = '';
+      syncProBody();
+      render();
+      showToast(kept ? 'PRO 이용권이 열렸어요' : 'PRO 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
+    }, function () {
+      fail('코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function proBenefitsHtml(tab) {
+    return '<ul class="pro-list">' + PRO_FEATURES.map(function (f) {
+      var on = f.tab === tab;
+      return '<li class="pro-li' + (on ? ' on' : '') + '">' +
+        '<span class="pro-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PRO_ICONS[f.tab] + '</svg></span>' +
+        '<span class="pro-tx"><b>' + esc(f.title) + '</b><span>' + esc(f.body) + '</span>' +
+        (on ? '<em>지금 누른 화면</em>' : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* 잠긴 탭을 누르면 열리는 PRO 이용권 안내 + 코드 입력 화면 */
+  function viewLock(tab) {
+    var title = PRO_TITLES[tab] || 'PRO 이용권';
+    var out = [];
+
+    out.push('<header class="mast small">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 진단</span></div>' +
+      '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
+      '<p class="mast-p">이 화면은 PRO 이용권으로 열려요.</p>' +
+      '</header>');
+
+    if (S.lockHint === 'save') {
+      out.push('<p class="lock-hint">진단 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
+    }
+
+    out.push('<section class="lock" aria-label="PRO 이용권 안내">');
+    out.push('<span class="lock-badge">' + LOCKV + '</span>');
+    out.push('<span class="lock-k">PRO ACCESS</span>');
+    out.push('<h2 class="lock-h">PRO 이용권으로 열려요</h2>');
+    out.push('<p class="lock-p">코드를 한 번 등록하면 이 기기에서는 계속 열려 있어요.</p>');
+    out.push(proBenefitsHtml(tab));
+
+    out.push('<div class="pro-code">' +
+      '<label class="pro-code-k" for="proCode">이용권 코드</label>' +
+      '<div class="pro-code-row">' +
+      '<input id="proCode" class="pro-input" type="text" inputmode="text" autocapitalize="characters"' +
+      ' autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24"' +
+      ' placeholder="SG-XXXX-XXXX" aria-label="이용권 코드" value="' + esc(S.proDraft) + '">' +
+      '<button type="button" class="btn solid pro-submit" data-act="pro-unlock"' +
+      (S.proBusy ? ' disabled' : '') + '>' + (S.proBusy ? '확인 중' : '확인') + '</button>' +
+      '</div>' +
+      '<p class="pro-msg' + (S.proMsgType === 'err' ? ' err' : '') + '" id="proMsg" role="status">' +
+      esc(S.proMsg) + '</p>' +
+      '</div>');
+
+    out.push('<div class="pro-buy">');
+    if (PRO_BUY_URL) {
+      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">이용권 구매하기</a>');
+    } else {
+      out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
+        '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +
+        '<a class="pro-buy-a" href="' + esc(PRO_CONTACT_URL) + '" target="_blank" rel="noopener">' +
+        esc(PRO_CONTACT_NAME) + '</a> DM으로 주세요.</p>');
+    }
+    out.push('</div>');
+
+    out.push('<button type="button" class="pro-back" data-act="go-free">무료 진단으로 돌아가기</button>');
+    out.push('<p class="foot-note">진단 질문·연고·성분표는 무료로 그대로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸면 다시 입력해 주세요.</p>');
+    out.push('</section>');
+    return '<div class="view">' + out.join('') + '</div>';
+  }
+
   /* ---------------- my log tab ---------------- */
 
   function lastDays(n) {
@@ -1858,8 +2125,8 @@
 
   function viewHtml() {
     if (S.tab === 'table') return viewTable();
-    if (S.tab === 'kit') return viewKit();
-    if (S.tab === 'log') return viewLog();
+    if (S.tab === 'kit') return S.pro ? viewKit() : viewLock('kit');
+    if (S.tab === 'log') return S.pro ? viewLog() : viewLock('log');
     if (S.stage === 'result') return viewResult();
     if (S.stage === 'ask') return viewAsk();
     return viewQ1();
@@ -1885,8 +2152,14 @@
     if (typeof document === 'undefined' || !document.querySelectorAll) return;
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
-      if (tabs[i].getAttribute('data-tab') === S.tab) tabs[i].setAttribute('aria-current', 'page');
+      var t = tabs[i].getAttribute('data-tab');
+      if (t === S.tab) tabs[i].setAttribute('aria-current', 'page');
       else tabs[i].removeAttribute('aria-current');
+      /* 잠긴 탭은 화면 읽기 프로그램에도 PRO 이용권이 필요하다고 알립니다 */
+      if (t === 'kit' || t === 'log') {
+        var label = PRO_TITLES[t] || t;
+        tabs[i].setAttribute('aria-label', S.pro ? label : label + ' — PRO 이용권 필요');
+      }
     }
   }
 
@@ -1940,7 +2213,23 @@
       restart();
       return;
     }
+    if (act === 'pro-unlock') {
+      submitProCode();
+      return;
+    }
+    if (act === 'go-free') {
+      S.lockHint = '';
+      goTab('pick');
+      return;
+    }
     if (act === 'save') {
+      /* 무료 사용자는 내 기록(PRO)으로 안내 */
+      if (!isPro()) {
+        S.lockHint = 'save';
+        goTab('log');
+        showToast('내 기록은 PRO 이용권으로 열려요');
+        return;
+      }
       var ids = String(val || '').split(',').filter(function (x) { return !!x; });
       if (!ids.length) return;
       if (!saveToday({ states: ids })) { showToast('저장하지 못했어요'); return; }
@@ -2047,12 +2336,16 @@
   function onInput(e) {
     var t = e && e.target;
     if (t && t.id === 'kitNew') S.kitDraft = t.value || '';
+    if (t && t.id === 'proCode') S.proDraft = t.value || '';
   }
 
   function onKey(e) {
     var t = e && e.target;
-    if (!t || t.id !== 'kitNew') return;
-    if (e.key === 'Enter' || e.keyCode === 13) addFromInput();
+    if (!t) return;
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      if (t.id === 'kitNew') addFromInput();
+      else if (t.id === 'proCode') submitProCode();
+    }
   }
 
   function init() {
@@ -2071,6 +2364,7 @@
         })(tabs[i]);
       }
     }
+    loadPro();
     var saved = null;
     try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
     if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
@@ -2107,6 +2401,17 @@
       match: kitMatchProducts
     },
     warnings: conflictWarnings,
+    pro: {
+      isPro: isPro,
+      unlock: submitProCode,
+      hashes: PRO_HASHES,
+      norm: normCode,
+      sha: sha256Hex,
+      fallbackSha: function (s) { return sha256Fallback(utf8Bytes(s)); },
+      buyUrl: PRO_BUY_URL,
+      key: PRO_KEY,
+      lock: viewLock
+    },
     shop: shopLinksForResult,
     shopNote: shopNoteHtml,
     routineFor: routineForDate,
