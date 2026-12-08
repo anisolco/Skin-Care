@@ -263,7 +263,7 @@
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="silver-heart.jpg" alt="실버 하트 캐릭터" decoding="async"></span>';
+      '<img src="silver-heart.jpg?v=20261208d" alt="실버 하트 캐릭터" decoding="async"></span>';
   }
 
   function sparks() {
