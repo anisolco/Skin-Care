@@ -265,12 +265,12 @@
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
   var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
 
-  /* 실버 하트 캐릭터 (ANISOL) — 헤더·시작 카드·완료 배너 */
+  /* 픽셀 캐릭터 (ISOL) — 헤더·시작 카드·완료 배너 */
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="silver-heart.jpg?v=20261208e" alt="실버 하트 캐릭터" decoding="async"></span>';
+      '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async"></span>';
   }
 
   function sparks() {

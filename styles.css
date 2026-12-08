@@ -1,6 +1,6 @@
 /* ISOL SKIN GUIDE — 피부 고민 질문.
    Shell·Stone·Sky·Honeydew·Viridian 5색 팔레트.
-   플랫한 종이 카드 + 비리디안 2px 하드 엣지/베벨 + 실버 하트 캐릭터(ANISOL). */
+   플랫한 종이 카드 + 비리디안 2px 하드 엣지/베벨 + 픽셀 캐릭터(ISOL). */
 
 :root {
   /* 팔레트 (원색) */
@@ -1640,7 +1640,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* ================= 5색 팔레트 테마 (Shell · Stone · Sky · Honeydew · Viridian) ================= */
 
-/* --- 워드마크 · 실버 하트 캐릭터 --- */
+/* --- 워드마크 · 픽셀 캐릭터 --- */
 
 .wm {
   font-family: var(--pixel);
