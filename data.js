@@ -12,10 +12,11 @@ var FLOW = {
       q: '현재 피부 상태가 어떠신가요?',
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
-      /* 목록이 길어져 일곱 묶음으로 나눕니다 (id 순서는 그대로)
+      /* 목록이 길어져 여덟 묶음으로 나눕니다 (id 순서는 그대로)
          pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 16개는 PRO입니다.
-         '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음이고,
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 17개는 PRO입니다.
+         '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음,
+         '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
@@ -24,6 +25,7 @@ var FLOW = {
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
         { id: 'body', label: '두피 · 바디 케어', pro: true },
         { id: 'eye', label: '눈 · 눈가 케어', pro: true },
+        { id: 'hyd', label: '수분 · 보습 성분', pro: true },
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
@@ -45,6 +47,7 @@ var FLOW = {
         { id: 'kp', label: '팔다리 모공각화증(닭살)이 있어요', short: '모공각화증', icon: 'dots', group: 'body', next: 'q2p' },
         { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' },
         { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
+        { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -148,6 +151,25 @@ var FLOW = {
         { id: 'sensitive', label: '민감 · 붉어짐 · 가려움 · 열감', short: '민감·붉음', icon: 'blush', hint: '무향 젤 · 노워시', result: 'wash-sensitive' },
         { id: 'blackhead', label: '블랙헤드 · 모공 · 선크림 세정', short: '블랙헤드·모공', icon: 'pores', hint: '오일 + 2차 폼', result: 'wash-blackhead' },
         { id: 'body', label: '몸(등드름·모공각화증) · 두피', short: '몸·두피', icon: 'scalp', hint: '바디워시 · 샴푸', result: 'wash-body' }
+      ]
+    },
+
+    /* Q2-HD — 수분 케어 성분 9종 (성분 이름 대신 고민 문장으로 고르기)
+       성분표 PART 1의 9종과 같은 성분입니다. 고른 결과(hyd-*)는 카드에서
+       설명·추천 피부·궁합·주의사항·쿠팡 추천 제품으로 이어집니다. */
+    q2hd: {
+      q: '지금 피부에 필요한 수분 케어는요?',
+      sub: '성분 9가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'ha', label: '속이 당기고 당장 수분을 꽉 채우고 싶어요', short: '히알루론산', icon: 'drop', hint: '수분 자석 · 속건조 채움', result: 'hyd-ha' },
+        { id: 'glycerin', label: '무난하고 순하게 촉촉한 기본 보습이 필요해요', short: '글리세린', icon: 'drop', hint: '주변 수분을 끌어당기는 기본 습윤제', result: 'hyd-glycerin' },
+        { id: 'panthenol', label: '피부가 예민하고 따가워서 장벽 진정이 먼저예요', short: '판테놀', icon: 'spark', hint: '비타민 B5 전환 · 장벽 & 진정', result: 'hyd-panthenol' },
+        { id: 'betaglucan', label: '붉어지고 예민한데 수분과 진정을 같이 챙기고 싶어요', short: '베타글루칸', icon: 'ring', hint: '귀리·효모 유래 다당류 · 보습+진정', result: 'hyd-betaglucan' },
+        { id: 'urea', label: '피부가 거칠고 각질이 일어나 매끈하게 정리하고 싶어요', short: '우레아', icon: 'flake', hint: '천연보습인자 · 저농도 보습·고농도 각질 연화', result: 'hyd-urea' },
+        { id: 'sodiumpca', label: '겉은 번들거리거나 금방 건조해져 수분 유지력이 부족해요', short: '소듐PCA', icon: 'dry', hint: '천연보습인자 구성 · 각질층 수분 유지', result: 'hyd-sodiumpca' },
+        { id: 'trehalose', label: '바르고 나면 수분이 금방 날아가서 오래 붙잡고 싶어요', short: '트레할로오스', icon: 'drop', hint: '당류 성분 · 수분 증발 보호', result: 'hyd-trehalose' },
+        { id: 'propanediol', label: '끈적임 없이 산뜻하게 발리고 흡수가 잘 되는 걸 원해요', short: '프로판다이올', icon: 'spark', hint: '보습제 겸 용매 · 발림성 & 전달력 개선', result: 'hyd-propanediol' },
+        { id: 'butyleneglycol', label: '가볍고 촉촉한 스킨·토너 타입으로 결을 정돈하고 싶어요', short: '부틸렌글라이콜', icon: 'ring', hint: '촉촉한 사용감 · 원료 용해·분산', result: 'hyd-butyleneglycol' }
       ]
     },
 
@@ -872,6 +894,109 @@ var RESULTS = [
     why: '눈꺼풀에 쌓인 노폐물과 건조한 실내 공기가 피로를 키워요',
     tip: '무방부제 1회용 인공눈물은 약국·처방 영역이라 쿠팡 링크로 연결하지 않았어요. 충혈·눈곱이 2주 넘게 계속되면 안과 진료를 받으세요.',
     am: [], pm: []
+  },
+
+  /* ---- 2026-12-08 수분 케어 성분 9종 (Q2-HD → 결과) ----
+     성분표 PART 1(HYDRATION)의 9종과 같은 성분입니다. 설명·추천 피부·궁합·주의는
+     hydId 로 HYDRATION에서 그대로 끌어와 카드와 성분표가 같은 말을 하게 했습니다. */
+  {
+    id: 'hyd-ha', name: '히알루론산 수분 케어', short: '히알루론산', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'ha', act: 'ha',
+    shopIds: ['ha-serum'],
+    ing: '히알루론산', ingNote: '수분 자석 · 속건조 채움',
+    prod: '토리든 다이브인 저분자 히알루론산 세럼', dose: '세안 후 2~3방울',
+    how: ['물기가 남았을 때 바로 얇게 펴 바르기', '위에 크림을 덮어 수분을 가두기'],
+    bans: ['히알루론산만 바르고 덮지 않기', '건조한 실내에서 하루 한 번만 바르기'],
+    tip: '바른 뒤 보습제로 꼭 덮어 주세요. 마르면 오히려 더 당겨요.',
+    am: ['수분 세럼', '보습 크림'], pm: ['수분 세럼', '보습 크림']
+  },
+  {
+    id: 'hyd-glycerin', name: '글리세린 기본 보습', short: '글리세린', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'glycerin', act: 'glycerin',
+    shopIds: ['glycerin-serum'],
+    ing: '글리세린', ingNote: '주변 수분을 끌어당기는 기본 습윤제',
+    prod: 'APLB 글리세린 비타민C 앰플 세럼', dose: '하루 2번 얇게',
+    how: ['샤워 직후 물기 있는 피부에 바르기', '얇게 두 번 나눠 덧바르기'],
+    bans: ['고농도 글리세린만 단독으로 바르기', '뜨거운 물로 씻고 바로 바르기'],
+    tip: '습도가 낮은 겨울엔 그 위에 크림을 한 번 더 덮어 주세요.',
+    am: ['수분 세럼', '보습 크림'], pm: ['보습 크림']
+  },
+  {
+    id: 'hyd-panthenol', name: '판테놀 장벽 진정', short: '판테놀', badge: '수분 케어 성분', status: 'sensitive', kind: 'hyd', cat: 'dry',
+    hydId: 'panthenol', act: 'barrier',
+    shopIds: ['panthenol'],
+    ing: '판테놀', ingNote: '비타민 B5 전환 · 장벽 & 진정',
+    prod: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림', dose: '하루 2번 얇게',
+    how: ['따갑고 붉은 부위에 얇게 펴 바르기', '흡수되면 한 번 더 덧바르기'],
+    bans: ['향료 들어간 제품과 같이 쓰기', '따가운데 각질 제거까지 겹치기'],
+    tip: '향료 들어간 제품은 피하고, 따가우면 미온수로 씻어내세요.',
+    am: ['판테놀 크림'], pm: ['판테놀 크림']
+  },
+  {
+    id: 'hyd-betaglucan', name: '베타글루칸 보습·진정', short: '베타글루칸', badge: '수분 케어 성분', status: 'sensitive', kind: 'hyd', cat: 'dry',
+    hydId: 'betaglucan', act: 'betaglucan',
+    shopIds: ['betaglucan'],
+    ing: '베타글루칸', ingNote: '귀리·효모 유래 다당류 · 보습+진정',
+    prod: '아이유닉 베타글루칸 파워 모이스처 세럼', dose: '하루 2번',
+    how: ['붉은 부위에 먼저 얇게 바르기', '그 위에 보습 크림으로 덮기'],
+    bans: ['진정만 믿고 각질 제거 계속하기', '새 제품을 같은 주에 둘 쓰기'],
+    tip: '붉은기가 3일 넘게 번지면 진료를 먼저 받으세요.',
+    am: ['수분 세럼', '보습 크림'], pm: ['수분 세럼', '보습 크림']
+  },
+  {
+    id: 'hyd-urea', name: '우레아 각질·보습', short: '우레아', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'urea', act: 'urea',
+    shopIds: ['urea-lotion'],
+    ing: '우레아', ingNote: '천연보습인자 · 저농도 보습·고농도 각질 연화',
+    prod: '파마라인 우레아 10% 바디밀크', dose: '하루 2번 · 팔다리',
+    how: ['10% 제품은 팔다리·발에만 바르기', '샤워 후 3분 안에 두껍게 바르기'],
+    bans: ['10~20% 제품을 얼굴에 바르기', '갈라진 틈을 손으로 뜯기'],
+    tip: '얼굴엔 5% 이하만, 각질이 심하면 저녁에 한 번 더 바르세요.',
+    am: ['보습 로션'], pm: ['우레아 로션']
+  },
+  {
+    id: 'hyd-sodiumpca', name: '소듐PCA 수분 유지', short: '소듐PCA', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'sodiumpca', act: 'sodiumpca',
+    shopIds: ['sodium-pca'],
+    ing: '소듐PCA', ingNote: '천연보습인자 구성 · 각질층 수분 유지',
+    prod: '세타필 데일리 하이드레이팅 로션', dose: '하루 2번',
+    how: ['세안 후 마르기 전에 얇게 펴 바르기', '번들거리는 T존엔 양을 줄이기'],
+    bans: ['알코올 토너로 먼저 닦아내기', '보습 없이 선크림만 바르기'],
+    tip: '겉번들·속당김엔 수분 로션을 먼저, 크림은 볼에만 얇게요.',
+    am: ['수분 로션', '보습 크림'], pm: ['수분 로션', '보습 크림']
+  },
+  {
+    id: 'hyd-trehalose', name: '트레할로오스 수분 유지', short: '트레할로오스', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'trehalose', act: 'trehalose',
+    shopIds: ['trehalose'],
+    ing: '트레할로오스', ingNote: '당류 성분 · 수분 증발 보호',
+    prod: '오브네쥬 트레할로스 보습 앰플', dose: '하루 2번',
+    how: ['마른 피부에 2~3방울 발라 펴기', '바로 위에 크림으로 덮어 주기'],
+    bans: ['앰플만 바르고 덮지 않기', '난방 바람 맞으며 그대로 두기'],
+    tip: '건조한 실내에선 앰플 뒤 크림을 꼭 덮어 주세요.',
+    am: ['수분 앰플', '보습 크림'], pm: ['수분 앰플', '보습 크림']
+  },
+  {
+    id: 'hyd-propanediol', name: '프로판다이올 산뜻 보습', short: '프로판다이올', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'propanediol', act: 'propanediol',
+    shopIds: ['propanediol'],
+    ing: '프로판다이올', ingNote: '보습제 겸 용매 · 발림성 & 전달력 개선',
+    prod: '닥터지 더모이스처 배리어디 인텐스 크림', dose: '하루 2번',
+    how: ['산뜻하게 얇게 펴 바르기', '끈적이면 볼부터 먼저 바르기'],
+    bans: ['끈적임 싫어 보습을 건너뛰기', '여러 제품을 한 번에 겹쳐 바르기'],
+    tip: '끈적임이 싫으면 크림을 볼에만 얇게 펴 발라 보세요.',
+    am: ['수분 크림'], pm: ['수분 크림']
+  },
+  {
+    id: 'hyd-butyleneglycol', name: '부틸렌글라이콜 토너', short: '부틸렌글라이콜', badge: '수분 케어 성분', status: 'ok', kind: 'hyd', cat: 'dry',
+    hydId: 'butyleneglycol', act: 'butyleneglycol',
+    shopIds: ['butylene-glycol'],
+    ing: '부틸렌글라이콜', ingNote: '촉촉한 사용감 · 원료 용해·분산',
+    prod: '라운드랩 독도 토너', dose: '하루 2번',
+    how: ['세안 후 토너를 손으로 눌러 바르기', '흡수되면 보습 크림으로 덮기'],
+    bans: ['토너만 바르고 보습을 생략하기', '화장솜으로 문질러 닦아내기'],
+    tip: '결을 정돈할 땐 문지르지 말고 손으로 눌러 흡수시키세요.',
+    am: ['토너', '보습 크림'], pm: ['토너', '보습 크림']
   }
 ];
 
@@ -977,7 +1102,16 @@ var HOME = {
   'wash-body': ['때수건 대신 손으로 씻기', '샤워 후 3분 안에 보습', '린스는 귀 아래 머리끝에만'],
   'eye-mgd': ['온찜질은 40도 안팎으로 15분까지', '찜질 뒤엔 눈꺼풀 테두리만 닦기', '히터 바람이 눈에 닿지 않게 하기'],
   'eye-lid': ['20분마다 먼 곳 보고 깜빡이기', '눈 화장은 저녁에 깨끗이 지우기', '습도 45~50%로 건조함 막기'],
-  'heel-crack': ['갈라진 틈 손으로 뜯지 않기', '족욕 후 바셀린 덮고 양말', '맨발로 마른 바닥 다니지 않기']
+  'heel-crack': ['갈라진 틈 손으로 뜯지 않기', '족욕 후 바셀린 덮고 양말', '맨발로 마른 바닥 다니지 않기'],
+  'hyd-ha': ['세안 후 물기 있을 때 바로 바르기', '위에 크림으로 덮어 가두기', '건조한 실내에선 한 번 더'],
+  'hyd-glycerin': ['샤워 후 3분 안에 바르기', '얇게 두 번 나눠 바르기', '겨울엔 크림으로 한 번 더'],
+  'hyd-panthenol': ['향료 없는 제품만 쓰기', '따가우면 바로 씻어내기', '새 제품은 2주에 하나만'],
+  'hyd-betaglucan': ['붉은 부위부터 얇게 바르기', '각질 제거는 잠시 쉬기', '3일 넘게 번지면 진료'],
+  'hyd-urea': ['10% 제품은 팔다리·발에만', '샤워 후 3분 안에 두껍게', '갈라진 틈 손으로 뜯지 않기'],
+  'hyd-sodiumpca': ['세안 후 마르기 전에 바르기', 'T존은 양을 줄이기', '알코올 토너 쓰지 않기'],
+  'hyd-trehalose': ['앰플 뒤에 크림으로 덮기', '난방 바람 직접 맞지 않기', '실내 습도 45~50% 유지'],
+  'hyd-propanediol': ['볼부터 얇게 펴 바르기', '보습 건너뛰지 않기', '제품은 한 번에 하나만'],
+  'hyd-butyleneglycol': ['토너는 손으로 눌러 바르기', '토너만 바르고 끝내지 않기', '화장솜으로 문지르지 않기']
 };
 
 /* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
@@ -1599,7 +1733,7 @@ var SHOP_LINKS = [
     id: 'panthenol', ing: '판테놀',
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
-    acts: ['barrier'], care: ['panthenol'], kit: ['panthenol']
+    acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: '병풀·마데카소사이드',
@@ -1659,7 +1793,7 @@ var SHOP_LINKS = [
     id: 'urea-lotion', ing: '우레아 10% 바디로션',
     product: '파마라인 우레아 10% 바디밀크, 500g, 1개',
     price: 23800, url: 'https://link.coupang.com/a/jf6Nex3OVg',
-    acts: ['urea'], care: ['urea'], kit: []
+    acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
     id: 'urea-foot', ing: '우레아 9.8% 풋크림',
@@ -1683,7 +1817,7 @@ var SHOP_LINKS = [
     id: 'ha-serum', ing: '히알루론산 수분 세럼',
     product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
     price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
-    acts: ['ha'], care: ['ha'], kit: ['ha-serum']
+    acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
     id: 'egf-cream', ing: 'EGF 재생·보습 크림',

@@ -3094,6 +3094,46 @@ body.is-pro .tab-lock { display: none; }
   word-break: keep-all;
 }
 
+/* 수분 케어 카드 — 성분 역할 · 설명 · 추천 피부 · 궁합 */
+
+.rx-role {
+  display: block;
+  margin: 10px 0 0;
+  font-family: var(--round);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: var(--accent);
+  word-break: keep-all;
+}
+
+.rx-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: -.005em;
+  word-break: keep-all;
+}
+
+.rx-for {
+  font-family: var(--round);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.tag-p {
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  border: 1px solid var(--honey-line);
+  word-break: keep-all;
+}
+
 /* 성분표 — 연고 카드 보강 */
 
 .ong-cls {

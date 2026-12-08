@@ -1429,6 +1429,7 @@
   function resultHtml(r) {
     if (r.kind === 'wash') return washResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
+    if (r.kind === 'hyd') return hydResultHtml(r);
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
@@ -1477,11 +1478,14 @@
     out.push(doneCard());
     var isWash = r.kind === 'wash';
     var isEye = r.kind === 'eye';
+    var isHyd = r.kind === 'hyd';
     out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요'
-      : isEye ? '눈가는 이렇게 케어하세요' : '이 조합으로 바르세요') + '</h1>');
+      : isEye ? '눈가는 이렇게 케어하세요'
+      : isHyd ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isWash
       ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
+      : isHyd ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(redFlagBlock(isEye ? 'eye' : 'skin'));
@@ -1491,7 +1495,7 @@
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isHyd ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     if (!isWash && !isEye) out.push(routineHtml(routine));
@@ -1596,6 +1600,53 @@
   function shopById(id) {
     for (var i = 0; i < SHOP_LINKS.length; i++) if (SHOP_LINKS[i].id === id) return SHOP_LINKS[i];
     return null;
+  }
+
+  /* ---------------- 수분 케어 성분 결과 카드 (고민 질문 안에서) ---------------- */
+
+  function hydById(id) {
+    if (typeof HYDRATION === 'undefined' || !HYDRATION) return null;
+    for (var i = 0; i < HYDRATION.length; i++) if (HYDRATION[i].id === id) return HYDRATION[i];
+    return null;
+  }
+
+  /* 수분 케어 결과 카드 — 성분 설명 · 추천 피부 · 궁합 · 사용법 · 주의
+     설명·추천 피부·궁합·주의는 성분표 PART 1(HYDRATION)과 같은 문장을 씁니다.
+     추천 제품은 카드 아래 쿠팡 상품 블록에 그대로 이어집니다. */
+  function hydResultHtml(r) {
+    var h = hydById(r.hydId);
+    var bans = (r.bans || []).map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var how = (r.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var pairs = (h && h.pairs) ? h.pairs.map(function (x) {
+      return '<span class="tag-p">' + esc(x) + '</span>';
+    }).join('') : '';
+    return '<section class="rx hyd-rx" aria-label="' + esc(r.name) + ' 추천">' +
+      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
+      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      '<b class="rx-role">' + esc(r.ingNote) + '</b>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>어떤 성분인가요</div>' +
+      '<div class="rx-v">' + (h && h.desc ? '<p class="rx-desc">' + esc(h.desc) + '</p>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>추천 피부</div>' +
+      '<div class="rx-v"><b class="rx-for">' + esc((h && h.for) || '대부분의 피부') + '</b></div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>3</i>함께 쓰면 좋은 성분</div>' +
+      '<div class="tags">' + (pairs || '<span class="tag-p">보습 크림</span>') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>4</i>이렇게 쓰세요</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>5</i>주의할 것</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      (h && h.note ? '<p class="rx-alt">' + esc(h.note) + '</p>' : '') +
+      '</div>' +
+      '</section>';
   }
 
   /* 세안제 결과 카드 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁
