@@ -15,6 +15,8 @@
 | `manifest.json` | 홈 화면에 추가할 때 쓰는 앱 정보 |
 | `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `downloads/sg_icon_palette2_linen.png` 기반 |
 | `og-image.png` | 링크 미리보기 카드 (1200×630) |
+| `robots.txt` | 검색·AI 크롤러 허용 + `Sitemap:` 주소 (2026-12-09) |
+| `sitemap.xml` | 사이트맵 (홈 1개 · `lastmod` 2026-12-09) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
 
 ## 기록 저장 방식
@@ -42,7 +44,7 @@
 | 구분 | 내용 |
 | --- | --- |
 | **무료** | 고민 질문 중 여드름·흔적 3가지(`up` 올라옴 · `torn` 터짐 · `scar` 자국·색소), `연고·성분표` 탭 |
-| **PRO** | 나머지 23가지 고민 질문(자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 4, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일)** |
+| **PRO** | 나머지 23가지 고민 질문(자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 4, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일) · 오픈 특가 9,900원(정가 19,900원)** |
 
 - 무료 범위는 `data.js`의 `FLOW.steps.q1.groups[].pro`로 정합니다. `pro: true`인 묶음만 잠깁니다
   (현재 `acne`만 무료, `care`·`itch`·`pore`·`body`·`eye`·`hyd`·`barrier`·`brite`·`wash`는 PRO).
@@ -56,7 +58,8 @@
   비보안 컨텍스트에서는 같은 결과를 내는 내장 SHA-256(`sha256Fallback`)으로 대체합니다.
 - 코드는 한 번 등록하면 그 기기에서 **3개월(90일)** 열립니다. 해제 기록은 `localStorage`의
   `sg_pro` 키에 `{"v":1,"m":"term","a":등록시각,"e":만료시각}` 형태(밀리초)로 저장됩니다.
-- 마스터 코드(`ANISOL-MASTER-2026`)만 기간 제한 없이 계속 열립니다(`"m":"master"`).
+- 2026-12-09부로 마스터 코드는 폐지했습니다. 판매용 코드 50개(`PRO_HASHES`)만 유효하며, 공개 저장소에 노출된 마스터 코드 원문·해시는 저장소에서 제거했습니다.
+  예전에 이 브라우저에 저장된 마스터 기록(`"m":"master"`)은 읽는 시점부터 90일 이용권으로 옮겨집니다.
 - 구매는 구글 폼 신청서로 받습니다. `app.js`의 `PRO_BUY_URL`이 그 폼 공개 주소이고,
   신청서에서 카카오페이 송금(`https://qr.kakaopay.com/FVOhlUvHa`) → 송금자명·받을 이메일 입력 순서입니다.
   폼을 새로 만들었을 때만 `PRO_BUY_URL`을 바꾸고, 비워 두면 "판매 페이지 준비 중" 안내가 뜨고
@@ -73,12 +76,12 @@
 - `expiresAt`이 지나면 새로 고침 없이도 다시 잠금으로 돌아가고
   `3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.` 안내가 고민 질문·잠금 화면에 뜹니다.
   (그릴 때마다 `proCheck()`로 확인하고, 30초 타이머·탭 복귀 시에도 다시 확인합니다.)
-- 마스터 코드 `ANISOL-MASTER-2026`은 기간 제한 없이 계속 열립니다(`PRO_MASTER_HASH`).
+- 마스터 코드는 폐지되어 `PRO_MASTER_HASH`·`masterHash`가 없습니다(공개 저장소 노출로 2026-12-09 제거).
 - 한 기기에서 이미 등록한 판매용 코드는 기간이 끝난 뒤 같은 코드를 다시 넣어도 열리지 않습니다
   (`sg_pro_used` 키에 쓴 코드 해시를 남깁니다). 연장은 새 코드로만 됩니다.
 - 예전 버전이 남긴 `sg_pro = "1"` 값은 읽는 시점부터 90일 이용권으로 옮깁니다.
 - 검수: `python3 miniapps/skin-guide-checks/term_check.py`
-  (판매용 코드 D-90 표시 · 만료 잠금 복귀 · 마스터 무제한 · 켜 둔 채 만료 · 예전 값 이전, 390/320 × 라이트/다크)
+  (판매용 코드 D-90 표시 · 만료 잠금 복귀 · 마스터 코드 거부·기록 이전 · 켜 둔 채 만료 · 예전 값 이전, 390/320 × 라이트/다크)
 
 ## 안구건조 케어 (2026-12-07 추가 · `눈 · 눈가 케어` 묶음 · PRO)
 
@@ -288,6 +291,35 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
   온열 안대는 "제품별 권장 온도·시간(보통 40~45도·10~15분)"을 지키도록 안내
 - **근거·검토일** — `연고·성분표` 하단에 `참고 기준: 미국피부과학회(AAD)·대한피부과학회 가이드라인 등 · 최종 검토일: 2026-12-08`
 - 감염이 의심되는 부위·열린 상처에 스테로이드 연고를 바르지 않도록 결과 팁에도 명시했습니다.
+
+## GEO — 검색·AI 검색 최적화 (2026-12-09)
+
+검색엔진과 AI 검색(ChatGPT·퍼플렉시티·Gemini·Claude)에 잘 걸리도록 세팅한 파일입니다.
+
+- **`robots.txt`** — 모든 봇 허용 + AI 크롤러 명시 허용
+  (`GPTBot`·`OAI-SearchBot`·`ChatGPT-User`·`PerplexityBot`·`Perplexity-User`·`ClaudeBot`·`Claude-User`·`Claude-SearchBot`·`Google-Extended`·`Applebot`·`Applebot-Extended`·`Yeti`·`Daumoa`),
+  맨 아래 `Sitemap: https://anisolco.github.io/Skin-Care/sitemap.xml`.
+- **`sitemap.xml`** — 홈 1개(`https://anisolco.github.io/Skin-Care/`), `lastmod` 2026-12-09, `changefreq` weekly, `priority` 1.0.
+  단일 페이지 앱이라 URL은 하나이고, 고민별 주소 해시는 사이트맵에 넣지 않습니다.
+- **`index.html` <head>** — `<link rel="canonical">`, `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`,
+  Schema.org JSON-LD `@graph`:
+  - `WebSite` + `Person`(안이솔) — 발행자
+  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(26가지 고민·성분 54종·제품함 충돌·90일 달력 등),
+    `offers` 2개 — 무료 0원 / PRO 3개월 **9,900원**
+  - `FAQPage` 5문항 — 레티놀·BHA 병용, 무료 범위, 성분 54종, 제품함 충돌, 설치·기록 저장 위치
+- 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`·`PRO_LIST_PRICE`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구.
+- 검수: `python3 miniapps/skin-guide-checks/geo_check.py`
+
+## 이용약관·환불정책 · 개인정보 처리방침 (2026-12-09)
+
+- `app.js`의 `LEGAL_BODY`(terms/privacy) + `viewLegal()`. 주소 해시 없이 `S.legal` 상태로만 열립니다.
+- 여는 곳: 모든 탭·결과 화면 아래 `legalLinksHtml()`(고민 질문·성분표·제품함·내 기록·결과) + PRO 잠금 화면 구매 버튼 아래. `돌아가기` 버튼으로 보던 화면으로 돌아갑니다(탭을 누르면 그 탭으로).
+- **이용약관·환불정책** — 운영 안이솔 · 문의 parkpureun419@gmail.com · 90일 오픈 특가 9,900원(정가 19,900원) ·
+  코드 발송 전 전액 환불 · 코드 활성화 후 디지털 콘텐츠로 환불 제한(서비스 오류·미작동이면 남은 기간 비례 환불 또는 새 코드) ·
+  의학적 진단·처방 아님 · 쿠팡 파트너스 대가성 고지 · 서비스 중단 시 남은 기간 보상.
+- **개인정보 처리방침** — 앱 기록은 `localStorage`에만 · 구매 시 구글 폼으로 이름·이메일·입금자명 수집 · 만료·안내 후 파기 ·
+  Google LLC(미국) 국외 이전 고지 · 자체 쿠키·분석 없음 · 보호책임자 안이솔.
+- 가격 문구는 `PRO_PRICE` 하나를 쓰므로, 가격을 바꿀 때 `PRO_PRICE`(과 `PRO_LIST_PRICE`)만 고치면 약관까지 함께 바뀝니다.
 
 ## 배포 (GitHub Pages)
 

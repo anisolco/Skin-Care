@@ -9,6 +9,8 @@
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
+  var PRO_PRICE = '9,900원';               /* 3개월(90일) 이용권 오픈 특가 */
+  var PRO_LIST_PRICE = '19,900원';         /* 정가 — 오픈 특가와 함께 표시 */
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
 
   var S = {
@@ -29,7 +31,7 @@
     so: '',          /* 펼친 진정·민감 성분 id ('' = 모두 접힘) */
     ao: '',          /* 펼친 항산화·보호 성분 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
-    proInfo: null,   /* 이용권 기록 { v, m:'term'|'master', a:시작시각, e:만료시각 } */
+    proInfo: null,   /* 이용권 기록 { v, m:'term', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
     proDraft: '',    /* 이용권 코드 입력 초안 */
     proMsg: '',      /* 코드 확인 안내 문구 */
@@ -39,6 +41,7 @@
     lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
     lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
     lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
+    legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
     toastTimer: null
   };
 
@@ -1226,7 +1229,115 @@
   }
 
   function footNote() {
-    return '<p class="foot-note">의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>';
+    return '<p class="foot-note">의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>' +
+      legalLinksHtml();
+  }
+
+  /* ---------------- 이용약관·환불정책 · 개인정보 처리방침 (2026-12-09 추가) ----------------
+
+     운영자: 안이솔 · 문의: parkpureun419@gmail.com
+     화면 아래 링크(footNote)와 PRO 구매 안내에서 열립니다. */
+
+  var LEGAL_META = {
+    terms: { k: 'TERMS · REFUND', h: '이용약관 · 환불정책' },
+    privacy: { k: 'PRIVACY', h: '개인정보 처리방침' }
+  };
+
+  var LEGAL_CONTACT = 'parkpureun419@gmail.com';
+
+  var LEGAL_BODY = {
+    terms: [
+      { h: '제1조 서비스 내용', p: [
+        'ISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 안이솔이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
+        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 23가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
+      ] },
+      { h: '제2조 이용권 (3개월 · 오픈 특가 ' + PRO_PRICE + ')', p: [
+        'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '(오픈 특가, 정가 ' + PRO_LIST_PRICE + ')이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
+        '기기를 바꾸거나 브라우저 기록을 지우면 코드를 다시 등록해야 합니다. 이미 사용한 코드는 같은 기기에서 다시 등록되지 않고, 연장은 새 코드로만 됩니다.',
+        '이용권 코드는 1인 1매 기준이며 제3자에게 공유하거나 판매할 수 없습니다.'
+      ] },
+      { h: '제3조 결제와 코드 발급', p: [
+        '구매는 신청서(구글 폼)에서 카카오페이로 ' + PRO_PRICE + '(오픈 특가)를 송금하고 송금자명과 받을 이메일을 적는 순서로 진행됩니다.',
+        '입금이 확인되면 신청서에 적어 주신 이메일로 이용권 코드를 보내 드립니다.'
+      ] },
+      { h: '제4조 청약철회 · 환불', p: [
+        '이용권 코드를 보내 드리기 전에는 언제든지 전액 환불해 드립니다.',
+        '코드를 입력해 활성화한 뒤에는 디지털 콘텐츠를 이미 사용한 것으로 보아 환불이 제한됩니다. 다만 서비스 오류로 열리지 않거나 정상적으로 쓸 수 없는 경우에는 남은 기간에 비례해 환불하거나 새 코드로 다시 안내해 드립니다.',
+        '환불을 원하시면 ' + LEGAL_CONTACT + ' 으로 신청하실 때 적은 이메일·입금자명·송금일을 적어 보내 주세요. 내용을 확인한 뒤 환불 절차를 안내해 드립니다.'
+      ] },
+      { h: '제5조 서비스의 성격과 한계', p: [
+        '이 서비스는 의학적 진단·처방이 아닌 성분·루틴 참고 가이드입니다. 피부 질환이 의심되거나 증상이 심하면 의료기관(피부과) 진료를 먼저 받으세요.',
+        '성분·제품 정보와 가격은 판매처 사정에 따라 달라질 수 있고, 제품 구매 계약은 판매처의 약관을 따릅니다.',
+        '제품 링크에는 쿠팡 파트너스 등 대가성 광고(제휴) 링크가 포함될 수 있으며, 이 경우 운영자가 일정 수수료를 받습니다. 구매 가격은 이용자에게 같습니다.'
+      ] },
+      { h: '제6조 서비스 변경·중단', p: [
+        '운영자는 서비스 내용을 바꾸거나 중단할 수 있으며, 중요한 변경은 사이트에 미리 알립니다. 부득이하게 서비스를 중단하는 경우에는 남은 이용 기간에 대해 환불 등 상응하는 조치를 합니다.'
+      ] },
+      { h: '제7조 약관의 효력과 변경', p: [
+        '이 약관은 2026-12-09부터 적용됩니다. 내용이 바뀌면 사이트에 공지하며, 이용에 중요한 변경은 시행 전에 알립니다.'
+      ] }
+    ],
+    privacy: [
+      { h: '1. 앱 안에서 만드는 기록', p: [
+        '피부 고민 선택, 내 제품함, 기록과 루틴 체크는 서버로 전송되지 않고 이용자 기기 브라우저의 저장 공간(localStorage)에만 저장됩니다. 운영자는 그 내용을 볼 수 없습니다.',
+        '브라우저 기록을 지우거나 기기를 바꾸면 함께 사라지며, 운영자가 복구해 드릴 수 없습니다.'
+      ] },
+      { h: '2. 이용권 구매 때 받는 정보', p: [
+        'PRO 이용권을 신청하실 때 신청서(구글 폼)로 이름(또는 닉네임), 이메일(또는 연락처), 입금자명, 신청일을 받습니다.',
+        '받은 정보는 입금 확인, 이용권 코드 발급, 만료와 이용 안내를 위해서만 씁니다.'
+      ] },
+      { h: '3. 보유 기간과 파기', p: [
+        '이용권 만료와 안내가 끝나면 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.'
+      ] },
+      { h: '4. 제3자 제공과 처리 위탁', p: [
+        '받은 정보를 마케팅이나 다른 목적으로 제3자에게 제공하지 않습니다.',
+        '신청서는 Google Forms로 접수되어 Google LLC(미국) 서버에 저장됩니다. 국외 이전: 이전받는 자 Google LLC · 이전 국가 미국 · 이전 목적 신청서 접수와 보관 · 이전 방법 정보통신망을 통한 전송.'
+      ] },
+      { h: '5. 이용자의 권리', p: [
+        '언제든지 본인 정보의 열람·정정·삭제·처리 정지를 ' + LEGAL_CONTACT + ' 으로 요청할 수 있고, 확인한 뒤 지체 없이 처리합니다.'
+      ] },
+      { h: '6. 쿠키와 추적', p: [
+        '이 사이트는 자체 쿠키나 방문 분석 도구를 쓰지 않습니다. 제품 링크를 눌러 쿠팡으로 이동하면 쿠팡의 쿠키 정책이 적용됩니다.'
+      ] },
+      { h: '7. 개인정보 보호책임자', p: [
+        '안이솔 · ' + LEGAL_CONTACT
+      ] },
+      { h: '8. 방침의 효력', p: [
+        '이 방침은 2026-12-09부터 적용됩니다. 내용이 바뀌면 사이트에 공지합니다.'
+      ] }
+    ]
+  };
+
+  function legalLinksHtml(cls) {
+    return '<p class="legal-links' + (cls ? ' ' + cls : '') + '">' +
+      '<button type="button" class="legal-link" data-act="legal" data-val="terms">이용약관·환불정책</button>' +
+      '<span class="legal-dot" aria-hidden="true">·</span>' +
+      '<button type="button" class="legal-link" data-act="legal" data-val="privacy">개인정보 처리방침</button>' +
+      '</p>';
+  }
+
+  function viewLegal(kind) {
+    var meta = LEGAL_META[kind] || LEGAL_META.terms;
+    var body = LEGAL_BODY[kind] || LEGAL_BODY.terms;
+    var out = [];
+
+    out.push('<header class="mast small">' +
+      '<div class="mast-top">' + mascot('xs') +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span></div>' +
+      '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +
+      '<p class="mast-p">시행일 2026-12-09 · 운영 안이솔 · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
+      '</header>');
+
+    out.push('<section class="legal" aria-label="' + esc(meta.h) + '">');
+    body.forEach(function (b) {
+      out.push('<div class="legal-sec"><h2 class="legal-h">' + esc(b.h) + '</h2>' +
+        b.p.map(function (t) { return '<p class="legal-p">' + esc(t) + '</p>'; }).join('') +
+        '</div>');
+    });
+    out.push('</section>');
+
+    out.push('<button type="button" class="pro-back" data-act="legal-back">돌아가기</button>');
+    return '<div class="view legal-view">' + out.join('') + '</div>';
   }
 
   /* 웹 공개용 — 저장 위치 안내 (방문자 브라우저에만 저장) */
@@ -2112,6 +2223,7 @@
     out.push('<p class="foot-note">연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.</p>');
     out.push(reviewNoteHtml());
     out.push(shopNoteHtml());
+    out.push(legalLinksHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -2200,6 +2312,7 @@
 
     out.push('<p class="foot-note">제품함은 내 기기(브라우저)에만 저장돼요. 성분표는 참고용이고 처방을 대신하지 않아요.</p>');
     out.push(shopNoteHtml());
+    out.push(legalLinksHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -2224,8 +2337,10 @@
   var PRO_MSG_EXPIRED = '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.';
   var PRO_MSG_EXPIRED_SHORT = '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요';
 
+  /* 판매용 90일 이용권 코드 50개의 SHA-256 해시. 코드 원문은 이 저장소에 없습니다.
+     마스터 코드는 2026-12-09 폐지했습니다(공개 저장소 노출). */
   var PRO_HASHES = [
-    '724f626bbd2f723185061120fa63e4914b7cfaa2da9ee47f7b6ae1a06bdc4037', 'b8dc7063d03b88ed64331a779a92f6031274c7a690ab541ea3442cd329d42567', 'a9b18d09d2df5084015a1b1b4b09c48cd97ae03c9a615f313cc57d08c3f89544', 'eb4ed135807166eb068233afe7e375bcc78b0fd14f2ef324b6434a535fbc70d2',
+    'b8dc7063d03b88ed64331a779a92f6031274c7a690ab541ea3442cd329d42567', 'a9b18d09d2df5084015a1b1b4b09c48cd97ae03c9a615f313cc57d08c3f89544', 'eb4ed135807166eb068233afe7e375bcc78b0fd14f2ef324b6434a535fbc70d2',
     'f0bbed1844625324aa8e02e40c5fa2e11b2f91631ca05ebad363b01f8d9bc885', 'b1d9e8e763ea278938e12e64fd4f26a461c9dcfac0dc953fa2b6dc376b9be0c2', 'bfeb72893b7660aeacfb0d8d42f89968f82d1b91234c7ca59b378df657a320ae', 'a141602c5dd051a17d6c781354a954ef0c4a47ea78c4ddb8726e0d4afcbd8095',
     '4e471c64a7441ccd612e4fe1e4795abd094e721eabb2bd86072949d3e6999c6e', '3ab6b8361ceff7ec12bc4565a9ebd0480335028a81bb011335d46c4cbf600ee0', '9da11c58c4204cd0745bb671f8ae297484b5f286a3c1e1b3ee306f4290c13c98', 'cbe7d12eea81a54c4ce753f76eccc213288a0782d1231082d140d1902e0472d5',
     'e6c94f413d8109783a7fe6d65d3263de3670be8bfd4f80fa213f23e02cd04489', 'c7094342ceaa17fffc5d26b4abca18e47caaa17325fd0242627bfc963ba6221e', '81d59dc508f60aab4b2108ca59ef3e49c6bacd28f0590ecb710cc1113387eac9', '05468980051b4715792e3841fc11044b4222b26a5c80aa1f2c0bd1e2e2fdd649',
@@ -2239,9 +2354,6 @@
     'ce6d81b6dffca4d354dc0274a4683a742662dd23ada0bc61665d8ac20a4a456f', 'd6240997dc6ef79d805808461f12375c879b4015ae69b4800ccccfcc516fdf7d', '4aec414c30b5f3bb100a2daa0ca3c619021d8701b904bcee8948b2ac66f9490c', 'e1c1fd56b82d7205ca292a7b14748ec950f8a8ec613d3daf111412b03feb4710',
     '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
   ];
-
-  /* 마스터 코드(ANISOL-MASTER-2026) — 기간 제한 없이 계속 열립니다. */
-  var PRO_MASTER_HASH = PRO_HASHES[0];
 
   var PRO_TITLES = { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' };
 
@@ -2276,8 +2388,8 @@
 
   /* 저장된 이용권 기록을 읽습니다.
      · { v:1, m:'term', a, e }   — 3개월(90일) 이용권
-     · { v:1, m:'master' }      — 마스터 코드(기간 제한 없음)
-     · '1'                      — 기간 개념이 없던 예전 버전: 읽은 시점부터 90일로 옮깁니다. */
+     · '1'                      — 기간 개념이 없던 예전 버전: 읽은 시점부터 90일로 옮깁니다.
+     · m:'master'               — 폐지된 마스터 기록: 읽은 시점부터 90일 이용권으로 옮깁니다. */
   function readProRecord() {
     var raw = safeGet(PRO_KEY);
     if (!raw) return null;
@@ -2290,7 +2402,12 @@
     var o = null;
     try { o = JSON.parse(raw); } catch (e) { o = null; }
     if (!o || typeof o !== 'object') return null;
-    if (o.m === 'master') return { v: 1, m: 'master', a: isNum(o.a) ? o.a : nowMs(), e: 0 };
+    if (o.m === 'master') {
+      var t1 = nowMs();
+      var moved = { v: 1, m: 'term', a: t1, e: t1 + PRO_TERM_MS };
+      safeSet(PRO_KEY, JSON.stringify(moved));
+      return moved;
+    }
     if (o.m === 'term' && isNum(o.e)) {
       return { v: 1, m: 'term', a: isNum(o.a) ? o.a : o.e - PRO_TERM_MS, e: o.e };
     }
@@ -2310,11 +2427,7 @@
 
   /* 기록을 상태에 반영합니다. 기간이 끝났으면 pro=false + 만료 안내로 돌아갑니다. */
   function applyProRecord(rec) {
-    if (rec && rec.m === 'master') {
-      S.pro = true;
-      S.proInfo = rec;
-      S.proNotice = '';
-    } else if (rec && rec.m === 'term' && !proIsExpired(rec)) {
+    if (rec && rec.m === 'term' && !proIsExpired(rec)) {
       S.pro = true;
       S.proInfo = rec;
       S.proNotice = '';
@@ -2352,12 +2465,7 @@
   /* 남은 기간 표시 — "PRO 이용 중 (남은 기간: D-90)" */
   function proStatusHtml() {
     if (!S.pro) return '';
-    var line;
-    if (S.proInfo && S.proInfo.m === 'master') {
-      line = '<b>PRO</b> 이용 중 (기간 제한 없음) — 마스터 이용권';
-    } else {
-      line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
-    }
+    var line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
     return '<p class="pro-status" role="status">' + line + '</p>';
   }
 
@@ -2511,18 +2619,15 @@
         fail('코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.');
         return;
       }
-      /* 마스터 코드는 기간 제한 없이, 판매용 코드는 등록 시점부터 90일. */
+      /* 판매용 코드는 등록 시점부터 90일. */
       var startedAt = nowMs();
-      var isMaster = hex === PRO_MASTER_HASH;
-      if (!isMaster && codeAlreadyUsed(hex)) {
+      if (codeAlreadyUsed(hex)) {
         fail('이미 이 기기에서 사용한 코드예요. 기간이 끝난 뒤에는 새 이용권 코드로 등록해 주세요.');
         return;
       }
-      var rec = isMaster
-        ? { v: 1, m: 'master', a: startedAt, e: 0 }
-        : { v: 1, m: 'term', a: startedAt, e: startedAt + PRO_TERM_MS };
+      var rec = { v: 1, m: 'term', a: startedAt, e: startedAt + PRO_TERM_MS };
       var kept = safeSet(PRO_KEY, JSON.stringify(rec));
-      if (!isMaster) markCodeUsed(hex, startedAt);
+      markCodeUsed(hex, startedAt);
       S.proBusy = false;
       S.pro = true;
       S.proInfo = rec;
@@ -2544,9 +2649,8 @@
       }
       syncProBody();
       render();
-      showToast(isMaster ? 'PRO 마스터 이용권이 열렸어요 · 기간 제한 없음'
-        : (kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
-                : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요'));
+      showToast(kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
+                     : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
     }, function () {
       fail('코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     });
@@ -2622,7 +2726,9 @@
 
     out.push('<div class="pro-buy">');
     if (PRO_BUY_URL) {
-      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 5,900원)</a>');
+      out.push('<p class="pro-price"><s>' + PRO_LIST_PRICE + '</s>' +
+        '<b>오픈 특가 ' + PRO_PRICE + '</b><span>3개월(90일)</span></p>');
+      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + PRO_PRICE + ')</a>');
     } else {
       out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
         '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +
@@ -2633,6 +2739,7 @@
 
     out.push('<button type="button" class="pro-back" data-act="go-free">무료 고민 질문으로 돌아가기</button>');
     out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.</p>');
+    out.push(legalLinksHtml('pro-legal'));
     out.push('</section>');
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -3014,6 +3121,7 @@
   /* ---------------- render ---------------- */
 
   function viewHtml() {
+    if (S.legal) return viewLegal(S.legal);
     if (S.tab === 'table') return viewTable();
     if (S.lockQuiz) return viewLock('quiz');
     if (S.tab === 'kit') return S.pro ? viewKit() : viewLock('kit');
@@ -3069,6 +3177,7 @@
   function goTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
+    S.legal = '';
     S.lockConcern = '';
     S.lockConcernId = '';
     S.lockQuiz = false;
@@ -3088,6 +3197,17 @@
     if (!act) return;
     var val = node.getAttribute('data-val');
 
+    if (act === 'legal') {
+      if (S.legal === val) return;
+      S.legal = (val === 'privacy') ? 'privacy' : 'terms';
+      render();
+      return;
+    }
+    if (act === 'legal-back') {
+      S.legal = '';
+      render(true);
+      return;
+    }
     if (act === 'toggle') {
       if (S.stage !== 'q1') { restart(); }
       togglePick(val);
@@ -3368,7 +3488,6 @@
       isPro: isPro,
       unlock: submitProCode,
       hashes: PRO_HASHES,
-      masterHash: PRO_MASTER_HASH,
       norm: normCode,
       sha: sha256Hex,
       fallbackSha: function (s) { return sha256Fallback(utf8Bytes(s)); },
