@@ -317,9 +317,25 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .rx-head {
-  display: flex; align-items: center; gap: 8px;
-  padding-bottom: 9px;
+  display: block;
+  padding-bottom: 11px;
   border-bottom: 1px dashed var(--line-strong);
+}
+
+.rx-head-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* 수분 케어 성분 카드 — 성분 영문명 */
+.rx-en {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .rx-badge {
@@ -329,7 +345,33 @@ button { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
-.rx-name { font-size: 11.5px; color: var(--muted); }
+/* 카드 제목 — 성분·처방 이름이 한눈에 들어오게 크고 굵게 */
+.rx-name {
+  margin: 7px 0 0;
+  font-family: var(--read);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.rx-name-i { font-weight: 800; }
+
+.rx-name-t {
+  display: inline;
+  margin-left: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--muted);
+}
+
+@media (max-width: 359px) {
+  .rx-name { font-size: 19px; }
+  .rx-name-t { font-size: 12.5px; margin-left: 3px; }
+}
 
 .rx-item { padding: 11px 0 10px; border-bottom: 1px solid var(--line-soft); }
 .rx-item:last-of-type { border-bottom: 0; padding-bottom: 2px; }
@@ -352,11 +394,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .rx-v .big {
   display: block;
-  font-family: var(--round);
-  font-size: 21px;
-  font-weight: 400;
+  font-family: var(--read);
+  font-size: 20px;
+  font-weight: 800;
   line-height: 1.25;
-  letter-spacing: -.01em;
+  letter-spacing: -.025em;
 }
 
 .rx-note { display: block; margin-top: 1px; font-size: 11.5px; color: var(--muted); }
@@ -984,7 +1026,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* 하단 고정 다음 버튼 */
 
-.view.has-cta { padding-bottom: 68px; }
+.view.has-cta { padding-bottom: 96px; }
 
 .cta {
   position: fixed;
@@ -3010,6 +3052,45 @@ body.is-pro .tab-lock { display: none; }
   line-height: 1.45;
   color: var(--red);
   word-break: keep-all;
+}
+
+/* 첫 화면(Q1) 맨 아래 — 피부·눈가 위험 신호를 한 장에 한 번만 */
+
+.flags.intro { margin: 18px 0 2px; }
+
+.flag-grp { padding: 9px 0 0; }
+
+.flag-grp + .flag-grp {
+  margin-top: 4px;
+  border-top: 1px dashed var(--red-line);
+}
+
+.flag-grp-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 5px;
+}
+
+.flag-grp-k {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--red-line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--red);
+  font-family: var(--pixel);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: .02em;
+}
+
+.flags.intro .flags-list { margin: 0; gap: 2px; }
+
+.flags.intro .flags-sub {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--red-line);
 }
 
 /* 결과 카드 안 — 연고 분류·부위·기간·주의 */

@@ -1316,6 +1316,7 @@
     }
     out.push('</div>');
     out.push('</div>');
+    out.push(introFlagsHtml());
     out.push('<div class="cta"><button type="button" class="cta-btn" data-act="next"' +
       (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>');
     out.push(footNote());
@@ -1366,30 +1367,47 @@
       }).join('') + '</ul></section>';
   }
 
-  /* ---------------- 안전 안내 (레드 플래그 · 연고 안전 정보) ---------------- */
+  /* ---------------- 안전 안내 (첫 화면 레드 플래그 · 연고 안전 정보) ----------------
+     2026-12-08 사용자 요청: 결과 화면 상단의 레드 플래그를 없애고, 고민 질문 첫 화면
+     맨 아래(세안제 · 클렌징 아래)에 피부·눈가 위험 신호를 한 장으로 한 번만 보여 줍니다. */
 
-  function redFlagBlock(kind) {
-    var f = (typeof RED_FLAGS !== 'undefined') ? RED_FLAGS[kind] : null;
-    if (!f) return '';
-    var lis = f.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    return '<section class="flags' + (kind === 'eye' ? ' eye' : '') + '" role="note" aria-label="' + esc(f.t) + '">' +
-      '<div class="flags-top"><span class="flags-k">' + esc(f.k) + '</span>' +
-      '<b class="flags-h">' + esc(f.t) + '</b></div>' +
-      '<ul class="flags-list">' + lis + '</ul>' +
-      '<p class="flags-sub">' + esc(f.sub) + '</p>' +
+  function introFlagsHtml() {
+    if (typeof RED_FLAGS === 'undefined' || !RED_FLAGS.skin || !RED_FLAGS.eye) return '';
+    var groups = [
+      { f: RED_FLAGS.skin, k: '피부과' },
+      { f: RED_FLAGS.eye, k: '안과' }
+    ];
+    var body = groups.map(function (g) {
+      return '<div class="flag-grp">' +
+        '<div class="flag-grp-h"><span class="flag-grp-k">' + esc(g.k) + '</span></div>' +
+        '<ul class="flags-list">' +
+        g.f.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+        '</ul></div>';
+    }).join('');
+    return '<section class="flags intro" role="note" aria-label="이럴 땐 화장품·홈케어를 멈추고 진료가 먼저예요">' +
+      '<div class="flags-top"><span class="flags-k">RED FLAG</span>' +
+      '<b class="flags-h">이럴 땐 화장품·홈케어를 멈추고 진료가 먼저예요</b></div>' +
+      body +
+      '<p class="flags-sub">하나만 해당해도 오늘 안에 진료가 먼저예요. 눈은 렌즈를 빼고 비비지 말고,' +
+      ' 피부는 씻어내고 아무것도 바르지 마세요.</p>' +
       '</section>';
   }
 
-  /* 고른 고민에 눈가가 섞여 있으면 눈 레드 플래그를 함께 */
-  function redFlagsFor(list) {
-    var out = '', eye = false, skin = false;
-    for (var i = 0; i < list.length; i++) {
-      var r = resultById(list[i].id);
-      if (r && r.kind === 'eye') eye = true; else skin = true;
+  /* 결과 카드 머리 — 배지·영문명 위에 성분(처방) 이름을 크고 굵게.
+     extra.ing 이 이름 앞부분과 같으면 그 부분만 제목으로 강조합니다. */
+  function rxHead(r, extra) {
+    var en = (extra && extra.en) ? '<span class="rx-en">' + esc(extra.en) + '</span>' : '';
+    var name;
+    if (extra && extra.ing && r.name.indexOf(extra.ing) === 0) {
+      name = '<b class="rx-name-i">' + esc(extra.ing) + '</b>' +
+        '<span class="rx-name-t">' + esc(r.name.slice(extra.ing.length)) + '</span>';
+    } else {
+      name = '<b class="rx-name-i">' + esc(r.name) + '</b>';
     }
-    if (skin) out += redFlagBlock('skin');
-    if (eye) out += redFlagBlock('eye');
-    return out;
+    return '<div class="rx-head">' +
+      '<div class="rx-head-top"><span class="rx-badge">' + esc(r.badge) + '</span>' + en + '</div>' +
+      '<h2 class="rx-name">' + name + '</h2>' +
+      '</div>';
   }
 
   function ointById(id) {
@@ -1434,8 +1452,7 @@
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
     return '<section class="rx' + tone + '" aria-label="' + esc(r.name) + ' 추천">' +
-      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
-      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      rxHead(r) +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>1</i>추천 성분</div>' +
       '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b><span class="rx-note">' + esc(r.ingNote) + '</span></div>' +
@@ -1488,7 +1505,6 @@
       : isHyd ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
-    out.push(redFlagBlock(isEye ? 'eye' : 'skin'));
     out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
     out.push(resultHtml(r));
@@ -1539,7 +1555,6 @@
     out.push('<h1 class="qh">복합 해결책</h1>');
     out.push('<p class="qsub">고른 고민 ' + list.length + '가지를 한 번에 정리했어요.</p>');
     out.push(answerChips('q1'));
-    out.push(redFlagsFor(list));
     out.push(warnBadgeHtml(list));
     out.push(kitBadgeHtml(list));
     out.push('<section class="strat" aria-label="핵심 복합 전략">' +
@@ -1621,8 +1636,7 @@
       return '<span class="tag-p">' + esc(x) + '</span>';
     }).join('') : '';
     return '<section class="rx hyd-rx" aria-label="' + esc(r.name) + ' 추천">' +
-      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
-      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      rxHead(r, { ing: h && h.name, en: h && h.en }) +
       '<b class="rx-role">' + esc(r.ingNote) + '</b>' +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>1</i>어떤 성분인가요</div>' +
@@ -1655,8 +1669,7 @@
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     return '<section class="rx wash-rx" aria-label="' + esc(r.name) + ' 추천">' +
-      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
-      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      rxHead(r) +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>1</i>추천 제형</div>' +
       '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
@@ -1686,8 +1699,7 @@
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     return '<section class="rx eye-rx" aria-label="' + esc(r.name) + ' 케어">' +
-      '<div class="rx-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
-      '<span class="rx-name">' + esc(r.name) + '</span></div>' +
+      rxHead(r) +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>1</i>추천 케어법</div>' +
       '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
