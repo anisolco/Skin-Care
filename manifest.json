@@ -1,6 +1,6 @@
 {
-  "name": "SKIN GUIDE — 피부 고민 가이드",
-  "short_name": "SKIN GUIDE",
+  "name": "ISOL SKIN GUIDE — 피부 고민 가이드",
+  "short_name": "ISOL SKIN",
   "description": "오늘 피부 고민을 고르면 연고·성분·홈케어를 한 번에 정리해 주는 3분 피부 고민 가이드. 내 제품함과 매일 루틴 체크까지.",
   "lang": "ko",
   "dir": "ltr",
@@ -15,19 +15,19 @@
   "categories": ["health", "lifestyle"],
   "icons": [
     {
-      "src": "icons/icon-192.png?v=20261208e",
+      "src": "icons/icon-192.png?v=20261208l",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png?v=20261208e",
+      "src": "icons/icon-512.png?v=20261208l",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512.png?v=20261208e",
+      "src": "icons/icon-maskable-512.png?v=20261208l",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

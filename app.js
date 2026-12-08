@@ -1,4 +1,4 @@
-/* SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
+/* ISOL SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
    Q1에서 1개 이상 고르고 → 고른 고민의 세부 질문 → 마지막에 복합 해결책. */
 
 (function () {
@@ -280,7 +280,7 @@
   function mast() {
     return '<header class="mast mini">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '</header>';
   }
 
@@ -619,12 +619,12 @@
     for (var c = 0; c < CONFLICTS.length; c++) {
       var rule = CONFLICTS[c];
       if (!acts[rule.a]) continue;
-      var b = rule.b, on = false;
-      for (var k = 0; k < b.length; k++) if (acts[b[k]]) on = true;
-      if (!on) continue;
+      var b = rule.b, hit = null;
+      for (var k = 0; k < b.length; k++) if (acts[b[k]]) { hit = b[k]; break; }
+      if (!hit) continue;
       var dup = false;
       for (var o = 0; o < out.length; o++) if (out[o].tag === rule.tag) dup = true;
-      if (!dup) out.push({ tag: rule.tag, line: rule.line });
+      if (!dup) out.push({ tag: rule.tag, line: rule.line, pairs: [rule.a + '|' + hit] });
     }
     return out;
   }
@@ -894,10 +894,14 @@
       if (!am.length || !bm.length) continue;
       if (tagSeen[w.tag]) continue;
       tagSeen[w.tag] = true;
+      var pairs = [];
       for (k = 0; k < am.length; k++) {
-        for (j = 0; j < bm.length; j++) pairSeen[am[k] + '|' + bm[j]] = true;
+        for (j = 0; j < bm.length; j++) {
+          pairSeen[am[k] + '|' + bm[j]] = true;
+          pairs.push(am[k] + '|' + bm[j]);
+        }
       }
-      out.push({ tag: w.tag, why: w.why, tip: w.tip, kind: 'strong' });
+      out.push({ tag: w.tag, why: w.why, tip: w.tip, kind: 'strong', pairs: pairs });
     }
     /* 기존 일정 충돌 표도 같은 배지에 합칩니다 (이미 위에서 다룬 짝은 건너뜀) */
     for (i = 0; i < CONFLICTS.length; i++) {
@@ -917,16 +921,41 @@
         tip: rule.kind === 'schedule'
           ? '같은 날 겹치지 말고 격일로 나눠 쓰세요.'
           : '아침·저녁으로 시간을 나눠 바르세요.',
-        kind: rule.kind === 'schedule' ? 'schedule' : 'care'
+        kind: rule.kind === 'schedule' ? 'schedule' : 'care',
+        pairs: [rule.a + '|' + hit]
       });
     }
     return out;
   }
 
+  /* 충돌 주의 카드에 실제로 보이는 경고 — warnBadgeHtml과 같은 기준(최대 2개) */
+  function shownWarnings(list) {
+    return conflictWarnings(list || []).slice(0, 2);
+  }
+
+  /* 충돌 주의에 이미 나온 조합은 '같이 쓰면 안 됨'에서 빼서 같은 조합이 두 번 나오지 않게 합니다 */
+  function banTagsAfterWarnings(list) {
+    var ws = shownWarnings(list);
+    return conflictTags(list).filter(function (t) {
+      var tp = t.pairs || [];
+      for (var i = 0; i < ws.length; i++) {
+        if (ws[i].tag === t.tag) return false;
+        var wp = ws[i].pairs || [];
+        for (var k = 0; k < wp.length; k++) {
+          for (var j = 0; j < tp.length; j++) {
+            var a = wp[k].split('|'), b = tp[j].split('|');
+            if ((a[0] === b[0] && a[1] === b[1]) || (a[0] === b[1] && a[1] === b[0])) return false;
+          }
+        }
+      }
+      return true;
+    });
+  }
+
   function warnBadgeHtml(list) {
     var ws = conflictWarnings(list || []);
     if (!ws.length) return '';
-    var shown = ws.slice(0, 2);
+    var shown = shownWarnings(list);
     var lis = shown.map(function (w) {
       return '<li><b class="warn-tag">' + esc(w.tag) + '</b>' +
         '<span class="warn-why">' + esc(w.why) + '</span>' +
@@ -1562,7 +1591,7 @@
   function viewResultMix(list) {
     var ctx = ruleCtx(list);
     var strat = strategyFor(ctx);
-    var tags = conflictTags(list);
+    var tags = banTagsAfterWarnings(list);
     var routine = buildRoutine(list);
     var ids = list.map(function (x) { return x.id; });
     var saved = sameSet(S.saved, ids);
@@ -2015,7 +2044,7 @@
     var out = [];
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">연고·성분표</h1>' +
       '<p class="mast-p">약국 연고와 성분을 한눈에.</p>' +
       '</header>');
@@ -2127,7 +2156,7 @@
     var out = [];
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">내 제품함</h1>' +
       '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
       '</header>');
@@ -2541,7 +2570,7 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
       '<p class="mast-p">' + (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.') + '</p>' +
       '</header>');
@@ -2964,7 +2993,7 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span></div>' +
       '<h1 class="mast-h">내 기록</h1>' +
       '<p class="mast-p">' + fmtDate(todayISO()) + ' ' + weekday(todayISO()) + '</p>' +
       '</header>');
