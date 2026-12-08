@@ -11,9 +11,9 @@
 | `styles.css` | 디자인 (라이트/다크 자동) |
 | `app.js` | 고민 질문·성분표·제품함·내 기록 로직 |
 | `data.js` | 고민 질문·성분·연고·제품·쿠팡 파트너스 링크·공정위 고지 |
-| `silver-heart.jpg` | 실버 하트 캐릭터 (아이스 블루 · 화면 안에서 사용) |
+| `silver-heart.jpg` | 실버 하트 캐릭터 (솔트 리넨 · 화면 안에서 사용) |
 | `manifest.json` | 홈 화면에 추가할 때 쓰는 앱 정보 |
-| `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `downloads/sg_icon_color3_ice_blue.png` 기반 |
+| `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `downloads/sg_icon_palette2_linen.png` 기반 |
 | `og-image.png` | 링크 미리보기 카드 (1200×630) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
 
