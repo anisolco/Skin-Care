@@ -17,6 +17,8 @@ var FLOW = {
          무료는 여드름·흔적(acne) 3개뿐이고, 나머지 17개는 PRO입니다.
          '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음,
          '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
+         '장벽 · 유분 보호 성분'은 장벽·유분 보호 성분 9종으로 들어가는 독립 묶음,
+         '미백 · 색소침착 관리 성분'은 미백·색소침착 관리 성분 9종으로 들어가는 독립 묶음,
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
@@ -26,6 +28,8 @@ var FLOW = {
         { id: 'body', label: '두피 · 바디 케어', pro: true },
         { id: 'eye', label: '눈 · 눈가 케어', pro: true },
         { id: 'hyd', label: '수분 · 보습 성분', pro: true },
+        { id: 'barrier', label: '장벽 · 유분 보호 성분', pro: true },
+        { id: 'brite', label: '미백 · 색소침착 관리 성분', pro: true },
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
@@ -48,6 +52,8 @@ var FLOW = {
         { id: 'callus', label: '발바닥 굳은살·뒤꿈치가 갈라져요', short: '굳은살', icon: 'foot', group: 'body', next: 'q2q' },
         { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
+        { id: 'barcare', label: '장벽·유분 보호, 어떤 성분이 맞을까요?', short: '장벽 성분 고르기', icon: 'shield', group: 'barrier', next: 'q2br' },
+        { id: 'brightcare', label: '미백·색소침착, 어떤 성분이 맞을까요?', short: '미백 성분 고르기', icon: 'mark', group: 'brite', next: 'q2bri' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -170,6 +176,44 @@ var FLOW = {
         { id: 'trehalose', label: '바르고 나면 수분이 금방 날아가서 오래 붙잡고 싶어요', short: '트레할로오스', icon: 'drop', hint: '당류 성분 · 수분 증발 보호', result: 'hyd-trehalose' },
         { id: 'propanediol', label: '끈적임 없이 산뜻하게 발리고 흡수가 잘 되는 걸 원해요', short: '프로판다이올', icon: 'spark', hint: '보습제 겸 용매 · 발림성 & 전달력 개선', result: 'hyd-propanediol' },
         { id: 'butyleneglycol', label: '가볍고 촉촉한 스킨·토너 타입으로 결을 정돈하고 싶어요', short: '부틸렌글라이콜', icon: 'ring', hint: '촉촉한 사용감 · 원료 용해·분산', result: 'hyd-butyleneglycol' }
+      ]
+    },
+
+    /* Q2-BR — 장벽·유분 보호 성분 9종 (성분 이름 대신 고민 문장으로 고르기)
+       성분표 PART 2의 9종과 같은 성분입니다. 고른 결과(barrier-*)는 카드에서
+       설명·추천 피부·궁합·주의사항·쿠팡 추천 제품으로 이어집니다. */
+    q2br: {
+      q: '지금 피부에 필요한 장벽·유분 보호는요?',
+      sub: '성분 9가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'ceramide', label: '피부 장벽이 무너지고 예민해서 각질층부터 탄탄하게 채우고 싶어요', short: '세라마이드', icon: 'shield', hint: '각질층 지질 채움 · 무너진 장벽 복구', result: 'barrier-ceramide' },
+        { id: 'cholesterol', label: '세라마이드와 함께 무너진 피부 보호막의 지질 균형을 맞추고 싶어요', short: '콜레스테롤', icon: 'ring', hint: '장벽 3대 지질 축 · 보호막 탄력 보완', result: 'barrier-cholesterol' },
+        { id: 'fattyacids', label: '피부가 거칠고 푸석해서 장벽 지질과 부드러운 결을 함께 챙기고 싶어요', short: '지방산', icon: 'line', hint: '지질 구조 구성 · 거친 피부 결 유연화', result: 'barrier-fattyacids' },
+        { id: 'squalane', label: '무겁고 끈적이지 않는 가벼운 유분막으로 수분 증발만 막고 싶어요', short: '스쿠알란', icon: 'drop', hint: '가벼운 유분막 · 끈적임 적은 에몰리언트', result: 'barrier-squalane' },
+        { id: 'shea', label: '피부가 아주 건조하고 거칠어서 진하고 풍부한 유분 보호가 필요해요', short: '시어버터', icon: 'flake', hint: '풍부한 식물성 유분 · 극건조 보습막', result: 'barrier-shea' },
+        { id: 'phytosphingosine', label: '민감해진 피부의 장벽 컨디션과 균형을 함께 다독이고 싶어요', short: '피토스핑고신', icon: 'spark', hint: '세라마이드 전구 지질 · 장벽 & 컨디션 케어', result: 'barrier-phytosphingosine' },
+        { id: 'petrolatum', label: '피부가 갈라지고 극도로 건조해 수분이 날아가지 않게 꽉 막아 주고 싶어요', short: '페트롤라툼', icon: 'alert', hint: '강력한 밀폐 보호막 · 수분 손실 차단', result: 'barrier-petrolatum' },
+        { id: 'mineraloil', label: '자극 걱정 적은 순한 오일 막으로 거칠고 건조한 피부를 감싸고 싶어요', short: '미네랄오일', icon: 'drop', hint: '안정적인 오일 보호막 · 정제 유분 보습', result: 'barrier-mineraloil' },
+        { id: 'dimethicone', label: '피부 표면을 매끄럽게 감싸면서 화장품 발림성과 보호막을 높이고 싶어요', short: '디메치콘', icon: 'line', hint: '매끄러운 실리콘 보호막 · 발림성 & 피부결', result: 'barrier-dimethicone' }
+      ]
+    },
+
+    /* Q2-BRI — 미백·색소침착 관리 성분 9종 (성분 이름 대신 고민 문장으로 고르기)
+       성분표 PART 3의 9종과 같은 성분입니다. 고른 결과(bright-*)는 카드에서
+       설명·추천 피부·궁합·주의사항·쿠팡 추천 제품으로 이어집니다. */
+    q2bri: {
+      q: '지금 피부에 필요한 미백·색소침착 케어는요?',
+      sub: '성분 9가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'vitaminc', label: '피부톤이 칙칙하고 탄력도 떨어져서 항산화랑 미백을 같이 챙기고 싶어요', short: '비타민C', icon: 'spark', hint: '강력 항산화 · 멜라닌 억제 & 피부톤', result: 'bright-vitaminc' },
+        { id: 'niacinamide', label: '잡티 미백은 물론 피지 조절과 피부 장벽까지 한 번에 관리하고 싶어요', short: '나이아신아마이드', icon: 'mark', hint: '멜라닌 이동 억제 · 피지 & 장벽 멀티 케어', result: 'bright-niacinamide' },
+        { id: 'arbutin', label: '눈에 띄는 잡티와 기미를 자극 적은 미백 성분으로 집중 관리하고 싶어요', short: '알파알부틴', icon: 'mark', hint: '티로시나아제 억제 · 잡티 & 기미 집중', result: 'bright-arbutin' },
+        { id: 'tranexamic', label: '기미랑 트러블 지나간 뒤 남은 색소침착이 잘 안 옅어져요', short: '트라넥사믹', icon: 'line', hint: '염증 신호 차단 · 기미 & 자국 케어', result: 'bright-tranexamic' },
+        { id: 'azelaic', label: '여드름이 올라오면서 붉은 자국과 색소침착이 같이 남아요', short: '아젤라익애씨드', icon: 'bump', hint: '각질 정상화 & 항염 · 여드름 붉은 자국', result: 'bright-azelaic' },
+        { id: 'kojic', label: '전반적으로 칙칙한 피부톤과 잡티·색소침착을 맑게 개선하고 싶어요', short: '코직애씨드', icon: 'dry', hint: '멜라닌 효소 억제 · 칙칙한 피부톤 개선', result: 'bright-kojic' },
+        { id: 'glutathione', label: '피부가 쉽게 칙칙해지고 피로해 보여 항산화 톤 케어가 필요해요', short: '글루타티온', icon: 'ring', hint: '체내 항산화 물질 · 산화 스트레스 방어', result: 'bright-glutathione' },
+        { id: 'bisabolol', label: '피부가 민감해서 자극 없는 성분으로 진정과 피부톤 관리를 같이 하고 싶어요', short: '비사보롤', icon: 'blush', hint: '카모마일 유래 진정 · 민감 피부 톤 케어', result: 'bright-bisabolol' },
+        { id: 'butylresorcinol', label: '깊고 짙은 기미와 국소 색소침착을 타깃으로 확실하게 관리하고 싶어요', short: '4-부틸레조시놀', icon: 'pores', hint: '고효율 효소 억제 · 짙은 기미 & 색소', result: 'bright-butylresorcinol' }
       ]
     },
 
@@ -998,6 +1042,212 @@ var RESULTS = [
     tip: '결을 정돈할 땐 문지르지 말고 손으로 눌러 흡수시키세요.',
     am: ['토너', '보습 크림'], pm: ['토너', '보습 크림']
   }
+  ,
+  /* ---- 2026-12-08 장벽·유분 보호 성분 9종 (Q2-BR → 결과) ----
+     성분표 PART 2(BARRIER)의 9종과 같은 성분입니다. 설명·추천 피부·궁합·주의는
+     barId 로 BARRIER에서 그대로 끌어와 카드와 성분표가 같은 말을 하게 했습니다. */
+  {
+    id: 'barrier-ceramide', name: '세라마이드 장벽 복구', short: '세라마이드', badge: '장벽·유분 보호 성분', status: 'sensitive', kind: 'bar', cat: 'dry',
+    barId: 'ceramide', act: 'barrier',
+    shopIds: ['ceramide'],
+    ing: '세라마이드', ingNote: '각질층 지질 채움 · 무너진 장벽 복구',
+    prod: '일리윤 세라마이드 아토 집중크림', dose: '하루 2번 · 세안 후 3분',
+    how: ['세안 후 3분 안에 얇게 펴 바르기', '건조한 부위엔 한 번 더 덧바르기'],
+    bans: ['각질 제거와 같은 날 겹쳐 바르기', '향 강한 제품과 같이 쓰기'],
+    tip: '장벽이 무너졌을 땐 레티놀·각질 제거를 먼저 멈추세요.',
+    am: ['세라마이드 크림'], pm: ['세라마이드 크림']
+  },
+  {
+    id: 'barrier-cholesterol', name: '콜레스테롤 지질 균형', short: '콜레스테롤', badge: '장벽·유분 보호 성분', status: 'ok', kind: 'bar', cat: 'dry',
+    barId: 'cholesterol', act: 'barrier',
+    shopIds: ['cholesterol'],
+    ing: '콜레스테롤', ingNote: '장벽 3대 지질 축 · 보호막 탄력 보완',
+    prod: '원픽플렉스 세지콜 지질 원액', dose: '하루 2번 · 크림 전 단계',
+    how: ['세라마이드 제품과 겹쳐 얇게 바르기', '크림 바르기 전에 2~3방울 펴기'],
+    bans: ['지질 원액만 바르고 크림 생략하기', '여러 지질 제품을 한 번에 겹치기'],
+    tip: '세라마이드·지방산과 3:1:1 균형으로 같이 쓰면 좋아요.',
+    am: ['지질 원액', '보습 크림'], pm: ['지질 원액', '보습 크림']
+  },
+  {
+    id: 'barrier-fattyacids', name: '지방산 결 유연화', short: '지방산', badge: '장벽·유분 보호 성분', status: 'ok', kind: 'bar', cat: 'dry',
+    barId: 'fattyacids', act: 'barrier',
+    shopIds: ['fatty-acids'],
+    ing: '지방산(리놀레산)', ingNote: '지질 구조 구성 · 거친 피부 결 유연화',
+    prod: '아로마티카 유기농 로즈힙 오일', dose: '밤에 2~3방울',
+    how: ['크림에 1~2방울 섞어 펴 바르기', '거친 볼·입가에만 얇게 바르기'],
+    bans: ['오일을 얼굴 전체에 듬뿍 바르기', '개봉 6개월 넘긴 오일 쓰기'],
+    tip: '오일은 개봉 후 6개월 안에, 산패하면 바로 버리세요.',
+    am: ['보습 크림'], pm: ['오일 1방울 + 크림']
+  },
+  {
+    id: 'barrier-squalane', name: '스쿠알란 가벼운 유분막', short: '스쿠알란', badge: '장벽·유분 보호 성분', status: 'ok', kind: 'bar', cat: 'dry',
+    barId: 'squalane', act: 'barrier',
+    shopIds: ['squalane'],
+    ing: '스쿠알란', ingNote: '가벼운 유분막 · 끈적임 적은 에몰리언트',
+    prod: '에스네이처 아쿠아 스쿠알란 세럼', dose: '하루 2번',
+    how: ['수분 세럼 뒤에 얇게 펴 바르기', '번들거리면 T존은 생략하기'],
+    bans: ['끈적임 싫어 유분 단계 건너뛰기', '오일을 여러 겹 겹쳐 바르기'],
+    tip: '수분 세럼 위에 얇게 덮으면 끈적임 없이 유분막이 생겨요.',
+    am: ['수분 세럼', '스쿠알란'], pm: ['수분 세럼', '스쿠알란', '보습 크림']
+  },
+  {
+    id: 'barrier-shea', name: '시어버터 극건조 보습막', short: '시어버터', badge: '장벽·유분 보호 성분', status: 'sensitive', kind: 'bar', cat: 'dry',
+    barId: 'shea', act: 'barrier',
+    shopIds: ['shea-butter'],
+    ing: '시어버터', ingNote: '풍부한 식물성 유분 · 극건조 보습막',
+    prod: '더바디샵 시어 바디 버터', dose: '하루 2번 · 팔다리',
+    how: ['샤워 후 3분 안에 두껍게 바르기', '얼굴엔 손끝에 남은 양만 바르기'],
+    bans: ['얼굴에 두껍게 바르고 자기', '등드름 부위에 듬뿍 바르기'],
+    tip: '얼굴에 쓰면 볼만 소량, 팔다리는 넉넉히 발라도 좋아요.',
+    am: ['보습 로션'], pm: ['시어버터 버터']
+  },
+  {
+    id: 'barrier-phytosphingosine', name: '피토스핑고신 장벽 케어', short: '피토스핑고신', badge: '장벽·유분 보호 성분', status: 'sensitive', kind: 'bar', cat: 'dry',
+    barId: 'phytosphingosine', act: 'barrier',
+    shopIds: ['phytosphingosine'],
+    ing: '피토스핑고신', ingNote: '세라마이드 전구 지질 · 장벽 & 컨디션 케어',
+    prod: '셀퓨전씨 약산성 패리어 크림', dose: '하루 2번',
+    how: ['세안 후 마르기 전에 얇게 바르기', '예민한 볼부터 먼저 펴 바르기'],
+    bans: ['따가운데 각질 제거까지 겹치기', '새 제품을 같은 주에 둘 쓰기'],
+    tip: '붉은기가 3일 넘게 번지면 진료를 먼저 받으세요.',
+    am: ['장벽 크림'], pm: ['장벽 크림']
+  },
+  {
+    id: 'barrier-petrolatum', name: '페트롤라툼 밀폐 보호', short: '페트롤라툼', badge: '장벽·유분 보호 성분', status: 'sensitive', kind: 'bar', cat: 'dry',
+    barId: 'petrolatum', act: 'occlusive',
+    shopIds: ['vaseline'],
+    ing: '페트롤라툼(바셀린)', ingNote: '강력한 밀폐 보호막 · 수분 손실 차단',
+    prod: '바세린 프로텍팅 젤리 멀티밤', dose: '갈라진 곳에 하루 2번',
+    how: ['보습 크림 위에 얇게 덮어 주기', '갈라진 곳엔 두껍게 바르기'],
+    bans: ['얼굴 전체에 두껍게 바르기', '여드름·뾰루지 위에 덮기'],
+    tip: '얼굴 전체엔 얇게, 갈라진 부위에만 두껍게 바르세요.',
+    am: ['보습 크림'], pm: ['보습 크림', '바셀린']
+  },
+  {
+    id: 'barrier-mineraloil', name: '미네랄오일 순한 오일막', short: '미네랄오일', badge: '장벽·유분 보호 성분', status: 'ok', kind: 'bar', cat: 'dry',
+    barId: 'mineraloil', act: 'occlusive',
+    shopIds: ['mineral-oil'],
+    ing: '미네랄오일', ingNote: '안정적인 오일 보호막 · 정제 유분 보습',
+    prod: '존슨즈베이비 오일', dose: '하루 1~2번',
+    how: ['물기 있는 피부에 손으로 펴 바르기', '샤워 후 마른 곳부터 얇게'],
+    bans: ['얼굴에 다량 발라 번들거리게', '향료 센 오일을 예민한 얼굴에'],
+    tip: '향이 부담되면 무향 베이비 오일로 바꿔 보세요.',
+    am: ['보습 로션'], pm: ['베이비 오일']
+  },
+  {
+    id: 'barrier-dimethicone', name: '디메치콘 매끈 보호막', short: '디메치콘', badge: '장벽·유분 보호 성분', status: 'ok', kind: 'bar', cat: 'dry',
+    barId: 'dimethicone', act: 'barrier',
+    shopIds: ['dimethicone'],
+    ing: '디메치콘', ingNote: '매끄러운 실리콘 보호막 · 발림성 & 피부결',
+    prod: '피지오겔 데일리 모이스쳐 테라피 크림', dose: '하루 2번',
+    how: ['세안 후 얇게 펴 발라 흡수시키기', '화장 전엔 결을 따라 펴 바르기'],
+    bans: ['실리콘 제품 위에 산 성분 겹치기', '씻지 않고 하루 넘게 두기'],
+    tip: '실리콘 막은 얇게, 밤엔 미온수로 깨끗이 씻어내세요.',
+    am: ['보습 크림'], pm: ['보습 크림']
+  }
+  ,
+  /* ---- 2026-12-08 미백·색소침착 관리 성분 9종 (Q2-BRI → 결과) ----
+     성분표 PART 3(BRIGHT)의 9종과 같은 성분입니다. 설명·추천 피부·궁합·주의는
+     briId 로 BRIGHT에서 그대로 끌어와 카드와 성분표가 같은 말을 하게 했습니다. */
+  {
+    id: 'bright-vitaminc', name: '비타민 C 항산화 미백', short: '비타민C', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'vitaminc', act: 'vitaminc',
+    shopIds: ['vitaminc'],
+    ing: '비타민C', ingNote: '강력 항산화 · 멜라닌 억제 & 피부톤',
+    prod: '코스알엑스 비타민C 23 세럼', dose: '아침 · 2~3방울',
+    how: ['세안 후 마른 피부에 2~3방울', '바른 뒤 선크림을 꼭 덮기'],
+    bans: ['비타민C 위에 각질 제거 겹치기', '빛에 오래 둔 제품 쓰기'],
+    tip: '아침 비타민C는 선크림과 같이 써야 자국이 안 생겨요.',
+    am: ['비타민C 세럼', '보습 크림'], pm: ['보습 크림']
+  },
+  {
+    id: 'bright-niacinamide', name: '나이아신아마이드 잡티·피지', short: '나이아신아마이드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'niacinamide', act: 'niacinamide',
+    shopIds: ['niacinamide'],
+    ing: '나이아신아마이드', ingNote: '멜라닌 이동 억제 · 피지 & 장벽 멀티 케어',
+    prod: '디오디너리 나이아신아마이드 10%', dose: '하루 2번',
+    how: ['볼·이마에 얇게 펴 바르기', '처음엔 하루 1번 소량부터'],
+    bans: ['고농도 제품을 여러 개 겹치기', '따가운데 각질 제거까지 하기'],
+    tip: '10%가 따가우면 5% 제품부터 시작하세요.',
+    am: ['나이아신아마이드 세럼', '보습 크림'], pm: ['나이아신아마이드 세럼', '보습 크림']
+  },
+  {
+    id: 'bright-arbutin', name: '알파알부틴 잡티 집중', short: '알파알부틴', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'arbutin', act: 'niacinamide',
+    shopIds: ['alpha-arbutin'],
+    ing: '알파알부틴', ingNote: '티로시나아제 억제 · 잡티 & 기미 집중',
+    prod: '코스알엑스 알파 알부틴 2 세럼', dose: '하루 2번 · 잡티에만',
+    how: ['잡티·기미 부위에 얇게 바르기', '낮에는 선크림으로 마무리'],
+    bans: ['잡티 부위를 문질러 바르기', '낮에만 바르고 선크림 생략하기'],
+    tip: '색소는 자외선에 되돌아가요. 선크림이 절반이에요.',
+    am: ['알부틴 세럼', '보습 크림'], pm: ['알부틴 세럼', '보습 크림']
+  },
+  {
+    id: 'bright-tranexamic', name: '트라넥사믹애씨드 기미·자국', short: '트라넥사믹애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'tranexamic', act: 'niacinamide',
+    shopIds: ['tranexamic'],
+    ing: '트라넥사믹애씨드', ingNote: '염증 신호 차단 · 기미 & 자국 케어',
+    prod: '코스드바하 TT 트라넥삼산 10% 앰플', dose: '하루 2번',
+    how: ['기미·자국 부위에 얇게 펴기', '붉은기가 있으면 양을 줄이기'],
+    bans: ['자극 있는 부위에 겹쳐 바르기', '앰플만 바르고 보습 생략하기'],
+    tip: '기미는 최소 8주는 꾸준히 발라야 보여요.',
+    am: ['토닝 앰플', '보습 크림'], pm: ['토닝 앰플', '보습 크림']
+  },
+  {
+    id: 'bright-azelaic', name: '아젤라익애씨드 여드름 자국', short: '아젤라익애씨드', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
+    briId: 'azelaic', act: 'azelaic',
+    shopIds: ['azelaic'],
+    ing: '아젤라익애씨드', ingNote: '각질 정상화 & 항염 · 여드름 붉은 자국',
+    prod: '함익병 아제라인산 크림', dose: '하루 1~2번',
+    how: ['자국 부위에 얇게만 바르기', '처음엔 이틀에 1번부터'],
+    bans: ['따가울 때 양을 늘리기', 'AHA·BHA와 같은 날 겹치기'],
+    tip: '따가우면 보습제를 먼저 바르고 그 위에 얇게요.',
+    am: ['보습 크림'], pm: ['아젤라산 크림', '보습 크림']
+  },
+  {
+    id: 'bright-kojic', name: '코직애씨드 톤 개선', short: '코직애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'kojic', act: 'niacinamide',
+    shopIds: ['kojic-acid'],
+    ing: '코직애씨드', ingNote: '멜라닌 효소 억제 · 칙칙한 피부톤 개선',
+    prod: '메디큐브 코직애씨드 터메릭 세럼', dose: '하루 1~2번',
+    how: ['칙칙한 볼·이마에 얇게 바르기', '낮에는 선크림을 꼭 덧바르기'],
+    bans: ['민감한 날에도 그대로 바르기', '각질 제거와 같은 날 겹치기'],
+    tip: '민감한 피부는 하루 1번부터 시작하세요.',
+    am: ['톤 세럼', '보습 크림'], pm: ['톤 세럼', '보습 크림']
+  },
+  {
+    id: 'bright-glutathione', name: '글루타티온 톤 케어', short: '글루타티온', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
+    briId: 'glutathione', act: 'niacinamide',
+    shopIds: ['glutathione'],
+    ing: '글루타티온', ingNote: '체내 항산화 물질 · 산화 스트레스 방어',
+    prod: '넘버즈인 5번 글루타치온C 앰플', dose: '하루 2번',
+    how: ['세안 후 얼굴 전체에 얇게', '위에 보습 크림으로 덮어 두기'],
+    bans: ['앰플만 바르고 보습 생략하기', '밤늦게 자며 항산화만 믿기'],
+    tip: '잠과 자외선 차단이 같이 가야 톤이 맑아져요.',
+    am: ['글루타티온 앰플', '보습 크림'], pm: ['글루타티온 앰플', '보습 크림']
+  },
+  {
+    id: 'bright-bisabolol', name: '알파비사보롤 진정 톤 케어', short: '비사보롤', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
+    briId: 'bisabolol', act: 'soothing',
+    shopIds: [],
+    ing: '알파비사보롤', ingNote: '카모마일 유래 진정 · 민감 피부 톤 케어',
+    prod: '비사보롤 함유 진정 크림', dose: '하루 2번',
+    how: ['예민한 부위에 얇게 펴 바르기', '새 제품은 3일에 하나만'],
+    bans: ['향 강한 제품과 같이 쓰기', '따가운데 각질 제거 겹치기'],
+    tip: '비사보롤은 원료로 유통돼요. 전성분에 든 진정 크림을 고르세요.',
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+  {
+    id: 'bright-butylresorcinol', name: '4-부틸레조시놀 색소 집중', short: '4-부틸레조시놀', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
+    briId: 'butylresorcinol', act: 'soothing',
+    shopIds: [],
+    ing: '4-부틸레조시놀', ingNote: '고효율 효소 억제 · 짙은 기미 & 색소',
+    prod: '색소침착 기능성 크림', dose: '국소에 하루 1번',
+    how: ['짙은 기미·색소에만 소량 바르기', '자극이 생기면 바로 멈추기'],
+    bans: ['얼굴 전체에 넓게 바르기', '다른 미백 제품과 겹쳐 바르기'],
+    tip: '국소 색소용이에요. 자극이 생기면 진료를 먼저 받으세요.',
+    am: ['보습 크림'], pm: ['색소 크림', '보습 크림']
+  }
 ];
 
 /* ---------------- 레드 플래그 — 병원 진료가 먼저인 신호 ----------------
@@ -1111,7 +1361,25 @@ var HOME = {
   'hyd-sodiumpca': ['세안 후 마르기 전에 바르기', 'T존은 양을 줄이기', '알코올 토너 쓰지 않기'],
   'hyd-trehalose': ['앰플 뒤에 크림으로 덮기', '난방 바람 직접 맞지 않기', '실내 습도 45~50% 유지'],
   'hyd-propanediol': ['볼부터 얇게 펴 바르기', '보습 건너뛰지 않기', '제품은 한 번에 하나만'],
-  'hyd-butyleneglycol': ['토너는 손으로 눌러 바르기', '토너만 바르고 끝내지 않기', '화장솜으로 문지르지 않기']
+  'hyd-butyleneglycol': ['토너는 손으로 눌러 바르기', '토너만 바르고 끝내지 않기', '화장솜으로 문지르지 않기'],
+  'barrier-ceramide': ['세안 후 3분 안에 얇게 바르기', '레티놀·각질 제거는 잠시 쉬기', '난방 바람 직접 맞지 않기'],
+  'barrier-cholesterol': ['지질 제품은 세라마이드와 같이', '새 제품은 2주에 하나만 추가', '향 강한 제품은 피하기'],
+  'barrier-fattyacids': ['오일은 개봉 6개월 안에 쓰기', '산패한 냄새 나면 바로 버리기', '여드름 부위엔 소량만 바르기'],
+  'barrier-squalane': ['세럼 뒤에 얇게 한 겹만 덮기', 'T존은 번들거리면 생략하기', '겨울엔 크림으로 한 번 더'],
+  'barrier-shea': ['샤워 후 3분 안에 두껍게', '얼굴엔 볼만 소량 바르기', '등드름 부위엔 바르지 않기'],
+  'barrier-phytosphingosine': ['향료 없는 제품만 쓰기', '따가우면 바로 씻어내기', '3일 넘게 붉으면 진료'],
+  'barrier-petrolatum': ['얼굴 전체엔 얇게만 덮기', '갈라진 틈 손으로 뜯지 않기', '여드름 부위엔 덮지 않기'],
+  'barrier-mineraloil': ['물기 있을 때 손으로 펴 바르기', '얼굴엔 소량, 몸엔 넉넉히', '향 있는 오일은 얼굴에 피하기'],
+  'barrier-dimethicone': ['밤엔 미온수로 깨끗이 씻기', '산 성분과 같은 날 겹치지 않기', '얇게 펴 발라 흡수시키기'],
+  'bright-vitaminc': ['비타민C는 아침에, 선크림까지', '세럼은 냉장 보관하기', '개봉 후 3개월 안에 쓰기'],
+  'bright-niacinamide': ['처음엔 하루 1번 소량부터', '따가우면 5% 제품으로 바꾸기', '산 성분과 같은 날 겹치지 않기'],
+  'bright-arbutin': ['잡티는 자외선 차단이 먼저', '알부틴은 8주는 꾸준히', '새 미백 제품은 하나만'],
+  'bright-tranexamic': ['자국은 손대지 말고 바르기', '낮 선크림·모자 함께', '2개월 써도 그대로면 진료'],
+  'bright-azelaic': ['아침·저녁 나눠 얇게', '따가우면 보습 먼저', 'AHA·BHA는 잠시 쉬기'],
+  'bright-kojic': ['민감한 날엔 한 번만 바르기', '낮 선크림 꼭 덧바르기', '자극되면 바로 씻어내기'],
+  'bright-glutathione': ['밤 11시 전에 자기', '선크림은 실내에서도', '흡연·음주는 톤에 손해'],
+  'bright-bisabolol': ['향료 없는 제품만 쓰기', '따가우면 미온수로 씻기', '새 제품은 3일에 하나만'],
+  'bright-butylresorcinol': ['국소에만 소량 바르기', '자극되면 바로 멈추기', '2개월째 그대로면 진료']
 };
 
 /* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
@@ -1597,6 +1865,172 @@ var HYDRATION = [
   }
 ];
 
+/* ---------------- PART 2. 피부 장벽 · 유분 보호 성분 9종 (2026-12-08) ----------------
+   사용자가 보낸 PART 2 설명 9종. role = 핵심 역할 한 줄(카드 헤더 배지),
+   desc = 설명, for = 추천 피부, pairs = 함께 쓰면 좋은 성분, shop = SHOP_LINKS id.
+   세라마이드·스쿠알란·페트롤라툼(바셀린)은 기존 대표 상품(ceramide·squalane·vaseline)에 그대로 연결합니다. */
+var BARRIER = [
+  {
+    id: 'ceramide', name: '세라마이드', en: 'Ceramide',
+    role: '각질층 지질 채움 · 무너진 장벽 복구',
+    for: '건성 · 민감성 · 장벽 손상 피부',
+    desc: '피부 각질층을 구성하는 주요 지질 성분으로 세포 사이 지질 구조를 보완하고 수분 증발을 줄여 줍니다.',
+    pairs: ['콜레스테롤', '지방산', '판테놀'],
+    note: '세안 후 3분 안에 얇게, 하루 2번',
+    shop: 'ceramide'
+  },
+  {
+    id: 'cholesterol', name: '콜레스테롤', en: 'Cholesterol',
+    role: '장벽 3대 지질 축 · 보호막 탄력 보완',
+    for: '건성 · 장벽 손상 피부',
+    desc: '세라마이드, 지방산과 함께 피부 장벽의 지질 구조를 구성하는 핵심 지질 성분으로 보호막을 보완하고 수분 손실을 줄여 줍니다.',
+    pairs: ['세라마이드', '지방산'],
+    shop: 'cholesterol'
+  },
+  {
+    id: 'fattyacids', name: '지방산', en: 'Fatty Acids',
+    role: '지질 구조 구성 · 거친 피부 결 유연화',
+    for: '건성 · 거친 피부',
+    desc: '리놀레산·올레산·스테아릭애씨드 등이 대표적이며 피부 장벽 지질 구조를 구성하고 피부를 부드럽게 유지합니다.',
+    pairs: ['세라마이드', '콜레스테롤'],
+    note: '오일은 개봉 후 6개월 안에 쓰기',
+    shop: 'fatty-acids'
+  },
+  {
+    id: 'squalane', name: '스쿠알란', en: 'Squalane',
+    role: '가벼운 유분막 · 끈적임 적은 에몰리언트',
+    for: '건성 · 복합성 · 수분 부족 피부',
+    desc: '피부 표면을 부드럽게 하고 수분 증발을 줄여 주는 에몰리언트 성분으로, 끈적임이 비교적 적어 다양한 피부 타입에 활용됩니다.',
+    pairs: ['세라마이드', '히알루론산'],
+    shop: 'squalane'
+  },
+  {
+    id: 'shea', name: '시어버터', en: 'Shea Butter',
+    role: '풍부한 식물성 유분 · 극건조 보습막',
+    for: '건성 · 극건성 피부',
+    desc: '식물성 지방 성분으로 피부 표면을 부드럽게 감싸고 수분 증발을 줄여 건조하고 거친 피부를 보호합니다.',
+    pairs: ['세라마이드', '글리세린'],
+    note: '얼굴엔 볼만 소량, 팔다리는 넉넉히',
+    shop: 'shea-butter'
+  },
+  {
+    id: 'phytosphingosine', name: '피토스핑고신', en: 'Phytosphingosine',
+    role: '세라마이드 전구 지질 · 장벽 & 컨디션 케어',
+    for: '민감성 · 건성 피부',
+    desc: '피부 지질과 관련된 성분으로 세라마이드 구조와 연관이 있으며 피부 장벽과 컨디션을 관리하는 화장품에 쓰입니다.',
+    pairs: ['세라마이드', '콜레스테롤'],
+    shop: 'phytosphingosine'
+  },
+  {
+    id: 'petrolatum', name: '페트롤라툼', en: 'Petrolatum',
+    role: '강력한 밀폐 보호막 · 수분 손실 차단',
+    for: '극건성 · 손상된 피부',
+    desc: '피부 표면에 강력한 보호막을 형성해 수분 손실을 크게 줄여 주어 건조하거나 갈라진 피부 보호에 효과적입니다.',
+    pairs: ['글리세린', '판테놀'],
+    note: '얼굴 전체엔 얇게, 갈라진 곳에만 두껍게',
+    shop: 'vaseline'
+  },
+  {
+    id: 'mineraloil', name: '미네랄오일', en: 'Mineral Oil',
+    role: '안정적인 오일 보호막 · 정제 유분 보습',
+    for: '건성 · 극건성 피부',
+    desc: '피부 표면에 유분막을 형성해 수분 증발을 줄이고 피부를 부드럽게 유지하며, 정제된 화장품용은 일반적으로 안전성이 높습니다.',
+    pairs: ['글리세린', '세라마이드'],
+    shop: 'mineral-oil'
+  },
+  {
+    id: 'dimethicone', name: '디메치콘', en: 'Dimethicone',
+    role: '매끄러운 실리콘 보호막 · 발림성 & 피부결',
+    for: '건성 · 민감성 · 거친 피부',
+    desc: '피부 표면에 얇은 보호막을 형성해 수분 손실을 줄이고 화장품 발림성을 개선해 피부를 부드럽게 만드는 대표 성분입니다.',
+    pairs: ['글리세린', '판테놀'],
+    shop: 'dimethicone'
+  }
+];
+
+/* ---------------- PART 3. 미백 · 색소침착 관리 성분 9종 (2026-12-08) ----------------
+   사용자가 보낸 PART 3 설명 9종. role = 핵심 역할 한 줄, desc = 설명,
+   for = 추천 피부, pairs = 함께 쓰면 좋은 성분, shop = SHOP_LINKS id (없으면 링크 없음).
+   비타민C·나이아신아마이드·아젤라익애씨드는 기존 대표 상품(vitaminc·niacinamide·azelaic)에 연결합니다. */
+var BRIGHT = [
+  {
+    id: 'vitaminc', name: '비타민 C', en: 'Vitamin C',
+    role: '강력 항산화 · 멜라닌 억제 & 피부톤',
+    for: '잡티 · 칙칙함 · 탄력 저하 피부',
+    desc: '강력한 항산화 성분으로 멜라닌 생성 과정에 관여하고 콜라겐 합성에도 도움을 주어 칙칙한 피부톤·색소침착·노화 관리에 활용됩니다.',
+    pairs: ['비타민 E', '페룰릭애씨드'],
+    note: '아침에 바르고 선크림 꼭 덮기',
+    shop: 'vitaminc'
+  },
+  {
+    id: 'niacinamide', name: '나이아신아마이드', en: 'Niacinamide',
+    role: '멜라닌 이동 억제 · 피지 & 장벽 멀티 케어',
+    for: '복합성 · 지성 · 잡티 피부',
+    desc: '비타민 B3의 한 형태로 멜라노좀의 각질형성세포 이동을 억제하고 피부 장벽 기능과 피지 관리에도 도움을 줍니다.',
+    pairs: ['세라마이드', '비타민 C', '판테놀'],
+    shop: 'niacinamide'
+  },
+  {
+    id: 'arbutin', name: '알파알부틴', en: 'Alpha-Arbutin',
+    role: '티로시나아제 억제 · 잡티 & 기미 집중',
+    for: '잡티 · 기미 고민 피부',
+    desc: '멜라닌 생성에 관여하는 티로시나아제 활성을 억제해 칙칙한 피부톤과 색소침착 관리에 사용됩니다.',
+    pairs: ['나이아신아마이드', '비타민 C'],
+    note: '고농도는 자극될 수 있어 소량부터',
+    shop: 'alpha-arbutin'
+  },
+  {
+    id: 'tranexamic', name: '트라넥사믹애씨드', en: 'Tranexamic Acid',
+    role: '염증 신호 차단 · 기미 & 자국 케어',
+    for: '기미 · 잡티 · 색소침착 피부',
+    desc: '피부 색소 생성과 관련된 염증 신호 경로에 작용해 기미와 염증 후 색소침착 관리에 활용됩니다.',
+    pairs: ['나이아신아마이드', '알파알부틴'],
+    shop: 'tranexamic'
+  },
+  {
+    id: 'azelaic', name: '아젤라익애씨드', en: 'Azelaic Acid',
+    role: '각질 정상화 & 항염 · 여드름 붉은 자국',
+    for: '여드름 · 홍조 · 색소침착 피부',
+    desc: '각질 형성 정상화를 돕고 항염 및 티로시나아제 억제 작용을 해 여드름과 붉은 자국, 염증 후 색소침착 관리에 활용됩니다.',
+    pairs: ['나이아신아마이드', '판테놀'],
+    note: '처음엔 이틀에 1번, 소량부터',
+    shop: 'azelaic'
+  },
+  {
+    id: 'kojic', name: '코직애씨드', en: 'Kojic Acid',
+    role: '멜라닌 효소 억제 · 칙칙한 피부톤 개선',
+    for: '칙칙함 · 색소침착 피부',
+    desc: '멜라닌 생성에 관여하는 티로시나아제 활성을 억제해 잡티와 색소침착 관리 제품에 활용됩니다.',
+    pairs: ['나이아신아마이드', '판테놀'],
+    note: '민감한 피부엔 하루 1번부터',
+    shop: 'kojic-acid'
+  },
+  {
+    id: 'glutathione', name: '글루타티온', en: 'Glutathione',
+    role: '체내 항산화 물질 · 산화 스트레스 방어',
+    for: '칙칙한 피부 · 항산화 관리 목적',
+    desc: '체내에도 존재하는 항산화 물질로 산화 스트레스로부터 세포를 보호하며 화장품에서 피부톤 관리 성분으로 사용됩니다.',
+    pairs: ['비타민 C', '비타민 E'],
+    shop: 'glutathione'
+  },
+  {
+    id: 'bisabolol', name: '알파비사보롤', en: 'Bisabolol',
+    role: '카모마일 유래 진정 · 민감 피부 톤 케어',
+    for: '민감성 · 칙칙한 피부',
+    desc: '카모마일 등에 존재하는 성분으로 피부 진정·항염 작용이 알려져 있으며 피부톤 개선 기능성 원료로도 활용됩니다.',
+    pairs: ['판테놀', '병풀추출물'],
+    note: '완제품은 진정 크림의 전성분에서 찾기'
+  },
+  {
+    id: 'butylresorcinol', name: '4-부틸레조시놀', en: '4-Butylresorcinol',
+    role: '고효율 효소 억제 · 짙은 기미 & 색소',
+    for: '색소침착 · 기미 고민 피부',
+    desc: '멜라닌 생성에 관여하는 티로시나아제 등의 효소 작용을 억제해 기미와 잡티 관리 화장품에 활용됩니다.',
+    pairs: ['판테놀', '세라마이드'],
+    note: '국소 색소엔 소량만, 자극 확인 후'
+  }
+];
+
 /* 절대 같이 쓰면 안 되는 조합 */
 var BANS = [
   { a: '애크린겔', b: '파티마겔', why: '건조·각질·따가움 겹침' },
@@ -1711,7 +2145,9 @@ var CONFLICT_WARN = [
 
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
    2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 + 2026-12-08 홈케어·모공털 생활템 5종
-   + 2026-12-08 보습·수분 공급 성분 6종 = 단축링크 41종. 가격은 발급 시점 기준입니다.
+   + 2026-12-08 보습·수분 공급 성분 6종 + 2026-12-08 장벽·유분 보호 성분 6종
+   + 2026-12-08 미백·색소침착 관리 성분 4종 = 단축링크 51종.
+   가격은 발급 시점 기준입니다.
    생활템 5종은 HOMECARE_BASE(매일 지키는 홈케어)와 모공 속 털·면도 자국·열감·피지형 모공·건조 잔주름
    결과 카드에만 붙습니다(성분이 아니라 생활용품이라 care·kit 에는 넣지 않음).
    신규 11종: 히알루론산 세럼·EGF 재생 크림·스쿠알란·알란토인 진정 크림·비타민C 세럼·AHA 토너·PHA 토너·
@@ -1981,7 +2417,69 @@ var SHOP_LINKS = [
     product: '닥터지 더모이스처 배리어디 인텐스 크림, 100ml, 1개',
     price: 13130, url: 'https://link.coupang.com/a/jjcw2Q4zmu',
     acts: [], care: [], kit: []
+  },
+  {
+    id: 'cholesterol', ing: '콜레스테롤',
+    product: '원픽플렉스 세지콜 세라마이드 콜레스테롤 지방산 혼합 원액 지질 장벽 케어 수분 속건조, 1개, 30ml',
+    price: 16800, url: 'https://link.coupang.com/a/jjtICjweFo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'fatty-acids', ing: '리놀레산(지방산) 로즈힙 오일',
+    product: '아로마티카 유기농 로즈힙 오일, 30ml, 1개',
+    price: 18600, url: 'https://link.coupang.com/a/jjtOqSlpym',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'shea-butter', ing: '시어버터',
+    product: '더바디샵 시어 바디 버터, 200ml, 1개',
+    price: 29600, url: 'https://link.coupang.com/a/jjtJuEB9z2',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'phytosphingosine', ing: '피토스핑고신',
+    product: '셀퓨전씨 약산성 패리어 크림, 55ml, 1개',
+    price: 20000, url: 'https://link.coupang.com/a/jjtNhii2RE',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'mineral-oil', ing: '미네랄오일',
+    product: '존슨즈베이비 오일, 500ml, 1개',
+    price: 10490, url: 'https://link.coupang.com/a/jjtKiMLK4O',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'dimethicone', ing: '디메치콘',
+    product: '피지오겔 데일리 모이스쳐 테라피 페이셜 크림, 150ml, 1개',
+    price: 21670, url: 'https://link.coupang.com/a/jjtK9DSMzk',
+    acts: [], care: [], kit: []
   }
+,
+  {
+    id: 'tranexamic', ing: '트라넥사믹애씨드',
+    product: '코스드바하 공식 TT 트라넥삼산 10% 미백 앰플 세럼 30ml 잡티 색소침착, 1개',
+    price: 13820, url: 'https://link.coupang.com/a/jjtZIZGZPw',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'alpha-arbutin', ing: '알파알부틴',
+    product: '코스알엑스 더 알파 알부틴 2 디스컬러레이션 케어 세럼, 50ml, 1개',
+    price: 15170, url: 'https://link.coupang.com/a/jjt0yfPpvM',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'kojic-acid', ing: '코직애씨드',
+    product: '메디큐브 코직 애씨드 터메릭 나이아신아마이드 세럼, 1개, 30ml',
+    price: 17590, url: 'https://link.coupang.com/a/jjt1ma6Oia',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'glutathione', ing: '글루타티온',
+    product: '넘버즈인 5번 글루타치온C 흔적 앰플, 30ml, 1개',
+    price: 17600, url: 'https://link.coupang.com/a/jjt2eEq5YG',
+    acts: [], care: [], kit: []
+  }
+
 ];
 
 /* 고민 질문 기록이 없는 날의 기본 루틴 */

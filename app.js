@@ -22,6 +22,8 @@
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
     hyd: '',         /* 펼친 보습 성분 id ('' = 모두 접힘) */
+    bar: '',         /* 펼친 장벽 성분 id ('' = 모두 접힘) */
+    bri: '',         /* 펼친 미백 성분 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proInfo: null,   /* 이용권 기록 { v, m:'term'|'master', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
@@ -245,7 +247,8 @@
     scalp: '<circle cx="12" cy="12.4" r="6.4" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12.4" r="6.4"/><path d="M5.8 10c1.5-2.6 3.5-3.9 6.2-3.9s4.7 1.3 6.2 3.9"/><circle cx="9.6" cy="13.4" r=".95" fill="currentColor" stroke="none"/><circle cx="13.2" cy="15.6" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="12.4" r=".65" fill="currentColor" stroke="none"/>',
     foam: '<circle cx="9" cy="10.2" r="3.3" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10.2" r="3.3"/><circle cx="15.4" cy="8.8" r="1.9"/><circle cx="14.6" cy="15.2" r="2.7" fill="currentColor" fill-opacity=".14"/><circle cx="14.6" cy="15.2" r="2.7"/><circle cx="7.4" cy="16.6" r="1.25"/>',
     foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>',
-    eye: '<path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z" fill="currentColor" fill-opacity=".1"/><path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z"/><circle cx="12" cy="12.1" r="2.9" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12.1" r="2.9"/><path d="M12 19.9c1.6 1.1 2.4 2 2.4 3"/>'
+    eye: '<path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z" fill="currentColor" fill-opacity=".1"/><path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z"/><circle cx="12" cy="12.1" r="2.9" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12.1" r="2.9"/><path d="M12 19.9c1.6 1.1 2.4 2 2.4 3"/>',
+    shield: '<path d="M12 3.4 19 6.1v5.1c0 4.2-2.6 7.4-7 9.4-4.4-2-7-5.2-7-9.4V6.1z" fill="currentColor" fill-opacity=".12"/><path d="M12 3.4 19 6.1v5.1c0 4.2-2.6 7.4-7 9.4-4.4-2-7-5.2-7-9.4V6.1z"/><path d="M9.1 12.2l2.1 2.1 3.8-4.1"/>',
   };
 
   function ico(name, cls) {
@@ -1448,6 +1451,8 @@
     if (r.kind === 'wash') return washResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
     if (r.kind === 'hyd') return hydResultHtml(r);
+    if (r.kind === 'bar') return barrierResultHtml(r);
+    if (r.kind === 'bri') return brightResultHtml(r);
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
@@ -1496,13 +1501,15 @@
     var isWash = r.kind === 'wash';
     var isEye = r.kind === 'eye';
     var isHyd = r.kind === 'hyd';
+    var isBar = r.kind === 'bar';
+    var isBri = r.kind === 'bri';
     out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
-      : isHyd ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
+      : (isHyd || isBar || isBri) ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isWash
       ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
-      : isHyd ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
+      : (isHyd || isBar || isBri) ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(warnBadgeHtml([item]));
@@ -1511,7 +1518,7 @@
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isHyd ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : (isHyd || isBar || isBri) ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     if (!isWash && !isEye) out.push(routineHtml(routine));
@@ -1625,17 +1632,31 @@
     return null;
   }
 
+  function barById(id) {
+    if (typeof BARRIER === 'undefined' || !BARRIER) return null;
+    for (var i = 0; i < BARRIER.length; i++) if (BARRIER[i].id === id) return BARRIER[i];
+    return null;
+  }
+
+  function briById(id) {
+    if (typeof BRIGHT === 'undefined' || !BRIGHT) return null;
+    for (var i = 0; i < BRIGHT.length; i++) if (BRIGHT[i].id === id) return BRIGHT[i];
+    return null;
+  }
+
   /* 수분 케어 결과 카드 — 성분 설명 · 추천 피부 · 궁합 · 사용법 · 주의
      설명·추천 피부·궁합·주의는 성분표 PART 1(HYDRATION)과 같은 문장을 씁니다.
      추천 제품은 카드 아래 쿠팡 상품 블록에 그대로 이어집니다. */
-  function hydResultHtml(r) {
-    var h = hydById(r.hydId);
+  /* 성분 결과 카드 — 성분 설명 · 추천 피부 · 궁합 · 사용법 · 주의 (수분 · 장벽 공통 틀)
+     설명·추천 피부·궁합·주의는 성분표(PART 1 HYDRATION · PART 2 BARRIER)와 같은 문장을 씁니다.
+     추천 제품은 카드 아래 쿠팡 상품 블록에 그대로 이어집니다. */
+  function ingredientResultHtml(r, h, cls) {
     var bans = (r.bans || []).map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
     var how = (r.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var pairs = (h && h.pairs) ? h.pairs.map(function (x) {
       return '<span class="tag-p">' + esc(x) + '</span>';
     }).join('') : '';
-    return '<section class="rx hyd-rx" aria-label="' + esc(r.name) + ' 추천">' +
+    return '<section class="rx ' + cls + '" aria-label="' + esc(r.name) + ' 추천">' +
       rxHead(r, { ing: h && h.name, en: h && h.en }) +
       '<b class="rx-role">' + esc(r.ingNote) + '</b>' +
       '<div class="rx-item">' +
@@ -1661,6 +1682,21 @@
       (h && h.note ? '<p class="rx-alt">' + esc(h.note) + '</p>' : '') +
       '</div>' +
       '</section>';
+  }
+
+  /* 수분 케어 결과 카드 (PART 1) — 설명·궁합·주의는 HYDRATION 문장 그대로 */
+  function hydResultHtml(r) {
+    return ingredientResultHtml(r, hydById(r.hydId), 'hyd-rx');
+  }
+
+  /* 장벽·유분 보호 결과 카드 (PART 2) — 설명·궁합·주의는 BARRIER 문장 그대로 */
+  function barrierResultHtml(r) {
+    return ingredientResultHtml(r, barById(r.barId), 'bar-rx');
+  }
+
+  /* 미백·색소침착 결과 카드 (PART 3) — 설명·궁합·주의는 BRIGHT 문장 그대로 */
+  function brightResultHtml(r) {
+    return ingredientResultHtml(r, briById(r.briId), 'bri-rx');
   }
 
   /* 세안제 결과 카드 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁
@@ -1764,6 +1800,84 @@
     return out.join('');
   }
 
+  /* ---------------- PART 2. 피부 장벽 · 유분 보호 성분 9종 (아코디언) ----------------
+     PART 1과 같은 모양. 접힌 줄에 이름·영문·핵심 역할 배지, 펼치면 설명·추천 피부·궁합·쿠팡 링크. */
+  function barrierHtml() {
+    if (typeof BARRIER === 'undefined' || !BARRIER.length) return '';
+    var out = [];
+    out.push('<section class="bar" aria-label="피부 장벽 · 유분 보호 성분 9종">' +
+      '<div class="bar-head"><span class="bar-k">PART 2</span>' +
+      '<h2 class="bar-h">피부 장벽 · 유분 보호 성분 9종</h2>' +
+      '<p class="bar-p">이름을 누르면 설명과 추천 제품이 열려요. 지질을 채우고 유분막으로 막는 성분.</p></div>');
+    out.push('<div class="bar-list">');
+    for (var i = 0; i < BARRIER.length; i++) {
+      var h = BARRIER[i];
+      var open = (S.bar === h.id);
+      var l = h.shop ? shopById(h.shop) : null;
+      out.push('<article class="bar-i' + (open ? ' on' : '') + '">' +
+        '<button type="button" class="bar-btn" data-act="bar" data-val="' + esc(h.id) + '"' +
+        ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="bar-num">' + (i + 1) + '</span>' +
+        '<span class="bar-name"><b>' + esc(h.name) + '</b><em>' + esc(h.en) + '</em></span>' +
+        '<span class="bar-arrow" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+        '<span class="bar-role">' + esc(h.role) + '</span>' +
+        '</button>');
+      if (open) {
+        out.push('<div class="bar-body">' +
+          '<p class="bar-desc">' + esc(h.desc) + '</p>' +
+          '<div class="bar-grid">' +
+          '<div><span class="bar-gk">추천 피부</span><span class="bar-gv">' + esc(h.for) + '</span></div>' +
+          '<div><span class="bar-gk">함께 쓰면 좋은 성분</span><span class="bar-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
+          '</div>' +
+          (h.note ? '<p class="bar-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
+          (l ? '<div class="bar-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          '</div>');
+      }
+      out.push('</article>');
+    }
+    out.push('</div></section>');
+    return out.join('');
+  }
+
+  /* ---------------- PART 3. 미백 · 색소침착 관리 성분 9종 (아코디언) ----------------
+     PART 1·2와 같은 모양. 접힌 줄에 이름·영문·핵심 역할 배지, 펼치면 설명·추천 피부·궁합·쿠팡 링크. */
+  function brightHtml() {
+    if (typeof BRIGHT === 'undefined' || !BRIGHT.length) return '';
+    var out = [];
+    out.push('<section class="bri" aria-label="미백 · 색소침착 관리 성분 9종">' +
+      '<div class="bri-head"><span class="bri-k">PART 3</span>' +
+      '<h2 class="bri-h">미백 · 색소침착 관리 성분 9종</h2>' +
+      '<p class="bri-p">이름을 누르면 설명과 추천 제품이 열려요. 색소 생성을 막고 톤을 맑게 하는 성분.</p></div>');
+    out.push('<div class="bri-list">');
+    for (var i = 0; i < BRIGHT.length; i++) {
+      var h = BRIGHT[i];
+      var open = (S.bri === h.id);
+      var l = h.shop ? shopById(h.shop) : null;
+      out.push('<article class="bri-i' + (open ? ' on' : '') + '">' +
+        '<button type="button" class="bri-btn" data-act="bri" data-val="' + esc(h.id) + '"' +
+        ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="bri-num">' + (i + 1) + '</span>' +
+        '<span class="bri-name"><b>' + esc(h.name) + '</b><em>' + esc(h.en) + '</em></span>' +
+        '<span class="bri-arrow" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+        '<span class="bri-role">' + esc(h.role) + '</span>' +
+        '</button>');
+      if (open) {
+        out.push('<div class="bri-body">' +
+          '<p class="bri-desc">' + esc(h.desc) + '</p>' +
+          '<div class="bri-grid">' +
+          '<div><span class="bri-gk">추천 피부</span><span class="bri-gv">' + esc(h.for) + '</span></div>' +
+          '<div><span class="bri-gk">함께 쓰면 좋은 성분</span><span class="bri-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
+          '</div>' +
+          (h.note ? '<p class="bri-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
+          (l ? '<div class="bri-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          '</div>');
+      }
+      out.push('</article>');
+    }
+    out.push('</div></section>');
+    return out.join('');
+  }
+
   function viewTable() {
     var out = [];
     out.push('<header class="mast small">' +
@@ -1797,6 +1911,10 @@
     out.push(ointRulesHtml());
 
     out.push(hydrationHtml());
+
+    out.push(barrierHtml());
+
+    out.push(brightHtml());
 
     out.push('<section class="care">' +
       '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
@@ -2875,6 +2993,16 @@
       render(true);
       return;
     }
+    if (act === 'bar') {
+      S.bar = (S.bar === val) ? '' : val;
+      render(true);
+      return;
+    }
+    if (act === 'bri') {
+      S.bri = (S.bri === val) ? '' : val;
+      render(true);
+      return;
+    }
     if (act === 'kit') {
       kitToggle(val);
       render();
@@ -3092,6 +3220,8 @@
       OINTMENTS: OINTMENTS,
       CARE: CARE,
       HYDRATION: HYDRATION,
+      BARRIER: BARRIER,
+      BRIGHT: BRIGHT,
       BANS: BANS,
       CONFLICTS: CONFLICTS,
       MIX_RULES: MIX_RULES,

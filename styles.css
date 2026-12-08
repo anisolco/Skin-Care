@@ -3475,3 +3475,334 @@ body.is-pro .tab-lock { display: none; }
 }
 
 .hyd-shop { margin-top: 10px; }
+
+/* ================= PART 2. 피부 장벽 · 유분 보호 성분 9종 (2026-12-08) ================= */
+
+.bar { margin-top: 20px; }
+
+.bar-head { margin: 0 2px 9px; }
+
+.bar-k {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--chrome-lo);
+}
+
+.bar-h {
+  margin: 3px 0 0;
+  font-family: var(--pixel);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.bar-p { margin: 3px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+
+.bar-list { display: grid; gap: 6px; }
+
+.bar-i {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.bar-i.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.bar-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 10px 11px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bar-btn:active { background: var(--accent-soft); }
+
+.bar-num {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 20px; height: 20px;
+  align-self: start;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.bar-i.on .bar-num { background: var(--accent); color: var(--on-accent); }
+
+.bar-name { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.bar-name b { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; word-break: keep-all; }
+
+.bar-name em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+
+.bar-arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent);
+  text-align: center;
+}
+
+.bar-role {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px 6px 3px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.bar-body {
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.bar-desc { margin: 0; font-size: 12px; line-height: 1.55; letter-spacing: -.005em; word-break: keep-all; }
+
+.bar-grid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 5px 8px;
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+}
+
+.bar-grid > div { display: contents; }
+
+.bar-gk {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.bar-gv { min-width: 0; font-size: 11.5px; line-height: 1.45; word-break: keep-all; }
+
+.bar-note {
+  display: flex;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.bar-note b {
+  flex: none;
+  width: 13px; height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+}
+
+.bar-shop { margin-top: 10px; }
+
+/* ================= PART 3. 미백 · 색소침착 관리 성분 9종 (2026-12-08) ================= */
+
+.bri { margin-top: 20px; }
+
+.bri-head { margin: 0 2px 9px; }
+
+.bri-k {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--chrome-lo);
+}
+
+.bri-h {
+  margin: 3px 0 0;
+  font-family: var(--pixel);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.bri-p { margin: 3px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+
+.bri-list { display: grid; gap: 6px; }
+
+.bri-i {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.bri-i.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.bri-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 10px 11px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bri-btn:active { background: var(--accent-soft); }
+
+.bri-num {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 20px; height: 20px;
+  align-self: start;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.bri-i.on .bri-num { background: var(--accent); color: var(--on-accent); }
+
+.bri-name { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.bri-name b { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; word-break: keep-all; }
+
+.bri-name em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+
+.bri-arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent);
+  text-align: center;
+}
+
+.bri-role {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px 6px 3px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.bri-body {
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.bri-desc { margin: 0; font-size: 12px; line-height: 1.55; letter-spacing: -.005em; word-break: keep-all; }
+
+.bri-grid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 5px 8px;
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+}
+
+.bri-grid > div { display: contents; }
+
+.bri-gk {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.bri-gv { min-width: 0; font-size: 11.5px; line-height: 1.45; word-break: keep-all; }
+
+.bri-note {
+  display: flex;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.bri-note b {
+  flex: none;
+  width: 13px; height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+}
+
+.bri-shop { margin-top: 10px; }
+
