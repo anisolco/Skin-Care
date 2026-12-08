@@ -1525,16 +1525,17 @@
       : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
-    out.push(warnBadgeHtml([item]));
     out.push(kitBadgeHtml([item]));
     out.push(resultHtml(r));
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
     out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
+    /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
+    out.push(warnBadgeHtml([item]));
+    if (!isWash && !isEye) out.push(routineHtml(routine));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
-    if (!isWash && !isEye) out.push(routineHtml(routine));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
     out.push(footNote());
@@ -1575,7 +1576,6 @@
     out.push('<h1 class="qh">복합 해결책</h1>');
     out.push('<p class="qsub">고른 고민 ' + list.length + '가지를 한 번에 정리했어요.</p>');
     out.push(answerChips('q1'));
-    out.push(warnBadgeHtml(list));
     out.push(kitBadgeHtml(list));
     out.push('<section class="strat" aria-label="핵심 복합 전략">' +
       '<div class="strat-k">핵심 복합 전략</div>' +
@@ -1586,12 +1586,8 @@
       }).join('') + '</div>' : '') +
       '</section>');
 
-    /* ② 아침 / 저녁 루틴 (충돌 안내는 아래 금지 조합에서) */
+    /* ② 아침 / 저녁 루틴 (충돌 안내는 아래 ④·⑤에서) */
     out.push(routineHtml(routine, false));
-
-    /* ②-1 홈케어 — 고민마다 할 일을 겹치지 않게 모아 + 매일 지키는 5 */
-    out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
-    out.push(homeBaseHtml('', false));
 
     /* ③ 고민별 추천 */
     out.push('<section class="mix">' +
@@ -1602,7 +1598,10 @@
     /* ③-1 고른 고민의 쿠팡 대표 상품 */
     out.push(shopBlock(shops, '고른 고민 대표 상품'));
 
-    /* ④ 통합 금지 조합 */
+    /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */
+    out.push(warnBadgeHtml(list));
+
+    /* ⑤ 통합 금지 조합 */
     if (tags.length) {
       out.push('<section class="mix-bans" aria-label="같이 쓰면 안 됨">' +
         '<h2 class="mb-h">같이 쓰면 안 됨</h2>' +
@@ -1612,6 +1611,10 @@
         '<p class="mb-note">' + esc(tags[0].line) + '</p>' +
         '</section>');
     }
+
+    /* ⑥ 홈케어 — 고민마다 할 일을 겹치지 않게 모아 + 매일 지키는 5 (맨 아래) */
+    out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
+    out.push(homeBaseHtml('', false));
 
     out.push(actsHtml(saved, ids));
     out.push('</div>');
