@@ -21,6 +21,7 @@
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
+    hyd: '',         /* 펼친 보습 성분 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proInfo: null,   /* 이용권 기록 { v, m:'term'|'master', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
@@ -1661,6 +1662,45 @@
       '</section>';
   }
 
+  /* ---------------- PART 1. 보습 · 수분 공급 성분 9종 (아코디언) ----------------
+     접힌 줄에 성분 이름·영문·핵심 역할 배지, 펼치면 설명·추천 피부·함께 쓰면 좋은 성분·쿠팡 링크. */
+  function hydrationHtml() {
+    if (typeof HYDRATION === 'undefined' || !HYDRATION.length) return '';
+    var out = [];
+    out.push('<section class="hyd" aria-label="보습 · 수분 공급 성분 9종">' +
+      '<div class="hyd-head"><span class="hyd-k">PART 1</span>' +
+      '<h2 class="hyd-h">보습 · 수분 공급 성분 9종</h2>' +
+      '<p class="hyd-p">이름을 누르면 설명과 추천 제품이 열려요. 수분을 끌어오고 붙잡는 성분부터.</p></div>');
+    out.push('<div class="hyd-list">');
+    for (var i = 0; i < HYDRATION.length; i++) {
+      var h = HYDRATION[i];
+      var open = (S.hyd === h.id);
+      var l = h.shop ? shopById(h.shop) : null;
+      out.push('<article class="hyd-i' + (open ? ' on' : '') + '">' +
+        '<button type="button" class="hyd-btn" data-act="hyd" data-val="' + esc(h.id) + '"' +
+        ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="hyd-num">' + (i + 1) + '</span>' +
+        '<span class="hyd-name"><b>' + esc(h.name) + '</b><em>' + esc(h.en) + '</em></span>' +
+        '<span class="hyd-arrow" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+        '<span class="hyd-role">' + esc(h.role) + '</span>' +
+        '</button>');
+      if (open) {
+        out.push('<div class="hyd-body">' +
+          '<p class="hyd-desc">' + esc(h.desc) + '</p>' +
+          '<div class="hyd-grid">' +
+          '<div><span class="hyd-gk">추천 피부</span><span class="hyd-gv">' + esc(h.for) + '</span></div>' +
+          '<div><span class="hyd-gk">함께 쓰면 좋은 성분</span><span class="hyd-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
+          '</div>' +
+          (h.note ? '<p class="hyd-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
+          (l ? '<div class="hyd-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          '</div>');
+      }
+      out.push('</article>');
+    }
+    out.push('</div></section>');
+    return out.join('');
+  }
+
   function viewTable() {
     var out = [];
     out.push('<header class="mast small">' +
@@ -1692,6 +1732,8 @@
     out.push('</div>');
 
     out.push(ointRulesHtml());
+
+    out.push(hydrationHtml());
 
     out.push('<section class="care">' +
       '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
@@ -2765,6 +2807,11 @@
       render(true);
       return;
     }
+    if (act === 'hyd') {
+      S.hyd = (S.hyd === val) ? '' : val;
+      render(true);
+      return;
+    }
     if (act === 'kit') {
       kitToggle(val);
       render();
@@ -2981,6 +3028,7 @@
       LOG_STATES: LOG_STATES,
       OINTMENTS: OINTMENTS,
       CARE: CARE,
+      HYDRATION: HYDRATION,
       BANS: BANS,
       CONFLICTS: CONFLICTS,
       MIX_RULES: MIX_RULES,

@@ -1381,6 +1381,88 @@ var CARE = [
   }
 ];
 
+/* ---------------- PART 1. 보습 · 수분 공급 성분 9종 (2026-12-08) ----------------
+   사용자가 보낸 PART 1 설명 9종. role = 핵심 역할 한 줄(카드 헤더 배지),
+   desc = 설명, for = 추천 피부, pairs = 함께 쓰면 좋은 성분, shop = SHOP_LINKS id.
+   히알루론산·판테놀·우레아는 기존 대표 상품(ha-serum·panthenol·urea-lotion)에 그대로 연결합니다. */
+var HYDRATION = [
+  {
+    id: 'ha', name: '히알루론산', en: 'Hyaluronic Acid',
+    role: '수분 자석 · 속건조 채움',
+    for: '건성 · 복합성 · 속건조',
+    desc: '피부 보습의 대표 성분. 수분을 끌어당겨 채우고, 분자 크기와 제형에 따라 피부에 작용하는 방식이 달라져요.',
+    pairs: ['글리세린', '판테놀', '세라마이드'],
+    note: '바른 뒤 보습제로 꼭 덮어 주세요.',
+    shop: 'ha-serum'
+  },
+  {
+    id: 'glycerin', name: '글리세린', en: 'Glycerin',
+    role: '주변 수분을 끌어당기는 기본 습윤제',
+    for: '모든 피부',
+    desc: '화장품에 가장 널리 쓰이는 보습 성분. 공기와 피부 주변의 수분을 끌어당겨 각질층 수분 함량을 높이고, 피부를 부드럽게 유지하는 데 도움을 줘요.',
+    pairs: ['히알루론산', '세라마이드'],
+    shop: 'glycerin-serum'
+  },
+  {
+    id: 'panthenol', name: '판테놀', en: 'Panthenol',
+    role: '비타민 B5 전환 · 장벽 & 진정',
+    for: '건성 · 민감성 · 장벽 손상',
+    desc: '피부에서 비타민 B5인 판토텐산으로 전환돼요. 수분 유지와 피부 장벽 기능 개선을 돕고, 건조하거나 자극받은 피부를 진정시키는 데 쓰여요.',
+    pairs: ['세라마이드', '마데카소사이드'],
+    note: '향료 들어간 제품은 피하기',
+    shop: 'panthenol'
+  },
+  {
+    id: 'betaglucan', name: '베타글루칸', en: 'Beta-Glucan',
+    role: '귀리·효모 유래 다당류 · 보습+진정',
+    for: '건성 · 민감성',
+    desc: '귀리나 효모 등에서 얻는 다당류 성분. 피부에 수분을 공급하면서 장벽 관리와 진정을 함께 도와요.',
+    pairs: ['판테놀', '히알루론산'],
+    shop: 'betaglucan'
+  },
+  {
+    id: 'urea', name: '우레아', en: 'Urea',
+    role: '천연보습인자 · 저농도 보습·고농도 각질 연화',
+    for: '건성 · 거친 피부 · 각질 많은 피부',
+    desc: '각질층에 자연적으로 존재하는 천연보습인자 성분. 낮은 농도에서는 수분 유지에, 높은 농도에서는 각질을 부드럽게 하는 작용이 강해져요.',
+    pairs: ['글리세린', '세라마이드'],
+    note: '10~20% 제품은 팔다리·발에만, 얼굴엔 쓰지 않기',
+    shop: 'urea-lotion'
+  },
+  {
+    id: 'sodiumpca', name: '소듐PCA', en: 'Sodium PCA',
+    role: '천연보습인자 구성 · 각질층 수분 유지',
+    for: '건성 · 속건조',
+    desc: '피부의 천연보습인자(NMF)를 구성하는 성분 중 하나. 수분을 끌어당기고 각질층의 촉촉함을 유지하는 데 도움을 줘요.',
+    pairs: ['히알루론산', '글리세린'],
+    shop: 'sodium-pca'
+  },
+  {
+    id: 'trehalose', name: '트레할로오스', en: 'Trehalose',
+    role: '당류 성분 · 수분 증발 보호',
+    for: '건성 · 민감성',
+    desc: '수분 유지와 피부 보호를 위해 화장품에 활용되는 당류 성분. 피부가 건조해지는 것을 줄이고 보습감을 유지하는 데 도움을 줘요.',
+    pairs: ['히알루론산', '판테놀'],
+    shop: 'trehalose'
+  },
+  {
+    id: 'propanediol', name: '프로판다이올', en: 'Propanediol',
+    role: '보습제 겸 용매 · 발림성 & 전달력 개선',
+    for: '대부분의 피부',
+    desc: '보습제이자 용매 역할을 하는 성분. 화장품의 발림성과 사용감을 개선하고, 피부의 수분 유지에도 도움을 줘요.',
+    pairs: ['글리세린', '히알루론산'],
+    shop: 'propanediol'
+  },
+  {
+    id: 'butyleneglycol', name: '부틸렌글라이콜', en: 'Butylene Glycol',
+    role: '촉촉한 사용감 · 원료 용해·분산',
+    for: '대부분의 피부',
+    desc: '수분을 유지하는 보습 성분이면서 다른 원료를 녹이고 분산시키는 용매 역할도 해요. 세럼과 토너 등 다양한 화장품에 들어가요.',
+    pairs: ['히알루론산', '나이아신아마이드'],
+    shop: 'butylene-glycol'
+  }
+];
+
 /* 절대 같이 쓰면 안 되는 조합 */
 var BANS = [
   { a: '애크린겔', b: '파티마겔', why: '건조·각질·따가움 겹침' },
@@ -1494,7 +1576,8 @@ var CONFLICT_WARN = [
 ];
 
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
-   2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 + 2026-12-08 홈케어·모공털 생활템 5종 = 단축링크 35종. 가격은 발급 시점 기준입니다.
+   2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 + 2026-12-08 홈케어·모공털 생활템 5종
+   + 2026-12-08 보습·수분 공급 성분 6종 = 단축링크 41종. 가격은 발급 시점 기준입니다.
    생활템 5종은 HOMECARE_BASE(매일 지키는 홈케어)와 모공 속 털·면도 자국·열감·피지형 모공·건조 잔주름
    결과 카드에만 붙습니다(성분이 아니라 생활용품이라 care·kit 에는 넣지 않음).
    신규 11종: 히알루론산 세럼·EGF 재생 크림·스쿠알란·알란토인 진정 크림·비타민C 세럼·AHA 토너·PHA 토너·
@@ -1723,6 +1806,46 @@ var SHOP_LINKS = [
     id: 'shave-gel', ing: '순한 저자극 쉐이빙 젤', tag: '쉐이빙 젤', home: true,
     product: '질레트 정품 시리즈젤 센서티브 스킨 쉐이빙 젤, 195g, 1개',
     price: 5890, url: 'https://link.coupang.com/a/jihjDHDrVs',
+    acts: [], care: [], kit: []
+  },
+
+  /* ---- 2026-12-08 보습·수분 공급 성분 6종 (36~41번) ----
+     성분 이름이 제품명에 있거나, 전성분·공식 설명에서 그 성분이 앞쪽에 오는 제품으로 골랐습니다.
+     hyd: 보습 9종(HYDRATION) id */
+  {
+    id: 'glycerin-serum', ing: '글리세린 앰플 세럼', hyd: ['glycerin'],
+    product: 'APLB 글리세린 비타민C 앰플 세럼, 40ml, 1개',
+    price: 16680, url: 'https://link.coupang.com/a/jjch8mySmO',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'betaglucan', ing: '베타글루칸 보습 세럼', hyd: ['betaglucan'],
+    product: '아이유닉 베타글루칸 파워 모이스처 세럼, 50ml, 1개',
+    price: 20910, url: 'https://link.coupang.com/a/jjckBRBUfB',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sodium-pca', ing: '소듐PCA 함유 보습 로션', hyd: ['sodiumpca'],
+    product: '세타필 데일리 하이드레이팅 로션, 1개, 88ml',
+    price: 17480, url: 'https://link.coupang.com/a/jjcsnJVW0q',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'trehalose', ing: '트레할로오스 보습 앰플', hyd: ['trehalose'],
+    product: '[정품] 오브네쥬 10중 히알루론산 트레할로스 보습 앙퓨제 앰플 모공 탄력 세럼 에센스/PDRN 장벽회복 수분진정 고보습 앰플, 1개, 50ml',
+    price: 10990, url: 'https://link.coupang.com/a/jjct3gGn36',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'butylene-glycol', ing: '부틸렌글라이콜 베이스 토너', hyd: ['butyleneglycol'],
+    product: '라운드랩 독도 토너, 500ml, 1개',
+    price: 12300, url: 'https://link.coupang.com/a/jjcv8IFoXc',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'propanediol', ing: '프로판다이올 베이스 보습 크림', hyd: ['propanediol'],
+    product: '닥터지 더모이스처 배리어디 인텐스 크림, 100ml, 1개',
+    price: 13130, url: 'https://link.coupang.com/a/jjcw2Q4zmu',
     acts: [], care: [], kit: []
   }
 ];
