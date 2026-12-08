@@ -19,6 +19,8 @@ var FLOW = {
          '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
          '장벽 · 유분 보호 성분'은 장벽·유분 보호 성분 9종으로 들어가는 독립 묶음,
          '미백 · 색소침착 관리 성분'은 미백·색소침착 관리 성분 9종으로 들어가는 독립 묶음,
+         '주름 · 탄력 관리 성분'·'각질 · 모공 관리 성분'·'진정 · 민감 피부 성분'·'항산화 · 보호 성분'은
+         PART 4~7 성분 8·6·9·4종으로 들어가는 독립 묶음,
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
@@ -30,6 +32,11 @@ var FLOW = {
         { id: 'hyd', label: '수분 · 보습 성분', pro: true },
         { id: 'barrier', label: '장벽 · 유분 보호 성분', pro: true },
         { id: 'brite', label: '미백 · 색소침착 관리 성분', pro: true },
+        { id: 'wr', label: '주름 · 탄력 관리 성분', pro: true },
+        { id: 'ex', label: '각질 · 모공 관리 성분', pro: true },
+        { id: 'so', label: '진정 · 민감 피부 성분', pro: true },
+        { id: 'ao', label: '항산화 · 보호 성분', pro: true },
+
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
@@ -54,6 +61,10 @@ var FLOW = {
         { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: '장벽·유분 보호, 어떤 성분이 맞을까요?', short: '장벽 성분 고르기', icon: 'shield', group: 'barrier', next: 'q2br' },
         { id: 'brightcare', label: '미백·색소침착, 어떤 성분이 맞을까요?', short: '미백 성분 고르기', icon: 'mark', group: 'brite', next: 'q2bri' },
+        { id: 'wrcare', label: '주름·탄력, 어떤 성분이 맞을까요?', short: '주름 성분 고르기', icon: 'line', group: 'wr', next: 'q2wr' },
+        { id: 'excare', label: '각질·모공, 어떤 성분이 맞을까요?', short: '각질 성분 고르기', icon: 'flake', group: 'ex', next: 'q2ex' },
+        { id: 'socare', label: '진정·민감, 어떤 성분이 맞을까요?', short: '진정 성분 고르기', icon: 'blush', group: 'so', next: 'q2so' },
+        { id: 'aocare', label: '항산화·보호, 어떤 성분이 맞을까요?', short: '항산화 성분 고르기', icon: 'shield', group: 'ao', next: 'q2ao' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -214,6 +225,67 @@ var FLOW = {
         { id: 'glutathione', label: '피부가 쉽게 칙칙해지고 피로해 보여 항산화 톤 케어가 필요해요', short: '글루타티온', icon: 'ring', hint: '체내 항산화 물질 · 산화 스트레스 방어', result: 'bright-glutathione' },
         { id: 'bisabolol', label: '피부가 민감해서 자극 없는 성분으로 진정과 피부톤 관리를 같이 하고 싶어요', short: '비사보롤', icon: 'blush', hint: '카모마일 유래 진정 · 민감 피부 톤 케어', result: 'bright-bisabolol' },
         { id: 'butylresorcinol', label: '깊고 짙은 기미와 국소 색소침착을 타깃으로 확실하게 관리하고 싶어요', short: '4-부틸레조시놀', icon: 'pores', hint: '고효율 효소 억제 · 짙은 기미 & 색소', result: 'bright-butylresorcinol' }
+      ]
+    },
+
+    /* Q2-WR — 주름·탄력 관리 성분 8종 (성분 이름 대신 고민 문장으로 고르기)
+       성분표 PART 4의 8종과 같은 성분입니다. 고른 결과(wr-*)는 카드에서
+       설명·추천 피부·궁합·주의사항·쿠팡 추천 제품으로 이어집니다. */
+    q2wr: {
+      q: '지금 피부에 필요한 주름·탄력 케어는요?',
+      sub: '성분 8가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'retinol', label: '잔주름과 피부결을 정석대로 관리하고 싶어요', short: '레티놀', icon: 'line', hint: '비타민 A 유도체 · 턴오버 & 주름·피부결', result: 'wr-retinol' },
+        { id: 'retinal', label: '주름과 광노화를 더 빠르게 잡고 싶어요', short: '레티날', icon: 'spark', hint: '활성형 직전 비타민 A · 빠른 주름·광노화 케어', result: 'wr-retinal' },
+        { id: 'retinylp', label: '처음이라 자극 적은 비타민 A로 시작하고 싶어요', short: '레티닐팔미테이트', icon: 'ring', hint: '순한 비타민 A 계열 · 초기 안티에이징', result: 'wr-retinylp' },
+        { id: 'peptide', label: '탄력과 피부 컨디션을 함께 끌어올리고 싶어요', short: '펩타이드', icon: 'drop', hint: '아미노산 단백질 조각 · 탄력 & 컨디션', result: 'wr-peptide' },
+        { id: 'adenosine', label: '주름 개선 기능성 성분으로 확실하게 가고 싶어요', short: '아데노신', icon: 'shield', hint: '주름 개선 기능성 고시 · 세포 신호 전달', result: 'wr-adenosine' },
+        { id: 'bakuchiol', label: '레티놀이 따가워서 순한 대안이 필요해요', short: '바쿠치올', icon: 'flake', hint: '식물 유래 레티놀 대안 · 탄력·피부결', result: 'wr-bakuchiol' },
+        { id: 'vitamine', label: '건조하고 노화된 피부를 항산화로 지키고 싶어요', short: '비타민 E', icon: 'blush', hint: '지용성 항산화 · 지질 산화 억제 & 보호', result: 'wr-vitamine' },
+        { id: 'ferulic', label: '광노화와 칙칙한 톤을 항산화로 함께 챙기고 싶어요', short: '페룰릭애씨드', icon: 'mark', hint: '식물성 항산화 · 비타민 C·E 시너지', result: 'wr-ferulic' }
+      ]
+    },
+
+    /* Q2-EX — 각질·모공 관리 성분 6종 (성분표 PART 5와 같은 6종) */
+    q2ex: {
+      q: '지금 피부에 필요한 각질·모공 케어는요?',
+      sub: '성분 6가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'salicylic', label: '모공 속 피지와 블랙헤드가 신경 쓰여요', short: '살리실릭애씨드', icon: 'pores', hint: '지용성 BHA · 모공 속 피지 & 블랙헤드', result: 'ex-salicylic' },
+        { id: 'glycolic', label: '묵은 각질과 거친 피부결을 확실히 정리하고 싶어요', short: '글라이콜릭애씨드', icon: 'spark', hint: '저분자 수용성 AHA · 묵은 각질 & 피부결', result: 'ex-glycolic' },
+        { id: 'lactic', label: '건조한데 각질이 일어 보습까지 같이 챙기고 싶어요', short: '락틱애씨드', icon: 'dry', hint: '보습 겸용 AHA · 부드러운 각질 정돈', result: 'ex-lactic' },
+        { id: 'mandelic', label: '자극 적은 각질 케어로 피부결만 다듬고 싶어요', short: '만델릭애씨드', icon: 'ring', hint: '큰 분자 AHA · 완만한 각질 & 피부결', result: 'ex-mandelic' },
+        { id: 'pha', label: 'AHA가 따가워서 민감성도 쓸 수 있는 각질 케어가 필요해요', short: 'PHA', icon: 'shield', hint: '수분 유지 각질 케어 · 민감성 AHA 대안', result: 'ex-pha' },
+        { id: 'lha', label: '모공 주변 각질과 피지를 부드럽게 정리하고 싶어요', short: 'LHA', icon: 'dots', hint: '살리실산 유래 지용성 · 모공 주변 각질', result: 'ex-lha' }
+      ]
+    },
+
+    /* Q2-SO — 진정·민감 피부 관리 성분 9종 (성분표 PART 6과 같은 9종) */
+    q2so: {
+      q: '지금 피부에 필요한 진정·민감 케어는요?',
+      sub: '성분 9가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'centella', label: '붉어지고 예민해진 피부를 대표 진정 원료로 달래고 싶어요', short: '병풀추출물', icon: 'blush', hint: '대표 진정 원료 · 컨디션 회복 & 장벽', result: 'so-centella' },
+        { id: 'madecassoside', label: '자극받은 부위를 병풀 핵심 성분으로 진정시키고 싶어요', short: '마데카소사이드', icon: 'ring', hint: '병풀 핵심 성분 · 자극 진정 & 보호', result: 'so-madecassoside' },
+        { id: 'asiaticoside', label: '무너진 피부 컨디션과 회복을 함께 챙기고 싶어요', short: '아시아티코사이드', icon: 'spark', hint: '병풀 유효 성분 · 회복 & 피부 컨디션', result: 'so-asiaticoside' },
+        { id: 'allantoin', label: '건조하고 자극받은 피부를 편안하게 보호하고 싶어요', short: '알란토인', icon: 'shield', hint: '피부 보호 & 진정 · 건조·자극 완화', result: 'so-allantoin' },
+        { id: 'greentea', label: '지성인데 민감해서 진정과 피지 관리를 같이 하고 싶어요', short: '녹차추출물', icon: 'drop', hint: '카테킨 폴리페놀 · 항산화·진정·피지', result: 'so-greentea' },
+        { id: 'oatmeal', label: '아주 건조하고 가려운 피부를 귀리 보호막으로 달래고 싶어요', short: '오트밀', icon: 'dry', hint: '미세 귀리 보호막 · 극건조·가려움 완화', result: 'so-oatmeal' },
+        { id: 'aloe', label: '열이 오르고 건조한 피부를 시원하게 진정시키고 싶어요', short: '알로에베라', icon: 'heat', hint: '다당류 수분 공급 · 열감·건조 진정', result: 'so-aloe' },
+        { id: 'licorice', label: '붉은 톤과 칙칙한 색소를 진정 성분으로 같이 관리하고 싶어요', short: '감초추출물', icon: 'mark', hint: '진정 + 멜라닌 억제 · 붉은 톤 케어', result: 'so-licorice' },
+        { id: 'bisabolol', label: '카모마일 진정 성분으로 붉은 피부를 보호하고 싶어요', short: '비사보롤', icon: 'blush', hint: '카모마일 진정 · 붉은·자극 피부 보호', result: 'so-bisabolol' }
+      ]
+    },
+
+    /* Q2-AO — 항산화·피부 보호 성분 4종 (성분표 PART 7과 같은 4종) */
+    q2ao: {
+      q: '지금 피부에 필요한 항산화·보호 케어는요?',
+      sub: '성분 4가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
+      options: [
+        { id: 'q10', label: '노화와 탄력 저하를 세포 에너지부터 방어하고 싶어요', short: '코엔자임 Q10', icon: 'shield', hint: '세포 에너지·항산화 · 노화·탄력 방어', result: 'ao-q10' },
+        { id: 'resveratrol', label: '산화 스트레스로 칙칙해진 피부를 관리하고 싶어요', short: '레스베라트롤', icon: 'ring', hint: '포도 폴리페놀 · 산화 스트레스 방어', result: 'ao-resveratrol' },
+        { id: 'astaxanthin', label: '광노화와 자외선 자극을 강하게 방어하고 싶어요', short: '아스타잔틴', icon: 'heat', hint: '해양 카로티노이드 · 강력 광노화 방어', result: 'ao-astaxanthin' },
+        { id: 'catechin', label: '외부 환경과 트러블을 폴리페놀로 방어하고 싶어요', short: '녹차 카테킨', icon: 'drop', hint: '대표 폴리페놀 · 외부 환경·트러블 방어', result: 'ao-catechin' }
       ]
     },
 
@@ -1248,6 +1320,310 @@ var RESULTS = [
     tip: '국소 색소용이에요. 자극이 생기면 진료를 먼저 받으세요.',
     am: ['보습 크림'], pm: ['색소 크림', '보습 크림']
   }
+  ,
+  /* ---- 2026-12-08 주름 및 탄력 관리 성분 8종 (Q2-WR → 결과, 전체 28~35번) ----
+     성분표 PART 4(WRINKLE)의 8종과 같은 성분입니다. 설명·추천 피부·궁합·주의는
+     wrId 로 WRINKLE에서 그대로 끌어와 카드와 성분표가 같은 말을 하게 했습니다. */
+  {
+    id: 'wr-retinol', name: '레티놀 주름·턴오버', short: '레티놀', badge: '주름·탄력 성분', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    wrId: 'retinol', act: 'bakuchiol',
+    shopIds: ['retinol'],
+    ing: '레티놀', ingNote: '비타민 A 유도체 · 턴오버 & 주름·피부결',
+    prod: '디오디너리 레티놀 0.3% 에멀전', dose: '밤 · 주 2~3회',
+    how: ['세안 후 보습제를 먼저 얇게 바르기', '그 위에 콩알만큼만 올려 펴기'],
+    bans: ['AHA·BHA와 같은 날 겹치기', '낮에 바르고 그대로 외출하기'],
+    tip: '따갑거나 벗겨지면 일주일 쉬고 다시 주 2회부터 시작하세요.',
+    am: ['보습 크림'], pm: ['레티놀 앰플', '보습 크림']
+  },
+  {
+    id: 'wr-retinal', name: '레티날 빠른 주름 케어', short: '레티날', badge: '주름·탄력 성분', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    wrId: 'retinal', act: 'bakuchiol',
+    shopIds: ['retinal'],
+    ing: '레티날', ingNote: '활성형 직전 비타민 A · 빠른 주름·광노화 케어',
+    prod: '더마팩토리 레티날 시카 앰플', dose: '밤 · 주 1~2회',
+    how: ['세안 후 완전히 마르면 소량만 바르기', '위에 보습 크림을 두껍게 덮기'],
+    bans: ['첫날부터 매일 바르기', '각질 제거와 같은 날 쓰기'],
+    tip: '레티놀보다 빨리 오르는 만큼 주 1~2회로 시작하세요.',
+    am: ['보습 크림'], pm: ['레티날 앰플', '보습 크림']
+  },
+  {
+    id: 'wr-retinylp', name: '레티닐팔미테이트 초기 케어', short: '레티닐팔미테이트', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    wrId: 'retinylp', act: 'bakuchiol',
+    shopIds: [],
+    ing: '레티닐팔미테이트', ingNote: '순한 비타민 A 계열 · 초기 안티에이징',
+    prod: '레티닐팔미테이트 함유 안티에이징 크림', dose: '하루 1~2번',
+    how: ['얼굴 전체에 얇게 펴 바르기', '눈가·입가는 한 번 더 덧바르기'],
+    bans: ['고농도 레티놀 제품과 겹치기', '낮에 바르고 선크림 생략하기'],
+    tip: '레티닐팔미테이트는 단독 원료로도 팔려요. 전성분에 든 크림을 고르세요.',
+    am: ['안티에이징 크림'], pm: ['안티에이징 크림']
+  },
+  {
+    id: 'wr-peptide', name: '펩타이드 탄력 케어', short: '펩타이드', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    wrId: 'peptide', act: 'barrier',
+    shopIds: ['peptide'],
+    ing: '펩타이드', ingNote: '아미노산 단백질 조각 · 탄력 & 컨디션',
+    prod: '코스알엑스 더 6 펩타이드 세럼', dose: '하루 2번 · 3~4방울',
+    how: ['세안 후 얼굴 전체에 3~4방울', '볼·팔자 부위는 한 번 더'],
+    bans: ['세럼만 바르고 보습 생략하기', '여러 펩타이드 제품 겹쳐 바르기'],
+    tip: '펩타이드는 꾸준히 발라야 보여요. 8주는 이어서 써 보세요.',
+    am: ['펩타이드 세럼', '보습 크림'], pm: ['펩타이드 세럼', '보습 크림']
+  },
+  {
+    id: 'wr-adenosine', name: '아데노신 주름 기능성', short: '아데노신', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    wrId: 'adenosine', act: 'barrier',
+    shopIds: ['adenosine'],
+    ing: '아데노신', ingNote: '주름 개선 기능성 고시 · 세포 신호 전달',
+    prod: 'APLB 아데노신 비타민C 앰플 세럼', dose: '하루 1~2번',
+    how: ['눈가·입가 주름에 얇게 펴기', '위에 보습 크림으로 덮기'],
+    bans: ['기능성 표시 없는 제품과 헷갈리기', '각질 제거와 같은 날 겹치기'],
+    tip: '아데노신은 국내 주름 개선 기능성 고시 성분이에요.',
+    am: ['아데노신 세럼', '보습 크림'], pm: ['아데노신 세럼', '보습 크림']
+  },
+  {
+    id: 'wr-bakuchiol', name: '바쿠치올 순한 탄력 케어', short: '바쿠치올', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    wrId: 'bakuchiol', act: 'bakuchiol',
+    shopIds: ['bakuchiol-b5'],
+    ing: '바쿠치올', ingNote: '식물 유래 레티놀 대안 · 탄력·피부결',
+    prod: '더마팩토리 바쿠치올 5% 앰플', dose: '밤 · 하루 1번',
+    how: ['세안 후 얼굴 전체에 얇게', '흡수되면 보습 크림으로 덮기'],
+    bans: ['레티놀과 같은 날 같이 바르기', 'AHA·BHA와 겹쳐 바르기'],
+    tip: '레티놀이 따가웠다면 바쿠치올부터 시작해 보세요.',
+    am: ['보습 크림'], pm: ['바쿠치올 앰플', '보습 크림']
+  },
+  {
+    id: 'wr-vitamine', name: '비타민 E 항산화 보호', short: '비타민 E', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    wrId: 'vitamine', act: 'barrier',
+    shopIds: ['vitamin-e'],
+    ing: '비타민 E', ingNote: '지용성 항산화 · 지질 산화 억제 & 보호',
+    prod: '텐제로 토코페롤 비타민E 앰플', dose: '하루 1~2번 · 소량',
+    how: ['건조한 볼·입가에 1~2방울', '비타민C 세럼 뒤에 얹어 주기'],
+    bans: ['오일을 얼굴 전체에 두껍게 바르기', '트러블 부위에 넉넉히 바르기'],
+    tip: '지용성이라 마지막 단계에 소량만 얇게 펴세요.',
+    am: ['비타민C 세럼', '보습 크림'], pm: ['비타민E 오일', '보습 크림']
+  },
+  {
+    id: 'wr-ferulic', name: '페룰릭애씨드 항산화 시너지', short: '페룰릭애씨드', badge: '주름·탄력 성분', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    wrId: 'ferulic', act: 'vitaminc',
+    shopIds: ['ferulic'],
+    ing: '페룰릭애씨드', ingNote: '식물성 항산화 · 비타민 C·E 시너지',
+    prod: '더마팩토리 퓨어 비타민 C E 페룰릭 앰플', dose: '아침 · 2~3방울',
+    how: ['세안 후 마른 피부에 2~3방울', '바른 뒤 선크림을 꼭 덮기'],
+    bans: ['각질 제거와 같은 날 겹치기', '빛에 오래 둔 앰플 쓰기'],
+    tip: '페룰릭은 비타민C·E와 같이 쓸 때 항산화가 오래가요.',
+    am: ['페룰릭 앰플', '보습 크림'], pm: ['보습 크림']
+  },
+  /* ---- 2026-12-08 각질 및 모공 관리 성분 6종 (Q2-EX → 결과, 전체 36~41번) ---- */
+  {
+    id: 'ex-salicylic', name: '살리실릭애씨드 모공 피지', short: '살리실릭애씨드', badge: '각질·모공 성분', status: 'sensitive', kind: 'ex', cat: 'pore',
+    exId: 'salicylic', act: 'bha',
+    shopIds: ['bha'],
+    ing: '살리실릭애씨드', ingNote: '지용성 BHA · 모공 속 피지 & 블랙헤드',
+    prod: '폴라초이스 스킨 퍼펙팅 바하 리퀴드', dose: '저녁 · 주 2~3회',
+    how: ['화장솜에 적셔 T존만 닦아내기', '흡수되면 보습 크림으로 덮기'],
+    bans: ['매일 얼굴 전체에 닦아내기', '낮에 바르고 선크림 생략하기'],
+    tip: 'BHA는 저녁에 주 2~3회부터. 다음 날 선크림이 필수예요.',
+    am: ['보습 크림'], pm: ['BHA 토너', '보습 크림']
+  },
+  {
+    id: 'ex-glycolic', name: '글라이콜릭애씨드 각질 결', short: '글라이콜릭애씨드', badge: '각질·모공 성분', status: 'sensitive', kind: 'ex', cat: 'pore',
+    exId: 'glycolic', act: 'aha',
+    shopIds: ['aha-toner'],
+    ing: '글라이콜릭애씨드', ingNote: '저분자 수용성 AHA · 묵은 각질 & 피부결',
+    prod: '디오디너리 글리코릭 애시드 7% 토너', dose: '밤 · 주 2회',
+    how: ['저녁 세안 후 화장솜으로 얇게', '다음 날 아침 선크림 두껍게'],
+    bans: ['레티놀·바쿠치올과 같은 날 쓰기', '각질을 손으로 벗기기'],
+    tip: '분자가 작아 빠르게 작용해요. 주 2회를 넘기지 마세요.',
+    am: ['보습 크림', '선크림'], pm: ['AHA 토너', '보습 크림']
+  },
+  {
+    id: 'ex-lactic', name: '락틱애씨드 보습 각질', short: '락틱애씨드', badge: '각질·모공 성분', status: 'ok', kind: 'ex', cat: 'pore',
+    exId: 'lactic', act: 'aha',
+    shopIds: ['lactic'],
+    ing: '락틱애씨드', ingNote: '보습 겸용 AHA · 부드러운 각질 정돈',
+    prod: '디오디너리 랙틱 애시드 5% + HA 세럼', dose: '밤 · 주 2~3회',
+    how: ['저녁에 볼·이마에 2~3방울', '위에 보습 크림을 두껍게'],
+    bans: ['건조한 날에도 그대로 바르기', '같은 날 다른 AHA와 겹치기'],
+    tip: '보습을 같이 주는 AHA라 건성 피부에 잘 맞아요.',
+    am: ['보습 크림'], pm: ['락틱 세럼', '보습 크림']
+  },
+  {
+    id: 'ex-mandelic', name: '만델릭애씨드 완만 각질', short: '만델릭애씨드', badge: '각질·모공 성분', status: 'ok', kind: 'ex', cat: 'pore',
+    exId: 'mandelic', act: 'aha',
+    shopIds: ['mandelic'],
+    ing: '만델릭애씨드', ingNote: '큰 분자 AHA · 완만한 각질 & 피부결',
+    prod: '디오디너리 만델릭 애시드 10% HA 세럼', dose: '밤 · 주 1~2회',
+    how: ['저녁에 얇게 펴 바르기', '처음엔 주 1회로 시작하기'],
+    bans: ['매일 바르기', 'AHA·BHA 제품과 같은 날 겹치기'],
+    tip: '분자가 커서 천천히 작용해요. 주 1회부터 늘려 보세요.',
+    am: ['보습 크림'], pm: ['만델릭 세럼', '보습 크림']
+  },
+  {
+    id: 'ex-pha', name: 'PHA 순한 각질 케어', short: 'PHA', badge: '각질·모공 성분', status: 'ok', kind: 'ex', cat: 'pore',
+    exId: 'pha', act: 'pha',
+    shopIds: ['pha-toner'],
+    ing: 'PHA', ingNote: '수분 유지 각질 케어 · 민감성 AHA 대안',
+    prod: '이니스프리 화산송이 PHA 토너', dose: '하루 1~2번',
+    how: ['세안 후 화장솜으로 결대로', '흡수되면 보습 크림으로 덮기'],
+    bans: ['AHA·BHA와 같은 날 겹치기', '따가운데 양을 늘리기'],
+    tip: 'AHA가 따가웠다면 PHA부터 시작해 보세요.',
+    am: ['PHA 토너', '보습 크림'], pm: ['PHA 토너', '보습 크림']
+  },
+  {
+    id: 'ex-lha', name: 'LHA 모공 주변 각질', short: 'LHA', badge: '각질·모공 성분', status: 'sensitive', kind: 'ex', cat: 'pore',
+    exId: 'lha', act: 'bha',
+    shopIds: ['lha-pad'],
+    ing: 'LHA', ingNote: '살리실산 유래 지용성 · 모공 주변 각질',
+    prod: '아비브 그린 LHA 모공 패드', dose: '저녁 · 주 2~3회',
+    how: ['패드로 코·T존만 부드럽게', '문지르지 말고 눌러 닦기'],
+    bans: ['볼 전체를 문질러 닦기', '각질 제품과 같은 날 겹치기'],
+    tip: 'LHA는 살리실산 계열이에요. BHA와 같은 날 겹치지 마세요.',
+    am: ['보습 크림'], pm: ['LHA 패드', '보습 크림']
+  },
+  /* ---- 2026-12-08 진정 및 민감성 피부 관리 성분 9종 (Q2-SO → 결과, 전체 42~50번) ---- */
+  {
+    id: 'so-centella', name: '병풀추출물 진정·장벽', short: '병풀추출물', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'centella', act: 'soothing',
+    shopIds: ['madecassoside'],
+    ing: '병풀추출물', ingNote: '대표 진정 원료 · 컨디션 회복 & 장벽',
+    prod: '센텔리안24 타임리버스 제로 마데카 크림', dose: '하루 2번',
+    how: ['붉은 부위에 얇게 펴 바르기', '따가우면 냉장 보관해 바르기'],
+    bans: ['향료 강한 제품과 같이 쓰기', '진정만 믿고 각질 제거하기'],
+    tip: '붉은기가 3일 넘게 번지면 진료를 먼저 받으세요.',
+    am: ['시카 크림'], pm: ['시카 크림']
+  },
+  {
+    id: 'so-madecassoside', name: '마데카소사이드 자극 진정', short: '마데카소사이드', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'madecassoside', act: 'soothing',
+    shopIds: ['madecassoside'],
+    ing: '마데카소사이드', ingNote: '병풀 핵심 성분 · 자극 진정 & 보호',
+    prod: '센텔리안24 타임리버스 제로 마데카 크림', dose: '하루 2번',
+    how: ['자극받은 부위에 먼저 바르기', '그 위에 보습 크림으로 덮기'],
+    bans: ['새 제품을 같은 주에 둘 쓰기', '따가운데 문질러 바르기'],
+    tip: '시카 제품은 전성분에 마데카소사이드가 있는지 보세요.',
+    am: ['시카 크림'], pm: ['시카 크림']
+  },
+  {
+    id: 'so-asiaticoside', name: '아시아티코사이드 회복 케어', short: '아시아티코사이드', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'asiaticoside', act: 'soothing',
+    shopIds: [],
+    ing: '아시아티코사이드', ingNote: '병풀 유효 성분 · 회복 & 피부 컨디션',
+    prod: '시카(병풀) 진정 크림', dose: '하루 2번',
+    how: ['민감한 부위에 얇게 펴기', '흡수되면 한 번 더 덧바르기'],
+    bans: ['원료 파우더를 얼굴에 바로 쓰기', '피부가 예민할 때 각질 제거하기'],
+    tip: '아시아티코사이드는 원료로 많이 유통돼요. 시카 크림의 전성분에서 확인하세요.',
+    am: ['시카 크림'], pm: ['시카 크림']
+  },
+  {
+    id: 'so-allantoin', name: '알란토인 진정·보호', short: '알란토인', badge: '진정·민감 성분', status: 'ok', kind: 'so', cat: 'sensitive',
+    soId: 'allantoin', act: 'soothing',
+    shopIds: ['allantoin'],
+    ing: '알란토인', ingNote: '피부 보호 & 진정 · 건조·자극 완화',
+    prod: '엘릭서랩 엑소 베리어 진정 크림', dose: '하루 2번',
+    how: ['건조하고 자극받은 부위에 바르기', '벗겨진 곳엔 얇게 여러 번'],
+    bans: ['열린 상처에 두껍게 덮기', '향료 있는 제품과 겹쳐 쓰기'],
+    tip: '알란토인은 진정 크림·연고에 널리 들어가는 성분이에요.',
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+  {
+    id: 'so-greentea', name: '녹차추출물 항산화 진정', short: '녹차추출물', badge: '진정·민감 성분', status: 'ok', kind: 'so', cat: 'sensitive',
+    soId: 'greentea', act: 'soothing',
+    shopIds: ['green-tea'],
+    ing: '녹차추출물', ingNote: '카테킨 폴리페놀 · 항산화·진정·피지',
+    prod: '이니스프리 그린티 씨드 히알루론산 세럼', dose: '하루 2번',
+    how: ['세안 후 얼굴 전체에 얇게', '피지 많은 T존은 양을 줄이기'],
+    bans: ['녹차 원료 가루를 그대로 얼굴에 쓰기', '진정만 믿고 트러블을 짜기'],
+    tip: '녹차는 진정과 피지 컨디션을 같이 챙길 때 좋아요.',
+    am: ['녹차 세럼', '보습 크림'], pm: ['녹차 세럼', '보습 크림']
+  },
+  {
+    id: 'so-oatmeal', name: '오트밀 극건조·가려움', short: '오트밀', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'oatmeal', act: 'soothing',
+    shopIds: ['oatmeal'],
+    ing: '오트밀', ingNote: '미세 귀리 보호막 · 극건조·가려움 완화',
+    prod: '아비노 스킨 릴리프 로션', dose: '하루 2~3번',
+    how: ['샤워 후 3분 안에 두껍게', '가려운 부위엔 덧발라 주기'],
+    bans: ['향료 있는 로션으로 대신하기', '긁은 자리를 문지르기'],
+    tip: '콜로이달 오트밀은 향료 없는 제품으로 골라 주세요.',
+    am: ['오트밀 로션'], pm: ['오트밀 로션']
+  },
+  {
+    id: 'so-aloe', name: '알로에베라 열감·수분 진정', short: '알로에베라', badge: '진정·민감 성분', status: 'ok', kind: 'so', cat: 'sensitive',
+    soId: 'aloe', act: 'soothing',
+    shopIds: ['aloe'],
+    ing: '알로에베라', ingNote: '다당류 수분 공급 · 열감·건조 진정',
+    prod: '아로마티카 수딩 알로에 베라 젤', dose: '필요할 때 얇게',
+    how: ['열 오른 부위에 얇게 펴기', '흡수되면 보습 크림으로 덮기'],
+    bans: ['젤만 바르고 마르게 두기', '알코올 많은 젤 쓰기'],
+    tip: '젤은 수분만 주니 위에 크림을 꼭 덮어 주세요.',
+    am: ['수분 젤', '보습 크림'], pm: ['수분 젤', '보습 크림']
+  },
+  {
+    id: 'so-licorice', name: '감초추출물 붉은 톤 진정', short: '감초추출물', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'licorice', act: 'soothing',
+    shopIds: ['licorice'],
+    ing: '감초추출물', ingNote: '진정 + 멜라닌 억제 · 붉은 톤 케어',
+    prod: '잇츠스킨 감초수딩 히알루론 앰플', dose: '하루 2번',
+    how: ['붉은 볼·자국 부위에 얇게', '낮에는 선크림까지 챙기기'],
+    bans: ['자극 있는 부위에 겹쳐 바르기', '색소 부위를 문질러 바르기'],
+    tip: '붉은 톤과 자국을 같이 볼 때 좋아요. 선크림이 절반이에요.',
+    am: ['감초 앰플', '보습 크림'], pm: ['감초 앰플', '보습 크림']
+  },
+  {
+    id: 'so-bisabolol', name: '비사보롤 붉은 피부 보호', short: '비사보롤', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
+    soId: 'bisabolol', act: 'soothing',
+    shopIds: [],
+    ing: '비사보롤', ingNote: '카모마일 진정 · 붉은·자극 피부 보호',
+    prod: '비사보롤 함유 진정 크림', dose: '하루 2번',
+    how: ['붉어지고 자극받은 부위에 얇게', '새 제품은 3일에 하나만'],
+    bans: ['향 강한 제품과 같이 쓰기', '따가운데 각질 제거 겹치기'],
+    tip: '비사보롤은 원료로 유통돼요. 전성분에 든 진정 크림을 고르세요.',
+    am: ['진정 크림'], pm: ['진정 크림']
+  },
+  /* ---- 2026-12-08 항산화 및 피부 보호 성분 4종 (Q2-AO → 결과, 전체 51~54번) ---- */
+  {
+    id: 'ao-q10', name: '코엔자임 Q10 노화 방어', short: '코엔자임 Q10', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
+    aoId: 'q10', act: 'barrier',
+    shopIds: ['coq10'],
+    ing: '코엔자임 Q10', ingNote: '세포 에너지·항산화 · 노화·탄력 방어',
+    prod: 'APLB 코엔자임Q10 레티놀 앰플 세럼', dose: '하루 1~2번',
+    how: ['세안 후 얼굴 전체에 2~3방울', '위에 보습 크림으로 덮기'],
+    bans: ['레티놀 제품과 같은 날 겹치기', '앰플만 바르고 마르게 두기'],
+    tip: 'Q10은 항산화와 탄력 관리를 같이 볼 때 좋아요.',
+    am: ['Q10 세럼', '보습 크림'], pm: ['Q10 세럼', '보습 크림']
+  },
+  {
+    id: 'ao-resveratrol', name: '레스베라트롤 산화 방어', short: '레스베라트롤', badge: '항산화·보호 성분', status: 'sensitive', kind: 'ao', cat: 'wrinkle',
+    aoId: 'resveratrol', act: 'barrier',
+    shopIds: ['resveratrol'],
+    ing: '레스베라트롤', ingNote: '포도 폴리페놀 · 산화 스트레스 방어',
+    prod: '디오디너리 레스베라트롤 3% 세럼', dose: '밤 · 2~3방울',
+    how: ['저녁에 얼굴 전체에 2~3방울', '위에 보습 크림으로 덮기'],
+    bans: ['밝은 곳에 두고 오래 쓰기', '비타민C와 같은 날 겹쳐 바르기'],
+    tip: '빛과 열에 약해요. 서늘한 곳에 두고 3개월 안에 쓰세요.',
+    am: ['보습 크림'], pm: ['레스베라트롤 세럼', '보습 크림']
+  },
+  {
+    id: 'ao-astaxanthin', name: '아스타잔틴 광노화 방어', short: '아스타잔틴', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
+    aoId: 'astaxanthin', act: 'barrier',
+    shopIds: ['astaxanthin'],
+    ing: '아스타잔틴', ingNote: '해양 카로티노이드 · 강력 광노화 방어',
+    prod: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼', dose: '하루 1~2번',
+    how: ['아침에 2~3방울 바르기', '바른 뒤 선크림을 꼭 덮기'],
+    bans: ['자외선 차단을 아스타잔틴에 맡기기', '색 진한 제품을 흰 옷에 묻히기'],
+    tip: '항산화 성분이지 자외선 차단제가 아니에요. 선크림은 따로요.',
+    am: ['아스타잔틴 세럼', '보습 크림'], pm: ['보습 크림']
+  },
+  {
+    id: 'ao-catechin', name: '녹차 카테킨 트러블 방어', short: '녹차 카테킨', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
+    aoId: 'catechin', act: 'soothing',
+    shopIds: ['catechin'],
+    ing: '녹차 카테킨', ingNote: '대표 폴리페놀 · 외부 환경·트러블 방어',
+    prod: '이즈앤트리 그린티 프레쉬 세럼', dose: '하루 2번',
+    how: ['세안 후 얼굴 전체에 얇게', '피지 많은 부위엔 한 번 더'],
+    bans: ['트러블을 짜고 그 위에 바르기', '녹차 가루를 그대로 얼굴에 쓰기'],
+    tip: '카테킨 함량을 표기한 제품이 관리하기 쉬워요.',
+    am: ['녹차 세럼', '보습 크림'], pm: ['녹차 세럼', '보습 크림']
+  }
 ];
 
 /* ---------------- 레드 플래그 — 병원 진료가 먼저인 신호 ----------------
@@ -1379,7 +1755,34 @@ var HOME = {
   'bright-kojic': ['민감한 날엔 한 번만 바르기', '낮 선크림 꼭 덧바르기', '자극되면 바로 씻어내기'],
   'bright-glutathione': ['밤 11시 전에 자기', '선크림은 실내에서도', '흡연·음주는 톤에 손해'],
   'bright-bisabolol': ['향료 없는 제품만 쓰기', '따가우면 미온수로 씻기', '새 제품은 3일에 하나만'],
-  'bright-butylresorcinol': ['국소에만 소량 바르기', '자극되면 바로 멈추기', '2개월째 그대로면 진료']
+  'bright-butylresorcinol': ['국소에만 소량 바르기', '자극되면 바로 멈추기', '2개월째 그대로면 진료'],
+  'wr-retinol': ['밤에만, 보습제를 먼저 바르기', '레티놀 다음 날은 선크림 두껍게', '따가우면 일주일 쉬기'],
+  'wr-retinal': ['주 1~2회부터 소량으로', 'AHA·BHA와 같은 날 피하기', '바른 날은 보습 크림 두껍게'],
+  'wr-retinylp': ['고농도 레티놀과 겹치지 않기', '낮 선크림이 주름 예방 1순위', '눈가·입가는 얇게 한 번 더'],
+  'wr-peptide': ['세럼 뒤에 보습 크림으로 덮기', '8주는 꾸준히 이어 쓰기', '새 제품은 2주에 하나만'],
+  'wr-adenosine': ['눈가·입가 주름에 집중해서', '각질 제거와 같은 날은 피하기', '낮 선크림은 실내에서도'],
+  'wr-bakuchiol': ['밤에만 얇게 바르기', '레티놀과 같은 날 겹치지 않기', '새 제품은 3일에 하나만'],
+  'wr-vitamine': ['마지막 단계에 소량만', '비타민C 뒤에 얹어 쓰기', '오일은 개봉 6개월 안에'],
+  'wr-ferulic': ['아침에 바르고 선크림까지', '앰플은 냉장 보관하기', '각질 제거와 같은 날은 피하기'],
+  'ex-salicylic': ['저녁에 주 2~3회만', '다음 날 선크림 꼭 바르기', '코 주변은 문지르지 않기'],
+  'ex-glycolic': ['주 2회 넘기지 않기', '레티놀과 같은 날 피하기', '다음 날 선크림 두껍게'],
+  'ex-lactic': ['처음엔 주 2회부터', '바른 뒤 보습 크림 두껍게', '따가우면 바로 씻어내기'],
+  'ex-mandelic': ['주 1회부터 시작하기', '다른 AHA와 겹치지 않기', '민감한 날은 건너뛰기'],
+  'ex-pha': ['아침에도 쓸 수 있어요', 'AHA·BHA와 같은 날 피하기', '각질은 손으로 벗기지 않기'],
+  'ex-lha': ['T존만 부드럽게 닦기', 'BHA와 같은 날 겹치지 않기', '패드는 밀봉해 서늘하게'],
+  'so-centella': ['붉은 부위는 문지르지 않기', '향료 없는 제품만 쓰기', '3일 넘게 번지면 진료'],
+  'so-madecassoside': ['자극받은 부위부터 바르기', '새 제품은 2주에 하나만', '따가우면 미온수로 씻기'],
+  'so-asiaticoside': ['원료 파우더는 얼굴에 직접 쓰지 않기', '시카 크림 전성분으로 확인하기', '따가우면 바로 멈추기'],
+  'so-allantoin': ['벗겨진 곳엔 얇게 여러 번', '향료 있는 제품은 피하기', '열린 상처엔 덮지 않기'],
+  'so-greentea': ['T존은 양을 줄이기', '진정만 믿고 짜지 않기', '새 제품은 3일에 하나만'],
+  'so-oatmeal': ['샤워 후 3분 안에 두껍게', '가려우면 덧발라 주기', '긁은 자리는 문지르지 않기'],
+  'so-aloe': ['젤 위에 크림으로 덮기', '열 오르면 냉장 보관해 바르기', '알코올 많은 젤은 피하기'],
+  'so-licorice': ['낮 선크림·모자 함께', '색소 부위는 문지르지 않기', '2개월 써도 그대로면 진료'],
+  'so-bisabolol': ['향료 없는 제품만 쓰기', '따가우면 미온수로 씻기', '새 제품은 3일에 하나만'],
+  'ao-q10': ['아침·저녁 얇게 바르기', '레티놀과 같은 날은 피하기', '앰플 뒤 보습 크림으로 덮기'],
+  'ao-resveratrol': ['서늘한 곳에 보관하기', '개봉 후 3개월 안에 쓰기', '비타민C와 시간 나눠 쓰기'],
+  'ao-astaxanthin': ['선크림은 따로 꼭 바르기', '색 진한 제품은 소량만', '아침에 바르고 외출하기'],
+  'ao-catechin': ['트러블은 짜지 않기', '카테킨 함량 표기 제품으로', '새 제품은 3일에 하나만'],
 };
 
 /* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
@@ -2031,6 +2434,258 @@ var BRIGHT = [
   }
 ];
 
+/* ---------------- PART 4. 주름 및 탄력 관리 성분 8종 (2026-12-08) ----------------
+   사용자가 보낸 PART 4 설명 8종(전체 28~35번). role = 핵심 역할 한 줄(카드 헤더 배지),
+   desc = 설명, for = 추천 피부, pairs = 함께 쓰면 좋은 성분, shop = SHOP_LINKS id (없으면 링크 없음).
+   레티놀은 기존 대표 상품(이니스프리 레티놀 시카 앰플)에 연결하고, 나머지는 이번에 새로 발급했습니다. */
+var WRINKLE = [
+  {
+    id: 'retinol', name: '레티놀', en: 'Retinol',
+    role: '비타민 A 유도체 · 턴오버 & 주름·피부결',
+    for: '잔주름 · 탄력 저하',
+    desc: '비타민 A의 대표 유도체로 피부 세포의 턴오버를 도와 잔주름과 피부결을 관리하는 성분이에요. 자극이 있을 수 있어 소량부터 주 2회씩 늘려요.',
+    pairs: ['세라마이드', '판테놀'],
+    note: '밤에만, 임신·수유 중엔 피하기',
+    shop: 'retinol'
+  },
+  {
+    id: 'retinal', name: '레티날', en: 'Retinal',
+    role: '활성형 직전 비타민 A · 빠른 주름·광노화 케어',
+    for: '탄력 저하 · 잔주름',
+    desc: '레티놀보다 한 단계 활성에 가까운 비타민 A로, 전환 단계가 짧아 주름·광노화 관리에 더 빠르게 작용해요. 대신 자극도 빨리 올 수 있어요.',
+    pairs: ['세라마이드', '판테놀'],
+    note: '처음엔 주 1~2회, 소량부터',
+    shop: 'retinal'
+  },
+  {
+    id: 'retinylp', name: '레티닐팔미테이트', en: 'Retinyl Palmitate',
+    role: '순한 비타민 A 계열 · 초기 안티에이징',
+    for: '초기 안티에이징',
+    desc: '레티놀보다 순한 비타민 A 에스터로 초기 안티에이징 제품에 많이 들어가요. 효과는 완만하지만 자극이 적어 입문용으로 쓰여요.',
+    pairs: ['세라마이드', '글리세린'],
+    note: '단독보다 크림·에센스 전성분으로'
+  },
+  {
+    id: 'peptide', name: '펩타이드', en: 'Peptide',
+    role: '아미노산 단백질 조각 · 탄력 & 컨디션',
+    for: '탄력 저하 · 잔주름',
+    desc: '아미노산이 몇 개 붙은 단백질 조각으로 피부 컨디션과 탄력 관리를 돕는 성분이에요. 종류가 많아 제품의 펩타이드 조합을 보세요.',
+    pairs: ['나이아신아마이드', '히알루론산'],
+    shop: 'peptide'
+  },
+  {
+    id: 'adenosine', name: '아데노신', en: 'Adenosine',
+    role: '주름 개선 기능성 고시 · 세포 신호 전달',
+    for: '잔주름 · 탄력 저하',
+    desc: '주름 개선 기능성 화장품의 고시 원료로, 세포 신호 전달을 통해 탄력과 주름 관리를 도와요. 국내 기능성 심사 기준에 들어 있는 성분이에요.',
+    pairs: ['펩타이드', '세라마이드'],
+    shop: 'adenosine'
+  },
+  {
+    id: 'bakuchiol', name: '바쿠치올', en: 'Bakuchiol',
+    role: '식물 유래 레티놀 대안 · 탄력·피부결',
+    for: '탄력 저하 · 피부결',
+    desc: '식물에서 유래한 레티놀 대안 성분으로 탄력과 피부결을 관리해요. 레티놀보다 자극이 적어 예민한 피부도 시도하기 쉬워요.',
+    pairs: ['히알루론산', '세라마이드'],
+    note: '레티놀과 같은 날 겹치지 않기',
+    shop: 'bakuchiol-b5'
+  },
+  {
+    id: 'vitamine', name: '비타민 E', en: 'Tocopherol',
+    role: '지용성 항산화 · 지질 산화 억제 & 보호',
+    for: '건성 · 노화 고민',
+    desc: '지용성 항산화 성분으로 피부 지질이 산화되는 것을 막아 보호막을 지켜요. 비타민 C·페룰릭애씨드와 함께 쓰면 항산화가 더 오래가요.',
+    pairs: ['비타민 C', '페룰릭애씨드'],
+    note: '오일 캡슐은 개봉 후 서늘한 곳에',
+    shop: 'vitamin-e'
+  },
+  {
+    id: 'ferulic', name: '페룰릭애씨드', en: 'Ferulic Acid',
+    role: '식물성 항산화 · 비타민 C·E 시너지',
+    for: '광노화 · 칙칙함',
+    desc: '식물 세포벽에 있는 항산화 성분으로 비타민 C·E를 안정시키고 시너지를 내요. 광노화와 칙칙한 톤 관리에 쓰여요.',
+    pairs: ['비타민 C', '비타민 E'],
+    shop: 'ferulic'
+  }
+];
+
+/* ---------------- PART 5. 각질 및 모공 관리 성분 6종 (2026-12-08) ----------------
+   사용자가 보낸 PART 5 설명 6종(전체 36~41번). 살리실릭·글라이콜릭·PHA·LHA는 기존 대표 상품에 연결합니다. */
+var EXFOL = [
+  {
+    id: 'salicylic', name: '살리실릭애씨드', en: 'Salicylic Acid',
+    role: '지용성 BHA · 모공 속 피지 & 블랙헤드',
+    for: '지성 · 블랙헤드 · 여드름',
+    desc: '지용성 BHA로 모공 속 피지와 각질을 녹여 블랙헤드·좁쌀 관리에 쓰여요. 지성·여드름 피부의 대표 각질 성분이에요.',
+    pairs: ['판테놀', '나이아신아마이드'],
+    note: '저녁에 주 2~3회부터, 낮엔 선크림',
+    shop: 'bha'
+  },
+  {
+    id: 'glycolic', name: '글라이콜릭애씨드', en: 'Glycolic Acid',
+    role: '저분자 수용성 AHA · 묵은 각질 & 피부결',
+    for: '칙칙함 · 거친 피부결',
+    desc: '분자가 작은 수용성 AHA로 묵은 각질을 빠르게 정리해 피부결을 매끈하게 해요. 그만큼 자극이 있어 소량부터 써요.',
+    pairs: ['히알루론산', '판테놀'],
+    note: '밤에만, 다음 날 선크림 필수',
+    shop: 'aha-toner'
+  },
+  {
+    id: 'lactic', name: '락틱애씨드', en: 'Lactic Acid',
+    role: '보습 겸용 AHA · 부드러운 각질 정돈',
+    for: '건성 · 거친 피부',
+    desc: 'AHA 중에서도 보습을 함께 주는 성분으로 각질을 부드럽게 정돈하고 당김을 덜해요. 건성·거친 피부에 잘 맞아요.',
+    pairs: ['세라마이드', '글리세린'],
+    note: '민감하면 5% 이하부터',
+    shop: 'lactic'
+  },
+  {
+    id: 'mandelic', name: '만델릭애씨드', en: 'Mandelic Acid',
+    role: '큰 분자 AHA · 완만한 각질 & 피부결',
+    for: '피부결 · 칙칙함',
+    desc: '분자가 커서 천천히 스며드는 AHA로, 자극이 비교적 완만해 각질과 피부결을 부드럽게 관리해요.',
+    pairs: ['판테놀', '히알루론산'],
+    note: '처음엔 주 1회부터',
+    shop: 'mandelic'
+  },
+  {
+    id: 'pha', name: 'PHA', en: 'Polyhydroxy Acid',
+    role: '수분 유지 각질 케어 · 민감성 AHA 대안',
+    for: '건성 · 민감성 · 거친 피부',
+    desc: '분자가 큰 다당류 유래 각질 케어 성분으로, 수분을 끌어당기면서 각질을 정돈해요. AHA가 따가운 피부의 대안이에요.',
+    pairs: ['판테놀', '세라마이드'],
+    shop: 'pha-toner'
+  },
+  {
+    id: 'lha', name: 'LHA', en: 'Capryloyl Salicylic Acid',
+    role: '살리실산 유래 지용성 · 모공 주변 각질',
+    for: '지성 · 모공 · 피부결',
+    desc: '살리실산에서 유래한 지용성 각질 케어 성분으로, 모공 주변의 묵은 각질과 피지를 부드럽게 정리해요.',
+    pairs: ['판테놀', '나이아신아마이드'],
+    shop: 'lha-pad'
+  }
+];
+
+/* ---------------- PART 6. 진정 및 민감성 피부 관리 성분 9종 (2026-12-08) ----------------
+   사용자가 보낸 PART 6 설명 9종(전체 42~50번). 병풀·마데카소사이드(같은 시카 크림)·알란토인·오트밀·알로에는
+   기존 대표 상품에 연결하고, 비사보롤은 PART 3 알파비사보롤처럼 링크 없이 안내 문구만 씁니다. */
+var SOOTHE = [
+  {
+    id: 'centella', name: '병풀추출물', en: 'Centella Asiatica Extract',
+    role: '대표 진정 원료 · 컨디션 회복 & 장벽',
+    for: '민감성 · 붉어진 피부',
+    desc: '병풀의 대표 진정 원료로 자극받은 피부의 컨디션 회복과 장벽 관리를 도와요. 시카 크림의 핵심 성분이에요.',
+    pairs: ['판테놀', '세라마이드'],
+    shop: 'madecassoside'
+  },
+  {
+    id: 'madecassoside', name: '마데카소사이드', en: 'Madecassoside',
+    role: '병풀 핵심 성분 · 자극 진정 & 보호',
+    for: '민감성 · 자극받은 피부',
+    desc: '병풀에 들어 있는 핵심 성분 중 하나로 자극을 진정시키고 피부를 보호하는 데 쓰여요.',
+    pairs: ['판테놀', '알란토인'],
+    shop: 'madecassoside'
+  },
+  {
+    id: 'asiaticoside', name: '아시아티코사이드', en: 'Asiaticoside',
+    role: '병풀 유효 성분 · 회복 & 피부 컨디션',
+    for: '민감성 · 장벽 관리',
+    desc: '병풀의 유효 성분으로 피부 회복과 컨디션 관리를 도와요. 마데카소사이드와 함께 시카 제품에 자주 들어가요.',
+    pairs: ['마데카소사이드', '판테놀'],
+    note: '전성분에 시카·병풀 제품으로 확인'
+  },
+  {
+    id: 'allantoin', name: '알란토인', en: 'Allantoin',
+    role: '피부 보호 & 진정 · 건조·자극 완화',
+    for: '민감성 · 건성',
+    desc: '피부를 보호하고 진정시키는 성분으로 건조하고 자극받은 피부를 편안하게 해요. 진정 크림·연고에 널리 쓰여요.',
+    pairs: ['판테놀', '베타글루칸'],
+    shop: 'allantoin'
+  },
+  {
+    id: 'greentea', name: '녹차추출물', en: 'Green Tea Extract',
+    role: '카테킨 폴리페놀 · 항산화·진정·피지',
+    for: '지성 · 민감성 · 트러블',
+    desc: '카테킨 폴리페놀이 풍부한 항산화 진정 원료로, 피지와 트러블이 있는 피부의 컨디션 관리에 쓰여요.',
+    pairs: ['나이아신아마이드', '판테놀'],
+    shop: 'green-tea'
+  },
+  {
+    id: 'oatmeal', name: '오트밀', en: 'Colloidal Oatmeal',
+    role: '미세 귀리 보호막 · 극건조·가려움 완화',
+    for: '극건성 · 민감성',
+    desc: '미세하게 간 귀리가 피부에 보호막을 만들어 극건조와 가려움을 완화해요. 아토피·민감 피부 로션의 대표 성분이에요.',
+    pairs: ['세라마이드', '판테놀'],
+    note: '향료 없는 콜로이달 오트밀 제품으로',
+    shop: 'oatmeal'
+  },
+  {
+    id: 'aloe', name: '알로에베라', en: 'Aloe Vera',
+    role: '다당류 수분 공급 · 열감·건조 진정',
+    for: '열감 · 건조 고민',
+    desc: '다당류가 풍부해 수분을 공급하고 열감·건조를 진정시켜요. 수분젤·진정 젤의 기본 성분이에요.',
+    pairs: ['히알루론산', '판테놀'],
+    shop: 'aloe'
+  },
+  {
+    id: 'licorice', name: '감초추출물', en: 'Licorice Root Extract',
+    role: '진정 + 멜라닌 억제 · 붉은 톤 케어',
+    for: '민감성 · 칙칙함 · 색소침착',
+    desc: '감초에서 얻은 진정 성분으로 멜라닌 생성을 억제해 붉은 톤과 색소침착 관리에 함께 쓰여요.',
+    pairs: ['나이아신아마이드', '판테놀'],
+    note: '전성분에 디글리시리제이트로 표기되기도',
+    shop: 'licorice'
+  },
+  {
+    id: 'bisabolol', name: '비사보롤', en: 'Bisabolol',
+    role: '카모마일 진정 · 붉은·자극 피부 보호',
+    for: '민감성 · 붉은 피부',
+    desc: '카모마일에 들어 있는 진정 성분으로 붉어지고 자극받은 피부를 보호해요. 향료가 아닌 진정 원료예요.',
+    pairs: ['알란토인', '판테놀'],
+    note: '완제품은 진정 크림의 전성분에서 찾기'
+  }
+];
+
+/* ---------------- PART 7. 항산화 및 피부 보호 성분 4종 (2026-12-08) ----------------
+   사용자가 보낸 PART 7 설명 4종(전체 51~54번). 네 성분 모두 이번에 새로 발급한 상품에 연결합니다. */
+var ANTIOX = [
+  {
+    id: 'q10', name: '코엔자임 Q10', en: 'Coenzyme Q10',
+    role: '세포 에너지·항산화 · 노화·탄력 방어',
+    for: '노화 · 탄력 저하',
+    desc: '세포 에너지 대사와 항산화에 관여하는 성분으로 노화와 탄력 저하를 방어해요. 나이 들수록 줄어 피부 관리에 쓰여요.',
+    pairs: ['비타민 E', '비타민 C'],
+    shop: 'coq10'
+  },
+  {
+    id: 'resveratrol', name: '레스베라트롤', en: 'Resveratrol',
+    role: '포도 폴리페놀 · 산화 스트레스 방어',
+    for: '노화 · 칙칙함',
+    desc: '포도 껍질 등에 있는 폴리페놀로 산화 스트레스를 막아 노화와 칙칙한 톤을 관리해요.',
+    pairs: ['비타민 C', '비타민 E'],
+    note: '빛과 열에 약해 서늘한 곳에 보관',
+    shop: 'resveratrol'
+  },
+  {
+    id: 'astaxanthin', name: '아스타잔틴', en: 'Astaxanthin',
+    role: '해양 카로티노이드 · 강력 광노화 방어',
+    for: '노화 · 광노화',
+    desc: '해양 미세조류에서 얻는 카로티노이드로 자외선·산화 스트레스로부터 피부를 방어해요.',
+    pairs: ['비타민 E', '스쿠알란'],
+    note: '주황빛이 강해 소량씩',
+    shop: 'astaxanthin'
+  },
+  {
+    id: 'catechin', name: '녹차 카테킨', en: 'Green Tea Catechin',
+    role: '대표 폴리페놀 · 외부 환경·트러블 방어',
+    for: '지성 · 트러블 · 노화',
+    desc: '녹차의 대표 폴리페놀로 외부 환경 자극과 트러블을 방어하고 피지 컨디션을 도와요.',
+    pairs: ['나이아신아마이드', '판테놀'],
+    note: '카테킨 함량 표기 제품이 좋아요',
+    shop: 'catechin'
+  }
+];
+
 /* 절대 같이 쓰면 안 되는 조합 */
 var BANS = [
   { a: '애크린겔', b: '파티마겔', why: '건조·각질·따가움 겹침' },
@@ -2146,7 +2801,8 @@ var CONFLICT_WARN = [
 /* ---------------- 쿠팡 파트너스 대표 상품 (탭 2·탭 3·결과 화면) ----------------
    2026-12-06 발급 14종 + 2026-12-07 발급 11종 + 2026-12-07 추가 발급 5종 + 2026-12-08 홈케어·모공털 생활템 5종
    + 2026-12-08 보습·수분 공급 성분 6종 + 2026-12-08 장벽·유분 보호 성분 6종
-   + 2026-12-08 미백·색소침착 관리 성분 4종 = 단축링크 51종.
+   + 2026-12-08 미백·색소침착 관리 성분 4종
+   + 2026-12-08 주름·각질·진정·항산화 성분(PART 4~7) 15종 = 단축링크 66종.
    가격은 발급 시점 기준입니다.
    생활템 5종은 HOMECARE_BASE(매일 지키는 홈케어)와 모공 속 털·면도 자국·열감·피지형 모공·건조 잔주름
    결과 카드에만 붙습니다(성분이 아니라 생활용품이라 care·kit 에는 넣지 않음).
@@ -2175,6 +2831,7 @@ var SHOP_LINKS = [
     id: 'madecassoside', ing: '병풀·마데카소사이드',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
+    so: ['centella', 'madecassoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
@@ -2193,6 +2850,7 @@ var SHOP_LINKS = [
     id: 'bha', ing: 'BHA (살리실산)',
     product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
     price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
+    ex: ['salicylic'],
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
@@ -2205,6 +2863,7 @@ var SHOP_LINKS = [
     id: 'oatmeal', ing: '콜로이드 오트밀',
     product: '아비노 스킨 릴리프 로션, 532ml, 1개',
     price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
+    so: ['oatmeal'],
     acts: [], care: ['oatmeal'], kit: ['oat']
   },
   {
@@ -2217,6 +2876,7 @@ var SHOP_LINKS = [
     id: 'aloe', ing: '알로에·수분 진정 젤',
     product: '아로마티카 수딩 알로에 베라 젤, 500ml, 1개',
     price: 10700, url: 'https://link.coupang.com/a/jfYrkVzoo8',
+    so: ['aloe'],
     acts: [], care: ['aloe'], kit: ['aloe']
   },
   {
@@ -2271,6 +2931,7 @@ var SHOP_LINKS = [
     id: 'allantoin', ing: '알란토인 진정 크림',
     product: '엘릭서랩 엑소 베리어 엑토인 크림, 50g, 1개',
     price: 13500, url: 'https://link.coupang.com/a/jgBqNUevrU',
+    so: ['allantoin'],
     acts: ['soothing'], care: ['allantoin'], kit: []
   },
   {
@@ -2283,18 +2944,21 @@ var SHOP_LINKS = [
     id: 'aha-toner', ing: 'AHA 토너',
     product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
     price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
+    ex: ['glycolic'],
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
   },
   {
     id: 'pha-toner', ing: 'PHA 토너',
     product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
     price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
+    ex: ['pha'],
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
   },
   {
     id: 'lha-pad', ing: 'LHA 모공 패드',
     product: '아비브 그린 LHA 모공 패드 클리어 터치, 70매입, 230ml, 1개',
     price: 14680, url: 'https://link.coupang.com/a/jgBxmqs8OW',
+    ex: ['lha'],
     acts: [], care: ['lha'], kit: []
   },
   {
@@ -2478,8 +3142,112 @@ var SHOP_LINKS = [
     product: '넘버즈인 5번 글루타치온C 흔적 앰플, 30ml, 1개',
     price: 17600, url: 'https://link.coupang.com/a/jjt2eEq5YG',
     acts: [], care: [], kit: []
+  },
+  {
+    id: 'retinol', ing: '레티놀',
+    product: '디오디너리 레티놀 0.3% 에멀전, 1개, 30ml',
+    price: 17500, url: 'https://link.coupang.com/a/jjwOsrPdsq',
+    acts: [], care: [], kit: [],
+    wr: ['retinol']
+  },
+  {
+    id: 'retinal', ing: '레티날',
+    product: '더마팩토리 레티날 시카 앰플, 30ml, 1개',
+    price: 11210, url: 'https://link.coupang.com/a/jjvN7QiRu8',
+    acts: [], care: [], kit: [],
+    wr: ['retinal']
+  },
+  {
+    id: 'bakuchiol-b5', ing: '바쿠치올',
+    product: '더마팩토리 바쿠치올 5% 앰플, 20ml, 1개',
+    price: 15450, url: 'https://link.coupang.com/a/jjvPiNMulg',
+    acts: [], care: [], kit: [],
+    wr: ['bakuchiol']
+  },
+  {
+    id: 'peptide', ing: '펩타이드',
+    product: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼, 150ml, 1개',
+    price: 14370, url: 'https://link.coupang.com/a/jjvP3ACE1s',
+    acts: [], care: [], kit: [],
+    wr: ['peptide']
+  },
+  {
+    id: 'adenosine', ing: '아데노신',
+    product: 'APLB 아데노신 비타민C 앰플 세럼, 40ml, 1개',
+    price: 19670, url: 'https://link.coupang.com/a/jjvQVVwnoi',
+    acts: [], care: [], kit: [],
+    wr: ['adenosine']
+  },
+  {
+    id: 'vitamin-e', ing: '비타민 E (토코페롤)',
+    product: '텐제로 토코페롤 비타민E 앰플, 1개, 50ml',
+    price: 7900, url: 'https://link.coupang.com/a/jjvRP6Sk3M',
+    acts: [], care: [], kit: [],
+    wr: ['vitamine']
+  },
+  {
+    id: 'ferulic', ing: '페룰릭애씨드',
+    product: '더마팩토리 퓨어 비타민 C E 페룰릭 앰플, 22ml, 1개',
+    price: 11450, url: 'https://link.coupang.com/a/jjvSAlJ2Iu',
+    acts: [], care: [], kit: [],
+    wr: ['ferulic']
+  },
+  {
+    id: 'lactic', ing: '락틱애씨드',
+    product: '디오디너리 랙틱 애시드 5% + HA 세럼, 1개, 30ml',
+    price: 15300, url: 'https://link.coupang.com/a/jjvTOih8mG',
+    acts: [], care: [], kit: [],
+    ex: ['lactic']
+  },
+  {
+    id: 'mandelic', ing: '만델릭애씨드',
+    product: '디오디너리 만델릭 애시드 10% HA 세럼, 30ml, 1개',
+    price: 14800, url: 'https://link.coupang.com/a/jjvUzhtmiO',
+    acts: [], care: [], kit: [],
+    ex: ['mandelic']
+  },
+  {
+    id: 'green-tea', ing: '녹차추출물',
+    product: '이니스프리 그린티 씨드 히알루론산 세럼, 80ml, 1개',
+    price: 18950, url: 'https://link.coupang.com/a/jjvVCXVeJE',
+    acts: [], care: [], kit: [],
+    so: ['greentea']
+  },
+  {
+    id: 'catechin', ing: '녹차 카테킨',
+    product: '이즈앤트리 그린티 프레쉬 세럼, 50ml, 1개',
+    price: 19900, url: 'https://link.coupang.com/a/jjvWsXDCYm',
+    acts: [], care: [], kit: [],
+    so: ['catechin'], ao: ['catechin']
+  },
+  {
+    id: 'licorice', ing: '감초추출물',
+    product: '잇츠스킨 감초수딩 히알루론 앰플, 1개, 30ml',
+    price: 13500, url: 'https://link.coupang.com/a/jjvXwR02iO',
+    acts: [], care: [], kit: [],
+    so: ['licorice']
+  },
+  {
+    id: 'coq10', ing: '코엔자임 Q10',
+    product: 'APLB 코엔자임Q10 레티놀 앰플 세럼, 40ml, 1개',
+    price: 19670, url: 'https://link.coupang.com/a/jjvYlcuPMi',
+    acts: [], care: [], kit: [],
+    ao: ['q10']
+  },
+  {
+    id: 'resveratrol', ing: '레스베라트롤',
+    product: '디오디너리 레스베라트롤 3％ 페룰릭 애시드 3％ 세럼, 30ml, 1개',
+    price: 15800, url: 'https://link.coupang.com/a/jjvZlekyya',
+    acts: [], care: [], kit: [],
+    ao: ['resveratrol']
+  },
+  {
+    id: 'astaxanthin', ing: '아스타잔틴',
+    product: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼, 30ml, 1개',
+    price: 8670, url: 'https://link.coupang.com/a/jjv0s1s9XV',
+    acts: [], care: [], kit: [],
+    ao: ['astaxanthin']
   }
-
 ];
 
 /* 고민 질문 기록이 없는 날의 기본 루틴 */

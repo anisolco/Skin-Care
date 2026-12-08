@@ -24,6 +24,10 @@
     hyd: '',         /* 펼친 보습 성분 id ('' = 모두 접힘) */
     bar: '',         /* 펼친 장벽 성분 id ('' = 모두 접힘) */
     bri: '',         /* 펼친 미백 성분 id ('' = 모두 접힘) */
+    wr: '',          /* 펼친 주름·탄력 성분 id ('' = 모두 접힘) */
+    ex: '',          /* 펼친 각질·모공 성분 id ('' = 모두 접힘) */
+    so: '',          /* 펼친 진정·민감 성분 id ('' = 모두 접힘) */
+    ao: '',          /* 펼친 항산화·보호 성분 id ('' = 모두 접힘) */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proInfo: null,   /* 이용권 기록 { v, m:'term'|'master', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
@@ -1453,6 +1457,10 @@
     if (r.kind === 'hyd') return hydResultHtml(r);
     if (r.kind === 'bar') return barrierResultHtml(r);
     if (r.kind === 'bri') return brightResultHtml(r);
+    if (r.kind === 'wr') return wrinkleResultHtml(r);
+    if (r.kind === 'ex') return exfolResultHtml(r);
+    if (r.kind === 'so') return sootheResultHtml(r);
+    if (r.kind === 'ao') return antioxResultHtml(r);
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
@@ -1503,13 +1511,18 @@
     var isHyd = r.kind === 'hyd';
     var isBar = r.kind === 'bar';
     var isBri = r.kind === 'bri';
+    var isWr = r.kind === 'wr';
+    var isEx = r.kind === 'ex';
+    var isSo = r.kind === 'so';
+    var isAo = r.kind === 'ao';
+    var isIng = isHyd || isBar || isBri || isWr || isEx || isSo || isAo;
     out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
-      : (isHyd || isBar || isBri) ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
+      : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isWash
       ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
-      : (isHyd || isBar || isBri) ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
+      : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(warnBadgeHtml([item]));
@@ -1518,7 +1531,7 @@
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : (isHyd || isBar || isBri) ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     if (!isWash && !isEye) out.push(routineHtml(routine));
@@ -1644,6 +1657,30 @@
     return null;
   }
 
+  function wrById(id) {
+    if (typeof WRINKLE === 'undefined' || !WRINKLE) return null;
+    for (var i = 0; i < WRINKLE.length; i++) if (WRINKLE[i].id === id) return WRINKLE[i];
+    return null;
+  }
+
+  function exById(id) {
+    if (typeof EXFOL === 'undefined' || !EXFOL) return null;
+    for (var i = 0; i < EXFOL.length; i++) if (EXFOL[i].id === id) return EXFOL[i];
+    return null;
+  }
+
+  function soById(id) {
+    if (typeof SOOTHE === 'undefined' || !SOOTHE) return null;
+    for (var i = 0; i < SOOTHE.length; i++) if (SOOTHE[i].id === id) return SOOTHE[i];
+    return null;
+  }
+
+  function aoById(id) {
+    if (typeof ANTIOX === 'undefined' || !ANTIOX) return null;
+    for (var i = 0; i < ANTIOX.length; i++) if (ANTIOX[i].id === id) return ANTIOX[i];
+    return null;
+  }
+
   /* 수분 케어 결과 카드 — 성분 설명 · 추천 피부 · 궁합 · 사용법 · 주의
      설명·추천 피부·궁합·주의는 성분표 PART 1(HYDRATION)과 같은 문장을 씁니다.
      추천 제품은 카드 아래 쿠팡 상품 블록에 그대로 이어집니다. */
@@ -1697,6 +1734,26 @@
   /* 미백·색소침착 결과 카드 (PART 3) — 설명·궁합·주의는 BRIGHT 문장 그대로 */
   function brightResultHtml(r) {
     return ingredientResultHtml(r, briById(r.briId), 'bri-rx');
+  }
+
+  /* 주름·탄력 결과 카드 (PART 4) — 설명·궁합·주의는 WRINKLE 문장 그대로 */
+  function wrinkleResultHtml(r) {
+    return ingredientResultHtml(r, wrById(r.wrId), 'wr-rx');
+  }
+
+  /* 각질·모공 결과 카드 (PART 5) — 설명·궁합·주의는 EXFOL 문장 그대로 */
+  function exfolResultHtml(r) {
+    return ingredientResultHtml(r, exById(r.exId), 'ex-rx');
+  }
+
+  /* 진정·민감 결과 카드 (PART 6) — 설명·궁합·주의는 SOOTHE 문장 그대로 */
+  function sootheResultHtml(r) {
+    return ingredientResultHtml(r, soById(r.soId), 'so-rx');
+  }
+
+  /* 항산화·보호 결과 카드 (PART 7) — 설명·궁합·주의는 ANTIOX 문장 그대로 */
+  function antioxResultHtml(r) {
+    return ingredientResultHtml(r, aoById(r.aoId), 'ao-rx');
   }
 
   /* 세안제 결과 카드 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁
@@ -1878,6 +1935,79 @@
     return out.join('');
   }
 
+  /* ---------------- PART 4~7. 주름·각질·진정·항산화 성분 27종 (아코디언) ----------------
+     PART 1~3과 같은 모양입니다. 접힌 줄에 번호·이름·영문·핵심 역할 배지,
+     펼치면 설명·추천 피부·궁합·주의·쿠팡 링크. 네 파트가 ing-* 클래스를 함께 씁니다. */
+  function ingPartHtml(part) {
+    var arr = part.arr;
+    if (!arr || !arr.length) return '';
+    var out = [];
+    out.push('<section class="ing ' + esc(part.key) + '" data-part="' + esc(part.key) + '" aria-label="' + esc(part.title) + '">' +
+      '<div class="ing-head"><span class="ing-k">' + esc(part.k) + '</span>' +
+      '<h2 class="ing-h">' + esc(part.title) + '</h2>' +
+      '<p class="ing-p">' + esc(part.sub) + '</p></div>');
+    out.push('<div class="ing-list">');
+    for (var i = 0; i < arr.length; i++) {
+      var h = arr[i];
+      var open = (S[part.key] === h.id);
+      var l = h.shop ? shopById(h.shop) : null;
+      out.push('<article class="ing-i' + (open ? ' on' : '') + '">' +
+        '<button type="button" class="ing-btn" data-act="' + esc(part.key) + '" data-val="' + esc(h.id) + '"' +
+        ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="ing-num">' + (i + 1) + '</span>' +
+        '<span class="ing-name"><b>' + esc(h.name) + '</b><em>' + esc(h.en) + '</em></span>' +
+        '<span class="ing-arrow" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+        '<span class="ing-role">' + esc(h.role) + '</span>' +
+        '</button>');
+      if (open) {
+        out.push('<div class="ing-body">' +
+          '<p class="ing-desc">' + esc(h.desc) + '</p>' +
+          '<div class="ing-grid">' +
+          '<div><span class="ing-gk">추천 피부</span><span class="ing-gv">' + esc(h.for) + '</span></div>' +
+          '<div><span class="ing-gk">함께 쓰면 좋은 성분</span><span class="ing-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
+          '</div>' +
+          (h.note ? '<p class="ing-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
+          (l ? '<div class="ing-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          '</div>');
+      }
+      out.push('</article>');
+    }
+    out.push('</div></section>');
+    return out.join('');
+  }
+
+  function wrinkleHtml() {
+    return ingPartHtml({
+      key: 'wr', k: 'PART 4', title: '주름 및 탄력 관리 성분 8종',
+      sub: '이름을 누르면 설명과 추천 제품이 열려요. 턴오버를 돕고 탄력을 지키는 성분.',
+      arr: (typeof WRINKLE === 'undefined' ? null : WRINKLE)
+    });
+  }
+
+  function exfolHtml() {
+    return ingPartHtml({
+      key: 'ex', k: 'PART 5', title: '각질 및 모공 관리 성분 6종',
+      sub: '이름을 누르면 설명과 추천 제품이 열려요. 묵은 각질과 모공 속 피지를 정리하는 성분.',
+      arr: (typeof EXFOL === 'undefined' ? null : EXFOL)
+    });
+  }
+
+  function sootheHtml() {
+    return ingPartHtml({
+      key: 'so', k: 'PART 6', title: '진정 및 민감성 피부 관리 성분 9종',
+      sub: '이름을 누르면 설명과 추천 제품이 열려요. 붉어지고 예민해진 피부를 달래는 성분.',
+      arr: (typeof SOOTHE === 'undefined' ? null : SOOTHE)
+    });
+  }
+
+  function antioxHtml() {
+    return ingPartHtml({
+      key: 'ao', k: 'PART 7', title: '항산화 및 피부 보호 성분 4종',
+      sub: '이름을 누르면 설명과 추천 제품이 열려요. 산화와 외부 자극으로부터 피부를 지키는 성분.',
+      arr: (typeof ANTIOX === 'undefined' ? null : ANTIOX)
+    });
+  }
+
   function viewTable() {
     var out = [];
     out.push('<header class="mast small">' +
@@ -1915,6 +2045,14 @@
     out.push(barrierHtml());
 
     out.push(brightHtml());
+
+    out.push(wrinkleHtml());
+
+    out.push(exfolHtml());
+
+    out.push(sootheHtml());
+
+    out.push(antioxHtml());
 
     out.push('<section class="care">' +
       '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
@@ -3003,6 +3141,26 @@
       render(true);
       return;
     }
+    if (act === 'wr') {
+      S.wr = (S.wr === val) ? '' : val;
+      render(true);
+      return;
+    }
+    if (act === 'ex') {
+      S.ex = (S.ex === val) ? '' : val;
+      render(true);
+      return;
+    }
+    if (act === 'so') {
+      S.so = (S.so === val) ? '' : val;
+      render(true);
+      return;
+    }
+    if (act === 'ao') {
+      S.ao = (S.ao === val) ? '' : val;
+      render(true);
+      return;
+    }
     if (act === 'kit') {
       kitToggle(val);
       render();
@@ -3222,6 +3380,10 @@
       HYDRATION: HYDRATION,
       BARRIER: BARRIER,
       BRIGHT: BRIGHT,
+      WRINKLE: WRINKLE,
+      EXFOL: EXFOL,
+      SOOTHE: SOOTHE,
+      ANTIOX: ANTIOX,
       BANS: BANS,
       CONFLICTS: CONFLICTS,
       MIX_RULES: MIX_RULES,

@@ -3476,6 +3476,172 @@ body.is-pro .tab-lock { display: none; }
 
 .hyd-shop { margin-top: 10px; }
 
+/* ================= PART 4~7. 주름·각질·진정·항산화 성분 27종 (2026-12-08) ================= */
+/* PART 1~3과 같은 모양이라 클래스(ing-*) 하나를 네 파트가 함께 씁니다. */
+
+
+.ing { margin-top: 20px; }
+
+.ing-head { margin: 0 2px 9px; }
+
+.ing-k {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--chrome-lo);
+}
+
+.ing-h {
+  margin: 3px 0 0;
+  font-family: var(--pixel);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.ing-p { margin: 3px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+
+.ing-list { display: grid; gap: 6px; }
+
+.ing-i {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ing-i.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.ing-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 10px 11px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ing-btn:active { background: var(--accent-soft); }
+
+.ing-num {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 20px; height: 20px;
+  align-self: start;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.ing-i.on .ing-num { background: var(--accent); color: var(--on-accent); }
+
+.ing-name { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.ing-name b { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; word-break: keep-all; }
+
+.ing-name em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+
+.ing-arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent);
+  text-align: center;
+}
+
+.ing-role {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px 6px 3px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.ing-body {
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.ing-desc { margin: 0; font-size: 12px; line-height: 1.55; letter-spacing: -.005em; word-break: keep-all; }
+
+.ing-grid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 5px 8px;
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+}
+
+.ing-grid > div { display: contents; }
+
+.ing-gk {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.ing-gv { min-width: 0; font-size: 11.5px; line-height: 1.45; word-break: keep-all; }
+
+.ing-note {
+  display: flex;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.ing-note b {
+  flex: none;
+  width: 13px; height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+}
+
+.ing-shop { margin-top: 10px; }
 /* ================= PART 2. 피부 장벽 · 유분 보호 성분 9종 (2026-12-08) ================= */
 
 .bar { margin-top: 20px; }
