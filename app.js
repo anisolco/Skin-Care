@@ -1356,12 +1356,15 @@
 
   /* ---------------- 성분 충돌 경고 ---------------- */
 
-  function actsInPlay(list) {
+  /* 결과 화면은 그 결과에 추천된 성분끼리만 봅니다(withKit 없음).
+     제품함에 담아 둔 제품 성분까지 섞는 것은 제품함 탭의 경고에서만 합니다. */
+  function actsInPlay(list, withKit) {
     var acts = {}, i, k, a;
     for (i = 0; i < list.length; i++) {
       var ra = actsOf(resultById(list[i].id));
       for (a = 0; a < ra.length; a++) acts[ra[a]] = true;
     }
+    if (!withKit) return acts;
     var owned = kitOwned();
     for (i = 0; i < owned.length; i++) {
       var pa = owned[i].acts || [];
@@ -1370,8 +1373,8 @@
     return acts;
   }
 
-  function conflictWarnings(list) {
-    var acts = actsInPlay(list || []);
+  function conflictWarnings(list, withKit) {
+    var acts = actsInPlay(list || [], withKit);
     var out = [], pairSeen = {}, tagSeen = {}, i, k, j;
     for (i = 0; i < CONFLICT_WARN.length; i++) {
       var w = CONFLICT_WARN[i];
@@ -1416,13 +1419,13 @@
   }
 
   /* 충돌 주의 카드에 실제로 보이는 경고 — warnBadgeHtml과 같은 기준(최대 2개) */
-  function shownWarnings(list) {
-    return conflictWarnings(list || []).slice(0, 2);
+  function shownWarnings(list, withKit) {
+    return conflictWarnings(list || [], withKit).slice(0, 2);
   }
 
   /* 충돌 주의에 이미 나온 조합은 '같이 쓰면 안 됨'에서 빼서 같은 조합이 두 번 나오지 않게 합니다 */
-  function banTagsAfterWarnings(list) {
-    var ws = shownWarnings(list);
+  function banTagsAfterWarnings(list, withKit) {
+    var ws = shownWarnings(list, withKit);
     return conflictTags(list).filter(function (t) {
       var tp = t.pairs || [];
       for (var i = 0; i < ws.length; i++) {
@@ -1439,10 +1442,10 @@
     });
   }
 
-  function warnBadgeHtml(list) {
-    var ws = conflictWarnings(list || []);
+  function warnBadgeHtml(list, withKit) {
+    var ws = conflictWarnings(list || [], withKit);
     if (!ws.length) return '';
-    var shown = shownWarnings(list);
+    var shown = shownWarnings(list, withKit);
     var lis = shown.map(function (w) {
       return '<li><b class="warn-tag">' + esc(w.tag) + '</b>' +
         '<span class="warn-why">' + esc(w.why) + '</span>' +
@@ -2765,8 +2768,8 @@
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
       '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
 
-    /* 보유 제품끼리 벌써 충돌하는 조합이 있으면 여기서도 경고 */
-    out.push(warnBadgeHtml([]));
+    /* 보유 제품끼리 벌써 충돌하는 조합이 있으면 여기서도 경고 — 이 탭만 제품함 성분까지 봅니다 */
+    out.push(warnBadgeHtml([], true));
 
     var groups = [UI.kit.pharmacy, UI.kit.skincare];
     for (var gi = 0; gi < groups.length; gi++) {
