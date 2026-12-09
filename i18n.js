@@ -134,8 +134,8 @@ var ISG_EN_DICT = {
 
   /* ---- 내 캐릭터 (픽셀 아바타 12종) ---- */
   '내 캐릭터': 'My character',
-  '내 캐릭터 고르기': 'Choose your character',
-  '내 캐릭터 바꾸기': 'Change your character',
+  '내 캐릭터 고르기': 'Choose my character',
+  '내 캐릭터 바꾸기': 'Change my character',
   '헤더 · 시작 카드 · 완료 배너에 함께 쓰여요': 'Shown in the header, the start card and the done banner',
   '마음에 드는 캐릭터를 누르면 바로 바뀌어요. 13가지 모두 무료예요.':
     'Tap a character and it changes right away. All 13 are free.',

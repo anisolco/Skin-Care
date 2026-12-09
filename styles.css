@@ -1781,6 +1781,35 @@ button { -webkit-tap-highlight-color: transparent; }
   stroke-linejoin: round;
 }
 
+/* 시작 카드 바로 아래 — 작고 조용한 ‘내 캐릭터 고르기’ 링크
+   (기본 ISOL을 쓰는 사람에게도 늘 보이고, 누르면 고르기 화면이 열립니다) */
+.avlink-row {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 0;
+}
+
+.avlink {
+  min-height: 26px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: -.01em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.avlink:hover { color: var(--accent); }
+
+.avlink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 /* 내 기록 탭 — 내 캐릭터 줄 */
 .avrow {
   display: flex;
@@ -1834,7 +1863,6 @@ button { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
   cursor: pointer;
 }
-
 .avrow-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-color-scheme: dark) {
