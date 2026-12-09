@@ -162,6 +162,38 @@
   ]
 }
 </script>
+
+<!-- 방문 통계 — GoatCounter (쿠키·개인 식별자 없음, 경로와 단계만 셈) -->
+<script>
+  window.goatcounter = {
+    /* lang= 파라미터(또는 영어 화면)로 경로를 /en 으로 잡고, lang= 파라미터는 지웁니다 */
+    path: function (p) {
+      var s = String(p || '');
+      var hashAt = s.indexOf('#');
+      if (hashAt > -1) s = s.slice(0, hashAt);
+      var qAt = s.indexOf('?');
+      var base = qAt > -1 ? s.slice(0, qAt) : s;
+      var q = qAt > -1 ? s.slice(qAt + 1) : '';
+      var keep = [], kvs = q ? q.split('&') : [], hasLang = false;
+      for (var i = 0; i < kvs.length; i++) {
+        if (!kvs[i]) continue;
+        if (/^lang=/.test(kvs[i])) { hasLang = true; continue; }
+        keep.push(kvs[i]);
+      }
+      var en = /(?:^|&)lang=en(?:&|$)/i.test(q);
+      if (!hasLang) {
+        /* 경로에 lang= 이 없으면 지금 화면 언어를 봅니다 */
+        try {
+          en = /^en/i.test(String(document.documentElement.lang || '')) ||
+            /(?:^|[?&])lang=en(?:&|$)/.test(location.search);
+        } catch (e) { en = false; }
+      }
+      if (en) base = base.replace(/\/+$/, '') + '/en';
+      return base + (keep.length ? '?' + keep.join('&') : '');
+    }
+  };
+</script>
+<script data-goatcounter="https://anisol.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main id="app" class="app"></main>
@@ -197,6 +229,6 @@
 
 <script src="data.js?v=20261209k"></script>
 <script src="i18n.js?v=20261209k"></script>
-<script src="app.js?v=20261209k"></script>
+<script src="app.js?v=20261209l"></script>
 </body>
 </html>

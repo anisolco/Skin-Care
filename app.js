@@ -63,6 +63,40 @@
     toastTimer: null
   };
 
+  /* ---------------- 방문 통계 (GoatCounter) --------------
+     쿠키·개인 식별자는 쓰지 않고 퍼널 단계 이름만 셉니다.
+     광고 차단기·오프라인·count.js 미로드 상태에서도 오류 없이 넘어갑니다. */
+  var TRACK_SEEN = {};
+  var TRACK_VIEW = '';
+
+  function track(ev, once) {
+    try {
+      if (!ev) return;
+      if (once && TRACK_SEEN[ev]) return;
+      TRACK_SEEN[ev] = true;
+      var gc = (typeof window !== 'undefined') ? window.goatcounter : null;
+      if (gc && typeof gc.count === 'function') {
+        gc.count({ path: ev, title: ev, event: true });
+      }
+    } catch (e) { /* 통계 실패는 앱 동작에 영향을 주지 않습니다 */ }
+  }
+
+  /* 지금 화면이 바뀔 때만 단계 이벤트를 보냅니다 (다시 그릴 때 중복 0). */
+  function trackView() {
+    var lock = !proOpen() && (S.lockQuiz || S.tab === 'kit' || S.tab === 'log');
+    var key;
+    if (S.legal) key = 'legal';
+    else if (lock) key = 'lock';
+    else if (S.tab === 'table') key = 'table';
+    else if (S.stage === 'result') key = 'result';
+    else if (S.stage === 'ask') key = 'ask';
+    else key = 'q1';
+    if (key === TRACK_VIEW) return;
+    TRACK_VIEW = key;
+    if (key === 'result') track(LANG === 'en' ? 'skin-result-en' : 'skin-result-ko');
+    else if (key === 'lock') track('skin-pro-wall');
+  }
+
   /* ---------------- helpers ---------------- */
 
   function esc(v) {
@@ -326,6 +360,7 @@
       try { history.replaceState(null, '', langUrl(lang)); } catch (e) { /* file:// 등 */ }
     }
     if (changed || opts.force) render(true);
+    if (lang === 'en') track('skin-en-visit', true);
   }
 
   /* ---------------- storage ---------------- */
@@ -883,7 +918,7 @@
     if (concernLocked(id)) { openConcernLock(id); return; }
     var i = S.picked.indexOf(id);
     if (i > -1) S.picked.splice(i, 1);
-    else S.picked.push(id);
+    else { S.picked.push(id); track('skin-start', true); }   /* 진단 시작 — 첫 고민 선택 */
     S.picked = orderPicks(S.picked);
     S.saved = [];
     render();
@@ -3413,12 +3448,12 @@
         out.push('<p class="pro-msg err" role="status">' + esc(S.playMsg) + '</p>');
       }
       if (PRO_BUY_URL) {
-        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
+        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
       }
     } else if (PRO_BUY_URL) {
       out.push('<p class="pro-price"><s>' + esc(UI.proListPrice) + '</s>' +
         '<b>오픈 특가 ' + esc(UI.proPrice) + '</b><span>3개월(90일)</span></p>');
-      out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
+      out.push('<a class="btn solid pro-buy-btn" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
     } else {
       out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
         '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +
@@ -3834,6 +3869,7 @@
     var justExpired = proCheck();
     var y = 0;
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
+    trackView();
     var miss = [];
     app.innerHTML = trHtml(viewHtml(), miss);
     for (var mi = 0; mi < miss.length; mi++) TR_MISSING[miss[mi]] = true;
@@ -3937,7 +3973,12 @@
       return;
     }
     if (act === 'play-buy') {
+      track('skin-pay-click');
       playBuyPro();
+      return;
+    }
+    if (act === 'buy') {
+      track('skin-pay-click');     /* 이용권 구매(구글 폼) — 링크는 그대로 열립니다 */
       return;
     }
     if (act === 'go-free') {
@@ -4124,6 +4165,7 @@
     }
     useLang(pickLang());
     applyChrome();
+    if (LANG === 'en') track('skin-en-visit', true);   /* 영어권 트래픽 — 경로(/en)와 별도로 이벤트로도 남깁니다 */
     loadPro();
     /* Play 결제 감지 — 일반 브라우저에서는 아무 것도 바뀌지 않는다. */
     detectPlayBilling();
