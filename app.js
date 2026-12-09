@@ -1311,20 +1311,6 @@
     return out;
   }
 
-  /* 복합 해결책 — 고른 고민의 대표 상품을 겹치지 않게 모아 앞의 4개만 */
-  function shopLinksForList(list) {
-    var out = [], seen = {};
-    for (var i = 0; i < list.length; i++) {
-      var ls = shopLinksForResult(resultById(list[i].id));
-      for (var k = 0; k < ls.length; k++) {
-        if (seen[ls[k].id]) continue;
-        seen[ls[k].id] = true;
-        out.push(ls[k]);
-      }
-    }
-    return cap(out, 4);
-  }
-
   function shopLinkBy(field, id) {
     for (var i = 0; i < SHOP_LINKS.length; i++) {
       var bag = SHOP_LINKS[i][field];
