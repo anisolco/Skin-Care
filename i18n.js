@@ -18,6 +18,8 @@ var ISG_UI = {
     proPrice: '2,900원',
     proListPrice: '19,900원',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
+    /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
+    part: { face: '얼굴', scalp: '두피', body: '바디' },
     shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기' },
     proRequiredSuffix: ' — PRO 이용권 필요',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
@@ -38,6 +40,7 @@ var ISG_UI = {
     proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
     /* 2026-12-09 방침 — 영어판은 전면 무료라 이용권·가격 표기가 없습니다. */
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
+    part: { face: 'Face', scalp: 'Scalp', body: 'Body' },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
@@ -182,6 +185,9 @@ var ISG_EN_DICT = {
   '보습 크림': 'Moisturising cream',
   '세안': 'Cleanse',
   '선크림 SPF30+': 'Sunscreen SPF30+',
+  '샴푸': 'Shampoo',
+  '샤워': 'Shower',
+  '수분 세럼': 'Hydrating serum',
   '따갑거나 붉어지면 바로 멈추고 보습만 하세요.': 'If it stings or goes red, stop and only moisturise.',
   '여드름·흔적': 'Acne & marks',
 

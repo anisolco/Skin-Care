@@ -935,7 +935,7 @@
     else { S.picked.push(id); track('skin-start', true); }   /* 진단 시작 — 첫 고민 선택 */
     S.picked = orderPicks(S.picked);
     S.saved = [];
-    render();
+    render(true);   /* 체크할 때마다 화면이 맨 위로 튀지 않게 (2026-12-10) */
   }
 
   function goNext() {
@@ -1573,19 +1573,123 @@
     render();
   }
 
-  function hasMoist(steps) {
+  /* ---------------- 부위(얼굴·두피·바디) 나누기 (2026-12-10) --------------
+
+     결과마다 부위를 정해 두고, 고른 고민이 두 부위 이상에 걸치면 루틴을
+     부위별 줄로 나눠 보여 줍니다. 한 부위만 골랐을 때는 예전처럼
+     아침·저녁 두 줄 그대로입니다. */
+
+  var PART_KEYS = ['face', 'scalp', 'body'];
+
+  /* 목록에 없는 결과는 cat을 보고, 그것도 아니면 얼굴로 봅니다. */
+  var PART_IDS = {
+    scalp: ['scalp-dry', 'scalp-oily', 'scalp-bump', 'scalp-folliculitis'],
+    body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
+      'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body']
+  };
+
+  function partOf(r) {
+    if (!r) return 'face';
+    var i;
+    for (i = 0; i < PART_IDS.scalp.length; i++) if (PART_IDS.scalp[i] === r.id) return 'scalp';
+    for (i = 0; i < PART_IDS.body.length; i++) if (PART_IDS.body[i] === r.id) return 'body';
+    if (r.cat === 'scalp') return 'scalp';
+    if (r.cat === 'body') return 'body';
+    return 'face';
+  }
+
+  function partLabel(key) {
+    var P = UI.part || {};
+    if (P[key]) return P[key];
+    return key === 'scalp' ? '두피' : key === 'body' ? '바디' : '얼굴';
+  }
+
+  /* 한 줄 안의 순서 — 세안 → 각질·수분 토너 → 수분 세럼·로션 → 보습 크림
+     → 연고·국소 → 오일 덮기 → 선크림. 위에서부터 먼저 맞는 규칙을 씁니다. */
+  var STEP_RULES = [
+    { r: 70, re: /선크림|자외선 ?차단|sunscreen|spf/i },
+    { r: 10, re: /세안|클렌징|미온수|미지근한|cleans|cleanser/i },
+    /* 연고·국소는 이름에 '크림'이 있어도 국소로 — 토너·세럼보다 뒤 */
+    { r: 50, re: /연고|애크논|파티마|아젤리아|아젤라산|멜라토닝|세비타비|패치|살리실산|히드로퀴논|벤조일|ointment|patch|benzoyl|hydroquinone|salicylic|azelaic/i },
+    /* '진정 크림 + PHA'처럼 크림이 먼저 나오는 단계는 보습으로 */
+    { r: 40, re: /크림|로션|밤$|버터|cream|lotion|balm|butter|moistur/i, not: /토너|패드|필링|toner|pad|exfoli/i },
+    { r: 20, re: /토너|패드|필링|각질|BHA|AHA|PHA|LHA|toner|pad|exfoli/i },
+    { r: 30, re: /세럼|앰플|에센스|로션|(^|[^아])젤|수분|serum|ampoule|essence|lotion|(^|[^a])gel|hydrat/i },
+    { r: 60, re: /오일|스쿠알란|바셀린|oil|squalane|petrolat/i }
+  ];
+
+  function stepRank(t) {
+    for (var i = 0; i < STEP_RULES.length; i++) {
+      var rule = STEP_RULES[i];
+      if (rule.not && rule.not.test(t)) continue;
+      if (rule.re.test(t)) return rule.r;
+    }
+    return 45;   /* 이름을 못 알아본 단계는 크림과 연고 사이 */
+  }
+
+  function orderSteps(steps) {
+    var box = [], i;
+    for (i = 0; i < steps.length; i++) box.push({ t: steps[i], r: stepRank(steps[i]), i: i });
+    box.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    var out = [];
+    for (i = 0; i < box.length; i++) out.push(box[i].t);
+    return out;
+  }
+
+  /* 수분을 채우는 단계 — 각질 토너만으로는 부족하고 세럼·앰플·로션·젤까지 봅니다 */
+  function hasHydration(steps) {
     for (var i = 0; i < steps.length; i++) {
-      if (/크림|로션|오일|앰플|세럼|cream|lotion|oil|serum|ampoule/i.test(steps[i])) return true;
+      if (/수분|히알루론|세럼|앰플|에센스|로션|(^|[^아])젤|hydrat|serum|ampoule|essence|lotion|(^|[^a])gel/i.test(steps[i])) return true;
     }
     return false;
   }
 
-  /* 저녁 마무리용 — 세럼만으로는 보습이 안 돼 크림·로션·오일을 따진다 */
-  function hasCream(steps) {
+  /* 보습을 덮는 단계 — '오일 덮기'는 마무리라서 보습으로 치지 않습니다 */
+  function hasMoisture(steps) {
     for (var i = 0; i < steps.length; i++) {
-      if (/크림|로션|오일|앰플|밤$|cream|lotion|oil|balm|moisturi/i.test(steps[i])) return true;
+      if (/크림|로션|밤$|버터|cream|lotion|balm|butter|moistur/i.test(steps[i]) &&
+          !/오일|oil/i.test(steps[i])) return true;
     }
     return false;
+  }
+
+  function joined(steps) { return steps.join(' '); }
+
+  function hasSunscreen(steps) { return /선크림|sunscreen|spf/i.test(joined(steps)); }
+  function hasShampoo(steps) { return /샴푸|shampoo/i.test(joined(steps)); }
+  function hasWash(steps) { return /^(샤워|바디워시|약산성 바디워시)|바디워시|body ?wash|^shower/i.test(joined(steps)); }
+
+  /* 얼굴 — 세안 → (각질·수분 토너) → 수분 → 보습 → 연고 → 오일 → 선크림
+     기본 뼈대(수분 → 보습 → 아침 선크림)는 어떤 조합에서도 빠지지 않습니다. */
+  function faceLine(isAm, steps) {
+    var seq = orderSteps(steps.slice());
+    if (!hasHydration(seq)) seq.push('수분 세럼');
+    if (!hasMoisture(seq)) seq.push('보습 크림');
+    seq = orderSteps(seq);
+    /* 선크림은 늘 같은 이름으로 마지막에 한 번만 */
+    var out = [], i;
+    for (i = 0; i < seq.length; i++) if (!/^(선크림|sunscreen)/i.test(seq[i])) out.push(seq[i]);
+    if (isAm) {
+      if (!hasSunscreen(out)) out.push('선크림 SPF30+');
+      out.unshift('미지근한 물 세안');
+    } else {
+      out.unshift('세안');
+    }
+    return orderSteps(out);
+  }
+
+  /* 두피 — 샴푸(또는 두피 토너) 흐름 하나 */
+  function scalpLine(isAm, steps) {
+    var seq = steps.slice();
+    if (!isAm && !hasShampoo(seq)) seq.unshift('샴푸');
+    return seq;
+  }
+
+  /* 바디 — 샤워 뒤에 바르는 흐름 하나 */
+  function bodyLine(isAm, steps) {
+    var seq = steps.slice();
+    if (!isAm && !hasWash(seq)) seq.unshift('샤워');
+    return seq;
   }
 
   function cap(arr, n) {
@@ -1607,35 +1711,39 @@
     vitaminc: /비타민\s*C|아스코빅|vitamin\s*c|ascorbic/i
   };
 
-  /* 같은 날 겹치면 안 되는(일정 충돌) 단계에 '(격일)'을 붙인다 */
-  function markAlternate(entries) {
-    var acts = {}, out = [], i;
+  /* 같은 날 겹치면 안 되는(일정 충돌) 성분 — 고른 고민 전체를 한 번에 봅니다 */
+  function clashActs(entries) {
+    var acts = {}, clash = {}, i;
     for (i = 0; i < entries.length; i++) {
       var ea = entries[i].acts || (entries[i].act ? [entries[i].act] : []);
       for (var m = 0; m < ea.length; m++) acts[ea[m]] = true;
     }
-    var clash = {};
     for (i = 0; i < CONFLICTS.length; i++) {
       var rule = CONFLICTS[i];
-      if (rule.kind !== 'schedule') continue;
-      if (!acts[rule.a]) continue;
+      if (rule.kind !== 'schedule' || !acts[rule.a]) continue;
       for (var k = 0; k < rule.b.length; k++) {
         if (acts[rule.b[k]]) { clash[rule.a] = true; clash[rule.b[k]] = true; }
       }
     }
-    for (i = 0; i < entries.length; i++) {
-      var e = entries[i];
-      var list = e.acts || (e.act ? [e.act] : []);
-      var on = false;
-      for (var n = 0; n < list.length; n++) {
-        var key = list[n];
-        if (!clash[key]) continue;
-        /* 그 단계 이름이 그 성분을 말할 때만 — 보습·세안 단계는 건드리지 않음 */
-        if (ACT_HINTS[key] && ACT_HINTS[key].test(e.t)) on = true;
-      }
-      out.push(on ? stripParen(e.t) + ' (격일)' : e.t);
+    return clash;
+  }
+
+  /* 같은 날 겹치는 단계에만 '(격일)'을 붙입니다 */
+  function altText(e, clash) {
+    var list = e.acts || (e.act ? [e.act] : []);
+    for (var n = 0; n < list.length; n++) {
+      var key = list[n];
+      if (!clash[key]) continue;
+      /* 그 단계 이름이 그 성분을 말할 때만 — 보습·세안 단계는 건드리지 않음 */
+      if (ACT_HINTS[key] && ACT_HINTS[key].test(e.t)) return stripParen(e.t) + ' (격일)';
     }
-    return out;
+    return e.t;
+  }
+
+  function uniqTexts(entries, clash) {
+    var out = [], i;
+    for (i = 0; i < entries.length; i++) out.push(altText(entries[i], clash));
+    return unique(out);
   }
 
   function buildRoutine(list) {
@@ -1647,36 +1755,65 @@
         note: '오늘은 아무것도 바르지 말고 진료부터 받으세요.'
       };
     }
-    var amEnt = [], pmEnt = [];
+
+    /* ① 고른 고민의 단계를 부위별로 모읍니다 */
+    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, body: { am: [], pm: [] } };
+    var allAm = [], allPm = [];
     for (i = 0; i < list.length; i++) {
       var r = resultById(list[i].id);
       if (!r) continue;
-      var ra = actsOf(r);
-      if (r.am) for (var a = 0; a < r.am.length; a++) amEnt.push({ t: r.am[a], acts: ra });
-      if (r.pm) for (var p = 0; p < r.pm.length; p++) pmEnt.push({ t: r.pm[p], acts: ra });
+      var part = partOf(r), ra = actsOf(r), a, p;
+      if (r.am) for (a = 0; a < r.am.length; a++) {
+        var ea = { t: r.am[a], acts: ra };
+        bucket[part].am.push(ea);
+        allAm.push(ea);
+      }
+      if (r.pm) for (p = 0; p < r.pm.length; p++) {
+        var ep = { t: r.pm[p], acts: ra };
+        bucket[part].pm.push(ep);
+        allPm.push(ep);
+      }
     }
-    /* 두피 샴푸는 세안보다 먼저 — 머리를 감고 얼굴을 씻는 순서로 */
-    pmEnt.sort(function (x, y) {
-      var xs = /샴푸|shampoo/i.test(x.t) ? 0 : 1, ys = /샴푸|shampoo/i.test(y.t) ? 0 : 1;
-      return xs - ys;
-    });
-    var am = unique(markAlternate(amEnt));
-    var pm = unique(markAlternate(pmEnt));
-    var amSteps = cap(am, 3);
-    var pmSteps = cap(pm, 3);
-    var amOut = ['미지근한 물 세안'].concat(amSteps);
-    if (!hasMoist(amOut)) amOut.push('보습 크림');
-    amOut.push('선크림 SPF30+');
-    var pmOut;
-    if (pmSteps.length && /샴푸|shampoo/i.test(pmSteps[0])) pmOut = [pmSteps[0], '세안'].concat(pmSteps.slice(1));
-    else pmOut = ['세안'].concat(pmSteps);
-    if (!hasCream(pmOut)) pmOut.push('보습 크림');
+    /* 격일 표시는 고른 고민 전체를 놓고 한 번에 — 부위가 달라도 같은 성분이면 겹칩니다 */
+    var clashAm = clashActs(allAm), clashPm = clashActs(allPm);
+
+    /* ② 부위마다 자기 줄을 만듭니다 (고른 단계는 부위마다 3개까지) */
+    var parts = [], byKey = {};
+    for (i = 0; i < PART_KEYS.length; i++) {
+      var key = PART_KEYS[i], b = bucket[key];
+      var amSteps = cap(uniqTexts(b.am, clashAm), 3);
+      var pmSteps = cap(uniqTexts(b.pm, clashPm), 3);
+      if (!amSteps.length && !pmSteps.length) continue;
+      var item = {
+        key: key,
+        am: key === 'face' ? faceLine(true, amSteps)
+          : key === 'scalp' ? scalpLine(true, amSteps) : bodyLine(true, amSteps),
+        pm: key === 'face' ? faceLine(false, pmSteps)
+          : key === 'scalp' ? scalpLine(false, pmSteps) : bodyLine(false, pmSteps)
+      };
+      parts.push(item);
+      byKey[key] = item;
+    }
+
+    /* ③ 기록·체크리스트가 쓰는 한 줄 — 아침은 얼굴부터, 저녁은 머리 → 얼굴 → 몸 */
+    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'body'];
+    for (i = 0; i < order.length; i++) if (byKey[order[i]]) amFlat = amFlat.concat(byKey[order[i]].am);
+    order = ['scalp', 'face', 'body'];
+    for (i = 0; i < order.length; i++) if (byKey[order[i]]) pmFlat = pmFlat.concat(byKey[order[i]].pm);
+    if (!parts.length) {
+      amFlat = ROUTINE_BASE.am.slice();
+      pmFlat = ROUTINE_BASE.pm.slice();
+    }
+
     var tags = conflictTags(list);
-    return {
-      am: amOut,
-      pm: pmOut,
+    var out = {
+      am: amFlat,
+      pm: pmFlat,
       note: tags.length ? tags[0].line : '따갑거나 붉어지면 바로 멈추고 보습만 하세요.'
     };
+    /* 두 부위 이상이면 화면에서 부위별 줄로 나눠 보여 줍니다 */
+    if (parts.length > 1) out.parts = parts;
+    return out;
   }
 
   /* ---------------- 공통 조각 ---------------- */
@@ -1903,10 +2040,31 @@
     function line(steps) {
       return steps.map(function (s) { return esc(s); }).join('<i class="arw">→</i>');
     }
+    /* 부위별 줄 — 얼굴·두피·바디를 작은 칩으로 나눠 보여 줍니다 */
+    function partRows(kind, parts) {
+      var rows = [];
+      for (var i = 0; i < parts.length; i++) {
+        rows.push('<div class="day-part"><span class="part-chip p-' + parts[i].key + '">' +
+          esc(partLabel(parts[i].key)) + '</span>' +
+          '<p class="day-v">' + line(parts[i][kind]) + '</p></div>');
+      }
+      return '<div class="day-parts">' + rows.join('') + '</div>';
+    }
+    function row(kind, name, flat) {
+      var many = [], i;
+      if (routine.parts) {
+        for (i = 0; i < routine.parts.length; i++) {
+          if (routine.parts[i][kind].length) many.push(routine.parts[i]);
+        }
+      }
+      if (many.length > 1) return '<div class="day-row"><span class="day-k">' + name + '</span>' + partRows(kind, many) + '</div>';
+      if (!flat.length) return '';
+      return '<div class="day-row"><span class="day-k">' + name + '</span><p class="day-v">' + line(flat) + '</p></div>';
+    }
     return '<section class="days" aria-label="아침 저녁 루틴">' +
       '<h2 class="days-h">아침 · 저녁 루틴</h2>' +
-      '<div class="day-row"><span class="day-k">아침</span><p class="day-v">' + line(routine.am) + '</p></div>' +
-      '<div class="day-row"><span class="day-k">저녁</span><p class="day-v">' + line(routine.pm) + '</p></div>' +
+      row('am', '아침', routine.am) +
+      row('pm', '저녁', routine.pm) +
       (routine.note && showNote !== false ? '<p class="day-note">' + esc(routine.note) + '</p>' : '') +
       '</section>';
   }
@@ -4015,7 +4173,7 @@
       if (!ids.length) return;
       if (!saveToday({ states: ids })) { showToast('저장하지 못했어요'); return; }
       S.saved = ids;
-      render();
+      render(true);
       showToast('오늘 기록에 저장했어요');
       return;
     }
@@ -4076,7 +4234,7 @@
     }
     if (act === 'kit') {
       kitToggle(val);
-      render();
+      render(true);
       return;
     }
     if (act === 'kit-add') {
@@ -4085,7 +4243,7 @@
     }
     if (act === 'kit-del') {
       kitRemove(val);
-      render();
+      render(true);
       showToast('제품함에서 뺐어요');
       return;
     }
@@ -4143,7 +4301,7 @@
     }
     S.kitDraft = '';
     if (el) el.value = '';
-    render();
+    render(true);
     showToast(res.dup ? res.name + ' — 이미 제품함에 있어요' : res.name + ' 담았어요');
   }
 
@@ -4255,6 +4413,13 @@
     queue: queue,
     resolved: resolvedList,
     routine: function () { return buildRoutine(resolvedList()); },
+    /* 검수용 — 결과 id 목록으로 바로 루틴을 만들어 봅니다 (2026-12-10) */
+    routineForIds: function (ids) {
+      var list = [];
+      for (var i = 0; i < (ids || []).length; i++) list.push({ id: ids[i] });
+      return buildRoutine(list);
+    },
+    partOf: function (id) { return partOf(resultById(id)); },
     conflicts: function () { return conflictTags(resolvedList()); },
     state: S,
     todayRecord: todayRecord,
