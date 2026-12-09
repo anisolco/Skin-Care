@@ -46,7 +46,6 @@
     ex: '',          /* 펼친 각질·모공 성분 id ('' = 모두 접힘) */
     so: '',          /* 펼친 진정·민감 성분 id ('' = 모두 접힘) */
     ao: '',          /* 펼친 항산화·보호 성분 id ('' = 모두 접힘) */
-    avatarPick: false, /* 내 캐릭터 고르기 화면을 보는 중 */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proInfo: null,   /* 이용권 기록 { v, m:'term', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
@@ -669,163 +668,10 @@
   /* 픽셀 캐릭터 (ISOL) — 헤더·시작 카드·완료 배너 */
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
 
-  /* ---------------- 내 캐릭터 (픽셀 아바타 12종) ----------------
-     2026-12-09 — 사용자가 자기 캐릭터를 고를 수 있게.
-     피부톤 4 × 헤어·모자 3 = 12종, 눈·입은 공통이고 옷 색은 헤어에 맞춥니다.
-     모두 인라인 SVG(16×16 픽셀 격자)라 이미지 파일 없이 그려지고,
-     기본값 'isol'은 지금까지 쓰던 실버 하트 그대로입니다.
-     고른 값은 localStorage.sg_avatar 에만 저장되고, 캐릭터는 전원 무료입니다. */
-
-  var AV_KEY = 'sg_avatar';
-  var AV_PLATE = '#FBF2EE';       /* 아바타 바탕 — 다크모드에서도 캐릭터가 떠 보이게 */
-  var AV_EYE = '#3A2F36', AV_GLINT = '#FFFDFB', AV_MOUTH = '#B9625F';
-
-  var AV_SKIN = [
-    { id: 'light', c: '#F8DFCB', s: '#EDC6AC', k: '#EFA9A4' },   /* 밝은 */
-    { id: 'beige', c: '#EDC39F', s: '#DFAF88', k: '#DE978F' },   /* 베이지 */
-    { id: 'tan',   c: '#C58A5D', s: '#AF754B', k: '#B96A5F' },   /* 구릿빛 */
-    { id: 'deep',  c: '#8B5636', s: '#76452B', k: '#9A5148' }    /* 깊은 */
-  ];
-  var AV_HAIR = [
-    { id: 'bob', hair: '#3F3239', hair2: '#2E252B', cloth: '#EFE4D9', cloth2: '#DBC9BC' },
-    { id: 'bun', hair: '#8A5433', hair2: '#6F4026', cloth: '#C8D4C3', cloth2: '#AEBFA9' },
-    { id: 'hat', hair: '#4A3B33', hair2: '#362B25', cloth: '#E9C2C6', cloth2: '#D3A2A8',
-      hat: '#7E8C93', band: '#C99AA2' }
-  ];
-  var AV_SKIN_NAME = { light: '밝은', beige: '베이지', tan: '구릿빛', deep: '깊은' };
-  var AV_HAIR_NAME = { bob: '단발', bun: '묶음', hat: '모자' };
-
-  var AVATARS = [];
-  (function () {
-    for (var si = 0; si < AV_SKIN.length; si++) {
-      for (var hi = 0; hi < AV_HAIR.length; hi++) {
-        AVATARS.push({
-          id: AV_SKIN[si].id + '-' + AV_HAIR[hi].id,
-          skin: AV_SKIN[si],
-          hair: AV_HAIR[hi],
-          name: AV_SKIN_NAME[AV_SKIN[si].id] + ' ' + AV_HAIR_NAME[AV_HAIR[hi].id]
-        });
-      }
-    }
-  })();
-
-  var avStore = null;   /* 저장값 캐시 — 매 render 마다 localStorage 를 읽지 않게 */
-  var avSvgCache = {};
-
-  function avatarById(id) {
-    for (var i = 0; i < AVATARS.length; i++) if (AVATARS[i].id === id) return AVATARS[i];
-    return null;
+  function mascot(cls) {
+    return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
+      '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async"></span>';
   }
-
-  /* 저장된 캐릭터 id — 없거나 모르는 값이면 'isol'(기본) */
-  function avatarId() {
-    if (avStore !== null) return avStore;
-    var v = safeGet(AV_KEY);
-    avStore = (v && avatarById(v)) ? v : 'isol';
-    return avStore;
-  }
-
-  function avatarName(id) {
-    var a = (!id || id === 'isol') ? null : avatarById(id);
-    return a ? a.name : '기본 (ISOL)';
-  }
-
-  /* 고른 캐릭터를 저장 — 저장에 실패해도 이번 화면에는 그대로 적용 */
-  function setAvatar(id) {
-    var v = (id && avatarById(id)) ? id : 'isol';
-    if (v === avatarId()) return false;
-    avStore = v;
-    safeSet(AV_KEY, v);
-    return true;
-  }
-
-  function avFill(g, x0, y0, x1, y1, c) {
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) g[y][x] = c;
-  }
-
-  /* 16×16 격자에 색을 칠합니다 — 같은 그림을 12종이 피부톤·헤어만 바꿔 씁니다 */
-  function avCells(a) {
-    var g = [], x, y;
-    for (y = 0; y < 16; y++) { g.push([]); for (x = 0; x < 16; x++) g[y].push(AV_PLATE); }
-    var c = a.skin.c, s = a.skin.s, k = a.skin.k, h = a.hair;
-
-    /* 몸 — 옷 색은 헤어에 맞춤 */
-    avFill(g, 5, 13, 10, 15, h.cloth);
-    avFill(g, 4, 14, 11, 15, h.cloth);
-    avFill(g, 3, 15, 12, 15, h.cloth);
-    avFill(g, 7, 13, 8, 13, h.cloth2);
-    /* 목 그늘 */
-    avFill(g, 7, 12, 8, 12, s);
-    /* 머리 */
-    avFill(g, 5, 3, 10, 3, c);
-    avFill(g, 4, 4, 11, 10, c);
-    avFill(g, 5, 11, 10, 11, c);
-
-    /* 헤어 · 모자 */
-    if (h.id === 'bob') {
-      avFill(g, 5, 2, 10, 2, h.hair2);
-      avFill(g, 4, 3, 11, 4, h.hair);
-      avFill(g, 3, 4, 3, 9, h.hair);
-      avFill(g, 12, 4, 12, 9, h.hair);
-      g[9][3] = h.hair2; g[9][12] = h.hair2;
-    } else if (h.id === 'bun') {
-      avFill(g, 7, 0, 8, 0, h.hair2);
-      avFill(g, 6, 1, 9, 1, h.hair);
-      avFill(g, 5, 2, 10, 2, h.hair);
-      avFill(g, 4, 3, 11, 3, h.hair);
-      avFill(g, 4, 4, 11, 4, h.hair2);
-      avFill(g, 3, 4, 3, 6, h.hair);
-      avFill(g, 12, 4, 12, 6, h.hair);
-    } else {
-      avFill(g, 4, 1, 11, 2, h.hat);
-      avFill(g, 4, 3, 11, 3, h.band);
-      avFill(g, 2, 4, 13, 4, h.hat);
-      g[4][2] = h.hair2; g[4][13] = h.hair2;
-      avFill(g, 3, 5, 3, 7, h.hair2);
-      avFill(g, 12, 5, 12, 7, h.hair2);
-    }
-
-    /* 얼굴 — 눈·입은 12종 공통 */
-    avFill(g, 5, 6, 6, 7, AV_EYE);
-    avFill(g, 9, 6, 10, 7, AV_EYE);
-    g[7][6] = AV_GLINT; g[7][10] = AV_GLINT;
-    avFill(g, 7, 9, 8, 9, AV_MOUTH);
-    g[8][4] = k; g[8][11] = k;
-    return g;
-  }
-
-  /* 격자 → SVG. 한 줄에서 같은 색이 이어지는 칸은 rect 하나로 묶습니다. */
-  function avSvg(a) {
-    if (avSvgCache[a.id]) return avSvgCache[a.id];
-    var g = avCells(a), out = [], y, x, runX, runC, cur;
-    for (y = 0; y < 16; y++) {
-      runX = 0; runC = g[y][0];
-      for (x = 1; x <= 16; x++) {
-        cur = x < 16 ? g[y][x] : null;
-        if (cur !== runC) {
-          out.push('<rect x="' + runX + '" y="' + y + '" width="' + (x - runX) + '" height="1" fill="' + runC + '"/>');
-          runX = x; runC = cur;
-        }
-      }
-    }
-    avSvgCache[a.id] = '<svg class="av" viewBox="0 0 16 16" shape-rendering="crispEdges"' +
-      ' role="img" aria-label="픽셀 캐릭터">' + out.join('') + '</svg>';
-    return avSvgCache[a.id];
-  }
-
-  /* 캐릭터 한 개의 그림 — 'isol'이면 지금까지의 실버 하트 */
-  function mascotOf(id, cls, act, deco) {
-    var a = (!id || id === 'isol') ? null : avatarById(id);
-    var inner = a
-      ? avSvg(a)
-      : '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async">';
-    if (a && deco) inner = inner.replace(' role="img" aria-label="픽셀 캐릭터"', ' aria-hidden="true"');
-    return '<span class="mascot' + (cls ? ' ' + cls : '') + '"' +
-      (act ? ' role="button" tabindex="0" data-act="' + act + '" aria-label="내 캐릭터 바꾸기"' : '') +
-      '>' + inner + '</span>';
-  }
-
-  function mascot(cls, act) { return mascotOf(avatarId(), cls, act, false); }
 
   function sparks() {
     return '<span class="spark s1">' + SPARK + '</span><span class="spark s2">' + SPARK + '</span>';
@@ -838,7 +684,7 @@
   }
 
   function startCard() {
-    return '<section class="hero" aria-label="고민 질문 시작">' + mascot('md', 'avatar-open') +
+    return '<section class="hero" aria-label="고민 질문 시작">' + mascot('md') +
       '<div class="hero-body"><span class="hero-eye">3 MIN SKIN CHECK</span>' +
       '<p class="hero-t">오늘 피부, 같이 골라볼까요?</p>' +
       '<p class="hero-s">성분 · 연고 · 홈케어까지 한 번에</p></div>' +
@@ -3891,46 +3737,6 @@
     return out.join('');
   }
 
-  /* 내 캐릭터 고르기 — 내 기록 탭의 '내 캐릭터'에서 들어옵니다 */
-  function avCellHtml(id) {
-    var on = avatarId() === id;
-    return '<button type="button" class="avc' + (on ? ' on' : '') + '" data-act="avatar-pick" data-val="' + esc(id) + '"' +
-      ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(avatarName(id)) + '">' +
-      '<span class="avc-box">' + mascotOf(id, '', null, true) + '</span>' +
-      '<span class="avc-n">' + esc(avatarName(id)) + '</span>' +
-      (on ? '<span class="avc-ck" aria-hidden="true">' + CHECKV + '</span>' : '') +
-      '</button>';
-  }
-
-  function viewAvatars() {
-    var out = [];
-    out.push('<header class="mast small">' +
-      mastTop() +
-      '<h1 class="mast-h">내 캐릭터</h1>' +
-      '<p class="mast-p">헤더 · 시작 카드 · 완료 배너에 함께 쓰여요</p>' +
-      '</header>');
-    out.push('<section class="avpick" aria-label="내 캐릭터 고르기">');
-    out.push('<p class="avpick-p">마음에 드는 캐릭터를 누르면 바로 바뀌어요. 13가지 모두 무료예요.</p>');
-    out.push('<div class="avg">');
-    out.push(avCellHtml('isol'));
-    for (var i = 0; i < AVATARS.length; i++) out.push(avCellHtml(AVATARS[i].id));
-    out.push('</div>');
-    out.push('</section>');
-    out.push('<button type="button" class="pro-back" data-act="avatar-back">돌아가기</button>');
-    out.push(privacyNote());
-    return '<div class="view">' + out.join('') + '</div>';
-  }
-
-  /* 내 기록 탭 상단의 '내 캐릭터' 줄 */
-  function avatarRowHtml() {
-    var cur = avatarId();
-    return '<section class="avrow" aria-label="내 캐릭터">' +
-      '<div class="avrow-l">' + mascotOf(cur, 'avrow-m', null, true) +
-      '<span class="avrow-t"><b>내 캐릭터</b><em>' + esc(avatarName(cur)) + '</em></span></div>' +
-      '<button type="button" class="avrow-go" data-act="avatar-open">바꾸기</button>' +
-      '</section>';
-  }
-
   function viewLog() {
     var logs = allLogs();
     var out = [];
@@ -3942,7 +3748,6 @@
       '</header>');
 
     out.push(proBannerHtml());
-    out.push(avatarRowHtml());
 
     /* 달력에서 날을 고르면 그 날 카드와 루틴 체크리스트가 따라갑니다 */
     out.push(calHtml(logs));
@@ -3959,7 +3764,6 @@
 
   function viewHtml() {
     if (S.legal) return viewLegal(S.legal);
-    if (S.avatarPick) return viewAvatars();
     if (S.tab === 'table') return viewTable();
     if (S.lockQuiz) return viewLock('quiz');
     if (S.tab === 'kit') return S.pro ? viewKit() : viewLock('kit');
@@ -4018,7 +3822,6 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
-    S.avatarPick = false;
     S.lockConcern = '';
     S.lockConcernId = '';
     S.lockQuiz = false;
@@ -4050,24 +3853,6 @@
     }
     if (act === 'legal-back') {
       S.legal = '';
-      render(true);
-      return;
-    }
-    if (act === 'avatar-open') {
-      if (S.avatarPick) return;
-      S.avatarPick = true;
-      render();
-      return;
-    }
-    if (act === 'avatar-back') {
-      S.avatarPick = false;
-      render();
-      return;
-    }
-    if (act === 'avatar-pick') {
-      if (setAvatar(val)) {
-        showToast(val === 'isol' ? '기본 캐릭터로 바꿨어요' : '캐릭터를 바꿨어요');
-      }
       render(true);
       return;
     }
@@ -4267,10 +4052,6 @@
     if (e.key === 'Enter' || e.keyCode === 13) {
       if (t.id === 'kitNew') addFromInput();
       else if (t.id === 'proCode') submitProCode();
-      else if (t.getAttribute && t.getAttribute('data-act') === 'avatar-open') {
-        S.avatarPick = true;
-        render();
-      }
     }
   }
 
@@ -4415,19 +4196,7 @@
       label: function (st) { return STATUS_LABEL[st] || ''; }
     },
     dayCard: dayCardHtml,
-    view: { kit: viewKit, log: viewLog, avatars: viewAvatars },
-    avatar: {
-      key: AV_KEY,
-      list: function () { return AVATARS.slice(); },
-      current: avatarId,
-      name: avatarName,
-      pick: function (id) { setAvatar(id); render(); return avatarId(); },
-      set: setAvatar,
-      reset: function () { avStore = null; },
-      svg: function (id) { var a = avatarById(id); return a ? avSvg(a) : ''; },
-      html: function (cls) { return mascot(cls); },
-      row: avatarRowHtml
-    },
+    view: { kit: viewKit, log: viewLog },
     data: {
       FLOW: FLOW,
       RESULTS: RESULTS,
