@@ -51,14 +51,14 @@
 
 ## PRO 이용권 (고민 질문 일부 · 제품함 · 내 기록 잠금 — 한국어판)
 
-> **2026-12-09 방침**: 해외엔 팔지 않습니다. **영어판(`?lang=en`)은 전면 무료** — 고민 28개와 제품함·내 기록이
+> **2026-12-09 방침**: 해외엔 팔지 않습니다. **영어판(`?lang=en`)은 전면 무료** — 고민 32개와 제품함·내 기록이
 > 잠금 없이 열리고, 이용권·가격·코드 화면이 나오지 않습니다(아마존 제휴 링크만).
 > 아래 무료 3 · PRO 25 구조는 **한국어 화면에만** 적용됩니다. 잠금 판정은 `app.js`의 `proOpen()` 한 곳이 합니다.
 
 | 구분 | 내용 |
 | --- | --- |
 | **무료** | 고민 질문 중 여드름·흔적 3가지(`up` 올라옴 · `torn` 터짐 · `scar` 자국·색소), `연고·성분표` 탭 |
-| **PRO** | 나머지 25가지 고민 질문(발진·모낭 트러블 2, 자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 4, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일) · 오픈 특가 2,900원(정가 19,900원)** |
+| **PRO** | 나머지 29가지 고민 질문(발진·모낭 트러블 2, 자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 8, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일) · 오픈 특가 2,900원(정가 19,900원)** |
 
 - 무료 범위는 `data.js`의 `FLOW.steps.q1.groups[].pro`로 정합니다. `pro: true`인 묶음만 잠깁니다
   (현재 `acne`만 무료, `care`·`itch`·`pore`·`body`·`eye`·`hyd`·`barrier`·`brite`·`wash`는 PRO).
@@ -116,6 +116,27 @@
 - 예전 버전이 남긴 `sg_pro = "1"` 값은 읽는 시점부터 90일 이용권으로 옮깁니다.
 - 검수: `python3 miniapps/skin-guide-checks/term_check.py`
   (판매용 코드 D-90 표시 · 만료 잠금 복귀 · 마스터 코드 거부·기록 이전 · 켜 둔 채 만료 · 예전 값 이전, 390/320 × 라이트/다크)
+
+## 신체 부위 고민 4개 (2026-12-09 추가 · PRO · 영어도 동일)
+
+사용자 요청("겨드랑이 사타구니 착색, 셀룰라이트, 붉은 튼살, 흰튼살도 고민에 넣어줘")으로 Q1 `두피 · 바디 케어` 묶음 끝에 넣었습니다.
+**네 항목 모두 PRO**(한국어 기준)이고, 영어판은 전면 무료라 그대로 열립니다.
+
+| 고민 id | 결과 id | 이름 (한 / 영) |
+| --- | --- | --- |
+| `underarm` | `underarm-dark` | 겨드랑이·사타구니 착색 / Underarm & inner-thigh darkening |
+| `cellulite` | `cellulite` | 셀룰라이트 / Cellulite |
+| `stretchred` | `stretch-red` | 붉은 튼살(초기) / Red stretch marks (new) |
+| `stretchwhite` | `stretch-white` | 흰 튼살(오래된) / White stretch marks (old) |
+
+- 세부 질문 없이 **고르면 바로 결과**로 가는 한 단계 항목입니다 — Q1 선택지에 `result: '<결과 id>'`만 두고
+  `app.js`의 `resolveItem()`·`goNext()`·`resultGroups()`가 그 경우를 처리합니다(질문 단계 수는 30 그대로).
+- 결과는 기존 스키마(`name·short·badge·status·cat·acts·shopIds·ing·ingNote·prod·prodK·dose·how·bans·tip·am·pm`)와
+  `HOME[결과 id]` 홈케어 3줄을 그대로 따릅니다.
+- 상품 링크는 기존 `SHOP_LINKS`만 씁니다(한국어 쿠팡 파트너스 / 영어 아마존 `tag=anisolskin-20`).
+  약국 전용 일반의약품(`일반의약품` 배지)에는 링크를 붙이지 않는 규칙 때문에 **연고 대신 스킨케어 성분**으로만 구성했습니다.
+- 의료 과장 금지: 셀룰라이트·흰 튼살은 "크림으로 완전히 없어지지 않는다"고 카드에 적고, 진균 감염·통증·번짐 등
+  병원 진료가 필요한 경우를 `tip`에 한 줄씩 넣었습니다.
 
 ## 안구건조 케어 (2026-12-07 추가 · `눈 · 눈가 케어` 묶음 · PRO)
 
@@ -190,7 +211,7 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 - 결과마다 홈케어 3줄과 아침·저녁 루틴(예: 히알루론산 = 수분 세럼 → 보습 크림)이 함께 나옵니다.
 - 다른 고민과 함께 골라도 복합 해결책 흐름이 그대로 동작하고, 기록 저장·달력에는 💧(건조) 계열로 남습니다.
 - 검수: `python3 miniapps/skin-guide-checks/run_tests.py`(수분 성분 9종 케이스 포함) ·
-  `python3 miniapps/skin-guide-checks/web_check.py`(Q1 28개·PRO 25개·수분 질문 9지선다·결과 9종·주름·각질·진정·항산화 27종·Q1 레드 플래그 위치) ·
+  `python3 miniapps/skin-guide-checks/web_check.py`(Q1 32개·잠금 29개·수분 질문 9지선다·결과 9종·주름·각질·진정·항산화 27종·Q1 레드 플래그 위치) ·
   `python3 miniapps/skin-guide-checks/shot_redflag_head_20261208.py`(레드 플래그 이동·성분 제목 강조 390/320·라이트/다크) ·
   `python3 miniapps/skin-guide-checks/shot_hyd_flow_20261208.py`(390×844 라이트/다크 화면 검수)
 
@@ -338,7 +359,7 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 - **`index.html` <head>** — `<link rel="canonical">`, `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`,
   Schema.org JSON-LD `@graph`:
   - `WebSite` + `Person`(안이솔) — 발행자
-  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(28가지 고민·성분 54종·제품함 충돌·90일 달력 등),
+  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(32가지 고민·성분 54종·제품함 충돌·90일 달력 등),
     `offers` 2개 — 무료 0원 / PRO 3개월 **2,900원**
   - `FAQPage` 5문항 — 레티놀·BHA 병용, 무료 범위, 성분 54종, 제품함 충돌, 설치·기록 저장 위치
 - 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`·`PRO_LIST_PRICE`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구.

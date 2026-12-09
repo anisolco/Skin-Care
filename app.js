@@ -773,7 +773,8 @@
   function resultGroups() {
     var map = {}, opts = q1Options();
     for (var i = 0; i < opts.length; i++) {
-      var ids = chainResultIds(opts[i].next);
+      /* 한 단계 없이 바로 결과로 가는 고민(예: 겨드랑이 착색·튼살)도 있습니다. */
+      var ids = opts[i].result ? [opts[i].result] : chainResultIds(opts[i].next);
       for (var k = 0; k < ids.length; k++) {
         if (!map[ids[k]]) map[ids[k]] = [];
         if (map[ids[k]].indexOf(opts[i].group) === -1) map[ids[k]].push(opts[i].group);
@@ -895,7 +896,11 @@
     }
     if (locked) { openConcernLock(locked); return; }
     var q = queue();
-    if (!q.length) { showToast('고민을 하나 이상 골라 주세요'); return; }
+    if (!q.length) {
+      /* 세부 질문 없이 바로 결과가 나오는 고민만 골랐을 때 */
+      if (S.picked.length) { S.saved = []; S.stage = 'result'; render(); return; }
+      showToast('고민을 하나 이상 골라 주세요'); return;
+    }
     var first = -1;
     for (var i = 0; i < q.length; i++) {
       if (!S.answers[q[i].step]) { first = i; break; }
@@ -953,6 +958,7 @@
   function resolveItem(itemId) {
     if (concernLocked(itemId)) return '';
     var o = q1Option(itemId);
+    if (o && o.result && !o.next) return o.result;   /* 세부 질문 없는 한 단계 고민 */
     if (!o || !o.next) return '';
     var stepId = o.next;
     while (stepId) {
