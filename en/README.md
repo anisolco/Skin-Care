@@ -92,8 +92,8 @@ result ids, HOME keys, flow `next`/`result` targets, `shopIds`, ingredient part 
 
 ## Notes on wording
 
-* The word "diagnosis" is not used; the guide speaks of a *guide*, a *routine* and an
-  *ingredient reference*.
+* The wording stays descriptive: the app is a *guide*, a *routine* and an
+  *ingredient reference*, never a clinical verdict.
 * The Korean edition's pharmacy-only ointments (애크논, 애크린겔, 파티마겔 and similar)
   are replaced with OTC actives sold in the US: salicylic acid 2%, benzoyl peroxide
   2.5–4%, adapalene 0.1%, niacinamide, azelaic acid and hydrocolloid patches.
@@ -102,6 +102,6 @@ result ids, HOME keys, flow `next`/`result` targets, `shopIds`, ingredient part 
 
 ## Disclaimer
 
-This is general skin care information, not medical advice, diagnosis or treatment.
+This is general skin care information, not medical advice or treatment.
 Patch test new products, follow the label, and see a clinician for anything severe or
 persistent.

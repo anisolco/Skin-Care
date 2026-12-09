@@ -1271,7 +1271,7 @@ function amzUrl(urlOrQuery) {
   }
 
   function footNote() {
-    return '<p class="foot-note">Not medical advice or a diagnosis. If something is badly infected or will not heal, see a dermatologist.</p>' +
+    return '<p class="foot-note">Reference only, not medical advice. If something is badly infected or will not heal, see a dermatologist.</p>' +
       legalLinksHtml();
   }
 
@@ -1295,7 +1295,7 @@ function amzUrl(urlOrQuery) {
         'Everything is free: all 26 concern questions, the reference for 54 ingredients, My Shelf (the products you own) and My Log (the calendar and routine check). There is no account, no payment and no subscription.'
       ] },
       { h: '2. No medical advice', p: [
-        'This guide is not a diagnosis, a prescription or a substitute for a doctor. Ingredient and product information is general reference material, and individual skin reacts differently.',
+        'This guide is not medical advice or a prescription, and it is not a substitute for a doctor. Ingredient and product information is general reference material, and individual skin reacts differently.',
         'If you suspect a skin condition, if symptoms are severe, or if something does not improve in about two weeks, see a dermatologist or another qualified clinician.'
       ] },
       { h: '3. Products, prices and links', p: [
@@ -1331,7 +1331,7 @@ function amzUrl(urlOrQuery) {
     ],
     disclaimer: [
       { h: 'Health disclaimer', p: [
-        'This site provides general skin care and ingredient information for adults. It is not medical advice, diagnosis or treatment, and it does not create a doctor-patient relationship.',
+        'This site provides general skin care and ingredient information for adults. It is not medical advice or treatment, and it does not create a doctor-patient relationship.',
         'Patch test new products, follow the label, and stop using anything that stings, burns or blisters. If you are pregnant or breastfeeding, have a skin condition, or take prescription medication, ask a clinician before starting an active ingredient such as a retinoid, hydroquinone, benzoyl peroxide or an acid.',
         'Signs that need a doctor come before any home care: fever, spreading redness or swelling, severe pain, pus or oozing that worsens, or blisters.'
       ] },

@@ -1,6 +1,6 @@
 /* ISOL SKIN GUIDE — skin concern questions (multi-select · combined routine)
    Pick one or more concerns in Q1 → answer the follow-ups for each → get a combined routine.
-   Short lines only. Not medical advice or a diagnosis. */
+   Short lines only. Reference material, not medical advice. */
 
 /* ---------------- question flow (one question per step + options) ---------------- */
 
