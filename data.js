@@ -12,9 +12,9 @@ var FLOW = {
       q: '현재 피부 상태가 어떠신가요?',
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
-      /* 목록이 길어져 열 묶음으로 나눕니다 (id 순서는 그대로)
+      /* 목록이 길어져 열다섯 묶음으로 나눕니다 (id 순서는 그대로)
          pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 23개는 PRO입니다.
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 25개는 PRO입니다.
          '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음,
          '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
          '장벽 · 유분 보호 성분'은 장벽·유분 보호 성분 9종으로 들어가는 독립 묶음,
@@ -24,6 +24,7 @@ var FLOW = {
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
+        { id: 'rash', label: '발진 · 모낭 트러블', pro: true },
         { id: 'care', label: '자극 · 건조 · 민감', pro: true },
         { id: 'itch', label: '가려움 · 열감', pro: true },
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
@@ -40,9 +41,11 @@ var FLOW = {
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       options: [
-        { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', group: 'acne', next: 'q2a' },
-        { id: 'torn', label: '여드름이 터졌어요', short: '터진 상처', icon: 'drop', group: 'acne', next: 'q2b' },
-        { id: 'scar', label: '여드름 자국·색소', short: '자국·색소', icon: 'mark', group: 'acne', next: 'q2c' },
+        { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', thumb: 'red', group: 'acne', next: 'q2a' },
+        { id: 'torn', label: '여드름이 터졌어요', short: '터진 상처', icon: 'drop', thumb: 'wound', group: 'acne', next: 'q2b' },
+        { id: 'scar', label: '여드름 자국·색소', short: '자국·색소', icon: 'mark', thumb: 'scar', group: 'acne', next: 'q2c' },
+        { id: 'contactderm', label: '닿은 자리만 경계 지어 붉고 따가워요', short: '접촉성 피부염', icon: 'blush', thumb: 'cd', group: 'rash', next: 'q2cd' },
+        { id: 'follic', label: '모낭마다 작은 뾰루지가 반복돼요', short: '모낭염', icon: 'dots', thumb: 'foll', group: 'rash', next: 'q2fo' },
         { id: 'sting', label: '연고 바르면 따가워요', short: '연고 따가움', icon: 'spark', group: 'care', next: 'q2d' },
         { id: 'flake', label: '각질이 들떠요', short: '각질', icon: 'flake', group: 'care', next: 'q2e' },
         { id: 'dryskin', label: '건조하고 속이 당겨요', short: '건조·속당김', icon: 'dry', group: 'care', next: 'q2f' },
@@ -74,10 +77,11 @@ var FLOW = {
       q: '여드름이 어떤 모습인가요?',
       sub: '제일 많은 모양 하나를 골라 주세요.',
       options: [
-        { id: 'blackhead', label: '좁쌀·블랙헤드', short: '좁쌀·블랙헤드', icon: 'dots', next: 'q3a' },
-        { id: 'red', label: '붓고 아픈 빨간 뾰루지', short: '빨간 뾰루지', icon: 'bump', next: 'q3a' },
-        { id: 'pus', label: '노란 고름·화농성', short: '고름·화농성', icon: 'pus', next: 'q3a' },
-        { id: 'mild', label: '살짝 올라온 예민 트러블', short: '예민 트러블', icon: 'spark', hint: '가렵고 오돌토돌하면 모낭염 의심', next: 'q3a' }
+        { id: 'blackhead', label: '좁쌀·블랙헤드', short: '좁쌀·블랙헤드', icon: 'dots', thumb: 'comedo', next: 'q3a' },
+        { id: 'red', label: '붓고 아픈 빨간 뾰루지', short: '빨간 뾰루지', icon: 'bump', thumb: 'papule', next: 'q3a' },
+        { id: 'pus', label: '노란 고름·화농성', short: '고름·화농성', icon: 'pus', thumb: 'pustule', next: 'q3a' },
+        { id: 'nodule', label: '딱딱하고 아픈 결절·낭종', short: '결절·낭종', icon: 'bump', thumb: 'nodule', hint: '크게 붓고 오래가요', result: 'nodule' },
+        { id: 'mild', label: '살짝 올라온 예민 트러블', short: '예민 트러블', icon: 'spark', thumb: 'mild', hint: '가렵고 오돌토돌하면 모낭염 의심', next: 'q3a' }
       ]
     },
 
@@ -111,6 +115,31 @@ var FLOW = {
       options: [
         { id: 'pie', label: '붉은 자국 (PIE)', short: '붉은 자국', icon: 'ring', hint: '볼·이마가 붉게', result: 'pie' },
         { id: 'pih', label: '갈색·어두운 자국 (PIH)', short: '갈색 자국', icon: 'mark', hint: '갈색·검은 자국', result: 'mark' }
+      ]
+    },
+
+    /* Q2-CD — 접촉성 피부염: 무엇이 닿았는지 (2026-12-09 추가)
+       여드름과 헷갈리기 쉬운 '경계가 또렷한 홍반'을 원인별로 나눕니다. */
+    q2cd: {
+      q: '붉어진 부위가 어디이고, 무엇이 닿았나요?',
+      sub: '경계가 또렷하고 가렵거나 따가우면 접촉성 피부염 쪽이에요.',
+      options: [
+        { id: 'face', label: '새 화장품·향·마스크를 쓴 뒤 얼굴이 붉어요', short: '화장품 접촉', icon: 'blush', thumb: 'cd-face', hint: '볼·턱에 경계진 발진', result: 'cd-face' },
+        { id: 'metal', label: '금속·시계·밴드 닿는 자리만 붉어요', short: '금속 접촉', icon: 'ring', thumb: 'cd-metal', hint: '귀·손목·허리에 띠 모양', result: 'cd-metal' },
+        { id: 'hand', label: '세제·비누·물을 자주 만져 손이 갈라져요', short: '손·세제', icon: 'dry', thumb: 'cd-hand', hint: '손등·손가락 사이', result: 'cd-hand' },
+        { id: 'blister', label: '물집·진물이 생겼거나 눈가가 부었어요', short: '물집·부기', icon: 'alert', thumb: 'cd-blister', tone: 'alert', hint: '오늘 진료가 먼저', result: 'cd-urgent' }
+      ]
+    },
+
+    /* Q2-FO — 모낭염: 어디서 반복되는지 (2026-12-09 추가)
+       모낭마다 하나씩, 비슷한 크기로 올라오는 농포 — 면도·땀·마찰이 악화 요인입니다. */
+    q2fo: {
+      q: '작은 뾰루지가 어디서 반복되나요?',
+      sub: '모낭마다 하나씩, 비슷한 크기로 올라오고 가려운 편이에요.',
+      options: [
+        { id: 'shave', label: '면도·왁싱한 턱·목·다리에 모낭마다 올라와요', short: '면도 자리', icon: 'bump', thumb: 'foll-shave', hint: '면도 2~3일 뒤', result: 'foll-shave' },
+        { id: 'body', label: '등·가슴·엉덩이에 땀과 마찰로 반복돼요', short: '등·가슴', icon: 'dots', thumb: 'foll-body', hint: '운동·습한 옷 뒤', result: 'foll-body' },
+        { id: 'boil', label: '한 곳이 크게 붓고 곪아요', short: '큰 종기', icon: 'alert', thumb: 'foll-boil', tone: 'alert', hint: '2~3일 안에 진료', result: 'foll-boil' }
       ]
     },
 
@@ -315,8 +344,8 @@ var FLOW = {
       q: '어떤 좁쌀인가요?',
       sub: '까맣게 박혀 있는지, 살색으로 오돌토돌한지 봐 주세요.',
       options: [
-        { id: 'black', label: '코·T존에 까맣게 박힌 블랙헤드', short: '블랙헤드', icon: 'dots', hint: '열린 모공 · 피지', result: 'comedo-black' },
-        { id: 'white', label: '턱·볼에 살색으로 오돌토돌한 화이트헤드', short: '화이트헤드', icon: 'bump', hint: '닫힌 모공 · 좁쌀', result: 'comedo-white' }
+        { id: 'black', label: '코·T존에 까맣게 박힌 블랙헤드', short: '블랙헤드', icon: 'dots', thumb: 'black', hint: '열린 모공 · 피지', result: 'comedo-black' },
+        { id: 'white', label: '턱·볼에 살색으로 오돌토돌한 화이트헤드', short: '화이트헤드', icon: 'bump', thumb: 'white', hint: '닫힌 모공 · 좁쌀', result: 'comedo-white' }
       ]
     },
 
@@ -673,6 +702,152 @@ var RESULTS = [
     bans: ['새 화장품 + 계속 사용', '향료·에센셜 오일'],
     tip: '2주 안에 새 제품을 더하지 말고, 번지면 진료를 먼저 받으세요. 스테로이드 연고는 진물·물집·감염이 있으면 바르지 마세요.',
     am: ['진정 크림'], pm: ['진정 크림']
+  },
+
+  /* ---- 접촉성 피부염 (2026-12-09 추가) ----
+     여드름과 구별점: 경계가 또렷한 홍반·가려움·따가움, 모낭 중심 고름 아님. */
+  {
+    id: 'cd-face', name: '접촉성 피부염 · 화장품', short: '접촉성 피부염', badge: '중단 + 진정', status: 'worse', cat: 'itch',
+    act: 'soothing',
+    shopIds: ['panthenol', 'madecassoside', 'ceramide', 'cleanser-dry'],
+    ing: '판테놀 + 마데카소사이드',
+    ingNote: '원인 제품을 끊고 붉은기·따가움을 가라앉혀요',
+    prod: '시카 보습 크림', dose: '하루 2번 · 얇게',
+    how: ['새 화장품·향·마스크는 바로 중단', '미온수로 씻고 3분 안에 진정 크림'],
+    bans: ['의심 제품 + 계속 사용', '향료·에센셜 오일 제품'],
+    tip: '원인 물질을 끊는 게 절반이에요. 번지거나 진물이 나면 스테로이드 연고를 임의로 바르지 말고 피부과 진료를 먼저 받으세요.',
+    am: ['미온수 세안'], pm: ['진정 크림'],
+    cmp: {
+      head: '여드름과 이렇게 달라요',
+      rows: [
+        { k: '경계', v: '넓게 번지고 경계가 또렷' },
+        { k: '느낌', v: '가렵고 따갑고 화끈거림' },
+        { k: '시작', v: '새 제품·마스크 닿은 뒤' },
+        { k: '중심', v: '모낭·고름 없이 판처럼 붉음' }
+      ]
+    }
+  },
+  {
+    id: 'cd-metal', name: '접촉성 피부염 · 금속', short: '금속 접촉', badge: '중단 + 진정', status: 'worse', cat: 'itch',
+    act: 'barrier',
+    shopIds: ['panthenol', 'vaseline', 'ceramide'],
+    ing: '판테놀 + 바셀린 막',
+    ingNote: '땀·마찰을 막고 자극받은 자리를 덮어요',
+    prod: '판테놀 밤 + 바셀린', dose: '하루 2번',
+    how: ['시계·벨트·장신구를 바로 빼기', '땀 닦고 그 자리에만 얇게'],
+    bans: ['같은 금속 + 다시 착용', '문지르기·각질 제거'],
+    tip: '니켈·코발트는 땀과 만나면 더 자극해요. 2주 넘게 남으면 패치 검사가 가능한 피부과 상담을 권해요.',
+    am: [], pm: ['판테놀 밤'],
+    cmp: {
+      head: '여드름과 이렇게 달라요',
+      rows: [
+        { k: '모양', v: '닿은 물건 모양대로 띠·원형' },
+        { k: '부위', v: '귀·손목·허리처럼 닿는 곳' },
+        { k: '느낌', v: '가렵고 따가움' },
+        { k: '원인', v: '금속·고무·향료 접촉' }
+      ]
+    }
+  },
+  {
+    id: 'cd-hand', name: '접촉성 피부염 · 손', short: '손 접촉', badge: '중단 + 진정', status: 'worse', cat: 'itch',
+    act: 'barrier',
+    shopIds: ['panthenol', 'ceramide', 'cleanser-dry', 'vaseline'],
+    ing: '판테놀 + 세라마이드',
+    ingNote: '물·세제로 벗겨진 손 피부 장벽을 채워요',
+    prod: '무향 핸드크림', dose: '하루 3~5번',
+    how: ['설거지·세탁은 고무장갑(면 안감)', '손 씻고 3분 안에 크림 덮기'],
+    bans: ['뜨거운 물 + 세제 함께', '알코올 소독제 반복 사용'],
+    tip: '손은 물·세제에 계속 닿아 잘 낫지 않아요. 2주 써도 갈라지고 아프면 피부과 진료를 받으세요.',
+    am: ['무향 핸드크림'], pm: ['핸드크림 + 장갑'],
+    cmp: {
+      head: '여드름과 이렇게 달라요',
+      rows: [
+        { k: '부위', v: '손등·손가락 사이가 먼저' },
+        { k: '모양', v: '붉고 갈라지고 각질이 일어남' },
+        { k: '느낌', v: '따갑고 쓰라림' },
+        { k: '원인', v: '세제·비누·물·장갑' }
+      ]
+    }
+  },
+  {
+    id: 'cd-urgent', name: '접촉성 피부염 · 물집', short: '물집·부기', badge: '진료 필요', status: 'alert', tone: 'alert',
+    cat: 'itch', act: 'none',
+    ing: '지금은 성분보다 진료가 먼저',
+    ingNote: '물집·진물·눈가 부기는 진료가 먼저예요',
+    prod: '피부과 진료', dose: '오늘 안에',
+    how: ['미온수로 씻고 아무것도 바르지 않기', '원인 제품을 챙겨 진료 때 보여 주기'],
+    bans: ['연고 임의로 바르기', '뜨거운 물·사우나'],
+    tip: '입술·눈가가 붓거나 숨쉬기 불편하면 119에 바로 연락하세요. 진물엔 스테로이드 연고를 임의로 바르지 마세요.',
+    am: ['연고 씻어내기'], pm: ['피부과 진료']
+  },
+
+  /* ---- 모낭염 (2026-12-09 추가) ----
+     여드름과 구별점: 모낭마다 하나씩 균일한 농포, 면도·땀·마찰·습기에서 악화. */
+  {
+    id: 'foll-shave', name: '모낭염 · 면도 자리', short: '면도 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
+    act: 'soothing',
+    shopIds: ['shave-gel', 'panthenol', 'cleanser-acne', 'niacinamide'],
+    ing: '나이아신아마이드 + 판테놀',
+    ingNote: '모낭 주변 붉은기와 자극을 가라앉혀요',
+    prod: '진정 젤 + 무향 보습', dose: '하루 2번',
+    how: ['면도·왁싱은 3~5일 쉬기', '재개하면 한 방향으로 한 번만'],
+    bans: ['왁싱·털 뽑기 + 지금', '면도 + 각질 제거 같은 날'],
+    tip: '면도 자리 뾰루지가 3일 넘게 커지거나 곪으면 약국 연고보다 피부과 상담이 먼저예요.',
+    am: [], pm: ['진정 젤'],
+    cmp: {
+      head: '여드름과 이렇게 달라요',
+      rows: [
+        { k: '분포', v: '모낭마다 하나씩 균일하게' },
+        { k: '중심', v: '한가운데로 털이 지나감' },
+        { k: '느낌', v: '가렵고 따가움' },
+        { k: '악화', v: '면도·마찰·땀에 심해짐' }
+      ]
+    }
+  },
+  {
+    id: 'foll-body', name: '모낭염 · 등·가슴', short: '몸 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
+    act: 'soothing',
+    shopIds: ['body-wash', 'cleanser-acne', 'niacinamide', 'face-towel'],
+    ing: '약산성 바디 클렌저 + 나이아신아마이드',
+    ingNote: '땀·마찰로 자극받은 모낭을 순하게 씻어요',
+    prod: '약산성 바디워시', dose: '하루 1번',
+    how: ['운동 뒤 30분 안에 샤워', '통기성 옷, 꽉 끼는 옷 피하기'],
+    bans: ['때수건·거친 스크럽', '기름진 로션 + 등·가슴'],
+    tip: '땀과 마찰이 원인이면 씻는 습관만 바꿔도 좋아져요. 2주 넘게 반복되면 피부과 상담을 권해요.',
+    am: [], pm: ['약산성 바디워시'],
+    cmp: {
+      head: '여드름과 이렇게 달라요',
+      rows: [
+        { k: '분포', v: '등·가슴에 같은 크기로 여럿' },
+        { k: '중심', v: '모낭마다 고름 머리' },
+        { k: '느낌', v: '가렵고 따가움' },
+        { k: '악화', v: '땀·습한 옷·마찰' }
+      ]
+    }
+  },
+  {
+    id: 'foll-boil', name: '모낭염 · 큰 종기', short: '붓는 종기', badge: '진료 권장', status: 'alert', cat: 'acne',
+    act: 'none',
+    ing: '짠다고 해결되지 않아요',
+    ingNote: '큰 종기는 처방이 필요할 수 있어요',
+    prod: '피부과·외과 진료', dose: '2~3일 안에',
+    how: ['손대지 말고 마른 거즈로 덮기', '열감·발열이 있으면 오늘 진료'],
+    bans: ['손으로 짜기', '뜨거운 찜질 반복'],
+    tip: '큰 종기(종기증)는 항생제 처방이 필요할 수 있어요. 짜면 균이 퍼져 위험하니 손대지 마세요.',
+    am: [], pm: ['진료 예약']
+  },
+
+  /* ---- 결절·낭종 여드름 (2026-12-09 추가) ---- */
+  {
+    id: 'nodule', name: '딱딱한 결절·낭종 여드름', short: '결절·낭종', badge: '진료 권장', status: 'worse', cat: 'acne',
+    act: 'soothing',
+    ing: '병풀·판테놀 진정 크림',
+    ingNote: '깊은 염증은 바르는 것만으로 빠지지 않아요',
+    prod: '진정 크림 (진료 전까지)', dose: '하루 2번',
+    how: ['손대지 말고 그대로 두기', '찬 팩 5분으로 통증·열감 덜기'],
+    bans: ['손으로 짜기·압출', '고함량 산·레티놀 + 지금'],
+    tip: '딱딱하고 아픈 결절·낭종은 흉터를 남기기 쉬워 주사·절개 처방이 필요할 수 있어요. 피부과 진료를 받으세요.',
+    am: [], pm: ['진정 크림']
   },
 
   /* ---- 열감 (달아오름) ---- */
@@ -1654,7 +1829,7 @@ var RED_FLAGS = {
 };
 
 /* 내 기록 탭의 '오늘 제일 신경 쓰이는 것' 칩 */
-var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid'];
+var LOG_STATES = ['blackhead', 'red', 'pus', 'nodule', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'cd-face', 'foll-shave', 'foll-body', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid'];
 
 function resultById(id) {
   for (var i = 0; i < RESULTS.length; i++) {
@@ -1703,6 +1878,14 @@ var HOME = {
   'itch-follicle': ['토너 패드·밀키 토너·시트팩 피하기', '베개커버를 바꾸고 세탁하기', '가려워도 긁지 말고 보습만'],
   'itch-dry': ['각질 제거·레티놀 잠시 중단', '보습제는 하루 2~3번 두껍게', '긁은 자리는 보습제로 덮기'],
   'itch-contact': ['새 화장품은 바로 중단', '미온수로 부드럽게 씻어내기', '2주간 새 제품 추가하지 않기'],
+  'cd-face': ['새것부터 하나씩 빼서 원인 찾기', '씻을 때 문지르지 말고 미온수로', '2주간 새 화장품 사지 않기'],
+  'cd-metal': ['시계·벨트·장신구는 그 자리에 두기', '땀나면 바로 닦고 말리기', '같은 금속은 다시 차지 않기'],
+  'cd-hand': ['설거지·세탁은 고무장갑 끼고 하기', '손 씻은 뒤 3분 안에 크림 바르기', '향 강한 주방세제는 순한 것으로'],
+  'cd-urgent': ['연고는 씻어내고 아무것도 안 바르기', '원인 제품을 봉투에 담아 두기', '오늘 안에 피부과 진료'],
+  'foll-shave': ['면도·왁싱은 3~5일 쉬기', '면도기는 매번 새것으로 쓰기', '면도 뒤 알코올·향 제품 금지'],
+  'foll-body': ['운동 뒤 30분 안에 씻기', '땀에 젖은 옷은 바로 갈아입기', '때수건 대신 손으로 씻기'],
+  'foll-boil': ['손대지 말고 마른 거즈로 덮기', '열감·발열 있으면 오늘 진료', '찜질은 미지근하게 짧게만'],
+  'nodule': ['손으로 짜거나 압출하지 않기', '찬 팩은 5분씩만 대기', '진료 때 바른 연고 알려 주기'],
   'heat-sun': ['귀가 후 바로 미지근하게 씻기', '냉장 알로에·수분젤 얇게', '선크림은 2~3시간마다 덧바르기'],
   'heat-flush': ['히터 바람 피하고 실온 20~22도', '술·매운 음식은 잠시 줄이기', '목·손목을 차갑게 해 열 내리기'],
   'heat-inflamed': ['뾰루지는 손대지 않기', '생리식염수 냉장 팩으로 5분', '붓고 열 나면 짜지 말고 진료'],
@@ -1932,10 +2115,17 @@ var MIX_RULES = [
   },
   {
     id: 'contact-stop',
-    test: function (c) { return c.hasRes('itch-contact'); },
+    test: function (c) { return c.hasRes('itch-contact') || c.hasRes('cd-face') || c.hasRes('cd-metal') || c.hasRes('cd-hand') || c.hasRes('cd-urgent'); },
     title: '새 제품은 먼저 끊으세요',
     body: ['원인일 수 있는 화장품·마스크는 바로 중단해요.', '붓기·물집·진물이 있으면 오늘 진료가 먼저예요.'],
     short: '의심 제품 중단 → 진정 보습'
+  },
+  {
+    id: 'follicle-hands-off',
+    test: function (c) { return c.hasRes('foll-shave') || c.hasRes('foll-body') || c.hasRes('foll-boil'); },
+    title: '모낭염은 마찰·자극부터 빼세요',
+    body: ['면도·왁싱·스크럽을 멈추고 씻은 뒤 바로 말려요.', '항생 연고는 약국·피부과 안내대로만 짧게 쓰세요.'],
+    short: '면도·스크럽 중단, 씻고 바로 말리기'
   },
   {
     id: 'heat-itch',

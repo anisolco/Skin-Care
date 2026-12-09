@@ -4,90 +4,90 @@
 
 :root {
   /* 팔레트 (원색) */
-  --shell: #F7F5F1;
-  --stone: #E0DCD1;
-  --sky: #D5E3E8;
-  --honey: #E4E3BC;
-  --viridian: #344945;
+  --shell: #FAF3F0;
+  --stone: #EBD9D4;
+  --sky: #F6E2E5;
+  --honey: #F1E3D3;
+  --viridian: #4B3238;
 
   /* 표면 */
   --paper: var(--shell);
-  --surface: #FFFFFF;
+  --surface: #FFFDFC;
   --ink: var(--viridian);
-  --muted: #5B6A64;
+  --muted: #7A6167;
   --line: var(--stone);
-  --line-soft: #EDEAE2;
-  --line-strong: #CFC9BC;
+  --line-soft: #F6E9E6;
+  --line-strong: #DEBFBD;
   /* 포인트 */
-  --accent: var(--viridian);
+  --accent: #A8606F;
   --accent-soft: var(--sky);
   --accent-wash: var(--honey);
-  --accent-line: #BED3DA;
-  --honey-line: #CFCE9C;
+  --accent-line: #E3C0C4;
+  --honey-line: #E2CCB6;
   --chrome-hi: #FFFFFF;
   --chrome: var(--sky);
-  --chrome-lo: #5F746D;
-  --edge: var(--viridian);
+  --chrome-lo: #9A6E78;
+  --edge: var(--line-strong);
   --bevel: var(--stone);
-  --holo: rgba(213, 227, 232, 0.5);
+  --holo: rgba(246, 226, 229, 0.55);
   /* 경고 — 웜 테라코타 */
-  --red: #A34A36;
+  --red: #A8493C;
   --red-soft: #F8E9E3;
-  --red-line: #E4C3B8;
-  --amber: #7E6A2E;
+  --red-line: #E6C0B4;
+  --amber: #8A6B33;
   --amber-soft: var(--honey);
-  --grain: rgba(52, 73, 69, 0.06);
-  --shadow: 0 6px 18px rgba(52, 73, 69, 0.07);
-  --rx-bg: #FFFFFF;
-  --bar: rgba(247, 245, 241, 0.94);
+  --grain: rgba(75, 50, 56, 0.05);
+  --shadow: 0 1px 2px rgba(75, 50, 56, 0.04), 0 10px 24px rgba(75, 50, 56, 0.06);
+  --rx-bg: #FFFDFC;
+  --bar: rgba(250, 243, 240, 0.94);
   --on-accent: #FFFFFF;
-  --cta-fade: rgba(247, 245, 241, 0.97);
-  --cta-fade-0: rgba(247, 245, 241, 0);
+  --cta-fade: rgba(250, 243, 240, 0.97);
+  --cta-fade-0: rgba(250, 243, 240, 0);
   --on-red: #FFFFFF;
   --cta-hi: #FFFFFF;
   --cta-lo: var(--stone);
   --cta-ink: var(--viridian);
   --mono: "JetBrains Mono", "Pretendard", monospace;
-  --pixel: "Galmuri11", "Pretendard", system-ui, sans-serif;
-  --round: "Galmuri11", "Pretendard", system-ui, sans-serif;
+  --pixel: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --round: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
   --read: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1D2927;
-    --surface: #273734;
+    --paper: #241C20;
+    --surface: #2E2429;
     --ink: var(--shell);
-    --muted: #A7B5B0;
-    --line: #344945;
-    --line-soft: #2C3B38;
-    --line-strong: #465A55;
-    --accent: var(--sky);
-    --accent-soft: #34484B;
-    --accent-wash: #3B4031;
-    --accent-line: #3F5654;
-    --honey-line: #4E553F;
-    --chrome-hi: #3B4C48;
-    --chrome: #4C625D;
-    --chrome-lo: #93A8A2;
-    --edge: #59706A;
-    --bevel: #16211F;
-    --holo: rgba(213, 227, 232, 0.1);
+    --muted: #BDA6AB;
+    --line: #3E3036;
+    --line-soft: #362A30;
+    --line-strong: #4E3B42;
+    --accent: #E2A7B3;
+    --accent-soft: #3C2B31;
+    --accent-wash: #3B2A2E;
+    --accent-line: #4E3940;
+    --honey-line: #4E3F38;
+    --chrome-hi: #45343B;
+    --chrome: #4E3A41;
+    --chrome-lo: #CBAFB5;
+    --edge: #57424A;
+    --bevel: #1A1316;
+    --holo: rgba(226, 167, 179, 0.10);
     --red: #E09280;
     --red-soft: #3A2620;
     --red-line: #5E3A31;
     --amber: #D6C27F;
-    --amber-soft: #3B4031;
-    --grain: rgba(247, 245, 241, 0.035);
-    --shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
-    --rx-bg: #273734;
-    --bar: rgba(29, 41, 39, 0.94);
-    --on-accent: #16211F;
-    --cta-fade: rgba(29, 41, 39, 0.97);
-    --cta-fade-0: rgba(29, 41, 39, 0);
+    --amber-soft: #3A3226;
+    --grain: rgba(247, 237, 234, 0.03);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.34);
+    --rx-bg: #2E2429;
+    --bar: rgba(36, 28, 32, 0.94);
+    --on-accent: #2A1B20;
+    --cta-fade: rgba(36, 28, 32, 0.97);
+    --cta-fade-0: rgba(36, 28, 32, 0);
     --on-red: #2A1712;
-    --cta-hi: #273734;
-    --cta-lo: #1D2927;
+    --cta-hi: #2E2429;
+    --cta-lo: #241C20;
     --cta-ink: var(--shell);
   }
 }
@@ -101,9 +101,9 @@ body {
   background-color: var(--paper);
   /* 실버 픽셀 모눈 + 위쪽 은은한 크롬 광택 */
   background-image:
-    radial-gradient(circle at 2px 2px, var(--grain) 1px, transparent 1.2px),
-    radial-gradient(120% 60% at 50% -10%, var(--holo), transparent 70%);
-  background-size: 8px 8px, 100% 100%;
+    radial-gradient(120% 55% at 50% -12%, var(--holo), transparent 72%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper) 100%);
+  background-size: 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--read);
@@ -687,9 +687,9 @@ button { -webkit-tap-highlight-color: transparent; }
   margin: 0 0 12px;
   padding: 12px 10px 11px;
   background: var(--surface);
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 18px;
-  box-shadow: 0 3px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .05);
 }
 
 .cal-top { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
@@ -1661,10 +1661,10 @@ button { -webkit-tap-highlight-color: transparent; }
   display: block;
   width: 30px;
   height: 30px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: linear-gradient(160deg, var(--chrome-hi) 0%, var(--chrome) 100%);
-  box-shadow: 0 2px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .06);
   overflow: hidden;
 }
 
@@ -1679,7 +1679,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 52px;
   height: 52px;
   border-radius: 11px;
-  box-shadow: 0 3px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .05);
 }
 
 /* 푸상되지 않는 장식 반짝임 — 카드 밖으로 새어나가지 않게 정리 */
@@ -1696,10 +1696,10 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 12px;
   margin: 13px 0 0;
   padding: 12px 14px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
   background: var(--accent-soft);
-  box-shadow: 0 3px 0 var(--bevel), 0 10px 22px rgba(52, 73, 69, .07);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .04), 0 10px 24px rgba(75, 50, 56, .07);
 }
 
 .hero::before,
@@ -1708,9 +1708,8 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(var(--chrome-lo) 1px, transparent 1.1px);
-  background-size: 6px 6px;
-  opacity: .13;
+  background-image: none;
+  opacity: 0;
 }
 
 .hero::after,
@@ -1761,9 +1760,9 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .rx,
 .strat {
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
-  box-shadow: 0 3px 0 var(--bevel), var(--shadow);
+  box-shadow: var(--shadow);
 }
 
 .strat-k {
@@ -1771,7 +1770,7 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--on-accent);
   font-weight: 600;
   letter-spacing: .16em;
-  border-bottom: 2px solid var(--edge);
+  border-bottom: 1px solid var(--line);
 }
 
 .rx-head { border-bottom: 1px dashed var(--line-strong); }
@@ -1788,17 +1787,17 @@ button { -webkit-tap-highlight-color: transparent; }
 .cta-btn {
   background: var(--accent);
   color: var(--on-accent);
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
   font-family: var(--pixel);
   font-size: 15px;
   letter-spacing: -.01em;
-  box-shadow: 0 4px 0 var(--bevel), 0 10px 20px rgba(52, 73, 69, .16);
+  box-shadow: 0 8px 20px rgba(168, 96, 111, .22);
 }
 
 .cta-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .06);
 }
 
 .cta-btn:disabled {
@@ -2041,10 +2040,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .kitnote {
   margin: 12px 0 0;
   padding: 11px 13px 12px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
   background: var(--accent-soft);
-  box-shadow: 0 3px 0 var(--bevel), 0 8px 18px rgba(52, 73, 69, .07);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .04), 0 8px 20px rgba(75, 50, 56, .06);
 }
 
 .kitnote-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
@@ -2254,9 +2253,9 @@ button { -webkit-tap-highlight-color: transparent; }
   margin: 14px 0 0;
   padding: 11px 13px 12px;
   background: var(--surface);
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 16px;
-  box-shadow: 0 3px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .05);
 }
 
 .rt-top {
@@ -2462,7 +2461,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--line-strong);
   border-radius: 11px;
   background: var(--surface);
-  box-shadow: 0 2px 0 var(--bevel);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .06);
   text-decoration: none;
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
@@ -2662,7 +2661,7 @@ body.is-pro .tab-lock { display: none; }
   margin: 2px 0 0;
   padding: 22px 16px 18px;
   background: var(--surface);
-  border: 2px solid var(--edge);
+  border: 1px solid var(--line-strong);
   border-radius: 20px;
   box-shadow: var(--shadow);
   text-align: center;
@@ -4058,3 +4057,99 @@ body.is-pro .tab-lock { display: none; }
 }
 
 .pro-price span { font-size: 11px; }
+
+/* ================= 2026-12-09 · 고민 썸네일 + 모던 리파인 ================= */
+
+/* 고민 선택 썸네일 — 인라인 SVG(오프라인). 라이트/다크 각각의 피부·병변 색 */
+:root {
+  --th-skin: #F7DFCF;
+  --th-skin-2: #EDC6B2;
+  --th-bump: #FBEADF;
+  --th-red: #D2745A;
+  --th-red-2: #B85C42;
+  --th-pus: #FFEFC8;
+  --th-plug: #4A2F25;
+  --th-mark: #B0724F;
+  --th-raw: #DB8A76;
+  --th-crust: #D08B4E;
+  --th-blister: #FFFBF0;
+  --th-line: #DCAF98;
+  --th-dot: rgba(120, 80, 64, 0.22);
+  --th-hi: rgba(255, 255, 255, 0.8);
+  --th-ink: #7C4536;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --th-skin: #7C5A4C;
+    --th-skin-2: #6A4A3D;
+    --th-bump: #8E6A5A;
+    --th-red: #CE7A5E;
+    --th-red-2: #A9543C;
+    --th-pus: #F7E7C2;
+    --th-plug: #2B1D18;
+    --th-mark: #A98672;
+    --th-raw: #E39A85;
+    --th-crust: #D9A265;
+    --th-blister: #FFF9EC;
+    --th-line: #96705F;
+    --th-dot: rgba(15, 10, 8, 0.35);
+    --th-hi: rgba(255, 240, 230, 0.35);
+    --th-ink: #F3D9C9;
+  }
+}
+
+.thumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: block;
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--th-skin);
+  box-shadow: inset 0 0 0 1px rgba(75, 50, 56, 0.08);
+}
+
+.thumb svg { width: 100%; height: 100%; display: block; }
+
+.opts.dense .thumb { width: 46px; height: 46px; border-radius: 13px; }
+
+.pick-row { gap: 11px; padding: 9px 12px 9px 9px; }
+
+.pick-row .opt-label { font-size: 14.5px; }
+
+/* --- 카드·버튼: 헤어라인 + 부드러운 그림자, 조금 더 큰 라운딩 --- */
+.hero, .done, .rx, .strat, .kitnote, .rt, .cal { border-radius: 18px; }
+
+.opt { border-radius: 18px; }
+
+.opt-ico { border-radius: 14px; }
+
+.cta-btn {
+  border-color: transparent;
+  border-radius: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  box-shadow: 0 8px 20px rgba(168, 96, 111, .24);
+}
+
+.cta-btn:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(168, 96, 111, .22); }
+
+.mascot, .mascot.md { border-width: 1px; border-radius: 12px; box-shadow: 0 1px 3px rgba(75, 50, 56, .12); }
+
+.mark { border-radius: 8px; }
+
+/* --- 제목: 픽셀 폰트 대신 단정한 산세리프 + 굵기 --- */
+.qh { font-size: 23px; font-weight: 700; letter-spacing: -.035em; line-height: 1.34; }
+
+.hero-t, .done-t, .strat-t, .days-h, .cal-m, .t-head h2, .kitnote-t,
+.mix-name, .ong-name, .prod, .bans-h, .recent-h, .cmp-h, .home-h {
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.rx-badge, .mast-sub { border-radius: 999px; font-weight: 600; letter-spacing: .02em; }
+
+.tab { font-weight: 600; }
+
+.opt-ico svg { stroke-width: 1.7; }

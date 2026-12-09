@@ -263,6 +263,198 @@
       (ICONS[name] || ICONS.dots) + '</svg></span>';
   }
 
+  /* ---------------- 고민 썸네일 (2026-12-09) ---------------- */
+
+  /* ISOL SKIN GUIDE — 고민 선택 썸네일 (인라인 SVG, 오프라인 번들)
+     "이 여드름·발진이 어떻게 생겼는지" 한눈에 구별하도록 그린 64×64 플랫 그림.
+     사진 대신 단순한 면과 부드러운 명암으로만 그려 작은 크기에서도 형태가 읽히게 했습니다.
+     색은 CSS 변수(--th-*)로 받아 라이트/다크 모드에서 각각 다르게 보입니다. */
+
+  var TH_BASE =
+    '<rect width="64" height="64" fill="var(--th-skin)"/>' +
+    '<g fill="var(--th-dot)">' +
+    '<circle cx="6" cy="12" r=".9"/><circle cx="57" cy="9" r=".8"/>' +
+    '<circle cx="10" cy="55" r=".8"/><circle cx="59" cy="50" r="1"/>' +
+    '<circle cx="31" cy="4.5" r=".7"/><circle cx="48" cy="60" r=".8"/>' +
+    '<circle cx="16" cy="30" r=".7"/><circle cx="52" cy="28" r=".6"/>' +
+    '</g>';
+
+  /* 올라온 구진 — 단단한 붉은 면 + 위쪽 빛 */
+  function thDome(cx, by, r, h, a) {
+    a = (a === undefined) ? 1 : a;
+    var cy = by - r * 0.55;
+    return '<ellipse cx="' + cx + '" cy="' + (by - r * 0.06) + '" rx="' + (r * 1.16) + '" ry="' + (r * 0.34) + '" fill="var(--th-red)" opacity="' + (0.14 * a) + '"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="var(--th-red-2)"/>' +
+      '<circle cx="' + (cx - r * 0.04) + '" cy="' + (cy - r * 0.1) + '" r="' + (r * 0.88) + '" fill="var(--th-red)"/>' +
+      '<ellipse cx="' + (cx - r * 0.3) + '" cy="' + (cy - r * 0.42) + '" rx="' + (r * 0.34) + '" ry="' + (r * 0.2) + '" fill="var(--th-hi)" opacity="' + (0.5 * a) + '"/>';
+  }
+
+  /* 화농성 — 구진 위에 노란 고름 머리 */
+  function thPusDome(cx, by, r, h) {
+    return thDome(cx, by, r, h) +
+      '<ellipse cx="' + cx + '" cy="' + (by - h * 0.66) + '" rx="' + (r * 0.52) + '" ry="' + (r * 0.44) + '" fill="var(--th-pus)"/>' +
+      '<ellipse cx="' + (cx - r * 0.16) + '" cy="' + (by - h * 0.78) + '" rx="' + (r * 0.16) + '" ry="' + (r * 0.1) + '" fill="#FFFFFF" opacity=".8"/>';
+  }
+
+  /* 모낭 중심 뾰루지 — 고름 머리 한가운데로 짧은 털 */
+  function thFoll(cx, by, r, h) {
+    return thPusDome(cx, by, r, h) +
+      '<path d="M' + (cx + r * 0.1) + ' ' + (by - h * 0.95) + ' L' + (cx + r * 0.46) + ' ' + (by - h * 1.62) + '" fill="none" stroke="var(--th-ink)" stroke-width="1.3" stroke-linecap="round"/>';
+  }
+
+  /* 닫힌 좁쌀(화이트헤드) — 살색 볼록 + 흰 중심 */
+  function thWhite(cx, by, r) {
+    return '<circle cx="' + cx + '" cy="' + (by + r * 0.16) + '" r="' + (r * 0.98) + '" fill="var(--th-skin-2)"/>' +
+      '<circle cx="' + cx + '" cy="' + by + '" r="' + r + '" fill="var(--th-bump)"/>' +
+      '<circle cx="' + cx + '" cy="' + by + '" r="' + (r * 0.44) + '" fill="var(--th-pus)"/>';
+  }
+
+  /* 열린 모공(블랙헤드) — 피지 마개 */
+  function thBlack(cx, by, r) {
+    return '<circle cx="' + cx + '" cy="' + by + '" r="' + r + '" fill="var(--th-skin-2)"/>' +
+      '<circle cx="' + cx + '" cy="' + by + '" r="' + (r * 0.56) + '" fill="var(--th-plug)"/>';
+  }
+
+  /* 넓고 깊은 부종 — 낮고 넓은 혹 */
+  function thSwelling(cx, by, r, h) {
+    var cy = by - h * 0.32;
+    return '<ellipse cx="' + cx + '" cy="' + (by - h * 0.04) + '" rx="' + (r * 1.5) + '" ry="' + (h * 0.42) + '" fill="var(--th-red)" opacity=".13"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + r + '" ry="' + h + '" fill="var(--th-red-2)" opacity=".92"/>' +
+      '<ellipse cx="' + (cx - r * 0.03) + '" cy="' + (cy - h * 0.08) + '" rx="' + (r * 0.88) + '" ry="' + (h * 0.86) + '" fill="var(--th-red)"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy + h * 0.18) + '" rx="' + (r * 0.44) + '" ry="' + (h * 0.34) + '" fill="var(--th-red-2)" opacity=".45"/>' +
+      '<ellipse cx="' + (cx - r * 0.34) + '" cy="' + (cy - h * 0.46) + '" rx="' + (r * 0.34) + '" ry="' + (h * 0.22) + '" fill="var(--th-hi)" opacity=".4"/>';
+  }
+
+  var THUMBS = {
+    /* 여드름이 올라와요 — 붉은 구진 */
+    red: TH_BASE +
+      thDome(30, 41, 10.5, 9) + thDome(50, 53, 4.8, 4.2),
+
+    /* 여드름이 터졌어요 — 딱지 낀 열린 상처 */
+    wound: TH_BASE +
+      '<circle cx="32" cy="32" r="15" fill="var(--th-red)" opacity=".22"/>' +
+      '<path d="M20 22c7-4 17-3 22 3 4 5 2 12-4 15-6 3-15 2-19-4-3-5-2-11 1-14z" fill="var(--th-red-2)" opacity=".9"/>' +
+      '<path d="M22.4 24.6c6.6-3.4 15.6-2.4 20 2.6 3.2 3.8 1.6 9.2-3 11.4-5 2.4-12.6 1.6-16-3.2-2.4-3.6-1.6-8.6-.4-10.2z" fill="var(--th-raw)"/>' +
+      '<path d="M26 27.2c3.4-2 8-1 9.4 1.8 1.2 2.4-.4 4.8-3.4 5.4-3.2.8-6.6-.2-7.6-2.4-.8-1.8 0-3.8 1.6-4.8z" fill="var(--th-crust)"/>' +
+      '<path d="M28 25.6c2.6-.8 5.4-.4 7 1" fill="none" stroke="var(--th-pus)" stroke-width=".8" opacity=".45"/>' +
+      '<circle cx="30" cy="30" r=".9" fill="var(--th-ink)" opacity=".35"/>' +
+      '<circle cx="33.4" cy="32" r=".7" fill="var(--th-ink)" opacity=".3"/>',
+
+    /* 여드름 자국·색소 — 편평한 자국 + 오목 흉터 */
+    scar: TH_BASE +
+      '<path d="M13 26c4-4 12-5 16-2 3 2 2 6-2 7.4-5 1.8-12 1.4-14.6-1.6-1.4-1.6-1.2-3 .6-3.8z" fill="var(--th-mark)" opacity=".85"/>' +
+      '<path d="M38 14c3-1.6 8-1.4 10.4.8 1.6 1.6.6 3.8-2 4.6-3 1-6.6.4-8.4-1.6-1.2-1.4-.8-3 0-3.8z" fill="var(--th-mark)" opacity=".65"/>' +
+      '<ellipse cx="23" cy="42" rx="6.4" ry="2.2" fill="var(--th-plug)" opacity=".34"/>' +
+      '<path d="M17.8 43.2c3.6-.8 7.8-.6 10.4.4" fill="none" stroke="var(--th-hi)" stroke-width=".9" opacity=".6"/>' +
+      '<circle cx="43" cy="44" r="2.4" fill="var(--th-plug)" opacity=".34"/>' +
+      '<path d="M41.4 45.2c1-.8 2.6-.9 3.4-.4" fill="none" stroke="var(--th-hi)" stroke-width=".8" opacity=".55"/>',
+
+    /* 좁쌀·블랙헤드 섞임 */
+    comedo: TH_BASE +
+      thBlack(23, 21, 4.6) + thWhite(42, 20, 3.8) + thWhite(20, 42, 4) + thBlack(43, 43, 4.8),
+
+    /* 화이트헤드 */
+    white: TH_BASE +
+      thWhite(24, 20, 4.2) + thWhite(42, 26, 3.4) + thWhite(20, 41, 3.8) + thWhite(39, 44, 4.6),
+
+    /* 블랙헤드 */
+    black: TH_BASE +
+      thBlack(22, 19, 4.8) + thBlack(39, 22, 4) + thBlack(18, 39, 3.6) + thBlack(37, 41, 5) + thBlack(54, 32, 3),
+
+    /* 빨간 뾰루지 — 구진 */
+    papule: TH_BASE +
+      thDome(31, 41, 9.6, 8.4) + thDome(50, 52, 4.4, 3.8),
+
+    /* 고름·화농성 */
+    pustule: TH_BASE +
+      thPusDome(31, 41, 9.8, 8.8) + thPusDome(50, 53, 4.2, 3.8),
+
+    /* 살짝 올라온 예민 트러블 — 작고 균일한 오돌토돌 */
+    mild: TH_BASE +
+      '<ellipse cx="32" cy="34" rx="29" ry="27" fill="var(--th-red)" opacity=".07"/>' +
+      thDome(19, 26, 3.4, 3) + thDome(35, 21, 2.8, 2.6) + thDome(48, 30, 3.2, 2.8) +
+      thDome(17, 44, 2.8, 2.6) + thDome(32, 43, 3.6, 3.2) + thDome(46, 48, 3, 2.6),
+
+    /* 딱딱한 결절·낭종 — 넓고 깊은 부종 */
+    nodule: TH_BASE +
+      thSwelling(31, 41, 15, 9) +
+      '<path d="M20 30.6c4-1.4 9.6-1.6 13.6-.4M34 41.6c4-1 7.6-2.4 9.6-4.6" fill="none" stroke="var(--th-hi)" stroke-width="1.1" opacity=".45" stroke-linecap="round"/>',
+
+    /* 접촉성 피부염 — 경계가 또렷한 홍반 */
+    cd: TH_BASE +
+      '<path d="M-2 8c11 5 20 1 30 6 8 4 12 14 20 17 6 2 12 2 18 1v34H-2z" fill="var(--th-red)" opacity=".3"/>' +
+      '<path d="M-2 8c11 5 20 1 30 6 8 4 12 14 20 17 6 2 12 2 18 1" fill="none" stroke="var(--th-red-2)" stroke-width="1.4" opacity=".75" stroke-linecap="round"/>' +
+      thDome(16, 31, 3.4, 3) + thDome(27, 39, 2.8, 2.4) + thDome(15, 47, 3, 2.6) +
+      '<path d="M34 49c3-1.4 5-3.6 5.6-6.4M26 54c2.6-1.6 4.4-3.4 5.4-5.6" fill="none" stroke="var(--th-hi)" stroke-width="1.3" opacity=".75" stroke-linecap="round"/>',
+
+    /* 접촉성 피부염 — 볼에 경계진 발진 */
+    'cd-face': TH_BASE +
+      '<path d="M-2-2h27c6 8 9 17 15 23 6 6 14 9 22 10v35H-2z" fill="var(--th-red)" opacity=".28"/>' +
+      '<path d="M25-2c6 8 9 17 15 23 6 6 14 9 22 10" fill="none" stroke="var(--th-red-2)" stroke-width="1.5" opacity=".75" stroke-linecap="round"/>' +
+      thDome(14, 20, 3.2, 2.8) + thDome(9, 36, 2.8, 2.4) + thDome(21, 45, 3, 2.6) +
+      '<path d="M33 30c2.2-2.4 3.2-5 3.2-8" fill="none" stroke="var(--th-hi)" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>',
+
+    /* 접촉성 피부염 — 금속·밴드 닿은 띠 */
+    'cd-metal': TH_BASE +
+      '<rect x="-2" y="21" width="68" height="19" fill="var(--th-red)" opacity=".3"/>' +
+      '<path d="M-2 21.6h68M-2 39.6h68" fill="none" stroke="var(--th-red-2)" stroke-width="1.4" opacity=".7"/>' +
+      thDome(20, 34, 3.2, 2.8) + thDome(33, 34, 2.6, 2.4) + thDome(45, 34, 3, 2.6),
+
+    /* 접촉성 피부염 — 손·세제, 갈라진 홍반 */
+    'cd-hand': TH_BASE +
+      '<path d="M-2-2h40c1 8 3 16 10 22 6 6 12 8 18 9v37H-2z" fill="var(--th-red)" opacity=".24"/>' +
+      '<path d="M38-2c1 8 3 16 10 22 6 6 12 8 18 9" fill="none" stroke="var(--th-red-2)" stroke-width="1.4" opacity=".55"/>' +
+      '<path d="M15 18l1.6 9-1.4 7M25 14l-1 10 1.8 7M12 40l1.6 8M31 34l1.4 9" fill="none" stroke="var(--th-red-2)" stroke-width="2" opacity=".5" stroke-linecap="round"/>' +
+      thDome(21, 50, 2.6, 2.2) + thDome(33, 52, 2.4, 2),
+
+    /* 접촉성 피부염 — 물집 */
+    'cd-blister': TH_BASE +
+      '<ellipse cx="32" cy="32" rx="23" ry="21" fill="var(--th-red)" opacity=".22"/>' +
+      '<circle cx="22" cy="23" r="5.8" fill="var(--th-blister)" stroke="var(--th-red-2)" stroke-width="1.1" opacity=".97"/>' +
+      '<circle cx="39" cy="20" r="4.4" fill="var(--th-blister)" stroke="var(--th-red-2)" stroke-width="1.1" opacity=".97"/>' +
+      '<circle cx="42" cy="36" r="6.2" fill="var(--th-blister)" stroke="var(--th-red-2)" stroke-width="1.1" opacity=".97"/>' +
+      '<circle cx="24" cy="42" r="4.8" fill="var(--th-blister)" stroke="var(--th-red-2)" stroke-width="1.1" opacity=".97"/>' +
+      '<circle cx="20" cy="21" r="1.3" fill="#FFFFFF" opacity=".9"/>' +
+      '<circle cx="40" cy="34" r="1.5" fill="#FFFFFF" opacity=".85"/>',
+
+    /* 모낭염 — 모낭마다 생긴 균일한 농포 */
+    foll: TH_BASE +
+      thFoll(22, 27, 5.6, 5.2) + thFoll(43, 31, 4.8, 4.4) + thFoll(19, 47, 4.6, 4.2) + thFoll(41, 49, 5.4, 5),
+
+    /* 모낭염 — 면도·왁싱 자리 */
+    'foll-shave': TH_BASE +
+      '<ellipse cx="32" cy="34" rx="34" ry="24" fill="var(--th-red)" opacity=".09"/>' +
+      thFoll(19, 31, 4.8, 4.4) + thFoll(35, 27, 4.2, 3.8) + thFoll(50, 34, 4.6, 4.2) + thFoll(27, 48, 4.4, 4) + thFoll(45, 49, 3.8, 3.4) +
+      '<g fill="var(--th-plug)" opacity=".45">' +
+      '<circle cx="12" cy="40" r=".9"/><circle cx="28" cy="37" r=".8"/><circle cx="41" cy="41" r=".9"/>' +
+      '<circle cx="56" cy="44" r=".8"/><circle cx="16" cy="50" r=".8"/><circle cx="52" cy="23" r=".8"/></g>',
+
+    /* 모낭염 — 등·가슴, 땀·마찰 */
+    'foll-body': TH_BASE +
+      '<ellipse cx="32" cy="35" rx="29" ry="25" fill="var(--th-red)" opacity=".07"/>' +
+      thFoll(19, 26, 4.4, 4) + thFoll(38, 23, 3.8, 3.4) + thFoll(50, 37, 4.2, 3.8) +
+      thFoll(22, 44, 4, 3.6) + thFoll(41, 49, 4.6, 4.2),
+
+    /* 모낭염 — 크게 붓고 곪는 종기 */
+    'foll-boil': TH_BASE +
+      thSwelling(31, 42, 13, 10) +
+      '<ellipse cx="31" cy="35" rx="6.2" ry="4.6" fill="var(--th-pus)"/>' +
+      '<ellipse cx="29" cy="34" rx="1.6" ry="1" fill="#FFFFFF" opacity=".75"/>' +
+      thPusDome(51, 54, 3.6, 3.2)
+  };
+
+  function thSvg(name) {
+    var body = THUMBS[name];
+    if (!body) return '';
+    return '<span class="thumb" aria-hidden="true"><svg viewBox="0 0 64 64" role="presentation">' + body + '</svg></span>';
+  }
+
+  /* 선택지 왼쪽 — 썸네일이 있으면 그림, 없으면 기존 아이콘 */
+  function thumbOrIco(o) {
+    if (o && o.thumb && THUMBS[o.thumb]) return thSvg(o.thumb);
+    return ico(o ? o.icon : '', 'opt-ico');
+  }
+
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg>';
   var BACKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>';
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
@@ -1454,7 +1646,7 @@
         ' data-act="' + (locked ? 'pro-concern' : 'toggle') + '" data-val="' + esc(o.id) + '"' +
         (locked ? ' aria-label="' + esc(o.label) + ' — PRO 이용권 필요"'
                : ' aria-pressed="' + (on ? 'true' : 'false') + '"') + '>' +
-        ico(o.icon, 'opt-ico') +
+        thumbOrIco(o) +
         '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
         (locked
           ? '<span class="pro-badge" aria-hidden="true">' + LOCKV + '<span>PRO</span></span>'
@@ -1488,9 +1680,9 @@
     out.push('<div class="opts' + (step.options.length > 4 ? ' dense' : '') + '">');
     for (var i = 0; i < step.options.length; i++) {
       var o = step.options[i];
-      var tone = o.id === 'urgent' ? ' alert' : '';
+      var tone = (o.id === 'urgent' || o.tone === 'alert') ? ' alert' : '';
       out.push('<button type="button" class="opt' + tone + '" data-act="ans" data-step="' + esc(ask.step) + '" data-val="' + esc(o.id) + '">' +
-        ico(o.icon, 'opt-ico') +
+        thumbOrIco(o) +
         '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span>' +
         (o.hint ? '<span class="opt-hint">' + esc(o.hint) + '</span>' : '') +
         '</span>' +
@@ -2768,6 +2960,8 @@
     burn: '🌡️', barrier: '🌡️', flush: '🌡️',
     'heat-sun': '🌡️', 'heat-flush': '🌡️', 'heat-inflamed': '🌡️',
     'itch-follicle': '🌿', 'itch-dry': '🌿', 'itch-contact': '🌿',
+    'cd-face': '🌿', 'cd-metal': '🌿', 'cd-hand': '🌿', 'cd-urgent': '🚨',
+    'foll-shave': '🔴', 'foll-body': '🔴', 'foll-boil': '🚨', 'nodule': '🚨',
     'pore-oily': '🔍', 'pore-loose': '🔍', 'comedo-black': '🔍', 'comedo-white': '🔍',
     'wrinkle-dry': '🔍', 'wrinkle-lift': '🔍', 'pore-hair': '🔍', 'pore-hair-shave': '🔍',
     'scalp-dry': '🧴', 'scalp-oily': '🧴', 'scalp-bump': '🧴', 'scalp-folliculitis': '🧴',
@@ -2779,7 +2973,8 @@
   /* 새 상태 id가 늘어도 달력이 비지 않도록 고민 묶음별 기본값 */
   var SYM_CAT = {
     acne: '🔴', flake: '💧', dry: '💧', sensitive: '🌡️', heat: '🌡️',
-    itch: '🌿', pore: '🔍', comedo: '🔍', wrinkle: '🔍', scalp: '🧴', body: '🧴', eye: '💧'
+    itch: '🌿', pore: '🔍', comedo: '🔍', wrinkle: '🔍', scalp: '🧴', body: '🧴', eye: '💧',
+    rash: '🌿'
   };
 
   var SYM_LEGEND = [

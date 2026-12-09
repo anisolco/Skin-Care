@@ -44,7 +44,7 @@
 | 구분 | 내용 |
 | --- | --- |
 | **무료** | 고민 질문 중 여드름·흔적 3가지(`up` 올라옴 · `torn` 터짐 · `scar` 자국·색소), `연고·성분표` 탭 |
-| **PRO** | 나머지 23가지 고민 질문(자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 4, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일) · 오픈 특가 2,900원(정가 19,900원)** |
+| **PRO** | 나머지 25가지 고민 질문(발진·모낭 트러블 2, 자극·건조·민감 4, 가려움·열감 2, 모공·결·탄력 4, 두피·바디 4, 눈·눈가 1, 수분·보습 성분 1, 장벽·유분 보호 성분 1, 미백·색소침착 관리 성분 1, 주름·탄력 관리 성분 1, 각질·모공 관리 성분 1, 진정·민감 피부 성분 1, 항산화·보호 성분 1, 맨 아래 세안제·클렌징 1), `제품함`, `내 기록` — 코드 등록일부터 **3개월(90일) · 오픈 특가 2,900원(정가 19,900원)** |
 
 - 무료 범위는 `data.js`의 `FLOW.steps.q1.groups[].pro`로 정합니다. `pro: true`인 묶음만 잠깁니다
   (현재 `acne`만 무료, `care`·`itch`·`pore`·`body`·`eye`·`hyd`·`barrier`·`brite`·`wash`는 PRO).
@@ -156,7 +156,7 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 - 결과마다 홈케어 3줄과 아침·저녁 루틴(예: 히알루론산 = 수분 세럼 → 보습 크림)이 함께 나옵니다.
 - 다른 고민과 함께 골라도 복합 해결책 흐름이 그대로 동작하고, 기록 저장·달력에는 💧(건조) 계열로 남습니다.
 - 검수: `python3 miniapps/skin-guide-checks/run_tests.py`(수분 성분 9종 케이스 포함) ·
-  `python3 miniapps/skin-guide-checks/web_check.py`(Q1 26개·PRO 23개·수분 질문 9지선다·결과 9종·주름·각질·진정·항산화 27종·Q1 레드 플래그 위치) ·
+  `python3 miniapps/skin-guide-checks/web_check.py`(Q1 28개·PRO 25개·수분 질문 9지선다·결과 9종·주름·각질·진정·항산화 27종·Q1 레드 플래그 위치) ·
   `python3 miniapps/skin-guide-checks/shot_redflag_head_20261208.py`(레드 플래그 이동·성분 제목 강조 390/320·라이트/다크) ·
   `python3 miniapps/skin-guide-checks/shot_hyd_flow_20261208.py`(390×844 라이트/다크 화면 검수)
 
@@ -304,7 +304,7 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 - **`index.html` <head>** — `<link rel="canonical">`, `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`,
   Schema.org JSON-LD `@graph`:
   - `WebSite` + `Person`(안이솔) — 발행자
-  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(26가지 고민·성분 54종·제품함 충돌·90일 달력 등),
+  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(28가지 고민·성분 54종·제품함 충돌·90일 달력 등),
     `offers` 2개 — 무료 0원 / PRO 3개월 **2,900원**
   - `FAQPage` 5문항 — 레티놀·BHA 병용, 무료 범위, 성분 54종, 제품함 충돌, 설치·기록 저장 위치
 - 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`·`PRO_LIST_PRICE`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구.
