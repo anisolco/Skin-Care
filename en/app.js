@@ -853,7 +853,7 @@ function amzUrl(urlOrQuery) {
     return '<a class="' + cls + '" href="' + esc(linkHref(l)) + '" target="_blank" rel="noopener sponsored">' +
       '<span class="shop-top"><span class="shop-k">View on Amazon</span>' +
       '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
-      '<span class="shop-t">· ' + esc(l.product) + '</span>' +
+      '<span class="shop-t">' + esc(l.product) + '</span>' +
       '</a>';
   }
 
