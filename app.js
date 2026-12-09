@@ -967,7 +967,9 @@
     }
     var p = progress();
     var prog = document.querySelector('.qbar .prog');
-    if (prog) {
+    /* 단계 수가 그대로면 진행 막대는 건드리지 않습니다(화면 흔들림 최소화) */
+    var maxNow = prog && prog.getAttribute ? prog.getAttribute('aria-valuemax') : null;
+    if (prog && String(maxNow) !== String(p.total)) {
       var segs = [];
       for (i = 0; i < p.total; i++) segs.push('<i class="' + (i < p.index ? 'on' : '') + '"></i>');
       prog.innerHTML = segs.join('');
@@ -975,7 +977,7 @@
       prog.setAttribute('aria-valuenow', p.index);
     }
     var stepN = document.querySelector('.qbar .step-n');
-    if (stepN) stepN.textContent = p.index + ' / ' + p.total;
+    if (stepN && stepN.textContent !== p.index + ' / ' + p.total) stepN.textContent = p.index + ' / ' + p.total;
     return true;
   }
 
