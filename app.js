@@ -845,15 +845,6 @@
       sparks() + '</section>';
   }
 
-  /* 시작 카드 바로 아래의 작은 글씨 링크 — 캐릭터 고르기로 들어가는 길 */
-  function avatarLinkHtml() {
-    var picked = avatarId() !== 'isol';
-    return '<div class="avlink-row">' +
-      '<button type="button" class="avlink" data-act="avatar-open">' +
-      (picked ? '내 캐릭터 바꾸기' : '내 캐릭터 고르기') + '</button>' +
-      '</div>';
-  }
-
   function doneCard(sub) {
     return '<section class="done" aria-label="고민 확인 완료">' + mascot('md') +
       '<div class="done-body"><span class="done-eye">CHECK DONE</span>' +
@@ -2024,7 +2015,6 @@
     out.push(mast());
     out.push(proBannerHtml());
     out.push(startCard());
-    out.push(avatarLinkHtml());
     out.push('<div class="quiz">');
     out.push(barHtml());
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
@@ -3919,7 +3909,7 @@
       '<h1 class="mast-h">내 캐릭터</h1>' +
       '<p class="mast-p">헤더 · 시작 카드 · 완료 배너에 함께 쓰여요</p>' +
       '</header>');
-    out.push('<section class="avpick" aria-label="내 캐릭터">');
+    out.push('<section class="avpick" aria-label="내 캐릭터 고르기">');
     out.push('<p class="avpick-p">마음에 드는 캐릭터를 누르면 바로 바뀌어요. 13가지 모두 무료예요.</p>');
     out.push('<div class="avg">');
     out.push(avCellHtml('isol'));
