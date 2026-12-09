@@ -2687,7 +2687,7 @@ function amzUrl(urlOrQuery) {
         var sum = rtSummary(d);
         return '<div class="row row-go" data-act="cal-day" data-val="' + d + '">' +
           '<div class="row-main">' +
-          '<span class="row-d">' + fmtShort(d) + '<i>' + weekday(d).charAt(0) + '</i></span>' +
+          '<span class="row-d">' + fmtShort(d) + '<i>' + weekday(d).slice(0,3) + '</i></span>' +
           '<span class="row-s">' + (st ? '<em class="row-e">' + symOf(ids[0]) + '</em>' : '') + esc(label) + '</span>' +
           (extra ? '<span class="row-x">' + esc(extra) + '</span>' : '') +
           '</div>' +
@@ -2726,7 +2726,7 @@ function amzUrl(urlOrQuery) {
     out.push('<div class="rt-top">' +
       '<button type="button" class="rt-arrow" data-act="rt-prev"' +
       (date > oldest ? '' : ' disabled') + ' aria-label="Previous day">' + BACKV + '</button>' +
-      '<span class="rt-day">' + fmtShort(date) + ' <i>' + weekday(date).charAt(0) + '</i>' +
+      '<span class="rt-day">' + fmtShort(date) + ' <i>' + weekday(date).slice(0,3) + '</i>' +
       (isToday ? '<em>Today</em>' : '<em class="past">Past day</em>') + '</span>' +
       '<button type="button" class="rt-arrow" data-act="rt-next"' +
       (isToday ? ' disabled' : '') + ' aria-label="Next day">' + CHEV + '</button>' +
