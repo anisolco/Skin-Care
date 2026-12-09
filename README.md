@@ -94,7 +94,7 @@
 - 캐시: 이 앱은 서비스 워커가 없어 `index.html`의 `?v=20261209d` 쿼리로 갱신합니다.
 - Play Console에서 할 일: **`docs/play-billing-setup.md`**
 - 검증: `handoffs/🔐-인앱결제-플레이-빌링-연동-모듈-준비/verify/play_billing_check.py` · `verify/shots.py`
-- `/en/` 영어 페이지는 이번 작업 대상이 아닙니다(PRO 판매를 켤 때 같이 붙이면 됩니다).
+- `/en/` 은 2026-12-09 한·영 통합 뒤 `/?lang=en` 으로 이동하는 안내 페이지만 남겼습니다.
 
 ## 3개월(90일) 이용권 (2026-12-08 변경)
 
