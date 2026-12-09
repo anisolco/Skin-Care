@@ -1358,23 +1358,22 @@
     return cap(shopLinksForResult(r), 2);   /* 약국 전용 일반의약품은 shopLinksForResult가 빈 배열 */
   }
 
-  /* 받침에 따라 은/는 — 한글로 끝나지 않으면 '은'으로 둡니다 */
-  function josaEun(word) {
-    var s = String(word || '');
-    if (!s) return '은';
-    var c = s.charCodeAt(s.length - 1);
-    if (c < 0xAC00 || c > 0xD7A3) return '은';
-    return ((c - 0xAC00) % 28) ? '은' : '는';
+  /* 두 제품의 차이 한 줄 — '둘 중 하나를 고르는 같은 성분·비슷한 역할' 쌍에만.
+     2026-12-10 사용자 지시: 온열 안대 + 리드 클리너, 약산성 샴푸 + 두피 토닉, 세라마이드 크림 + 스쿠알란 세럼,
+     우레아 풋크림 + 바셀린처럼 용도·단계가 달라 함께 쓰는 제품에는 차이 줄을 넣지 않습니다.
+     상품마다 data.js의 `vs`(상대 id → 실제 성분·후기 비교 한 줄)가 있는 쌍에만 보입니다. */
+  function shopDiffLine(a, b) {
+    if (!a || !b) return '';
+    if (a.vs && a.vs[b.id]) return a.vs[b.id];
+    if (b.vs && b.vs[a.id]) return b.vs[a.id];
+    return '';
   }
 
-  /* 두 제품의 차이 한 줄 — 무엇을 살지 바로 고르게 */
   function shopDiffHtml(pair) {
     if (!pair || pair.length < 2) return '';
-    var a = pair[0], b = pair[1];
-    var line = (LANG === 'en')
-      ? a.short + ': ' + a.feel + ' / ' + b.short + ': ' + b.feel
-      : a.short + josaEun(a.short) + ' ' + a.feel + ', ' + b.short + josaEun(b.short) + ' ' + b.feel;
-    return '<p class="shop-diff"><b>'.concat(esc(UI.shop.diffK), '</b>', esc(' ' + line), '</p>');
+    var line = shopDiffLine(pair[0], pair[1]);
+    if (!line) return '';
+    return '<p class="shop-diff"><b>' + esc(UI.shop.diffK) + '</b>' + esc(' ' + line) + '</p>';
   }
 
   /* 카드 안 — 짧은 이름으로 두 줄 */

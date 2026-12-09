@@ -846,7 +846,7 @@ var RESULTS = [
   {
     id: 'foll-body', name: '모낭염 · 등·가슴', short: '몸 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
     act: 'soothing',
-    shopIds: ['body-wash', 'niacinamide'],
+    shopIds: ['body-wash', 'niacinamide', 'body-mist'],
     ing: '약산성 바디 클렌저 + 나이아신아마이드',
     ingNote: '땀·마찰로 자극받은 모낭을 순하게 씻어요',
     prod: '약산성 바디워시', dose: '하루 1번',
@@ -1051,7 +1051,7 @@ var RESULTS = [
   {
     id: 'scalp-dry', name: '마른 하얀 비듬 (건조 두피)', short: '마른 비듬', badge: '두피 보습', status: 'sensitive', cat: 'scalp',
     act: 'scalpbarrier', acts: ['scalpbarrier'],
-    shopIds: ['acid-shampoo'],
+    shopIds: ['acid-shampoo', 'scalp-tonic'],
     ing: '약산성 샴푸 + 판테놀 두피 토닉',
     ingNote: '두피 유분을 빼앗지 않고 수분을 채워 각질을 줄여요',
     prod: '약산성 샴푸 · 두피 수분 토닉', prodK: '두피 스킨케어', dose: '샴푸 하루 1번 · 토닉 매일',
@@ -1088,7 +1088,7 @@ var RESULTS = [
   {
     id: 'scalp-folliculitis', name: '반복되는 두피 모낭염', short: '반복 모낭염', badge: '두피 각질 케어', status: 'sensitive', cat: 'scalp',
     act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
-    shopIds: ['bha'],
+    shopIds: ['bha', 'scalp-scaler', 'scalp-tonic-teatree'],
     ing: '살리실산(BHA) 두피 토너',
     ingNote: '모공 입구 각질과 피지를 비워 반복되는 뾰루지를 줄여요',
     prod: '두피 BHA 토너·외용액', prodK: '약국·두피 외용액', dose: '주 2~3회 · 두피에만',
@@ -1101,7 +1101,7 @@ var RESULTS = [
   {
     id: 'kp-rough', name: '오돌토돌 모공각화증 (닭살)', short: '모공각화증', badge: '바디 각질 케어', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
-    shopIds: ['urea-lotion', 'lactic', 'ceramide'],
+    shopIds: ['urea-lotion', 'lactic-body', 'ceramide'],
     ing: '우레아 10% + 락틱애씨드(AHA)',
     ingNote: '굳은 각질을 불려 풀고 세라마이드로 보습을 채워요',
     prod: '우레아 10% 바디로션', prodK: '바디 케어', dose: '하루 1~2번 · 샤워 후',
@@ -1125,7 +1125,7 @@ var RESULTS = [
   {
     id: 'callus-thick', name: '두꺼운 발바닥 굳은살', short: '두꺼운 굳은살', badge: '풋케어', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea'],
-    shopIds: ['urea-foot'],
+    shopIds: ['urea-foot', 'urea-foot-nella'],
     ing: '우레아 10~20% 풋크림',
     ingNote: '두꺼운 각질을 불려 얇게 만들고 갈라짐을 막아요',
     prod: '고함량 우레아 풋크림', prodK: '풋크림', dose: '하루 1~2번',
@@ -1137,7 +1137,7 @@ var RESULTS = [
   {
     id: 'heel-crack', name: '갈라진 뒤꿈치', short: '갈라진 뒤꿈치', badge: '풋 보습', status: 'sensitive', cat: 'body',
     act: 'occlusive', acts: ['occlusive', 'urea'],
-    shopIds: ['urea-foot', 'vaseline'],
+    shopIds: ['urea-foot', 'vaseline', 'urea-foot-nella'],
     ing: '우레아 풋크림 + 바셀린',
     ingNote: '우레아로 각질을 풀고 바셀린으로 수분을 가둬요',
     prod: '우레아 풋크림 + 바셀린', prodK: '풋크림', dose: '하루 2번',
@@ -1149,7 +1149,7 @@ var RESULTS = [
   {
     id: 'underarm-dark', name: '겨드랑이·사타구니 착색', short: '접힌 부위 착색', badge: '바디 색소 케어', status: 'sensitive', cat: 'body',
     act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
-    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic'],
+    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic', 'tranexamic-body'],
     ing: '나이아신아마이드 · 알부틴 · 트라넥사민산 + 저농도 락틱(5%)',
     ingNote: '마찰·제모로 생긴 색소는 한두 톤 옅어질 수 있어요',
     prod: '나이아신아마이드 세럼 + 락틱 5% 세럼', prodK: '바디 케어', dose: '하루 1번 · 밤',
@@ -1162,7 +1162,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['retinol'],
+    shopIds: ['retinol', 'caffeine-body'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
     ingNote: '카페인은 붓기를 잠깐 가라앉히고, 레티놀은 오래 써야 결이 조금 나아져요',
     prod: '카페인 바디 크림 또는 레티놀 바디 로션', prodK: '바디 케어', dose: '하루 1~2번 · 마사지 3분',
@@ -1174,7 +1174,7 @@ var RESULTS = [
   {
     id: 'stretch-red', name: '붉은 튼살(초기)', short: '붉은 튼살', badge: '흉터 조직 케어', status: 'sensitive', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
-    shopIds: ['retinol', 'madecassoside', 'panthenol'],
+    shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
     ing: '레티노이드 + 센텔라·판테놀',
     ingNote: '진피가 아직 붉을 때 시작하면 흰 튼살으로 가는 걸 늦출 수 있어요',
     prod: '레티놀 바디 로션 + 시카 크림', prodK: '바디 케어', dose: '레티놀 주 2~3회 · 보습 하루 3번',
@@ -1186,7 +1186,7 @@ var RESULTS = [
   {
     id: 'stretch-white', name: '흰 튼살(오래된)', short: '흰 튼살', badge: '바디 보습', status: 'ok', cat: 'body',
     act: 'barrier', acts: ['barrier'],
-    shopIds: ['shea-butter', 'ceramide'],
+    shopIds: ['shea-butter', 'ceramide', 'stretch-cream'],
     ing: '보습(시어버터·세라마이드) + 마사지',
     ingNote: '흉터 조직으로 바뀐 흰 튼살은 크림으로 거의 없어지지 않아요',
     prod: '시어버터·세라마이드 바디 크림', prodK: '바디 케어', dose: '하루 2번 · 마사지 2분',
@@ -3124,6 +3124,7 @@ var SHOP_LINKS = [
   {
     id: 'panthenol', ing: '판테놀',
     short: '시카플라스트 B5+ 밤', feel: '진한 장벽 밤 · 건조·진정',
+    vs: { 'ceramide': "시카플라스트 B5+는 판테놀 5%로 진정·회복에 초점을 둔 꾸덕한 밤, 일리윤 세라마이드 크림은 세라마이드로 장벽을 매일 채우는 무향 크림이에요(후기 다수 '끈적임 적고 유분감 적당') — 따가운 부위엔 밤, 얼굴·몸 데일리 보습엔 세라마이드.", 'madecassoside': "시카플라스트 B5+는 판테놀 5%·시어버터의 꾸덕한 밤이라 갈라진 각질을 덮어 주지만 바른 뒤 살짝 하얗게 뜨고, 마데카 크림은 병풀 베이스의 부드러운 크림이라 붉은기·번들거리는 날 가볍게 발려요 — 건조·각질엔 밤, 붉은기·지성엔 마데카." },
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
@@ -3146,6 +3147,7 @@ var SHOP_LINKS = [
   {
     id: 'niacinamide', ing: '나이아신아마이드',
     short: '나이아신 세럼', feel: '피지·잡티 잡는 가벼운 세럼',
+    vs: { 'alpha-arbutin': "나이아신아마이드 10%+징크는 피지 조절과 톤을 함께 보지만 물처럼 가볍고 따가울 수 있어요. 알파알부틴 2% 세럼은 색소 침착에 집중해 접힌 부위에 얇게 쓰기 좋아요 — 넓은 톤엔 나이아신, 국소 착색엔 알부틴." },
     product: '디오디너리 나이아신아마이드 10% + 징크 1% 에센스, 60ml, 1개',
     price: 14250, url: 'https://link.coupang.com/a/jfYigg0MEK',
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
@@ -3153,6 +3155,7 @@ var SHOP_LINKS = [
   {
     id: 'bha', ing: 'BHA (살리실산)',
     short: '폴라초이스 BHA 각질제거액', feel: '모공 각질·피지를 닦는 액',
+    vs: { 'scalp-scaler': "폴라초이스 BHA는 두피에 남겨 두는 액상 토너로 매일 모공 피지를 닦아요. 라보에이치 스칼프 스케일러는 씨솔트·살리실산을 샴푸 전 2~3분 문질러 헹구는 각질 스케일링(멘톨 쿨링) — 매일엔 토너, 묵은 각질·냄새엔 주 1~2회 스케일러.", 'lha-pad': "폴라초이스 BHA는 살리실산 2% 액상 토너로 피지·블랙헤드를 강하게 비우지만 민감하면 따가워요. 아비브 LHA 패드는 살리실산 0.45%+LHA 10ppm의 무향·무알코올 패드로 닦거나 5~10분 붙여 매일 순하게 — 강한 각질엔 BHA, 매일 저자극엔 패드." },
     product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
     price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
     ex: ['salicylic'],
@@ -3176,6 +3179,7 @@ var SHOP_LINKS = [
   {
     id: 'azelaic', ing: '아젤라산',
     short: '아젤라산 크림', feel: '붉은기·좁쌀 크림',
+    vs: { 'madecassoside': "아젤라산 크림(함익병 아제라인산)은 붉은기와 여드름 자국을 잡는 치료 크림, 마데카 크림은 병풀의 진정 보습 크림이에요 — 붉은 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
     product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
     price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
     acts: ['azelaic'], care: [], kit: []
@@ -3198,6 +3202,7 @@ var SHOP_LINKS = [
   {
     id: 'urea-lotion', ing: '우레아 10% 바디로션',
     short: '우레아 10% 로션', feel: '각질 부드럽게 하는 바디로션',
+    vs: { 'lactic-body': "우레아 10%는 각질을 불려 매일 바르기 좋고, 엠락틴 12%는 락틱애씨드로 묵은 각질을 벗겨 효과가 빠른 대신 따가울 수 있어요 — 순하게 오래엔 우레아, 빨리 매끈해지려면 엠락틴(주 3~4회부터)." },
     product: '파마라인 우레아 10% 바디밀크, 500g, 1개',
     price: 23800, url: 'https://link.coupang.com/a/jf6Nex3OVg',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
@@ -3205,6 +3210,7 @@ var SHOP_LINKS = [
   {
     id: 'urea-foot', ing: '우레아 9.8% 풋크림',
     short: '우레아 풋크림', feel: '갈라진 발 전용 크림',
+    vs: { 'urea-foot-nella': "더마비 우레아 9.8%는 80ml에 후기 3천 건대, 넬라 우레아 10%는 100ml로 더 크고 저렴해요. 성분은 거의 같아요 — 발뒤꿈치만 손볼 땐 더마비, 굳은살에 넉넉히 바를 땐 넬라." },
     product: '더마비 우레아 9.8 풋크림, 80ml, 1개',
     price: 6800, url: 'https://link.coupang.com/a/jf6ajtWYcS',
     acts: ['urea'], care: ['urea'], kit: []
@@ -3262,6 +3268,7 @@ var SHOP_LINKS = [
   {
     id: 'aha-toner', ing: 'AHA 토너',
     short: '글리콜릭 토너', feel: '결 정돈 각질 토너',
+    vs: { 'lactic': "글리콜릭 7%는 분자가 작아 결·광채가 빠르지만 따갑고 건조해지기 쉬워요. 락틱 5%+히알루론산은 분자가 커 자극이 덜하고 촉촉해요 — 두꺼운 각질·기름진 피부엔 글리콜릭, 건조·민감이면 락틱." },
     product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
     price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
     ex: ['glycolic'],
@@ -3270,6 +3277,7 @@ var SHOP_LINKS = [
   {
     id: 'pha-toner', ing: 'PHA 토너',
     short: 'PHA 토너', feel: '자극 적은 각질 토너',
+    vs: { 'lactic': "PHA는 표면 각질만 부드럽게, 락틱 5%는 히알루론산을 더해 촉촉하게 각질을 풀어요 — 붉은기가 있으면 PHA, 각질이 두껍고 당기면 락틱.", 'bha': "PHA는 분자가 커 표면 각질만 부드럽게 정돈해 매일 쓰기 편하고, BHA는 기름에 녹아 모공 속 피지를 비워요 — 건조·민감엔 PHA, 모공·블랙헤드엔 BHA." },
     product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
     price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
     ex: ['pha'],
@@ -3613,6 +3621,81 @@ var SHOP_LINKS = [
     price: 8670, url: 'https://link.coupang.com/a/jjv0s1s9XV',
     acts: [], care: [], kit: [],
     ao: ['astaxanthin']
+  },
+  /* ---- 2026-12-10 바디·헤어 전용 10종 (두피 스케일러·토닉, 등드름 미스트, 락틱·우레아, 튼살·셀룰라이트·착색) ---- */
+  {
+    id: 'scalp-scaler', ing: '두피 스케일러',
+    short: '라보에이치 스케일러', feel: '지성·각질 두피 주 1~2회',
+    product: '라보에이치 두피강화 클리닉 스칼프 스케일러, 208g, 1개',
+    price: 12560, url: 'https://link.coupang.com/a/jlyij0Qfm0',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-tonic', ing: '두피 진정 시카 토닉',
+    short: '라운드랩 소나무 토닉', feel: '건조·민감 두피 수분 진정',
+    product: '라운드랩 소나무 진정 시카 두피 헤어토닉, 100ml, 1개',
+    price: 12800, url: 'https://link.coupang.com/a/jlyheRwh0m',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-tonic-teatree', ing: '지성 두피 티트리 토닉',
+    short: '아로마티카 티트리 토닉', feel: '지성·비듬 두피 가볍게',
+    product: '아로마티카 티트리 퓨리파잉 토닉, 100ml, 1개',
+    price: 11190, url: 'https://link.coupang.com/a/jlyjaT6qNo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-mist', ing: '등드름 BHA 바디 미스트',
+    short: '낫포유 바디미스트', feel: '샤워 뒤 등·가슴에 뿌리는 BHA',
+    product: '낫포유 클리어 바디미스트, 200ml, 1개',
+    price: 17900, url: 'https://link.coupang.com/a/jlyj9tVgw8',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'lactic-body', ing: '락틱애씨드 12% 바디로션',
+    short: '엠락틴 12% 로션', feel: '닭살·거친 각질 집중',
+    product: '엠락틴 락틱애씨드 데일리 릴리프 12% 각질개선 고보습 젖산로션, 1개, 225g',
+    price: 24890, url: 'https://link.coupang.com/a/jlykZ6VJ6G',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'urea-foot-nella', ing: '우레아 10% 풋크림',
+    short: '넬라 우레아 풋크림', feel: '굳은살·뒤꿈치 데일리',
+    product: '넬라 우레아 10 풋크림, 1개, 100ml',
+    price: 9410, url: 'https://link.coupang.com/a/jlylR0LyaO',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bio-oil', ing: '바이오오일 (튼살·보습)',
+    short: '바이오오일', feel: '붉은 튼살 마사지 오일',
+    product: '바이오오일 스킨케어 오일, 200ml, 1개',
+    price: 28500, url: 'https://link.coupang.com/a/jlymJcT84O',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'stretch-cream', ing: '튼살크림 (세라마이드)',
+    short: '일리윤 튼살크림', feel: '흰 튼살 두껍게 보습',
+    product: '일리윤 튼살크림, 330ml, 1개',
+    price: 26300, url: 'https://link.coupang.com/a/jlyny6Tf7Q',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'caffeine-body', ing: '카페인·나이아신아마이드 바디로션',
+    short: 'APLB 카페인 로션', feel: '셀룰라이트 마사지용',
+    product: 'APLB 카페인 나이아신아마이드 바디로션, 1개, 300ml',
+    price: 16240, url: 'https://link.coupang.com/a/jlyoC2Zv1o',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'tranexamic-body', ing: '트라넥삼산·나이아신아마이드 바디로션',
+    short: 'APLB 트라넥삼산 로션', feel: '접힌 부위 착색 바디 케어',
+    product: 'APLB 트라넥삼산 나이아신아마이드 바디로션, 300ml, 1개',
+    price: 20300, url: 'https://link.coupang.com/a/jlypFlc24y',
+    webOnly: true,
+    acts: [], care: [], kit: []
   }
 ];
 
@@ -4511,7 +4594,7 @@ var RESULTS = [
   {
     id: 'scalp-dry', name: 'Dry white flakes (dry scalp)', short: 'Dry flakes', badge: 'Scalp moisture', status: 'sensitive', cat: 'scalp',
     act: 'scalpbarrier', acts: ['scalpbarrier'],
-    shopIds: ['acid-shampoo'],
+    shopIds: ['acid-shampoo', 'scalp-tonic'],
     ing: 'Low-pH shampoo + a panthenol scalp tonic',
     ingNote: 'Adds moisture without stripping scalp oil, which reduces flakes',
     prod: 'A low-pH shampoo + a hydrating scalp tonic', prodK: 'Scalp care', dose: 'Shampoo daily · tonic every day',
@@ -4548,7 +4631,7 @@ var RESULTS = [
   {
     id: 'scalp-folliculitis', name: 'Recurring scalp folliculitis', short: 'Recurring bumps', badge: 'Scalp exfoliation', status: 'sensitive', cat: 'scalp',
     act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
-    shopIds: ['bha'],
+    shopIds: ['bha', 'scalp-scaler', 'scalp-tonic-teatree'],
     ing: 'Salicylic acid (BHA) scalp toner',
     ingNote: 'Clears buildup and oil at the follicle to reduce recurring bumps',
     prod: 'A scalp BHA toner or topical', prodK: 'Scalp topical', dose: '2–3 times a week · scalp only',
@@ -4561,7 +4644,7 @@ var RESULTS = [
   {
     id: 'kp-rough', name: 'Chicken skin (keratosis pilaris)', short: 'Keratosis pilaris', badge: 'Body exfoliation', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
-    shopIds: ['urea-lotion', 'lactic', 'ceramide'],
+    shopIds: ['urea-lotion', 'lactic-body', 'ceramide'],
     ing: 'Urea 10% + lactic acid (AHA)',
     ingNote: 'Softens hard keratin and refills moisture with ceramides',
     prod: 'Eucerin Roughness Relief (10% urea) or CeraVe SA lotion', prodK: 'Body care', dose: 'Once or twice a day · after showering',
@@ -4585,7 +4668,7 @@ var RESULTS = [
   {
     id: 'callus-thick', name: 'Thick calluses on the soles', short: 'Thick callus', badge: 'Foot care', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea'],
-    shopIds: ['urea-foot'],
+    shopIds: ['urea-foot', 'urea-foot-nella'],
     ing: 'Urea 10–20% foot cream',
     ingNote: 'Softens thick keratin to thin it and prevent cracking',
     prod: 'Kerasal Intensive Foot Repair or Eucerin 10% urea foot cream', prodK: 'Foot cream', dose: 'Once or twice a day',
@@ -4597,7 +4680,7 @@ var RESULTS = [
   {
     id: 'heel-crack', name: 'Cracked heels', short: 'Cracked heels', badge: 'Foot moisture', status: 'sensitive', cat: 'body',
     act: 'occlusive', acts: ['occlusive', 'urea'],
-    shopIds: ['urea-foot', 'vaseline'],
+    shopIds: ['urea-foot', 'vaseline', 'urea-foot-nella'],
     ing: 'Urea foot cream + petrolatum',
     ingNote: 'Urea softens the keratin, petrolatum locks the water in',
     prod: 'Eucerin 10% urea foot cream + Vaseline Healing Jelly', prodK: 'Foot cream', dose: 'Twice a day',
@@ -4609,7 +4692,7 @@ var RESULTS = [
   {
     id: 'underarm-dark', name: 'Underarm & inner-thigh darkening', short: 'Fold darkening', badge: 'Body tone care', status: 'sensitive', cat: 'body',
     act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
-    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic'],
+    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic', 'tranexamic-body'],
     ing: 'Niacinamide · arbutin · tranexamic acid + low-strength lactic acid (5%)',
     ingNote: 'Pigment from friction and hair removal can fade a shade or two, slowly',
     prod: 'A niacinamide serum + a 5% lactic acid serum', prodK: 'Body care', dose: 'Once a day · night',
@@ -4622,7 +4705,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['retinol'],
+    shopIds: ['retinol', 'caffeine-body'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
     ingNote: 'Caffeine settles puffiness for a while; retinol needs months to soften the look',
     prod: 'A caffeine body cream or a retinol body lotion', prodK: 'Body care', dose: 'Once or twice a day · 3-minute massage',
@@ -4634,7 +4717,7 @@ var RESULTS = [
   {
     id: 'stretch-red', name: 'Red stretch marks (new)', short: 'Red stretch marks', badge: 'Scar tissue care', status: 'sensitive', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
-    shopIds: ['retinol', 'madecassoside', 'panthenol'],
+    shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
     ing: 'Retinoid + centella · panthenol',
     ingNote: 'Starting while the dermis is still red can slow the change to white marks',
     prod: 'A retinol body lotion + a cica cream', prodK: 'Body care', dose: 'Retinol 2–3× a week · moisture 3× a day',
@@ -4646,7 +4729,7 @@ var RESULTS = [
   {
     id: 'stretch-white', name: 'White stretch marks (old)', short: 'White stretch marks', badge: 'Body moisture', status: 'ok', cat: 'body',
     act: 'barrier', acts: ['barrier'],
-    shopIds: ['shea-butter', 'ceramide'],
+    shopIds: ['shea-butter', 'ceramide', 'stretch-cream'],
     ing: 'Moisture (shea butter · ceramides) + massage',
     ingNote: 'White marks are scar tissue — cream will barely change them',
     prod: 'A shea butter or ceramide body cream', prodK: 'Body care', dose: 'Twice a day · 2-minute massage',
@@ -6534,6 +6617,7 @@ var SHOP_LINKS = [
   {
     id: 'panthenol', ing: 'Panthenol',
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
+    vs: { 'ceramide': "Cicaplast B5+ leans on 5% panthenol for calming and repair in a rich balm; Illiyoon's ceramide cream is a fragrance-free daily barrier cream reviewers call light on stickiness — balm for raw spots, ceramide for daily face and body.", 'madecassoside': "Cicaplast B5+ is a thick balm (5% panthenol, shea butter) that seals flakes and cracks but can look faintly white; Madeca is a lighter centella cream for redness and oily days — balm for flakes, Madeca for redness." },
     product: 'La Roche-Posay Cicaplast Baume B5+', q: 'La Roche-Posay Cicaplast Baume B5+',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
@@ -6553,12 +6637,14 @@ var SHOP_LINKS = [
   {
     id: 'niacinamide', ing: 'Niacinamide',
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
+    vs: { 'alpha-arbutin': "Niacinamide 10% + zinc controls oil and evens tone but is watery and can sting; alpha-arbutin 2% targets pigment, so it suits a thin layer on folds — niacinamide for overall tone, arbutin for dark patches." },
     product: 'The Ordinary Niacinamide 10% + Zinc 1%', q: 'The Ordinary Niacinamide 10% Zinc 1%',
     acts: ['niacinamide'], care: [], kit: ['niacinamide'], bri: ['niacinamide']
   },
   {
     id: 'bha', ing: 'BHA (salicylic acid)',
     short: 'Paula\'s Choice 2% BHA', feel: 'liquid exfoliant for pores and oil',
+    vs: { 'scalp-scaler': "Paula's Choice BHA is a leave-on liquid for daily pore clearing; Labo-H's scalp scaler is a sea-salt and salicylic scrub you massage in before shampoo for 2–3 minutes (menthol cooling) — liquid for daily, scaler once or twice a week for buildup and smell.", 'lha-pad': "Paula's Choice BHA is a 2% salicylic liquid that clears oil and blackheads fast but can sting; Abib's LHA pad is 0.45% salicylic + LHA, fragrance- and alcohol-free, for wiping daily — BHA for stubborn buildup, pads for gentle daily use." },
     product: 'Paula\'s Choice 2% BHA Liquid Exfoliant', q: 'Paulas Choice 2% BHA Liquid Exfoliant',
     ex: ['salicylic'],
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
@@ -6579,6 +6665,7 @@ var SHOP_LINKS = [
   {
     id: 'azelaic', ing: 'Azelaic acid',
     short: 'The Ordinary Azelaic 10%', feel: 'cream for redness and bumps',
+    vs: { 'madecassoside': "Azelaic cream treats redness and post-acne marks; Madeca is a centella cream for soothing moisture — azelaic when red bumps come with it, Madeca when skin only feels hot and tight." },
     product: 'The Ordinary Azelaic Acid Suspension 10%', q: 'The Ordinary Azelaic Acid Suspension 10%',
     acts: ['azelaic'], care: [], kit: []
   },
@@ -6598,12 +6685,14 @@ var SHOP_LINKS = [
   {
     id: 'urea-lotion', ing: 'Urea 10% body lotion',
     short: 'Eucerin Roughness Relief', feel: 'urea body lotion for rough skin',
+    vs: { 'lactic-body': "Urea 10% softens flakes for daily use; AmLactin's 12% lactic acid lifts built-up flakes faster but can sting — urea for gentle daily care, AmLactin to get smooth faster (3–4 times a week at first)." },
     product: 'Eucerin Roughness Relief Lotion', q: 'Eucerin Roughness Relief 10% urea lotion',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
     id: 'urea-foot', ing: 'Urea 10–20% foot cream',
     short: 'Kerasal Foot Repair', feel: 'urea foot cream for cracked heels',
+    vs: { 'urea-foot-nella': "Derma B urea 9.8% comes in 80 ml with 3,000+ reviews; Nella urea 10% is 100 ml for less — the formulas are close. Derma B when only the heels need care, Nella to apply generously on callus." },
     product: 'Kerasal Intensive Foot Repair', q: 'Kerasal Intensive Foot Repair urea',
     acts: ['urea'], care: ['urea'], kit: []
   },
@@ -6653,6 +6742,7 @@ var SHOP_LINKS = [
   {
     id: 'aha-toner', ing: 'AHA toner',
     short: 'The Ordinary Glycolic Toner', feel: 'glycolic exfoliating toner',
+    vs: { 'lactic': "Glycolic 7% is a small-molecule AHA that smooths fast but can sting and dry; lactic 5% + HA is milder and more hydrating — glycolic for thick, oily buildup, lactic for dry or sensitive skin." },
     product: 'The Ordinary Glycolic Acid 7% Toner', q: 'The Ordinary Glycolic Acid 7% Exfoliating Toner',
     ex: ['glycolic'],
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
@@ -6660,6 +6750,7 @@ var SHOP_LINKS = [
   {
     id: 'pha-toner', ing: 'PHA toner',
     short: 'PHA toner', feel: 'gentle gluconolactone toner',
+    vs: { 'lactic': "PHA smooths surface flakes gently; lactic 5% adds hyaluronic acid and hydrates while it exfoliates — PHA when there is redness, lactic when flakes feel thick and tight.", 'bha': "PHA is a larger molecule that only smooths surface flakes and is easy to use daily; BHA dissolves into oil to clear pores — PHA for dry or sensitive skin, BHA for pores and blackheads." },
     product: 'A gluconolactone PHA toner', q: 'PHA toner gluconolactone',
     ex: ['pha'],
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
@@ -6943,6 +7034,71 @@ var SHOP_LINKS = [
     id: 'astaxanthin', ing: 'Astaxanthin', ao: ['astaxanthin'],
     short: 'astaxanthin capsule serum', feel: 'astaxanthin antioxidant serum',
     product: 'An astaxanthin capsule serum', q: 'astaxanthin serum',
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-10 body & hair picks (10) ---- */
+  {
+    id: 'scalp-scaler', ing: 'Scalp scaler',
+    short: 'Labo-H Scalp Scaler', feel: 'weekly scaler for oily, flaky scalp',
+    product: 'A scalp scaler for an oily, flaky scalp', q: 'scalp scaler oily flaky scalp',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-tonic', ing: 'Calming cica scalp tonic',
+    short: 'Round Lab Pine Scalp Tonic', feel: 'calming moisture for a dry scalp',
+    product: 'Round Lab Pine Calming Cica Scalp Tonic', q: 'Round Lab Pine Calming Cica scalp tonic',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-tonic-teatree', ing: 'Tea tree tonic for oily scalp',
+    short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
+    product: 'Aromatica Tea Tree Purifying Tonic', q: 'Aromatica Tea Tree Purifying Tonic',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-mist', ing: 'BHA body mist for back acne',
+    short: 'Nopuyu Body Mist', feel: 'BHA mist for back and chest',
+    product: 'A bacne body mist with BHA', q: 'bacne body mist salicylic acid',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'lactic-body', ing: '12% lactic acid body lotion',
+    short: 'AmLactin 12% Lotion', feel: 'lactic acid for bumpy arms and legs',
+    product: 'AmLactin Daily 12% Lactic Acid Lotion', q: 'AmLactin Daily 12% lactic acid lotion',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'urea-foot-nella', ing: '10% urea foot cream',
+    short: 'Nella Urea Foot Cream', feel: 'daily urea cream for callus and heels',
+    product: 'A 10% urea foot cream', q: 'urea 10 foot cream cracked heels',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bio-oil', ing: 'Body oil for stretch marks',
+    short: 'Bio-Oil', feel: 'massage oil for new stretch marks',
+    product: 'Bio-Oil Skincare Oil', q: 'Bio-Oil Skincare Oil',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'stretch-cream', ing: 'Stretch mark cream with ceramides',
+    short: 'Illiyoon Stretch Cream', feel: 'thick ceramide care for old stretch marks',
+    product: 'A ceramide stretch mark cream', q: 'stretch mark cream ceramide',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'caffeine-body', ing: 'Caffeine and niacinamide body lotion',
+    short: 'APLB Caffeine Lotion', feel: 'caffeine body lotion for cellulite massage',
+    product: 'A caffeine and niacinamide body lotion', q: 'caffeine niacinamide body lotion',
+    webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'tranexamic-body', ing: 'Tranexamic acid and niacinamide body lotion',
+    short: 'APLB Tranexamic Lotion', feel: 'brightening body care for folds',
+    product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
+    webOnly: true,
     acts: [], care: [], kit: []
   }
 ];
@@ -7297,8 +7453,10 @@ RESULTS.push.apply(RESULTS, [
     "cat": "acne",
     "act": "soothing",
     "shopIds": [
+      "shopIds",
       "body-wash",
-      "niacinamide"
+      "niacinamide",
+      "body-mist"
     ],
     "ing": "pH-balanced body wash + niacinamide",
     "ingNote": "Washes sweat- and friction-irritated follicles gently",
