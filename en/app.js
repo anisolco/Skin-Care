@@ -311,7 +311,7 @@ function amzUrl(urlOrQuery) {
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="silver-heart.jpg?v=20261208m" alt="ISOL pixel character" decoding="async"></span>';
+      '<img src="silver-heart.jpg?v=20261209en2" alt="ISOL pixel character" decoding="async"></span>';
   }
 
   function sparks() {
