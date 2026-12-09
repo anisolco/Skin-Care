@@ -394,7 +394,8 @@ var FLOW = {
       options: [
         { id: 'outside', label: '야외·자외선·운동 후 달아오름', short: '야외·운동 후', icon: 'heat', result: 'heat-sun' },
         { id: 'indoor', label: '실내 히터·홍조로 화끈거림', short: '화끈거림', icon: 'blush', hint: '쉽게 붉어지고 뜨거움', result: 'heat-flush' },
-        { id: 'inflamed', label: '여드름·염증 부위가 뜨거움', short: '염증 부위 열감', icon: 'bump', hint: '욱신거리고 뜨거움', result: 'heat-inflamed' }
+        { id: 'inflamed', label: '여드름·염증 부위가 뜨거움', short: '염증 부위 열감', icon: 'bump', hint: '욱신거리고 뜨거움', result: 'heat-inflamed' },
+        { id: 'sudden', label: '이유 없이 갑자기 뜨겁고 달아올라요', short: '이유 없는 열감', icon: 'heat', hint: '자극·햇빛 없이 갑자기 오름', result: 'heat-sudden' }
       ]
     },
 
@@ -901,6 +902,18 @@ var RESULTS = [
     bans: ['얼굴 전체 + 애크논', '눈·입 주위 + 애크논'],
     tip: '붓기가 커지고 열이 나면 집에서 짜지 말고 진료받으세요.',
     am: ['뜨거운 부위에 애크논 (콕)'], pm: []
+  },
+  {
+    id: 'heat-sudden', name: '이유 없이 갑자기 달아오름', short: '이유 없는 열감', badge: '저자극 진정', status: 'sensitive', cat: 'heat',
+    act: 'soothing', acts: ['soothing'],
+    shopIds: ['panthenol', 'madecassoside', 'allantoin'],
+    ing: '판테놀 + 마데카소사이드',
+    ingNote: '자극 없이 오르는 열감을 진정하고 수분으로 식혀요',
+    prod: '저자극 진정 크림', dose: '열 오를 때마다 · 하루 2~3번',
+    how: ['열이 오르면 찬 물수건으로 2~3분', '향·알코올 없는 진정 크림 얇게'],
+    bans: ['얼음·멘톨로 급히 식히기', '고농도 산·알코올 + 지금'],
+    tip: '얼음 직접 대기나 멘톨·알코올·고농도 산은 피하세요. 이유 없는 열감이 몇 주째 반복되거나 어지럼·두근거림·발열이 함께 오면 피부과나 내과 진료를 받으세요.',
+    am: ['진정 크림'], pm: ['진정 크림']
   },
 
   /* ---- 모공 · 결 · 탄력 (2026-12-06 추가) ---- */
@@ -1956,6 +1969,7 @@ var HOME = {
   'heat-sun': ['귀가 후 바로 미지근하게 씻기', '냉장 알로에·수분젤 얇게', '선크림은 2~3시간마다 덧바르기'],
   'heat-flush': ['히터 바람 피하고 실온 20~22도', '술·매운 음식은 잠시 줄이기', '목·손목을 차갑게 해 열 내리기'],
   'heat-inflamed': ['뾰루지는 손대지 않기', '생리식염수 냉장 팩으로 5분', '붓고 열 나면 짜지 말고 진료'],
+  'heat-sudden': ['열 오르면 시원한 곳에서 2~3분 쉬기', '스트레스·수면 부족부터 살펴보기', '찬 물수건은 목·손목에만 짧게'],
   'pore-oily': ['손으로 짜서 피지 빼지 않기', 'T존은 세안 30초, 미온수로', '베개커버를 주 1회 갈기'],
   'pore-loose': ['볼 모공은 위로 밀어 바르기', '낮 선크림이 모공 처짐 예방', '새 레티놀은 이틀에 1번부터'],
   'comedo-black': ['코팩·손 압출로 뜯지 않기', 'BHA는 저녁에 주 2~3회만', '코 주변은 세안 30초로 짧게'],
@@ -3864,7 +3878,8 @@ var FLOW = {
       options: [
         { id: 'outside', label: 'After sun, outdoors or exercise', short: 'Outdoors & exercise', icon: 'heat', result: 'heat-sun' },
         { id: 'indoor', label: 'Indoor heating or flushing makes it burn', short: 'Burning flush', icon: 'blush', hint: 'Flushes and feels hot easily', result: 'heat-flush' },
-        { id: 'inflamed', label: 'The acne or inflamed spot feels hot', short: 'Hot inflamed spot', icon: 'bump', hint: 'Throbbing and hot', result: 'heat-inflamed' }
+        { id: 'inflamed', label: 'The acne or inflamed spot feels hot', short: 'Hot inflamed spot', icon: 'bump', hint: 'Throbbing and hot', result: 'heat-inflamed' },
+        { id: 'sudden', label: 'It suddenly feels hot and flushed for no clear reason', short: 'Sudden heat', icon: 'heat', hint: 'Flares up without sun or irritation', result: 'heat-sudden' }
       ]
     },
 
@@ -4251,6 +4266,18 @@ var RESULTS = [
     bans: ['Benzoyl peroxide over the whole face', 'Around eyes and mouth'],
     tip: 'If the swelling grows and you feel feverish, do not squeeze it at home — get seen.',
     am: ['Benzoyl peroxide dab on the hot spot'], pm: []
+  },
+  {
+    id: 'heat-sudden', name: 'Sudden heat with no clear cause', short: 'Sudden heat', badge: 'Gentle calming', status: 'sensitive', cat: 'heat',
+    act: 'soothing', acts: ['soothing'],
+    shopIds: ['panthenol', 'madecassoside', 'allantoin'],
+    ing: 'Panthenol + madecassoside',
+    ingNote: 'Calms heat that rises without a trigger and cools it with water',
+    prod: 'A gentle calming cream', dose: 'Whenever it heats up · 2–3 times a day',
+    how: ['Cool with a cold wet towel for 2–3 minutes', 'A thin layer of fragrance-free calming cream'],
+    bans: ['Ice or menthol to cool it fast', 'High-strength acids or retinol right now'],
+    tip: 'Skip ice straight on the skin, menthol, alcohol and strong acids. If the heat keeps coming back for weeks, or comes with dizziness, palpitations or fever, see a dermatologist or a doctor.',
+    am: ['Calming cream'], pm: ['Calming cream']
   },
 
   /* ---- pores · texture · firmness ---- */
@@ -5303,6 +5330,7 @@ var HOME = {
   'heat-sun': ['Rinse with lukewarm water as soon as you are home', 'Thin chilled aloe or water gel', 'Reapply sunscreen every 2–3 hours'],
   'heat-flush': ['Keep off heater vents and the room at 20–22 °C', 'Cut back on alcohol and spicy food for now', 'Cool the neck and wrists to bring the heat down'],
   'heat-inflamed': ['Leave the bump alone', 'A chilled saline compress for 5 minutes', 'If it swells with fever, do not squeeze — get seen'],
+  'heat-sudden': ['Rest somewhere cool for 2–3 minutes when it heats up', 'Look at stress and short sleep first', 'A cool towel on the neck and wrists, briefly'],
   'pore-oily': ['Do not squeeze oil out by hand', 'Cleanse the T-zone 30 seconds with lukewarm water', 'Change the pillowcase once a week'],
   'pore-loose': ['Apply to the cheeks in upward strokes', 'Daily sunscreen helps prevent pore sagging', 'Start new retinol every other night'],
   'comedo-black': ['No pore strips or hand squeezing', 'BHA at night, 2–3 times a week only', 'Keep the nose area to a 30-second cleanse'],

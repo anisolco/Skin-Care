@@ -935,7 +935,48 @@
     else { S.picked.push(id); track('skin-start', true); }   /* 진단 시작 — 첫 고민 선택 */
     S.picked = orderPicks(S.picked);
     S.saved = [];
-    render(true);   /* 체크할 때마다 화면이 맨 위로 튀지 않게 (2026-12-10) */
+    /* #app을 통째로 다시 그리면 안드로이드 브라우저(삼성 인터넷 등)가 스크롤을 맨 위로
+       되돌립니다. 고른 카드·하단 버튼·진행 표시만 제자리에서 바꿉니다 (2026-12-10 제보). */
+    if (S.stage === 'q1' && paintPick(id)) return;
+    render(true);   /* 화면을 찾지 못했을 때(검사용 가짜 화면 등)만 전체를 다시 그립니다 */
+  }
+
+  /* 고른 카드 강조·버튼 문구·진행 표시만 DOM에서 부분 갱신.
+     바꿀 카드를 찾았으면 true — 부르는 쪽은 화면 전체를 다시 그리지 않습니다. */
+  function paintPick(id) {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return false;
+    var rows = document.querySelectorAll('.pick-row');
+    var on = S.picked.indexOf(id) > -1, hit = false, i;
+    for (i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row.getAttribute('data-val') !== id) continue;
+      hit = true;
+      if (row.classList && row.classList.toggle) row.classList.toggle('on', on);
+      else {
+        var cls = String(row.className || '').replace(/(^|\s)on(?=\s|$)/g, ' ');
+        row.className = (on ? cls + ' on' : cls).replace(/\s+/g, ' ').replace(/^ | $/g, '');
+      }
+      row.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (!hit) return false;
+    var btn = document.querySelector('.cta-btn');
+    if (btn) {
+      btn.textContent = trHtml(S.picked.length + '개 선택 · 다음으로');
+      if (S.picked.length) { btn.removeAttribute('disabled'); btn.disabled = false; }
+      else { btn.setAttribute('disabled', ''); btn.disabled = true; }
+    }
+    var p = progress();
+    var prog = document.querySelector('.qbar .prog');
+    if (prog) {
+      var segs = [];
+      for (i = 0; i < p.total; i++) segs.push('<i class="' + (i < p.index ? 'on' : '') + '"></i>');
+      prog.innerHTML = segs.join('');
+      prog.setAttribute('aria-valuemax', p.total);
+      prog.setAttribute('aria-valuenow', p.index);
+    }
+    var stepN = document.querySelector('.qbar .step-n');
+    if (stepN) stepN.textContent = p.index + ' / ' + p.total;
+    return true;
   }
 
   function goNext() {
@@ -4405,6 +4446,7 @@
     goTab: goTab,
     viewHtml: viewHtml,
     toggle: togglePick,
+    paintPick: paintPick,
     next: goNext,
     choose: choose,
     back: back,
