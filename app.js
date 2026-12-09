@@ -37,6 +37,8 @@
     proMsg: '',      /* 코드 확인 안내 문구 */
     proMsgType: '',  /* 'err' | '' */
     proBusy: false,  /* 코드 확인 중 */
+    playBusy: false, /* Google Play 결제 진행 중 */
+    playMsg: '',     /* Play 결제 안내 문구 */
     lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save' | 'concern') */
     lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
     lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
@@ -2549,6 +2551,214 @@
 
   var PRO_TITLES = { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' };
 
+  /* ---------------- Google Play 인앱결제 (Digital Goods API + PaymentRequest) ----------------
+
+     일반 브라우저에서는 아무 것도 달라지지 않는다. 'getDigitalGoodsService'가 있는 환경
+     (플레이 스토어에서 설치한 앱 · TWA)에서만 잠금 화면에 「Google Play로 결제」가 나타난다.
+     상품은 소모성 90일 이용권 isg_pro_90d 하나. 가격은 Play Console이 정하므로 여기에 적지 않고
+     getDetails()가 돌려준 값을 Intl.NumberFormat으로 그때그때 보여 준다.
+     결제가 끝나면 코드 등록과 똑같은 sg_pro 키에 같은 모양({m:'term', a, e})으로 이용권을 남긴다.
+     소모 처리(consume)가 실패해도 이미 준 이용권은 회수하지 않고 토큰 앞자리와 시각을 남긴다. */
+
+  var PLAY_SKU = 'isg_pro_90d';
+  var PLAY_SERVICE_ID = 'https://play.google.com/billing';
+  var PLAY_METHOD = 'https://play.google.com/billing';
+  var PLAY_REFUND_NOTE = '결제는 Google Play를 통해 처리되며, 환불은 Google Play 고객센터에서 요청할 수 있습니다';
+
+  var play = { checked: false, supported: false, service: null, details: null };
+
+  function playReady() {
+    return !!(play.checked && play.supported && play.service);
+  }
+
+  function playPriceText() {
+    var price = play.details && play.details.price;
+    if (!price || price.value === null || price.value === undefined || price.value === '') return '';
+    var value = Number(price.value);
+    if (!isFinite(value)) return '';
+    var currency = price.currency || 'KRW';
+    try {
+      return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(value);
+    } catch (e) {
+      return (currency === 'KRW') ? value.toLocaleString('ko-KR') + '원' : (String(price.value) + ' ' + currency);
+    }
+  }
+
+  /* 기능 감지 — 없거나 실패하면 supported=false로 두고 화면은 지금과 똑같이 둔다. */
+  function detectPlayBilling() {
+    if (typeof window === 'undefined' || !('getDigitalGoodsService' in window)) {
+      play.checked = true;
+      play.supported = false;
+      return;
+    }
+    var pending;
+    try {
+      pending = window.getDigitalGoodsService(PLAY_SERVICE_ID);
+    } catch (e) {
+      play.checked = true;
+      play.supported = false;
+      console.warn('[play-billing] getDigitalGoodsService 예외 — 웹 결제 흐름을 그대로 씁니다', e);
+      return;
+    }
+    if (!pending || typeof pending.then !== 'function') {
+      play.checked = true;
+      play.supported = false;
+      return;
+    }
+    pending.then(function (service) {
+      play.service = service || null;
+      play.supported = !!(service && typeof service.consume === 'function');
+      play.checked = true;
+      return loadPlayDetails();
+    }, function (err) {
+      play.service = null;
+      play.supported = false;
+      play.checked = true;
+      console.warn('[play-billing] 이 환경에서는 Play 결제를 쓸 수 없어요 — 웹 결제 흐름을 그대로 씁니다', err);
+    }).then(function () {
+      /* 잠금 화면을 열어 둔 채 감지가 끝나면 버튼만 다시 그린다(입력 중인 코드는 살린다). */
+      if (!S.pro && typeof document !== 'undefined' && document.activeElement && document.activeElement.id === 'proCode') return;
+      if (!S.pro) render(true);
+    }, function () {
+      if (!S.pro) render(true);
+    });
+  }
+
+  function loadPlayDetails() {
+    var service = play.service;
+    if (!service || typeof service.getDetails !== 'function') return;
+    var pending;
+    try {
+      pending = service.getDetails([PLAY_SKU]);
+    } catch (e) {
+      console.warn('[play-billing] getDetails 예외 — 가격 없이 버튼만 표시', e);
+      return;
+    }
+    if (!pending || typeof pending.then !== 'function') return;
+    return pending.then(function (list) {
+      play.details = (list && list.length) ? list[0] : null;
+    }, function (err) {
+      play.details = null;
+      console.warn('[play-billing] 상품 정보를 가져오지 못했어요 — 가격 없이 버튼만 표시', err);
+    });
+  }
+
+  /* 코드 등록·인앱결제가 같은 마무리 단계를 타도록 한 곳에 모았다. */
+  function applyUnlocked(rec, kept, toastText) {
+    S.proBusy = false;
+    S.pro = true;
+    S.proInfo = rec;
+    S.proNotice = '';
+    S.proDraft = '';
+    S.proMsg = '';
+    S.proMsgType = '';
+    S.lockHint = '';
+    var pending = S.lockConcernId;
+    S.lockConcern = '';
+    S.lockConcernId = '';
+    S.lockQuiz = false;
+    if (pending) {
+      S.picked = [pending];
+      S.answers = {};
+      S.idx = 0;
+      S.stage = 'q1';
+      S.tab = 'pick';
+    }
+    syncProBody();
+    render();
+    showToast(toastText);
+  }
+
+  /* 결제 성공 → 1) 이 기기에 먼저 90일 지급(만료일은 max(기존 만료일, 오늘+90일)) */
+  function playGrantPro(token) {
+    var t = nowMs();
+    var base = 0;
+    var cur = readProRecord();
+    if (cur && cur.m === 'term' && cur.e > t) base = cur.e;
+    var end = Math.max(base, t + PRO_TERM_MS);
+    var rec = { v: 1, m: 'term', a: t, e: end, s: 'play', sku: PLAY_SKU, t: token ? String(token).slice(0, 12) : '', c: false };
+    var kept = safeSet(PRO_KEY, JSON.stringify(rec));
+    return { rec: rec, kept: kept };
+  }
+
+  /* 2) 그다음 consume. 실패해도 지급한 이용권은 회수하지 않고 기록만 남긴다. */
+  function playConsumeToken(token, rec, response) {
+    var head = token ? String(token).slice(0, 12) : '';
+    function completePayment() {
+      if (!response || typeof response.complete !== 'function') return;
+      try { response.complete('success'); } catch (e) { /* 결제 창 정리는 실패해도 넘어간다 */ }
+    }
+    function done(ok, err) {
+      var cur = readProRecord();
+      if (cur && cur.m === 'term' && cur.e === rec.e && cur.a === rec.a) {
+        cur.c = !!ok;
+        if (head) cur.t = head;
+        if (!ok) {
+          cur.ce = new Date().toISOString() + ' ' +
+            (err && (err.name || err.message) ? String(err.name || err.message) : 'consume 실패');
+        }
+        safeSet(PRO_KEY, JSON.stringify(cur));
+        if (S.proInfo && S.proInfo.e === cur.e) S.proInfo = cur;
+      }
+      if (!ok) {
+        console.warn('[play-billing] consume 실패 — 이용권은 그대로 두고 기록만 남깁니다 · purchaseToken 앞자리 ' +
+          (head || '(없음)') + ' · ' + (err && err.message ? err.message : err), err);
+      }
+    }
+    if (!token) { done(false, new Error('purchaseToken 없음')); completePayment(); return; }
+    var pending;
+    try {
+      pending = play.service.consume(token);
+    } catch (e) {
+      done(false, e); completePayment(); return;
+    }
+    if (!pending || typeof pending.then !== 'function') { done(true, null); completePayment(); return; }
+    pending.then(function () {
+      done(true, null); completePayment();
+    }, function (err) {
+      done(false, err); completePayment();
+    });
+  }
+
+  /* 「Google Play로 결제」 — PaymentRequest.show() → 지급 → consume */
+  function playBuyPro() {
+    if (S.playBusy || !playReady()) return;
+    if (typeof window === 'undefined' || typeof window.PaymentRequest !== 'function') return;
+    S.playBusy = true;
+    S.playMsg = '';
+    render(true);
+    var request;
+    try {
+      request = new window.PaymentRequest(
+        [{ supportedMethods: PLAY_METHOD, data: { sku: PLAY_SKU } }],
+        { total: { label: 'Total', amount: { currency: 'KRW', value: '0' } } }
+      );
+    } catch (e) {
+      S.playBusy = false;
+      S.playMsg = '결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      console.warn('[play-billing] PaymentRequest 생성 실패', e);
+      render(true);
+      return;
+    }
+    request.show().then(function (response) {
+      var token = (response && response.details && response.details.purchaseToken) ? String(response.details.purchaseToken) : '';
+      var granted = playGrantPro(token);
+      S.playBusy = false;
+      S.playMsg = '';
+      applyUnlocked(granted.rec, granted.kept,
+        granted.kept ? 'Google Play 결제 완료 · PRO 3개월 이용권 D-' + PRO_TERM_DAYS
+                     : 'Google Play 결제 완료 · 이 브라우저에는 저장하지 못했어요');
+      playConsumeToken(token, granted.rec, response);
+    }, function (err) {
+      S.playBusy = false;
+      var canceled = !!(err && (err.name === 'AbortError' || err.code === 2 || /cancel/i.test(String(err.message || ''))));
+      S.playMsg = canceled ? '결제를 취소했어요. 필요할 때 다시 눌러 주세요.'
+                           : '결제를 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      if (!canceled) console.warn('[play-billing] 결제 실패', err);
+      render(true);
+    });
+  }
+
   var PRO_ICONS = {
     quiz: '<circle cx="12" cy="12" r="8.2"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17v.1"/>',
     kit: '<path d="M4.6 8.4h14.8v10.2H4.6z"/><path d="M4.6 8.4 6.6 4.4h10.8l2 4"/><path d="M10 12.2h4"/>',
@@ -2601,7 +2811,10 @@
       return moved;
     }
     if (o.m === 'term' && isNum(o.e)) {
-      return { v: 1, m: 'term', a: isNum(o.a) ? o.a : o.e - PRO_TERM_MS, e: o.e };
+      var rec = { v: 1, m: 'term', a: isNum(o.a) ? o.a : o.e - PRO_TERM_MS, e: o.e };
+      /* 인앱결제로 산 이용권이 남기는 표시 — 읽을 때도 그대로 살려 둔다. */
+      if (o.s === 'play') { rec.s = 'play'; if (typeof o.t === 'string') rec.t = o.t; rec.c = o.c === true; if (typeof o.ce === 'string') rec.ce = o.ce; }
+      return rec;
     }
     return null;
   }
@@ -2820,29 +3033,9 @@
       var rec = { v: 1, m: 'term', a: startedAt, e: startedAt + PRO_TERM_MS };
       var kept = safeSet(PRO_KEY, JSON.stringify(rec));
       markCodeUsed(hex, startedAt);
-      S.proBusy = false;
-      S.pro = true;
-      S.proInfo = rec;
-      S.proNotice = '';
-      S.proDraft = '';
-      S.proMsg = '';
-      S.proMsgType = '';
-      S.lockHint = '';
-      var pending = S.lockConcernId;
-      S.lockConcern = '';
-      S.lockConcernId = '';
-      S.lockQuiz = false;
-      if (pending) {
-        S.picked = [pending];
-        S.answers = {};
-        S.idx = 0;
-        S.stage = 'q1';
-        S.tab = 'pick';
-      }
-      syncProBody();
-      render();
-      showToast(kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
-                     : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
+      applyUnlocked(rec, kept,
+        kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
+             : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
     }, function () {
       fail('코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     });
@@ -2917,7 +3110,23 @@
     out.push('<p class="pro-term">이용 기간: 3개월(90일) · 코드 1개</p>');
 
     out.push('<div class="pro-buy">');
-    if (PRO_BUY_URL) {
+    if (playReady()) {
+      /* Play 결제가 가능한 앱(TWA)에서만 — 구글 폼 링크는 아래로 내린다. */
+      var playPrice = playPriceText();
+      out.push('<p class="pro-price">' +
+        (playPrice ? '<b>' + esc(playPrice) + '</b>' : '') +
+        '<span>3개월(90일) · Google Play</span></p>');
+      out.push('<button type="button" class="btn solid pro-buy-btn play-buy" data-act="play-buy"' +
+        (S.playBusy ? ' disabled aria-busy="true"' : '') + '>Google Play로 결제' +
+        (playPrice ? ' · ' + esc(playPrice) : '') + '</button>');
+      out.push('<p class="play-note">' + PLAY_REFUND_NOTE + '</p>');
+      if (S.playMsg) {
+        out.push('<p class="pro-msg err" role="status">' + esc(S.playMsg) + '</p>');
+      }
+      if (PRO_BUY_URL) {
+        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + PRO_PRICE + ')</a>');
+      }
+    } else if (PRO_BUY_URL) {
       out.push('<p class="pro-price"><s>' + PRO_LIST_PRICE + '</s>' +
         '<b>오픈 특가 ' + PRO_PRICE + '</b><span>3개월(90일)</span></p>');
       out.push('<a class="btn solid pro-buy-btn" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + PRO_PRICE + ')</a>');
@@ -3432,6 +3641,10 @@
       submitProCode();
       return;
     }
+    if (act === 'play-buy') {
+      playBuyPro();
+      return;
+    }
     if (act === 'go-free') {
       S.lockHint = '';
       goTab('pick');
@@ -3615,6 +3828,8 @@
       }
     }
     loadPro();
+    /* Play 결제 감지 — 일반 브라우저에서는 아무 것도 바뀌지 않는다. */
+    detectPlayBilling();
     var saved = null;
     try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
     if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
@@ -3694,7 +3909,17 @@
       daysLeft: function () { return proDaysLeft(S.proInfo); },
       check: proCheck,
       status: proStatusHtml,
-      lock: viewLock
+      lock: viewLock,
+      /* Google Play 인앱결제 — 검증용 창구 */
+      play: {
+        sku: PLAY_SKU,
+        state: function () {
+          return { checked: play.checked, supported: play.supported, hasService: !!play.service,
+                   busy: S.playBusy, price: playPriceText(), details: play.details };
+        },
+        grant: playGrantPro,
+        buy: playBuyPro
+      }
     },
     shop: shopLinksForResult,
     shopNote: shopNoteHtml,

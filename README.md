@@ -66,6 +66,26 @@
   문의 링크는 `PRO_CONTACT_URL`(현재 인스타그램 `@minune_living`)입니다.
 - 코드를 추가·폐기하려면 새 해시를 `PRO_HASHES`에 넣거나 빼고 재배포하면 됩니다.
 
+## Google Play 인앱결제 (2026-12-09)
+
+플레이 스토어에서 설치한 앱(TWA)에서는 잠금 화면에서 PRO 이용권을 **Google Play로 바로 결제**할 수 있고,
+일반 웹 브라우저에서는 **지금과 완전히 똑같이** 동작합니다(오픈 특가 구글 폼 → 코드 등록).
+
+- 상품: **`isg_pro_90d`** · 소모성 90일 이용권. 가격은 Play Console에서 정하고, 앱은 `getDetails()` 값을 그대로 표시합니다.
+- 감지: `'getDigitalGoodsService' in window` → `getDigitalGoodsService('https://play.google.com/billing')`.
+  없거나 실패하면 아무 것도 바꾸지 않습니다.
+- 결제: `PaymentRequest`(`supportedMethods: 'https://play.google.com/billing'`, `data:{sku:'isg_pro_90d'}`) → `show()`.
+- 지급: 성공하면 **먼저** `sg_pro`에 90일 이용권(코드 등록과 같은 키·같은 모양 `{m:'term',a,e}` + `s:'play'`,
+  `e = max(기존 만료시각, 지금+90일)`) → 그다음 `consume(purchaseToken)`.
+  consume이 실패해도 이용권은 회수하지 않고 `c:false`·`ce`·토큰 앞 12자를 남깁니다(쓰기 축은 `readProRecord`가 살립니다).
+- 결제가 끝나면 코드 등록과 같은 마무리(`applyUnlocked`)를 타서, 잠긴 고민을 눌러 들어온 경우 그 고민이 선택된 채 Q1로 돌아갑니다.
+- UI: 잠금 화면에서 Play 결제가 가능할 때만 `Google Play로 결제` 버튼 + 가격, 그 아래 환불 안내 한 줄,
+  기존 오픈 특가 구글 폼 링크는 아래로 내립니다. 불가능할 때는 화면·레이아웃이 이전과 같습니다.
+- 캐시: 이 앱은 서비스 워커가 없어 `index.html`의 `?v=20261209d` 쿼리로 갱신합니다.
+- Play Console에서 할 일: **`docs/play-billing-setup.md`**
+- 검증: `handoffs/🔐-인앱결제-플레이-빌링-연동-모듈-준비/verify/play_billing_check.py` · `verify/shots.py`
+- `/en/` 영어 페이지는 이번 작업 대상이 아닙니다(PRO 판매를 켤 때 같이 붙이면 됩니다).
+
 ## 3개월(90일) 이용권 (2026-12-08 변경)
 
 이용권은 **기간제(3개월 = 90일)** 입니다. 예전의 "한 번 넣으면 계속" 방식이 아닙니다.
