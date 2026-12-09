@@ -3098,12 +3098,14 @@ var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, �
 var SHOP_LINKS = [
   {
     id: 'panthenol', ing: '판테놀',
+    short: '시카플라스트 B5+ 밤', feel: '진한 장벽 밤 · 건조·진정',
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: '병풀·마데카소사이드',
+    short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
     so: ['centella', 'madecassoside'],
@@ -3111,18 +3113,21 @@ var SHOP_LINKS = [
   },
   {
     id: 'ceramide', ing: '세라마이드',
+    short: '세라마이드 크림', feel: '매일 바르는 장벽 크림',
     product: '일리윤 세라마이드 아토 집중크림, 230ml, 1개',
     price: 11900, url: 'https://link.coupang.com/a/jfYgMDYXnw',
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide']
   },
   {
     id: 'niacinamide', ing: '나이아신아마이드',
+    short: '나이아신 세럼', feel: '피지·잡티 잡는 가벼운 세럼',
     product: '디오디너리 나이아신아마이드 10% + 징크 1% 에센스, 60ml, 1개',
     price: 14250, url: 'https://link.coupang.com/a/jfYigg0MEK',
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
   },
   {
     id: 'bha', ing: 'BHA (살리실산)',
+    short: '폴라초이스 BHA 각질제거액', feel: '모공 각질·피지를 닦는 액',
     product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
     price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
     ex: ['salicylic'],
@@ -3130,12 +3135,14 @@ var SHOP_LINKS = [
   },
   {
     id: 'bakuchiol', ing: '바쿠치올·저자극 레티놀',
+    short: '레티놀 시카 앰플', feel: '순한 레티놀 대체 앰플',
     product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
     price: 20590, url: 'https://link.coupang.com/a/jfYlN3SnS0',
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
   },
   {
     id: 'oatmeal', ing: '콜로이드 오트밀',
+    short: '아비노 오트밀 로션', feel: '가려운 극건조 로션',
     product: '아비노 스킨 릴리프 로션, 532ml, 1개',
     price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
     so: ['oatmeal'],
@@ -3143,12 +3150,14 @@ var SHOP_LINKS = [
   },
   {
     id: 'azelaic', ing: '아젤라산',
+    short: '아젤라산 크림', feel: '붉은기·좁쌀 크림',
     product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
     price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
     acts: ['azelaic'], care: [], kit: []
   },
   {
     id: 'aloe', ing: '알로에·수분 진정 젤',
+    short: '알로에 수딩젤', feel: '열감 내리는 수분 젤',
     product: '아로마티카 수딩 알로에 베라 젤, 500ml, 1개',
     price: 10700, url: 'https://link.coupang.com/a/jfYrkVzoo8',
     so: ['aloe'],
@@ -3156,54 +3165,63 @@ var SHOP_LINKS = [
   },
   {
     id: 'patch', ing: '하이드로콜로이드 스팟 패치',
+    short: '이지덤 스팟패치', feel: '진물 흡수 스팟패치',
     product: '이지덤 뷰티 스팟패치, 42개입, 1개',
     price: 7190, url: 'https://link.coupang.com/a/jfYsZPuayG',
     acts: ['patch'], care: [], kit: []
   },
   {
     id: 'urea-lotion', ing: '우레아 10% 바디로션',
+    short: '우레아 10% 로션', feel: '각질 부드럽게 하는 바디로션',
     product: '파마라인 우레아 10% 바디밀크, 500g, 1개',
     price: 23800, url: 'https://link.coupang.com/a/jf6Nex3OVg',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
     id: 'urea-foot', ing: '우레아 9.8% 풋크림',
+    short: '우레아 풋크림', feel: '갈라진 발 전용 크림',
     product: '더마비 우레아 9.8 풋크림, 80ml, 1개',
     price: 6800, url: 'https://link.coupang.com/a/jf6ajtWYcS',
     acts: ['urea'], care: ['urea'], kit: []
   },
   {
     id: 'vaseline', ing: '바셀린 (오클루시브)',
+    short: '바세린 젤리', feel: '밀폐해서 막는 젤',
     product: '바세린 프로텍팅 젤리 멀티밤, 오리지널, 100ml, 2개',
     price: 4330, url: 'https://link.coupang.com/a/jf6b9FN2t2',
     acts: ['occlusive'], care: ['vaseline'], kit: []
   },
   {
     id: 'acid-shampoo', ing: '약산성 두피 샴푸',
+    short: '약산성 두피 샴푸', feel: '매일 쓰는 순한 샴푸',
     product: '편강율 약산성 두피 샴푸, 500ml, 1개',
     price: 13620, url: 'https://link.coupang.com/a/jf6hQU5FGT',
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
     id: 'ha-serum', ing: '히알루론산 수분 세럼',
+    short: '히알루론 세럼', feel: '물처럼 가벼운 수분 세럼',
     product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
     price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
     id: 'egf-cream', ing: 'EGF 재생·보습 크림',
+    short: 'EGF 재생 크림', feel: '재생까지 챙기는 보습 크림',
     product: '피부과 EGF 자생크림 그링드 어성초 시카 크림, 80ml, 1개',
     price: 19400, url: 'https://link.coupang.com/a/jgBnxSE4I0',
     acts: [], care: ['egf'], kit: []
   },
   {
     id: 'squalane', ing: '스쿠알란 보습',
+    short: '스쿠알란 세럼', feel: '가벼운 유분 세럼',
     product: '에스네이처 아쿠아 스쿠알란 세럼, 70ml, 1개',
     price: 19360, url: 'https://link.coupang.com/a/jgBo8Ak8Mm',
     acts: [], care: ['squalane'], kit: []
   },
   {
     id: 'allantoin', ing: '알란토인 진정 크림',
+    short: '엑토인 진정 크림', feel: '보호막을 덧대는 크림',
     product: '엘릭서랩 엑소 베리어 엑토인 크림, 50g, 1개',
     price: 13500, url: 'https://link.coupang.com/a/jgBqNUevrU',
     so: ['allantoin'],
@@ -3211,12 +3229,14 @@ var SHOP_LINKS = [
   },
   {
     id: 'vitaminc', ing: '고함량 비타민C 세럼',
+    short: '비타민C 23 세럼', feel: '톤·산화 방어 세럼',
     product: '코스알엑스 어드밴스드 더 비타민C 23 세럼, 20ml, 1개',
     price: 17130, url: 'https://link.coupang.com/a/jgBsv4xhls',
     acts: ['vitaminc'], care: [], kit: ['vitc']
   },
   {
     id: 'aha-toner', ing: 'AHA 토너',
+    short: '글리콜릭 토너', feel: '결 정돈 각질 토너',
     product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
     price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
     ex: ['glycolic'],
@@ -3224,6 +3244,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'pha-toner', ing: 'PHA 토너',
+    short: 'PHA 토너', feel: '자극 적은 각질 토너',
     product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
     price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
     ex: ['pha'],
@@ -3231,6 +3252,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'lha-pad', ing: 'LHA 모공 패드',
+    short: 'LHA 모공 패드', feel: '모공 주변 닦는 패드',
     product: '아비브 그린 LHA 모공 패드 클리어 터치, 70매입, 230ml, 1개',
     price: 14680, url: 'https://link.coupang.com/a/jgBxmqs8OW',
     ex: ['lha'],
@@ -3238,48 +3260,56 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleansing-oil', ing: '블랙헤드 클렌징 오일',
+    short: '블랙헤드 클렌징 오일', feel: '선크림·피지 녹이는 오일',
     product: '한스킨 클렌징오일 앤 블랙헤드 PHA, 300ml, 1개',
     price: 18390, url: 'https://link.coupang.com/a/jgBy7BdQxo',
     acts: [], care: [], kit: []
   },
   {
     id: 'sun-cream', ing: '순한 선크림 SPF50+',
+    short: '독도 선크림', feel: '매일 바르는 자외선 차단',
     product: '라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개',
     price: 13990, url: 'https://link.coupang.com/a/jgBAL95MqG',
     acts: [], care: [], kit: []
   },
   {
     id: 'dandruff-shampoo', ing: '지루성 두피 샴푸',
+    short: '메르필 지루성 샴푸', feel: '비듬·각질 두피용 샴푸',
     product: '메르필 지루성 두피 약산성 샴푸, 310ml, 1개',
     price: 13630, url: 'https://link.coupang.com/a/jgBGx5mydw',
     acts: [], care: ['zincpyrithione'], kit: []
   },
   {
     id: 'cleanser-acne', ing: '여드름·지성 약산성 젤 클렌저',
+    short: '약산성 젤 폼', feel: '피지 씻는 젤 클렌저',
     product: '닥터지 약산성 클렌징 젤 폼, 200ml, 1개',
     price: 11330, url: 'https://link.coupang.com/a/jh51TnV1Wu',
     acts: [], care: [], kit: []
   },
   {
     id: 'cleanser-dry', ing: '건조·속당김·민감용 순한 밀크 클렌저',
+    short: '세타필 클렌저', feel: '속당김 적은 밀크 클렌저',
     product: '세타필 젠틀 스킨 클렌저, 473ml, 1개',
     price: 9490, url: 'https://link.coupang.com/a/jh5SMKWkjQ',
     acts: [], care: [], kit: []
   },
   {
     id: 'body-wash', ing: '등드름·모공각화증 각질제거 바디워시',
+    short: 'SA 바디워시', feel: '피지·각질 씻는 바디워시',
     product: '세타필 등드름 각질제거 SA 바디워시, 473ml, 1개',
     price: 17760, url: 'https://link.coupang.com/a/jh5Ts34poW',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-warm-mask', ing: '마이봄샘 온찜질용 온열 안대',
+    short: '온열 안대', feel: '마이봄샘 온찜질 도구',
     product: '모레아 C타입 무선 온열 안대 (충전기 포함 구성), gray, MOR01',
     price: 36800, url: 'https://link.coupang.com/a/jh5XP841Bc',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-lid-cleanser', ing: '눈꺼풀 세정 티슈·리드 클리너',
+    short: '리드 클리너', feel: '눈꺼풀 위생 티슈',
     product: '바이오옵틱스 아이클린 리드클리너 눈꺼풀세정제 30p, 60ml, 1개',
     price: 14690, url: 'https://link.coupang.com/a/jh5Yzp0SiW',
     acts: [], care: [], kit: []
@@ -3289,30 +3319,35 @@ var SHOP_LINKS = [
      home: true → 결과 카드에서 '성분' 대신 '생활템'으로 묶어 보여 줍니다. */
   {
     id: 'face-towel', ing: '일회용 순면 페이스 타월', tag: '일회용 타월', home: true,
+    short: '일회용 페이스타월', feel: '위생용 일회용 타월',
     product: '탐사 일회용 순면 페이스타올, 100매입, 2개',
     price: 9120, url: 'https://link.coupang.com/a/jig780dL52',
     acts: [], care: [], kit: []
   },
   {
     id: 'cotton-pad', ing: '순면 5겹 화장솜', tag: '5겹 화장솜', home: true,
+    short: '5겹 화장솜', feel: '결 관리용 화장솜',
     product: '비타할로 5겹 멀티 화장솜, 80개입, 2개',
     price: 5740, url: 'https://link.coupang.com/a/jiheVQGA7o',
     acts: [], care: [], kit: []
   },
   {
     id: 'humidifier', ing: '탁상용 미니 가습기', tag: '미니 가습기', home: true,
+    short: '미니 가습기', feel: '건조한 방 습도 채우기',
     product: '홈플래닛 무드 라이팅 미스트 분사 USB 미니 가습기 600ml, 화이트, LLD-J261',
     price: 9990, url: 'https://link.coupang.com/a/jihgwZNLYy',
     acts: [], care: [], kit: []
   },
   {
     id: 'pillowcase', ing: '순면 베개커버', tag: '베개커버', home: true,
+    short: '베개커버', feel: '베개 위생 관리',
     product: '퓨리리 지퍼형 순면 양면 베개커버 2p',
     price: 10900, url: 'https://link.coupang.com/a/jihh1wsYKq',
     acts: [], care: [], kit: []
   },
   {
     id: 'shave-gel', ing: '순한 저자극 쉐이빙 젤', tag: '쉐이빙 젤', home: true,
+    short: '쉐이빙 젤', feel: '면도 자극 줄이는 젤',
     product: '질레트 정품 시리즈젤 센서티브 스킨 쉐이빙 젤, 195g, 1개',
     price: 5890, url: 'https://link.coupang.com/a/jihjDHDrVs',
     acts: [], care: [], kit: []
@@ -3323,72 +3358,84 @@ var SHOP_LINKS = [
      hyd: 보습 9종(HYDRATION) id */
   {
     id: 'glycerin-serum', ing: '글리세린 앰플 세럼', hyd: ['glycerin'],
+    short: '글리세린 앰플', feel: '기본 보습 앰플',
     product: 'APLB 글리세린 비타민C 앰플 세럼, 40ml, 1개',
     price: 16680, url: 'https://link.coupang.com/a/jjch8mySmO',
     acts: [], care: [], kit: []
   },
   {
     id: 'betaglucan', ing: '베타글루칸 보습 세럼', hyd: ['betaglucan'],
+    short: '베타글루칸 세럼', feel: '보습·진정 세럼',
     product: '아이유닉 베타글루칸 파워 모이스처 세럼, 50ml, 1개',
     price: 20910, url: 'https://link.coupang.com/a/jjckBRBUfB',
     acts: [], care: [], kit: []
   },
   {
     id: 'sodium-pca', ing: '소듐PCA 함유 보습 로션', hyd: ['sodiumpca'],
+    short: '소듐PCA 로션', feel: '수분 붙잡는 로션',
     product: '세타필 데일리 하이드레이팅 로션, 1개, 88ml',
     price: 17480, url: 'https://link.coupang.com/a/jjcsnJVW0q',
     acts: [], care: [], kit: []
   },
   {
     id: 'trehalose', ing: '트레할로오스 보습 앰플', hyd: ['trehalose'],
+    short: '트레할로스 앰플', feel: '수분 오래 잡는 앰플',
     product: '[정품] 오브네쥬 10중 히알루론산 트레할로스 보습 앙퓨제 앰플 모공 탄력 세럼 에센스/PDRN 장벽회복 수분진정 고보습 앰플, 1개, 50ml',
     price: 10990, url: 'https://link.coupang.com/a/jjct3gGn36',
     acts: [], care: [], kit: []
   },
   {
     id: 'butylene-glycol', ing: '부틸렌글라이콜 베이스 토너', hyd: ['butyleneglycol'],
+    short: '독도 토너', feel: '산뜻한 수분 토너',
     product: '라운드랩 독도 토너, 500ml, 1개',
     price: 12300, url: 'https://link.coupang.com/a/jjcv8IFoXc',
     acts: [], care: [], kit: []
   },
   {
     id: 'propanediol', ing: '프로판다이올 베이스 보습 크림', hyd: ['propanediol'],
+    short: '배리어디 크림', feel: '산뜻하게 스미는 보습 크림',
     product: '닥터지 더모이스처 배리어디 인텐스 크림, 100ml, 1개',
     price: 13130, url: 'https://link.coupang.com/a/jjcw2Q4zmu',
     acts: [], care: [], kit: []
   },
   {
     id: 'cholesterol', ing: '콜레스테롤',
+    short: '세지콜 지질 앰플', feel: '지질 균형 맞추는 앰플',
     product: '원픽플렉스 세지콜 세라마이드 콜레스테롤 지방산 혼합 원액 지질 장벽 케어 수분 속건조, 1개, 30ml',
     price: 16800, url: 'https://link.coupang.com/a/jjtICjweFo',
     acts: [], care: [], kit: []
   },
   {
     id: 'fatty-acids', ing: '리놀레산(지방산) 로즈힙 오일',
+    short: '로즈힙 오일', feel: '결 유연하게 하는 오일',
     product: '아로마티카 유기농 로즈힙 오일, 30ml, 1개',
     price: 18600, url: 'https://link.coupang.com/a/jjtOqSlpym',
     acts: [], care: [], kit: []
   },
   {
     id: 'shea-butter', ing: '시어버터',
+    short: '시어 버터', feel: '극건조 바디 버터',
     product: '더바디샵 시어 바디 버터, 200ml, 1개',
     price: 29600, url: 'https://link.coupang.com/a/jjtJuEB9z2',
     acts: [], care: [], kit: []
   },
   {
     id: 'phytosphingosine', ing: '피토스핑고신',
+    short: '패리어 크림', feel: '장벽 다지는 크림',
     product: '셀퓨전씨 약산성 패리어 크림, 55ml, 1개',
     price: 20000, url: 'https://link.coupang.com/a/jjtNhii2RE',
     acts: [], care: [], kit: []
   },
   {
     id: 'mineral-oil', ing: '미네랄오일',
+    short: '베이비 오일', feel: '순한 오일막',
     product: '존슨즈베이비 오일, 500ml, 1개',
     price: 10490, url: 'https://link.coupang.com/a/jjtKiMLK4O',
     acts: [], care: [], kit: []
   },
   {
     id: 'dimethicone', ing: '디메치콘',
+    short: '피지오겔 크림', feel: '매끈하게 덮는 크림',
     product: '피지오겔 데일리 모이스쳐 테라피 페이셜 크림, 150ml, 1개',
     price: 21670, url: 'https://link.coupang.com/a/jjtK9DSMzk',
     acts: [], care: [], kit: []
@@ -3396,30 +3443,35 @@ var SHOP_LINKS = [
 ,
   {
     id: 'tranexamic', ing: '트라넥사믹애씨드',
+    short: '트라넥삼산 세럼', feel: '기미·자국 집중 세럼',
     product: '코스드바하 공식 TT 트라넥삼산 10% 미백 앰플 세럼 30ml 잡티 색소침착, 1개',
     price: 13820, url: 'https://link.coupang.com/a/jjtZIZGZPw',
     acts: [], care: [], kit: []
   },
   {
     id: 'alpha-arbutin', ing: '알파알부틴',
+    short: '알파알부틴 세럼', feel: '잡티 톤 집중 세럼',
     product: '코스알엑스 더 알파 알부틴 2 디스컬러레이션 케어 세럼, 50ml, 1개',
     price: 15170, url: 'https://link.coupang.com/a/jjt0yfPpvM',
     acts: [], care: [], kit: []
   },
   {
     id: 'kojic-acid', ing: '코직애씨드',
+    short: '코직 세럼', feel: '톤 균일하게 하는 세럼',
     product: '메디큐브 코직 애씨드 터메릭 나이아신아마이드 세럼, 1개, 30ml',
     price: 17590, url: 'https://link.coupang.com/a/jjt1ma6Oia',
     acts: [], care: [], kit: []
   },
   {
     id: 'glutathione', ing: '글루타티온',
+    short: '글루타치온 앰플', feel: '톤을 맑게 하는 앰플',
     product: '넘버즈인 5번 글루타치온C 흔적 앰플, 30ml, 1개',
     price: 17600, url: 'https://link.coupang.com/a/jjt2eEq5YG',
     acts: [], care: [], kit: []
   },
   {
     id: 'retinol', ing: '레티놀',
+    short: '레티놀 0.3% 에멀전', feel: '주름·턴오버 에멀전',
     product: '디오디너리 레티놀 0.3% 에멀전, 1개, 30ml',
     price: 17500, url: 'https://link.coupang.com/a/jjwOsrPdsq',
     acts: [], care: [], kit: [],
@@ -3427,6 +3479,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'retinal', ing: '레티날',
+    short: '레티날 시카 앰플', feel: '빠르게 쓰는 주름 앰플',
     product: '더마팩토리 레티날 시카 앰플, 30ml, 1개',
     price: 11210, url: 'https://link.coupang.com/a/jjvN7QiRu8',
     acts: [], care: [], kit: [],
@@ -3434,6 +3487,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'bakuchiol-b5', ing: '바쿠치올',
+    short: '바쿠치올 5% 앰플', feel: '순한 탄력 앰플',
     product: '더마팩토리 바쿠치올 5% 앰플, 20ml, 1개',
     price: 15450, url: 'https://link.coupang.com/a/jjvPiNMulg',
     acts: [], care: [], kit: [],
@@ -3441,6 +3495,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'peptide', ing: '펩타이드',
+    short: '6 펩타이드 세럼', feel: '피부 결 탄력 올리는 세럼',
     product: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼, 150ml, 1개',
     price: 14370, url: 'https://link.coupang.com/a/jjvP3ACE1s',
     acts: [], care: [], kit: [],
@@ -3448,6 +3503,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'adenosine', ing: '아데노신',
+    short: '아데노신 앰플', feel: '주름 기능성 앰플',
     product: 'APLB 아데노신 비타민C 앰플 세럼, 40ml, 1개',
     price: 19670, url: 'https://link.coupang.com/a/jjvQVVwnoi',
     acts: [], care: [], kit: [],
@@ -3455,6 +3511,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'vitamin-e', ing: '비타민 E (토코페롤)',
+    short: '비타민E 앰플', feel: '건조·산화 막는 앰플',
     product: '텐제로 토코페롤 비타민E 앰플, 1개, 50ml',
     price: 7900, url: 'https://link.coupang.com/a/jjvRP6Sk3M',
     acts: [], care: [], kit: [],
@@ -3462,6 +3519,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ferulic', ing: '페룰릭애씨드',
+    short: '비타민C·E 페룰릭 앰플', feel: '항산화 시너지 앰플',
     product: '더마팩토리 퓨어 비타민 C E 페룰릭 앰플, 22ml, 1개',
     price: 11450, url: 'https://link.coupang.com/a/jjvSAlJ2Iu',
     acts: [], care: [], kit: [],
@@ -3469,6 +3527,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'lactic', ing: '락틱애씨드',
+    short: '락틱 5% 세럼', feel: '보습 겸한 각질 세럼',
     product: '디오디너리 랙틱 애시드 5% + HA 세럼, 1개, 30ml',
     price: 15300, url: 'https://link.coupang.com/a/jjvTOih8mG',
     acts: [], care: [], kit: [],
@@ -3476,6 +3535,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'mandelic', ing: '만델릭애씨드',
+    short: '만델릭 10% 세럼', feel: '완만한 각질 세럼',
     product: '디오디너리 만델릭 애시드 10% HA 세럼, 30ml, 1개',
     price: 14800, url: 'https://link.coupang.com/a/jjvUzhtmiO',
     acts: [], care: [], kit: [],
@@ -3483,6 +3543,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'green-tea', ing: '녹차추출물',
+    short: '그린티 세럼', feel: '항산화 수분 세럼',
     product: '이니스프리 그린티 씨드 히알루론산 세럼, 80ml, 1개',
     price: 18950, url: 'https://link.coupang.com/a/jjvVCXVeJE',
     acts: [], care: [], kit: [],
@@ -3490,6 +3551,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'catechin', ing: '녹차 카테킨',
+    short: '그린티 프레쉬 세럼', feel: '트러블 방어 세럼',
     product: '이즈앤트리 그린티 프레쉬 세럼, 50ml, 1개',
     price: 19900, url: 'https://link.coupang.com/a/jjvWsXDCYm',
     acts: [], care: [], kit: [],
@@ -3497,6 +3559,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'licorice', ing: '감초추출물',
+    short: '감초 수딩 앰플', feel: '붉은기 가라앉히는 앰플',
     product: '잇츠스킨 감초수딩 히알루론 앰플, 1개, 30ml',
     price: 13500, url: 'https://link.coupang.com/a/jjvXwR02iO',
     acts: [], care: [], kit: [],
@@ -3504,6 +3567,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'coq10', ing: '코엔자임 Q10',
+    short: 'Q10 앰플', feel: '노화 방어 앰플',
     product: 'APLB 코엔자임Q10 레티놀 앰플 세럼, 40ml, 1개',
     price: 19670, url: 'https://link.coupang.com/a/jjvYlcuPMi',
     acts: [], care: [], kit: [],
@@ -3511,6 +3575,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'resveratrol', ing: '레스베라트롤',
+    short: '레스베라트롤 세럼', feel: '산화 방어 세럼',
     product: '디오디너리 레스베라트롤 3％ 페룰릭 애시드 3％ 세럼, 30ml, 1개',
     price: 15800, url: 'https://link.coupang.com/a/jjvZlekyya',
     acts: [], care: [], kit: [],
@@ -3518,6 +3583,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'astaxanthin', ing: '아스타잔틴',
+    short: '아스타잔틴 앰플', feel: '광노화 방어 앰플',
     product: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼, 30ml, 1개',
     price: 8670, url: 'https://link.coupang.com/a/jjv0s1s9XV',
     acts: [], care: [], kit: [],
@@ -6421,159 +6487,189 @@ var SHOP_NOTE = 'As an Amazon Associate, I earn from qualifying purchases. Produ
 var SHOP_LINKS = [
   {
     id: 'panthenol', ing: 'Panthenol',
+    short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
     product: 'La Roche-Posay Cicaplast Baume B5+', q: 'La Roche-Posay Cicaplast Baume B5+',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: 'Centella · madecassoside',
+    short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     product: 'SKIN1004 Madagascar Centella Ampoule', q: 'SKIN1004 Madagascar Centella Ampoule',
     so: ['centella', 'madecassoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
     id: 'ceramide', ing: 'Ceramides',
+    short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide'], bar: ['ceramide']
   },
   {
     id: 'niacinamide', ing: 'Niacinamide',
+    short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
     product: 'The Ordinary Niacinamide 10% + Zinc 1%', q: 'The Ordinary Niacinamide 10% Zinc 1%',
     acts: ['niacinamide'], care: [], kit: ['niacinamide'], bri: ['niacinamide']
   },
   {
     id: 'bha', ing: 'BHA (salicylic acid)',
+    short: 'Paula\'s Choice 2% BHA', feel: 'liquid exfoliant for pores and oil',
     product: 'Paula\'s Choice 2% BHA Liquid Exfoliant', q: 'Paulas Choice 2% BHA Liquid Exfoliant',
     ex: ['salicylic'],
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
     id: 'bakuchiol', ing: 'Bakuchiol · gentle retinol',
+    short: 'bakuchiol 5% serum', feel: 'gentle retinol alternative',
     product: 'A bakuchiol serum (5%)', q: 'bakuchiol serum 5%',
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol'], wr: ['bakuchiol']
   },
   {
     id: 'oatmeal', ing: 'Colloidal oatmeal',
+    short: 'Aveeno Skin Relief Lotion', feel: 'colloidal oatmeal lotion for itchy dry skin',
     product: 'Aveeno Skin Relief Moisturizing Lotion', q: 'Aveeno Skin Relief Moisturizing Lotion',
     so: ['oatmeal'],
     acts: [], care: ['oatmeal'], kit: ['oat']
   },
   {
     id: 'azelaic', ing: 'Azelaic acid',
+    short: 'The Ordinary Azelaic 10%', feel: 'cream for redness and bumps',
     product: 'The Ordinary Azelaic Acid Suspension 10%', q: 'The Ordinary Azelaic Acid Suspension 10%',
     acts: ['azelaic'], care: [], kit: []
   },
   {
     id: 'aloe', ing: 'Aloe · water gel',
+    short: 'aloe 92% soothing gel', feel: 'cooling water gel for heat',
     product: 'A 90%+ aloe soothing gel', q: 'aloe vera soothing gel 92',
     so: ['aloe'],
     acts: [], care: ['aloe'], kit: ['aloe']
   },
   {
     id: 'patch', ing: 'Hydrocolloid spot patches',
+    short: 'Mighty Patch', feel: 'hydrocolloid spot patch',
     product: 'Mighty Patch Original (Hero Cosmetics)', q: 'Mighty Patch Original hydrocolloid',
     acts: ['patch'], care: [], kit: []
   },
   {
     id: 'urea-lotion', ing: 'Urea 10% body lotion',
+    short: 'Eucerin Roughness Relief', feel: 'urea body lotion for rough skin',
     product: 'Eucerin Roughness Relief Lotion', q: 'Eucerin Roughness Relief 10% urea lotion',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
     id: 'urea-foot', ing: 'Urea 10–20% foot cream',
+    short: 'Kerasal Foot Repair', feel: 'urea foot cream for cracked heels',
     product: 'Kerasal Intensive Foot Repair', q: 'Kerasal Intensive Foot Repair urea',
     acts: ['urea'], care: ['urea'], kit: []
   },
   {
     id: 'vaseline', ing: 'Petrolatum (occlusive)',
+    short: 'Vaseline Healing Jelly', feel: 'occlusive jelly that seals moisture in',
     product: 'Vaseline Healing Jelly', q: 'Vaseline Healing Jelly original',
     acts: ['occlusive'], care: ['vaseline'], kit: []
   },
   {
     id: 'acid-shampoo', ing: 'Low-pH scalp shampoo',
+    short: 'low-pH scalp shampoo', feel: 'gentle everyday shampoo',
     product: 'A low-pH scalp shampoo', q: 'low pH scalp shampoo',
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
     id: 'ha-serum', ing: 'Hyaluronic acid serum',
+    short: 'The Ordinary HA 2% + B5', feel: 'water-light hyaluronic serum',
     product: 'The Ordinary Hyaluronic Acid 2% + B5', q: 'The Ordinary Hyaluronic Acid 2% B5',
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
     id: 'egf-cream', ing: 'EGF recovery cream',
+    short: 'EGF recovery cream', feel: 'moisturising cream with EGF',
     product: 'An EGF recovery cream', q: 'EGF cream skin recovery',
     acts: [], care: ['egf'], kit: []
   },
   {
     id: 'squalane', ing: 'Squalane',
+    short: 'The Ordinary Squalane', feel: 'light plant squalane oil',
     product: 'The Ordinary 100% Plant-Derived Squalane', q: 'The Ordinary 100% Plant Derived Squalane',
     acts: [], care: ['squalane'], kit: [], bar: ['squalane']
   },
   {
     id: 'allantoin', ing: 'Allantoin calming cream',
+    short: 'allantoin calming cream', feel: 'cream that adds a protective layer',
     product: 'A barrier calming cream with allantoin', q: 'allantoin soothing barrier cream',
     so: ['allantoin'],
     acts: ['soothing'], care: ['allantoin'], kit: []
   },
   {
     id: 'vitaminc', ing: 'High-strength vitamin C serum',
+    short: 'COSRX Vitamin C 23', feel: 'brightening antioxidant serum',
     product: 'COSRX The Vitamin C 23 Serum', q: 'COSRX Vitamin C 23 serum',
     acts: ['vitaminc'], care: [], kit: ['vitc'], bri: ['vitaminc']
   },
   {
     id: 'aha-toner', ing: 'AHA toner',
+    short: 'The Ordinary Glycolic Toner', feel: 'glycolic exfoliating toner',
     product: 'The Ordinary Glycolic Acid 7% Toner', q: 'The Ordinary Glycolic Acid 7% Exfoliating Toner',
     ex: ['glycolic'],
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
   },
   {
     id: 'pha-toner', ing: 'PHA toner',
+    short: 'PHA toner', feel: 'gentle gluconolactone toner',
     product: 'A gluconolactone PHA toner', q: 'PHA toner gluconolactone',
     ex: ['pha'],
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
   },
   {
     id: 'lha-pad', ing: 'LHA pore pads',
+    short: 'Abib LHA pore pads', feel: 'pore pads for bumpy texture',
     product: 'LHA pore pads (Abib Green LHA)', q: 'LHA pore pad',
     ex: ['lha'],
     acts: [], care: ['lha'], kit: []
   },
   {
     id: 'cleansing-oil', ing: 'Cleansing oil for pores',
+    short: 'Anua Heartleaf cleansing oil', feel: 'pore cleansing oil',
     product: 'Anua Heartleaf Pore Control Cleansing Oil', q: 'Anua Heartleaf Pore Control Cleansing Oil',
     acts: [], care: [], kit: []
   },
   {
     id: 'sun-cream', ing: 'Gentle sunscreen SPF 50',
+    short: 'Anthelios SPF 60', feel: 'daily sunscreen',
     product: 'La Roche-Posay Anthelios Melt-in Milk SPF 60', q: 'La Roche-Posay Anthelios sunscreen SPF 50',
     acts: [], care: [], kit: []
   },
   {
     id: 'dandruff-shampoo', ing: 'Seborrheic scalp shampoo',
+    short: 'Nizoral A-D', feel: 'ketoconazole shampoo for flaky scalp',
     product: 'Nizoral A-D (1% ketoconazole)', q: 'Nizoral A-D ketoconazole shampoo',
     acts: [], care: ['zincpyrithione', 'ketoconazole'], kit: []
   },
   {
     id: 'cleanser-acne', ing: 'Low-pH gel cleanser for oily skin',
+    short: 'CeraVe Foaming Cleanser', feel: 'foaming gel cleanser',
     product: 'CeraVe Foaming Facial Cleanser', q: 'CeraVe Foaming Facial Cleanser',
     acts: [], care: [], kit: []
   },
   {
     id: 'cleanser-dry', ing: 'Gentle milk or cream cleanser',
+    short: 'CeraVe Hydrating Cleanser', feel: 'gentle cream cleanser',
     product: 'CeraVe Hydrating Facial Cleanser', q: 'CeraVe Hydrating Facial Cleanser',
     acts: [], care: [], kit: []
   },
   {
     id: 'body-wash', ing: 'SA body wash for body acne and KP',
+    short: 'CeraVe SA Body Wash', feel: 'SA body wash for bumpy skin',
     product: 'CeraVe SA Body Wash for Rough & Bumpy Skin', q: 'CeraVe SA Body Wash Rough Bumpy Skin',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-warm-mask', ing: 'Warm eye compress',
+    short: 'Bruder warm compress', feel: 'warm compress for the eyelids',
     product: 'Bruder Moist Heat Eye Compress', q: 'Bruder Moist Heat Eye Compress',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-lid-cleanser', ing: 'Eyelid cleansing wipes',
+    short: 'Ocusoft lid wipes', feel: 'eyelid cleansing wipes',
     product: 'Ocusoft Lid Scrub Plus wipes', q: 'Ocusoft Lid Scrub eyelid cleanser',
     acts: [], care: [], kit: []
   },
@@ -6581,26 +6677,31 @@ var SHOP_LINKS = [
   /* ---- everyday home items ---- */
   {
     id: 'face-towel', ing: 'Disposable cotton face towels', tag: 'Face towels', home: true,
+    short: 'disposable face towels', feel: 'disposable cotton face towels',
     product: 'Disposable cotton face towels', q: 'disposable cotton face towel',
     acts: [], care: [], kit: []
   },
   {
     id: 'cotton-pad', ing: '5-layer cotton pads', tag: 'Cotton pads', home: true,
+    short: '5-layer cotton pads', feel: 'multi-layer cotton pads',
     product: 'Multi-layer cotton pads', q: 'cotton pads 5 layer',
     acts: [], care: [], kit: []
   },
   {
     id: 'humidifier', ing: 'Small humidifier', tag: 'Humidifier', home: true,
+    short: 'small humidifier', feel: 'cool-mist humidifier for dry rooms',
     product: 'A small cool-mist humidifier', q: 'small cool mist humidifier bedroom',
     acts: [], care: [], kit: []
   },
   {
     id: 'pillowcase', ing: 'Cotton pillowcase', tag: 'Pillowcase', home: true,
+    short: 'cotton pillowcase', feel: 'cotton pillowcase 2-pack',
     product: 'Cotton pillowcase (2-pack)', q: 'cotton pillowcase 2 pack',
     acts: [], care: [], kit: []
   },
   {
     id: 'shave-gel', ing: 'Gentle shaving gel', tag: 'Shaving gel', home: true,
+    short: 'Gillette sensitive shave gel', feel: 'gentle shaving gel',
     product: 'Gillette Series Sensitive Shave Gel', q: 'Gillette Series Sensitive Skin Shave Gel',
     acts: [], care: [], kit: []
   },
@@ -6608,162 +6709,193 @@ var SHOP_LINKS = [
   /* ---- hydration ingredients ---- */
   {
     id: 'glycerin-serum', ing: 'Glycerin serum', hyd: ['glycerin'],
+    short: 'glycerin serum', feel: 'simple hydrating serum for any skin',
     product: 'A glycerin-based hydrating serum', q: 'glycerin hydrating serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'betaglucan', ing: 'Beta-glucan serum', hyd: ['betaglucan'],
+    short: 'beta-glucan serum', feel: 'soothing hydrating serum',
     product: 'A beta-glucan hydrating serum', q: 'beta glucan serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'sodium-pca', ing: 'Sodium PCA lotion', hyd: ['sodiumpca'],
+    short: 'Cetaphil Hydrating Lotion', feel: 'sodium PCA hydrating lotion',
     product: 'Cetaphil Daily Hydrating Lotion', q: 'Cetaphil Daily Hydrating Lotion',
     acts: [], care: [], kit: []
   },
   {
     id: 'trehalose', ing: 'Trehalose ampoule', hyd: ['trehalose'],
+    short: 'trehalose ampoule', feel: 'ampoule that holds water in',
     product: 'A trehalose hydrating ampoule', q: 'trehalose hydrating ampoule',
     acts: [], care: [], kit: []
   },
   {
     id: 'butylene-glycol', ing: 'Butylene glycol toner', hyd: ['butyleneglycol'],
+    short: 'Round Lab Dokdo Toner', feel: 'light hydrating toner',
     product: 'Round Lab 1025 Dokdo Toner', q: 'Round Lab 1025 Dokdo Toner',
     acts: [], care: [], kit: []
   },
   {
     id: 'propanediol', ing: 'Propanediol cream', hyd: ['propanediol'],
+    short: 'propanediol cream', feel: 'light moisturising cream',
     product: 'A propanediol moisturizing cream', q: 'propanediol moisturizing cream',
     acts: [], care: [], kit: []
   },
   /* ---- barrier ingredients ---- */
   {
     id: 'cholesterol', ing: 'Cholesterol', bar: ['cholesterol'],
+    short: 'lipid serum (ceramide + cholesterol)', feel: 'barrier lipid serum',
     product: 'A ceramide, cholesterol and fatty acid lipid serum', q: 'cholesterol ceramide fatty acid skin barrier serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'fatty-acids', ing: 'Linoleic acid (rosehip oil)', bar: ['fattyacids'],
+    short: 'rosehip seed oil', feel: 'rosehip oil that softens texture',
     product: 'A rosehip seed oil', q: 'rosehip seed oil cold pressed',
     acts: [], care: [], kit: []
   },
   {
     id: 'shea-butter', ing: 'Shea butter', bar: ['shea'],
+    short: 'Shea Body Butter', feel: 'rich body butter for very dry skin',
     product: 'The Body Shop Shea Body Butter', q: 'The Body Shop Shea Body Butter',
     acts: [], care: [], kit: []
   },
   {
     id: 'phytosphingosine', ing: 'Phytosphingosine', bar: ['phytosphingosine'],
+    short: 'phytosphingosine cream', feel: 'barrier-building cream',
     product: 'A barrier cream with phytosphingosine', q: 'phytosphingosine barrier cream',
     acts: [], care: [], kit: []
   },
   {
     id: 'mineral-oil', ing: 'Mineral oil', bar: ['mineraloil'],
+    short: 'Johnson\'s Baby Oil', feel: 'gentle mineral oil film',
     product: 'Johnson\'s Baby Oil', q: 'Johnsons Baby Oil',
     acts: [], care: [], kit: []
   },
   {
     id: 'dimethicone', ing: 'Dimethicone', bar: ['dimethicone'],
+    short: 'Cetaphil Moisturizing Cream', feel: 'smooth protective cream',
     product: 'Cetaphil Moisturizing Cream', q: 'Cetaphil Moisturizing Cream',
     acts: [], care: [], kit: []
   },
   /* ---- brightening ingredients ---- */
   {
     id: 'tranexamic', ing: 'Tranexamic acid', bri: ['tranexamic'],
+    short: 'tranexamic 5% serum', feel: 'serum focused on dark spots',
     product: 'A 5% tranexamic acid serum', q: 'tranexamic acid 5% serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'alpha-arbutin', ing: 'Alpha-arbutin', bri: ['arbutin'],
+    short: 'COSRX Alpha-Arbutin 2', feel: 'arbutin serum for uneven tone',
     product: 'COSRX Alpha-Arbutin 2 Discoloration Care Serum', q: 'COSRX Alpha Arbutin 2 Discoloration Care Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'kojic-acid', ing: 'Kojic acid', bri: ['kojic'],
+    short: 'kojic acid serum', feel: 'kojic and niacinamide tone serum',
     product: 'A kojic acid and niacinamide serum', q: 'kojic acid niacinamide serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'glutathione', ing: 'Glutathione', bri: ['glutathione'],
+    short: 'glutathione ampoule', feel: 'brightening ampoule for dull tone',
     product: 'A glutathione and vitamin C ampoule', q: 'glutathione vitamin C ampoule',
     acts: [], care: [], kit: []
   },
   /* ---- wrinkle ingredients ---- */
   {
     id: 'retinol', ing: 'Retinol', wr: ['retinol'],
+    short: 'The Ordinary Retinol 0.3%', feel: 'retinol emulsion for texture and lines',
     product: 'The Ordinary Retinol 0.3% in Squalane', q: 'The Ordinary Retinol 0.3% in Squalane',
     acts: [], care: [], kit: []
   },
   {
     id: 'retinal', ing: 'Retinal', wr: ['retinal'],
+    short: '0.05% retinal serum', feel: 'retinal serum, faster acting',
     product: 'A 0.05% retinal serum', q: 'retinal 0.05 serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'bakuchiol-b5', ing: 'Bakuchiol', wr: ['bakuchiol'],
+    short: '5% bakuchiol serum', feel: 'gentle firming serum',
     product: 'A 5% bakuchiol serum', q: 'bakuchiol 5% serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'peptide', ing: 'Peptide', wr: ['peptide'],
+    short: 'COSRX 6 Peptide Serum', feel: 'peptide booster serum',
     product: 'COSRX The 6 Peptide Skin Booster Serum', q: 'COSRX The 6 Peptide Skin Booster Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'adenosine', ing: 'Adenosine', wr: ['adenosine'],
+    short: 'adenosine ampoule', feel: 'ampoule for lines and firmness',
     product: 'An adenosine and vitamin C ampoule', q: 'adenosine ampoule serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'vitamin-e', ing: 'Vitamin E (tocopherol)', wr: ['vitamine'],
+    short: 'tocopherol serum', feel: 'vitamin E antioxidant serum',
     product: 'A tocopherol vitamin E serum', q: 'tocopherol vitamin E serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'ferulic', ing: 'Ferulic acid', wr: ['ferulic'],
+    short: 'Timeless C + E Ferulic', feel: 'vitamin C + E ferulic serum',
     product: 'Timeless 20% Vitamin C + E Ferulic', q: 'Timeless 20% Vitamin C E Ferulic Acid Serum',
     acts: [], care: [], kit: []
   },
   /* ---- exfoliating ingredients ---- */
   {
     id: 'lactic', ing: 'Lactic acid', ex: ['lactic'],
+    short: 'The Ordinary Lactic 5%', feel: 'lactic acid serum with HA',
     product: 'The Ordinary Lactic Acid 5% + HA', q: 'The Ordinary Lactic Acid 5% HA',
     acts: [], care: ['lactic'], kit: []
   },
   {
     id: 'mandelic', ing: 'Mandelic acid', ex: ['mandelic'],
+    short: 'The Ordinary Mandelic 10%', feel: 'mandelic acid serum, slow and gentle',
     product: 'The Ordinary Mandelic Acid 10% + HA', q: 'The Ordinary Mandelic Acid 10% HA',
     acts: [], care: [], kit: []
   },
   /* ---- soothing ingredients ---- */
   {
     id: 'green-tea', ing: 'Green tea extract', so: ['greentea'],
+    short: 'Innisfree Green Tea Serum', feel: 'green tea hydrating serum',
     product: 'Innisfree Green Tea Seed Hyaluronic Serum', q: 'Innisfree Green Tea Seed Hyaluronic Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'catechin', ing: 'Green tea catechin', so: ['catechin'], ao: ['catechin'],
+    short: 'green tea catechin serum', feel: 'catechin serum for blemish-prone skin',
     product: 'A green tea catechin serum', q: 'green tea catechin serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'licorice', ing: 'Licorice root extract', so: ['licorice'],
+    short: 'licorice soothing ampoule', feel: 'gentle ampoule for red, irritated skin',
     product: 'A licorice and hyaluronic soothing ampoule', q: 'licorice root extract ampoule',
     acts: [], care: [], kit: []
   },
   /* ---- antioxidant ingredients ---- */
   {
     id: 'coq10', ing: 'Coenzyme Q10', ao: ['q10'],
+    short: 'coenzyme Q10 serum', feel: 'Q10 antioxidant serum',
     product: 'A coenzyme Q10 serum', q: 'coenzyme Q10 serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'resveratrol', ing: 'Resveratrol', ao: ['resveratrol'],
+    short: 'The Ordinary Resveratrol', feel: 'resveratrol antioxidant serum',
     product: 'The Ordinary Resveratrol 3% + Ferulic Acid 3%', q: 'The Ordinary Resveratrol 3% Ferulic Acid 3%',
     acts: [], care: [], kit: []
   },
   {
     id: 'astaxanthin', ing: 'Astaxanthin', ao: ['astaxanthin'],
+    short: 'astaxanthin capsule serum', feel: 'astaxanthin antioxidant serum',
     product: 'An astaxanthin capsule serum', q: 'astaxanthin serum',
     acts: [], care: [], kit: []
   }

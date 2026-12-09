@@ -1347,13 +1347,205 @@
       ' aria-label="' + esc(l.product + UI.shop.ariaSuffix) + '">' + esc(UI.shop.mini) + '</a>';
   }
 
-  function shopBlock(links, title) {
+  function shopBlock(links, title, diffHtml) {
     if (!links || !links.length) return '';
     return '<section class="shop" aria-label="' + esc(UI.shop.blockAria) + '">' +
       '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
       '<h2 class="shop-h">' + esc(title || '이 성분 대표 상품') + '</h2></div>' +
       links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('') +
+      (diffHtml || '') +
       '</section>';
+  }
+
+  /* ---------------- 고민 카드마다 인기 제품 2개 + 차이 ----------------
+     2026-12-10 사용자 요청: 복합 결과의 `고민별 추천` 카드 안에 그 고민에 맞는
+     인기 제품 두 개를 바로 눌러 볼 수 있게 넣고, 두 제품 중 뭘 살지 한 줄로
+     고르게 합니다. 상품 id는 data.js의 SHOP_LINKS에 있는 것만 씁니다(링크를
+     지어내지 않음). 약국 전용 일반의약품 카드에는 링크를 붙이지 않습니다. */
+
+  var SHOP_PAIRS = {
+    /* 일반의약품이라 한국어 카드는 링크를 숨기지만, 영어판(아마존)은 두 개를 보여 줍니다 */
+    blackhead: ['bha', 'azelaic'],
+    red: ['azelaic', 'niacinamide'],
+    pus: ['patch', 'azelaic'],
+    mild: ['azelaic', 'madecassoside'],
+    redness: ['azelaic', 'madecassoside'],
+    mark: ['tranexamic', 'vitaminc'],
+    'itch-follicle': ['azelaic', 'panthenol'],
+    'heat-inflamed': ['panthenol', 'madecassoside'],
+    /* 얼굴 — 트러블 · 상처 · 각질 */
+    open: ['patch'],
+    healed: ['ceramide', 'vaseline'],
+    pie: ['madecassoside', 'sun-cream'],
+    dry: ['panthenol', 'ceramide'],
+    burn: ['panthenol', 'ceramide'],
+    'flake-oil': ['bha', 'cleansing-oil'],
+    'flake-dry': ['pha-toner', 'lha-pad'],
+    'flake-dull': ['aha-toner', 'pha-toner'],
+    'dry-watery': ['ha-serum', 'propanediol'],
+    'dry-tight': ['panthenol', 'ceramide'],
+    'dry-lift': ['bakuchiol', 'panthenol'],
+    'dry-red': ['madecassoside', 'panthenol'],
+    flush: ['azelaic', 'madecassoside'],
+    barrier: ['panthenol', 'ceramide'],
+    'itch-dry': ['panthenol', 'ceramide'],
+    'itch-contact': ['madecassoside', 'panthenol'],
+    'cd-face': ['panthenol', 'madecassoside'],
+    'cd-metal': ['panthenol', 'vaseline'],
+    'cd-hand': ['panthenol', 'vaseline'],
+    'foll-shave': ['shave-gel', 'cleanser-acne'],
+    'foll-body': ['body-wash', 'niacinamide'],
+    'heat-sun': ['aloe', 'madecassoside'],
+    'heat-flush': ['aloe', 'madecassoside'],
+    'heat-sudden': ['panthenol', 'madecassoside'],
+    'pore-oily': ['niacinamide', 'bha'],
+    'pore-loose': ['bakuchiol', 'niacinamide'],
+    'comedo-black': ['bha', 'cleansing-oil'],
+    'comedo-white': ['azelaic', 'pha-toner'],
+    'wrinkle-dry': ['ceramide', 'panthenol'],
+    'wrinkle-lift': ['bakuchiol', 'egf-cream'],
+    'pore-hair': ['bha', 'cleansing-oil'],
+    'pore-hair-shave': ['madecassoside', 'shave-gel'],
+    /* 두피 · 바디 */
+    'scalp-dry': ['acid-shampoo'],
+    'scalp-folliculitis': ['bha', 'dandruff-shampoo'],
+    'kp-rough': ['urea-lotion', 'body-wash'],
+    'kp-red': ['ceramide', 'panthenol'],
+    'callus-thick': ['urea-foot', 'vaseline'],
+    'heel-crack': ['urea-foot', 'vaseline'],
+    'underarm-dark': ['niacinamide', 'lactic'],
+    cellulite: ['retinol', 'shea-butter'],
+    'stretch-red': ['retinol', 'madecassoside'],
+    'stretch-white': ['shea-butter', 'urea-lotion'],
+    /* 세안제 · 눈가 */
+    'wash-oily': ['cleanser-acne', 'cleanser-dry'],
+    'wash-dry': ['cleanser-dry', 'cleanser-acne'],
+    'wash-sensitive': ['cleanser-dry', 'cleansing-oil'],
+    'wash-blackhead': ['cleansing-oil', 'cleanser-acne'],
+    'wash-body': ['body-wash', 'acid-shampoo'],
+    'eye-mgd': ['eye-warm-mask', 'eye-lid-cleanser'],
+    'eye-lid': ['eye-lid-cleanser', 'eye-warm-mask'],
+    /* 성분 카드 — 같은 자리에서 고를 수 있는 다른 제품 */
+    'hyd-ha': ['ha-serum', 'glycerin-serum'],
+    'hyd-glycerin': ['glycerin-serum', 'ha-serum'],
+    'hyd-panthenol': ['panthenol', 'ha-serum'],
+    'hyd-betaglucan': ['betaglucan', 'ha-serum'],
+    'hyd-urea': ['urea-lotion', 'sodium-pca'],
+    'hyd-sodiumpca': ['sodium-pca', 'ha-serum'],
+    'hyd-trehalose': ['trehalose', 'ha-serum'],
+    'hyd-propanediol': ['propanediol', 'ha-serum'],
+    'hyd-butyleneglycol': ['butylene-glycol', 'ha-serum'],
+    'barrier-ceramide': ['ceramide', 'squalane'],
+    'barrier-cholesterol': ['cholesterol', 'ceramide'],
+    'barrier-fattyacids': ['fatty-acids', 'squalane'],
+    'barrier-squalane': ['squalane', 'ceramide'],
+    'barrier-shea': ['shea-butter', 'panthenol'],
+    'barrier-phytosphingosine': ['phytosphingosine', 'squalane'],
+    'barrier-petrolatum': ['vaseline', 'mineral-oil'],
+    'barrier-mineraloil': ['mineral-oil', 'vaseline'],
+    'barrier-dimethicone': ['dimethicone', 'squalane'],
+    'bright-vitaminc': ['vitaminc', 'niacinamide'],
+    'bright-niacinamide': ['niacinamide', 'vitaminc'],
+    'bright-arbutin': ['alpha-arbutin', 'tranexamic'],
+    'bright-tranexamic': ['tranexamic', 'alpha-arbutin'],
+    'bright-azelaic': ['azelaic', 'niacinamide'],
+    'bright-kojic': ['kojic-acid', 'alpha-arbutin'],
+    'bright-glutathione': ['glutathione', 'vitaminc'],
+    'wr-retinol': ['retinol', 'retinal'],
+    'wr-retinal': ['retinal', 'retinol'],
+    'wr-peptide': ['peptide', 'adenosine'],
+    'wr-adenosine': ['adenosine', 'peptide'],
+    'wr-bakuchiol': ['bakuchiol-b5', 'retinol'],
+    'wr-vitamine': ['vitamin-e', 'ferulic'],
+    'wr-ferulic': ['ferulic', 'vitamin-e'],
+    'ex-salicylic': ['bha', 'lha-pad'],
+    'ex-glycolic': ['aha-toner', 'pha-toner'],
+    'ex-lactic': ['lactic', 'mandelic'],
+    'ex-mandelic': ['mandelic', 'lactic'],
+    'ex-pha': ['pha-toner', 'aha-toner'],
+    'ex-lha': ['lha-pad', 'bha'],
+    'so-centella': ['madecassoside', 'panthenol'],
+    'so-madecassoside': ['madecassoside', 'panthenol'],
+    'so-allantoin': ['allantoin', 'madecassoside'],
+    'so-greentea': ['green-tea', 'catechin'],
+    'so-oatmeal': ['oatmeal', 'panthenol'],
+    'so-aloe': ['aloe', 'madecassoside'],
+    'so-licorice': ['licorice', 'madecassoside'],
+    'ao-q10': ['coq10', 'vitaminc'],
+    'ao-resveratrol': ['resveratrol', 'vitaminc'],
+    'ao-astaxanthin': ['astaxanthin', 'vitaminc'],
+    'ao-catechin': ['catechin', 'green-tea']
+  };
+
+  /* 이 고민 카드에 붙일 제품 두 개 — 표에 없으면 지금 규칙(shopIds → 성분)대로 */
+  function shopPair(r) {
+    if (!r) return [];
+    if (UI.otcBadge && r.badge === UI.otcBadge) return [];   /* 약국 전용 일반의약품 */
+    var out = [], ids = SHOP_PAIRS[r.id];
+    if (ids) {
+      for (var i = 0; i < ids.length && out.length < 2; i++) {
+        var l = shopById(ids[i]);
+        if (l && out.indexOf(l) < 0) out.push(l);
+      }
+    }
+    if (!out.length) out = shopLinksForResult(r);
+    return cap(out, 2);
+  }
+
+  /* 받침에 따라 은/는 — 한글로 끝나지 않으면 '은'으로 둡니다 */
+  function josaEun(word) {
+    var s = String(word || '');
+    if (!s) return '은';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '은';
+    return ((c - 0xAC00) % 28) ? '은' : '는';
+  }
+
+  /* 두 제품의 차이 한 줄 — 무엇을 살지 바로 고르게 */
+  function shopDiffHtml(pair) {
+    if (!pair || pair.length < 2) return '';
+    var a = pair[0], b = pair[1];
+    var line = (LANG === 'en')
+      ? a.short + ': ' + a.feel + ' / ' + b.short + ': ' + b.feel
+      : a.short + josaEun(a.short) + ' ' + a.feel + ', ' + b.short + josaEun(b.short) + ' ' + b.feel;
+    return '<p class="shop-diff"><b>'.concat(esc(UI.shop.diffK), '</b>', esc(' ' + line), '</p>');
+  }
+
+  /* 카드 안 — 짧은 이름으로 두 줄 */
+  function shopAnchorShort(l) {
+    var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
+    return '<a class="shop-a shop-a-sm" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
+      ' aria-label="' + esc((l.short || l.product) + UI.shop.ariaSuffix) + '">' +
+      '<span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
+      '<span class="shop-t">' + esc(l.short || l.product) + price + '</span>' +
+      '</a>';
+  }
+
+  /* 단일 결과 상품 목록 — 지금까지 보이던 링크를 하나도 빼지 않고,
+     차이 줄에 쓰는 두 제품(SHOP_PAIRS)을 앞으로 당깁니다. 성분 카드는 그 성분의
+     제품 하나만 있는 것이 맞으므로 손대지 않습니다. */
+  function orderedShopLinks(r) {
+    var all = shopLinksForResult(r);
+    if (!r || r.kind || all.length < 2) return all;
+    var pair = shopPair(r), out = [], seen = {};
+    pair.concat(all).forEach(function (l) {
+      if (!l || seen[l.id]) return;
+      seen[l.id] = true;
+      out.push(l);
+    });
+    return out;
+  }
+
+  /* 고민별 추천 카드 안의 상품 블록 */
+  function mixShopHtml(r) {
+    var pair = shopPair(r);
+    if (!pair.length) return '';
+    return '<div class="shop" role="group" aria-label="' + esc(UI.shop.cardAria) + '">' +
+      '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
+      '<b class="shop-h">' + esc(UI.shop.pickTitle) + '</b></div>' +
+      pair.map(shopAnchorShort).join('') +
+      shopDiffHtml(pair) +
+      '</div>';
   }
 
   /* 공정위 대가성 고지 — 쿠팡 링크가 보이는 화면 하단에 */
@@ -2362,8 +2554,8 @@
     out.push(resultHtml(r));
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
-    var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : '')));
+    var shops = orderedShopLinks(r);
+    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : ''), shopDiffHtml(shops)));
     /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
     out.push(warnBadgeHtml([item]));
     if (!isWash && !isEye) out.push(routineHtml(routine));
@@ -2389,6 +2581,7 @@
       (r.oint && ointById(r.oint) ? '<p class="mix-safe">' + esc(ointById(r.oint).cls) + ' · ' + esc(ointById(r.oint).term) + '</p>' : '') +
       ban +
       tip +
+      mixShopHtml(r) +
       '</article>';
   }
 
@@ -2399,7 +2592,9 @@
     var routine = buildRoutine(list);
     var ids = list.map(function (x) { return x.id; });
     var saved = sameSet(S.saved, ids);
-    var shops = shopLinksForList(list);
+    /* 2026-12-10 — 상품은 각 고민 카드 안에 두 개씩 들어가므로, 화면 아래에 따로
+       떨어진 `고른 고민 대표 상품` 박스는 두지 않습니다(중복·길어짐 방지). */
+    var cardShop = false;
     var out = [];
 
     out.push(mast());
@@ -2422,14 +2617,11 @@
     /* ② 아침 / 저녁 루틴 (충돌 안내는 아래 ④·⑤에서) */
     out.push(routineHtml(routine, false));
 
-    /* ③ 고민별 추천 */
+    /* ③ 고민별 추천 — 카드마다 그 고민의 인기 제품 2개 + 차이 (mixShopHtml) */
     out.push('<section class="mix">' +
       '<h2 class="mix-h">고민별 추천</h2>' +
       list.map(mixCard).join('') +
       '</section>');
-
-    /* ③-1 고른 고민의 쿠팡 대표 상품 */
-    out.push(shopBlock(shops, '고른 고민 대표 상품'));
 
     /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */
     out.push(warnBadgeHtml(list));
@@ -2452,7 +2644,11 @@
     out.push(actsHtml(saved, ids));
     out.push('</div>');
     out.push(footNote());
-    if (shops.length) out.push(shopNoteHtml());
+    /* 카드에 상품 링크가 하나라도 보이면 공정위 고지를 한 번 붙입니다 */
+    for (var ci = 0; ci < list.length; ci++) {
+      if (shopPair(resultById(list[ci].id)).length) { cardShop = true; break; }
+    }
+    if (cardShop) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -4508,6 +4704,10 @@
       }
     },
     shop: shopLinksForResult,
+    /* 검수용 — 고민 카드의 인기 제품 2개 + 차이 (2026-12-10) */
+    pairs: function () { return SHOP_PAIRS; },
+    pair: shopPair,
+    card: mixCard,
     shopNote: shopNoteHtml,
     routineFor: routineForDate,
     recordOn: recordOn,

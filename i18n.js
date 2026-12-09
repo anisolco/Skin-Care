@@ -20,7 +20,8 @@ var ISG_UI = {
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
     part: { face: '얼굴', scalp: '두피', body: '바디' },
-    shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기' },
+    shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기',
+      pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개' },
     proRequiredSuffix: ' — PRO 이용권 필요',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
@@ -41,7 +42,8 @@ var ISG_UI = {
     /* 2026-12-09 방침 — 영어판은 전면 무료라 이용권·가격 표기가 없습니다. */
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
     part: { face: 'Face', scalp: 'Scalp', body: 'Body' },
-    shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon' },
+    shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
+      pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
       title: 'ISOL SKIN GUIDE — Skin concern guide',
