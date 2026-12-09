@@ -2619,7 +2619,7 @@ function amzUrl(urlOrQuery) {
         : (rec ? '<span class="d-badge s-' + esc(status) + '">' + esc(STATUS_LABEL[status] || 'Record') + '</span>'
                : '<span class="d-badge">No record</span>')) +
       '</div>');
-    out.push('<p class="t-sub">' + fmtDate(date) + ' ' + weekday(date) +
+    out.push('<p class="t-sub">' + fmtDate(date) + ' · ' + weekday(date) +
       (isToday ? '<em>Today</em>' : '<em class="past">Past record</em>') + '</p>');
 
     if (isToday) {
@@ -2748,7 +2748,7 @@ function amzUrl(urlOrQuery) {
       '<div class="mast-top">' + mascot('xs') +
       '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">Skin concern guide</span></div>' +
       '<h1 class="mast-h">My Log</h1>' +
-      '<p class="mast-p">' + fmtDate(todayISO()) + ' ' + weekday(todayISO()) + '</p>' +
+      '<p class="mast-p">' + fmtDate(todayISO()) + ' · ' + weekday(todayISO()) + '</p>' +
       '</header>');
 
     out.push(proBannerHtml());
