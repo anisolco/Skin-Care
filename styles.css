@@ -4180,3 +4180,35 @@ body.is-pro .tab-lock { display: none; }
 .tab { font-weight: 600; }
 
 .opt-ico svg { stroke-width: 1.7; }
+
+/* ---------------- 언어 전환 (한국어 · English) ----------------
+   헤더 오른쪽 끝의 작은 칩 하나. 한국어 화면에서는 이 칩 말고 달라지는 것이 없습니다. */
+.lang-btn {
+  flex: none;
+  margin-left: 6px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--pixel);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+}
+.lang-btn:hover { color: var(--accent); border-color: var(--accent-line); }
+.lang-btn:active { transform: translateY(1px); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------------- 영어 화면에서만 — 영어 라벨이 조금 더 길어 생기는 넘침 정리 ----------------
+   한국어 화면에는 html[lang="en"]이 붙지 않으므로 영향이 없습니다. */
+html[lang="en"] .day-row { grid-template-columns: 54px 1fr; }
+html[lang="en"] .acts .btn { font-size: 13px; padding: 13px 6px; }
+html[lang="en"] .kitnote-go { font-size: 12px; }
+html[lang="en"] .pro-price b { letter-spacing: 0; }
+
+/* 영어 라벨은 'Where'·'How long'처럼 길어서 안전 정보 라벨 칸을 넓힙니다 (한국어는 24px 그대로) */
+html[lang="en"] .os-k { width: 52px; }
+html[lang="en"] .os-row { font-size: 11.5px; }
