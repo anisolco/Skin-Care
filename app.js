@@ -9,7 +9,7 @@
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
-  var PRO_PRICE = '9,900원';               /* 3개월(90일) 이용권 오픈 특가 */
+  var PRO_PRICE = '2,900원';               /* 3개월(90일) 이용권 오픈 특가 */
   var PRO_LIST_PRICE = '19,900원';         /* 정가 — 오픈 특가와 함께 표시 */
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
 
