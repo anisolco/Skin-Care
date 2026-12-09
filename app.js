@@ -47,9 +47,6 @@
     so: '',          /* 펼친 진정·민감 성분 id ('' = 모두 접힘) */
     ao: '',          /* 펼친 항산화·보호 성분 id ('' = 모두 접힘) */
     avatarPick: false, /* 내 캐릭터 고르기 화면을 보는 중 */
-    photoBusy: false, /* 사진을 픽셀로 바꾸는 중 */
-    photoErr: '',     /* 사진 변환 안내 문구 ('이 사진은 열 수 없어요' 등) */
-    photoSize: 32,    /* 픽셀 굵기 — 격자 크기 24·32·40 */
     pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
     proInfo: null,   /* 이용권 기록 { v, m:'term', a:시작시각, e:만료시각 } */
     proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
@@ -720,27 +717,22 @@
     return null;
   }
 
-  /* 저장된 캐릭터 id — 없거나 모르는 값이면 'isol'(기본).
-     'photo'는 사진 data URL이 남아 있을 때만 인정합니다. */
+  /* 저장된 캐릭터 id — 없거나 모르는 값이면 'isol'(기본) */
   function avatarId() {
     if (avStore !== null) return avStore;
     var v = safeGet(AV_KEY);
-    if (v === PH_ID) avStore = photoUrl() ? PH_ID : 'isol';
-    else avStore = (v && avatarById(v)) ? v : 'isol';
+    avStore = (v && avatarById(v)) ? v : 'isol';
     return avStore;
   }
 
   function avatarName(id) {
-    if (id === PH_ID) return '내 사진';
     var a = (!id || id === 'isol') ? null : avatarById(id);
     return a ? a.name : '기본 (ISOL)';
   }
 
   /* 고른 캐릭터를 저장 — 저장에 실패해도 이번 화면에는 그대로 적용 */
   function setAvatar(id) {
-    var v;
-    if (id === PH_ID) v = photoUrl() ? PH_ID : 'isol';
-    else v = (id && avatarById(id)) ? id : 'isol';
+    var v = (id && avatarById(id)) ? id : 'isol';
     if (v === avatarId()) return false;
     avStore = v;
     safeSet(AV_KEY, v);
@@ -821,401 +813,13 @@
     return avSvgCache[a.id];
   }
 
-  /* ---------------- 내 사진 → 픽셀 캐릭터 (이 기기 안에서만) ----------------
-     2026-12-09 — 사용자가 사진을 올리면 12종 아바타와 같은 톤의 픽셀 캐릭터로 바꿉니다.
-     사진은 FileReader → Image → canvas 로 브라우저 안에서만 처리하고,
-     fetch/XHR 같은 네트워크 요청을 한 번도 쓰지 않습니다(사진은 어디로도 가지 않습니다).
-     결과는 작은 PNG data URL 하나(localStorage.sg_avatar_photo)로만 저장합니다. */
-
-  var PH_KEY = 'sg_avatar_photo';
-  var PH_ID = 'photo';
-  var PH_SIZES = [24, 32, 40];      /* 픽셀 굵기 — 격자 크기(클수록 섬세) */
-  var PH_SIZE = 32;                 /* 기본: 보통 */
-  var PH_MAX = 10240;               /* 저장하는 data URL 길이 상한 (10KB) */
-  var PH_UP = 2;                    /* 격자를 2배로 키워 저장 — 기본 32×32 → 64×64 PNG */
-  var PH_OUT = '#2E2A2E';           /* 굵고 어두운 1px 외곽선 */
-  var PH_PLATE = '#FFFFFF';         /* 배경 — 순백 판 */
-  var PH_OUT_I = 0;
-  /* 싸이월드 도트 캐릭터처럼 평면 색 블록만 남깁니다.
-     어두운 선 1 + 갈색 2 + 피부 3(밝음·중간·그늘) + 흰색 + 크림 + 세이지 +
-     로즈 + 볼터치 — 모두 11색, 그라데이션 없음. */
-  var PH_TONES = ['#2E2A2E', '#4A3B33', '#8B5636', '#C58A5D', '#EDC39F', '#F8DFCB',
-                  '#FFFFFF', '#EFE4D9', '#C8D4C3', '#E9C2C6', '#E8A9B5'];
-  var PH_PLATE_I = 6;               /* #FFFFFF */
-  var PH_RGB = [];
-  (function () {
-    for (var i = 0; i < PH_TONES.length; i++) {
-      var t = PH_TONES[i];
-      PH_RGB.push([parseInt(t.slice(1, 3), 16), parseInt(t.slice(3, 5), 16), parseInt(t.slice(5, 7), 16)]);
-    }
-  })();
-
-  var phStore = null;   /* 저장값 캐시 — 매 render 마다 localStorage 를 읽지 않게 */
-  var phImg = null;     /* 방금 올린 사진 — 굵기를 바꾸면 같은 사진으로 다시 그립니다 */
-
-  function photoSize() {
-    var v = S.photoSize;
-    return PH_SIZES.indexOf(v) > -1 ? v : PH_SIZE;
-  }
-
-  /* 저장된 사진 data URL — 없거나 형식이 다르면 '' */
-  function photoUrl() {
-    if (phStore !== null) return phStore;
-    var v = safeGet(PH_KEY);
-    phStore = (v && v.indexOf('data:image/png;base64,') === 0 && v.length <= PH_MAX) ? v : '';
-    return phStore;
-  }
-
-  /* 사진 한 점 → 앱 팔레트 중 가장 가까운 색. 바탕 흰색은 배경 전용이라 건너뜁니다. */
-  function phNearest(r, g, b) {
-    var best = -1, bd = 1e12, i, p, d, dark = (r + g + b) / 3 < 34;
-    for (i = 0; i < PH_RGB.length; i++) {
-      if (i === PH_PLATE_I) continue;          /* 흰색은 배경 전용 — 흰 옷이 구멍 나지 않게 */
-      if (i === PH_OUT_I && !dark) continue;   /* 중간 톤이 검정으로 몰리지 않게 */
-      p = PH_RGB[i];
-      d = (r - p[0]) * (r - p[0]) + (g - p[1]) * (g - p[1]) + (b - p[2]) * (b - p[2]);
-      if (d < bd) { bd = d; best = i; }
-    }
-    return best < 0 ? 5 : best;
-  }
-
-  /* 사진 테두리에서 가장 넓은 색 — 배경으로 볼 기준색.
-     (중간색으로 잡으면 배경+옷이 섞여 엉뚱한 색이 됩니다. 최빈 색을 씁니다.) */
-  function phBorderColor(px, w, h) {
-    var buckets = {}, best = null, bestN = 0, x, y, k, b;
-    function add(i) {
-      var r = px[i * 4], g = px[i * 4 + 1], bl = px[i * 4 + 2];
-      var key = (r >> 4) + ',' + (g >> 4) + ',' + (bl >> 4);
-      b = buckets[key] || (buckets[key] = { n: 0, r: 0, g: 0, b: 0 });
-      b.n++;
-      b.r += r;
-      b.g += g;
-      b.b += bl;
-    }
-    for (x = 0; x < w; x++) { add(x); add((h - 1) * w + x); }
-    for (y = 1; y < h - 1; y++) { add(y * w); add(y * w + w - 1); }
-    for (k in buckets) {
-      if (buckets.hasOwnProperty(k) && buckets[k].n > bestN) { bestN = buckets[k].n; best = buckets[k]; }
-    }
-    return [Math.round(best.r / best.n), Math.round(best.g / best.n), Math.round(best.b / best.n)];
-  }
-
-  /* 테두리에서 이어진 배경을 크림 판으로 — 배경을 가를 수 없으면 null */
-  function phCut(px, w, h) {
-    var bg = phBorderColor(px, w, h), tol = 46, n = w * h, i, x, y;
-    var mask = [], stack = [], cnt = 0;
-    for (i = 0; i < n; i++) mask.push(false);
-    function near(k) {
-      return Math.abs(px[k * 4] - bg[0]) <= tol && Math.abs(px[k * 4 + 1] - bg[1]) <= tol &&
-        Math.abs(px[k * 4 + 2] - bg[2]) <= tol;
-    }
-    for (x = 0; x < w; x++) { stack.push(x); stack.push((h - 1) * w + x); }
-    for (y = 1; y < h - 1; y++) { stack.push(y * w); stack.push(y * w + w - 1); }
-    while (stack.length) {
-      i = stack.pop();
-      if (i < 0 || i >= n || mask[i] || !near(i)) continue;
-      mask[i] = true;
-      cnt++;
-      x = i % w;
-      y = (i - x) / w;
-      if (x > 0) stack.push(i - 1);
-      if (x < w - 1) stack.push(i + 1);
-      if (y > 0) stack.push(i - w);
-      if (y < h - 1) stack.push(i + w);
-    }
-    /* 배경이 30% 미만이거나 사진 전체가 배경이면 가르지 않습니다 */
-    if (cnt < n * 0.3 || cnt > n * 0.97) return null;
-    return mask;
-  }
-
-  /* 픽셀 하나가 둘레와 달라 튀는 점을 이웃 색으로 — 그라데이션 없이 평면 색 블록만 남깁니다 */
-  function phSmooth(idx, w, h) {
-    var out = idx.slice(), x, y, i, k, j, best, bestN, counts, arr;
-    for (y = 1; y < h - 1; y++) {
-      for (x = 1; x < w - 1; x++) {
-        i = y * w + x;
-        if (idx[i] === PH_PLATE_I) continue;
-        arr = [idx[i - 1], idx[i + 1], idx[i - w], idx[i + w],
-               idx[i - w - 1], idx[i - w + 1], idx[i + w - 1], idx[i + w + 1]];
-        counts = {};
-        for (j = 0; j < 8; j++) counts[arr[j]] = (counts[arr[j]] || 0) + 1;
-        best = idx[i];
-        bestN = 0;
-        for (k in counts) {
-          if (counts.hasOwnProperty(k) && counts[k] > bestN) { bestN = counts[k]; best = parseInt(k, 10); }
-        }
-        if (bestN >= 5) out[i] = best;
-      }
-    }
-    return out;
-  }
-
-  /* 사진 픽셀(RGBA) → 도트 격자 + 1px 외곽선 + 흰 바탕 */
-  function phGrid(px, size) {
-    var w = size || PH_SIZE, h = w, n = w * h, mask = phCut(px, w, h), idx = [], i, x, y, edge;
-    for (i = 0; i < n; i++) {
-      idx.push(mask && mask[i] ? PH_PLATE_I : phNearest(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]));
-    }
-    idx = phSmooth(phSmooth(idx, w, h), w, h);   /* 계단형 실루엣 — 잔점·잡색 제거 */
-    for (y = 0; y < h; y++) {
-      for (x = 0; x < w; x++) {
-        i = y * w + x;
-        if (!mask) {
-          /* 배경을 못 가른 사진 — 크림 테두리 + 1px 선으로 감싸 스티커처럼 */
-          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) idx[i] = PH_PLATE_I;
-          else if (x === 1 || y === 1 || x === w - 2 || y === h - 2) idx[i] = PH_OUT_I;
-          continue;
-        }
-        if (idx[i] === PH_PLATE_I) continue;
-        edge = x === 0 || y === 0 || x === w - 1 || y === h - 1 ||
-          idx[i - 1] === PH_PLATE_I || idx[i + 1] === PH_PLATE_I ||
-          idx[i - w] === PH_PLATE_I || idx[i + w] === PH_PLATE_I;
-        if (edge) idx[i] = PH_OUT_I;
-      }
-    }
-    return { w: w, h: h, tones: PH_TONES.slice(), idx: idx, cut: !!mask };
-  }
-
-  /* ---- 작은 PNG 인코더 (canvas 없이도 동작 · 테스트용) ---- */
-  var PH_CRC = (function () {
-    var t = [], n, c, k;
-    for (n = 0; n < 256; n++) {
-      c = n;
-      for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-      t.push(c >>> 0);
-    }
-    return t;
-  })();
-
-  function phCrc(list) {
-    var c = 0xFFFFFFFF, i;
-    for (i = 0; i < list.length; i++) c = PH_CRC[(c ^ list[i]) & 255] ^ (c >>> 8);
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-
-  function phAdler(list) {
-    var a = 1, b = 0, i;
-    for (i = 0; i < list.length; i++) { a = (a + list[i]) % 65521; b = (b + a) % 65521; }
-    return ((b << 16) | a) >>> 0;
-  }
-
-  function phChunk(out, type, data) {
-    var body = [], i, len = data.length, c;
-    out.push((len >>> 24) & 255, (len >>> 16) & 255, (len >>> 8) & 255, len & 255);
-    for (i = 0; i < 4; i++) body.push(type.charCodeAt(i));
-    for (i = 0; i < len; i++) body.push(data[i] & 255);
-    for (i = 0; i < body.length; i++) out.push(body[i]);
-    c = phCrc(body);
-    out.push((c >>> 24) & 255, (c >>> 16) & 255, (c >>> 8) & 255, c & 255);
-  }
-
-  function phPngBytes(grid) {
-    var w = grid.w, h = grid.h, raw = [], y, x, i, c, len, nl, pos = 0;
-    for (y = 0; y < h; y++) {
-      raw.push(0);                      /* 필터 없음 */
-      for (x = 0; x < w; x++) {
-        c = PH_RGB[grid.idx[y * w + x]] || [255, 255, 255];
-        raw.push(c[0], c[1], c[2]);
-      }
-    }
-    var z = [0x78, 0x01];
-    while (pos < raw.length) {          /* 압축 없는 deflate 블록 */
-      len = Math.min(65535, raw.length - pos);
-      z.push(pos + len >= raw.length ? 1 : 0);
-      z.push(len & 255, (len >> 8) & 255);
-      nl = (~len) & 0xFFFF;
-      z.push(nl & 255, (nl >> 8) & 255);
-      for (i = 0; i < len; i++) z.push(raw[pos + i]);
-      pos += len;
-    }
-    var ad = phAdler(raw);
-    z.push((ad >>> 24) & 255, (ad >>> 16) & 255, (ad >>> 8) & 255, ad & 255);
-
-    var out = [137, 80, 78, 71, 13, 10, 26, 10];
-    phChunk(out, 'IHDR', [0, 0, 0, w, 0, 0, 0, h, 8, 2, 0, 0, 0]);
-    phChunk(out, 'IDAT', z);
-    phChunk(out, 'IEND', []);
-    return out;
-  }
-
-  var PH_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-  function phBase64(bytes) {
-    var out = '', i, b0, b1, b2, has1, has2;
-    for (i = 0; i < bytes.length; i += 3) {
-      b0 = bytes[i];
-      has1 = i + 1 < bytes.length;
-      has2 = i + 2 < bytes.length;
-      b1 = has1 ? bytes[i + 1] : 0;
-      b2 = has2 ? bytes[i + 2] : 0;
-      out += PH_B64.charAt(b0 >> 2);
-      out += PH_B64.charAt(((b0 & 3) << 4) | (b1 >> 4));
-      out += has1 ? PH_B64.charAt(((b1 & 15) << 2) | (b2 >> 6)) : '=';
-      out += has2 ? PH_B64.charAt(b2 & 63) : '=';
-    }
-    return out;
-  }
-
-  function phPngUrl(grid) {
-    return 'data:image/png;base64,' + phBase64(phPngBytes(grid));
-  }
-
-  /* 브라우저에서는 canvas 로 4배(128×128) — imageSmoothingEnabled=false 로 픽셀 유지 */
-  function phCanvasUrl(grid) {
-    if (typeof document === 'undefined' || !document.createElement) return '';
-    try {
-      var n = PH_UP, w = grid.w * n, h = grid.h * n, x, y, c;
-      var cv = document.createElement('canvas');
-      cv.width = w;
-      cv.height = h;
-      var g = cv.getContext ? cv.getContext('2d') : null;
-      if (!g || !cv.toDataURL) return '';
-      g.imageSmoothingEnabled = false;
-      for (y = 0; y < grid.h; y++) {
-        for (x = 0; x < grid.w; x++) {
-          c = PH_RGB[grid.idx[y * grid.w + x]];
-          g.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
-          g.fillRect(x * n, y * n, n, n);
-        }
-      }
-      var url = cv.toDataURL('image/png');
-      return (url && url.indexOf('data:image/png;base64,') === 0) ? url : '';
-    } catch (e) {
-      return '';
-    }
-  }
-
-  /* 격자 + data URL — canvas 결과가 없거나 10KB를 넘으면 직접 인코딩 */
-  function phBuild(px, size) {
-    var grid = phGrid(px, size);
-    var url = phCanvasUrl(grid);
-    if (!url || url.length > PH_MAX) url = phPngUrl(grid);
-    return { grid: grid, url: url.length <= PH_MAX ? url : '' };
-  }
-
-  /* 고른 사진을 저장 — 저장에 실패해도 이번 화면에는 그대로 적용 */
-  function setPhoto(url) {
-    if (!url || url.indexOf('data:image/png;base64,') !== 0 || url.length > PH_MAX) return false;
-    phStore = url;
-    safeSet(PH_KEY, url);
-    avStore = PH_ID;
-    safeSet(AV_KEY, PH_ID);
-    return true;
-  }
-
-  /* 사진 아바타 지우기 — 사진을 쓰고 있었다면 기본(ISOL)로,
-     다른 캐릭터를 쓰는 중이면 그 캐릭터는 그대로 둡니다. */
-  function clearPhoto() {
-    var wasPhoto = avatarId() === PH_ID;
-    phImg = null;
-    phStore = '';
-    safeRemove(PH_KEY);
-    if (wasPhoto) {
-      avStore = 'isol';
-      safeSet(AV_KEY, 'isol');
-    }
-  }
-
-  function photoFail() {
-    S.photoBusy = false;
-    S.photoErr = '이 사진은 열 수 없어요';
-    render(true);
-  }
-
-  /* 이미 디코딩된 사진 → 정사각 중앙 크롭 · 축소 · 12색 · 외곽선 */
-  function photoFromImage(img, quiet) {
-    var w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
-    var size = photoSize(), side, sx, sy, px = null;
-    if (!w || !h) { photoFail(); return; }
-    side = Math.min(w, h);
-    sx = Math.floor((w - side) / 2);
-    sy = Math.floor((h - side) / 2);
-    try {
-      var cv = document.createElement('canvas');
-      cv.width = size;
-      cv.height = size;
-      var g = cv.getContext('2d');
-      if (!g || !g.getImageData) throw new Error('no canvas');
-      g.imageSmoothingEnabled = true;
-      if ('imageSmoothingQuality' in g) g.imageSmoothingQuality = 'high';
-      g.fillStyle = '#FFFFFF';
-      g.fillRect(0, 0, size, size);
-      g.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-      px = g.getImageData(0, 0, size, size).data;
-    } catch (e) {
-      px = null;
-    }
-    if (!px) { photoFail(); return; }
-    var built = phBuild(px, size);
-    if (!built.url || !setPhoto(built.url)) { photoFail(); return; }
-    S.photoBusy = false;
-    S.photoErr = '';
-    render(true);
-    if (!quiet) showToast('사진으로 캐릭터를 만들었어요');
-  }
-
-  /* 새로고침 뒤에는 원본 사진이 없습니다 — 저장된 도트 PNG 로 굵기만 다시 맞춥니다 */
-  function photoFromStored() {
-    var url = photoUrl();
-    if (!url || typeof Image !== 'function') return false;
-    S.photoBusy = true;
-    render(true);
-    var img = new Image();
-    img.onload = function () { phImg = img; photoFromImage(img, true); };
-    img.onerror = photoFail;
-    img.src = url;
-    return true;
-  }
-
-  /* 파일 선택·촬영·드래그&드롭 → 이 기기 안에서만 읽습니다 */
-  function photoLoad(file) {
-    if (!file) return;
-    S.photoErr = '';
-    if (file.type && file.type.indexOf('image/') !== 0) { photoFail(); return; }
-    if (typeof FileReader !== 'function') { photoFail(); return; }
-    S.photoBusy = true;
-    render(true);
-    var fr = new FileReader();
-    fr.onload = function () {
-      var img = new Image();
-      img.onload = function () { phImg = img; photoFromImage(img); };
-      img.onerror = photoFail;          /* HEIC 등 브라우저가 못 여는 사진 */
-      img.src = String(fr.result || '');
-    };
-    fr.onerror = photoFail;
-    fr.readAsDataURL(file);
-  }
-
-  /* 픽셀 굵기 3단계 — 사진이 있으면 같은 사진으로 다시 그립니다 */
-  function photoSetSize(size) {
-    var v = parseInt(size, 10);
-    if (PH_SIZES.indexOf(v) < 0) return;
-    S.photoSize = v;
-    S.photoErr = '';
-    if (photoUrl()) {
-      if (phImg) {
-        S.photoBusy = true;
-        render(true);
-        setTimeout(function () { photoFromImage(phImg, true); }, 0);
-      } else {
-        photoFromStored();
-      }
-      return;
-    }
-    render(true);
-  }
-
-  /* 캐릭터 한 개의 그림 — 'isol'이면 지금까지의 실버 하트, 'photo'면 저장한 사진 */
+  /* 캐릭터 한 개의 그림 — 'isol'이면 지금까지의 실버 하트 */
   function mascotOf(id, cls, act, deco) {
-    var inner, a = null;
-    if (id === PH_ID && photoUrl()) {
-      inner = '<img class="av-photo" src="' + photoUrl() + '" alt="내 사진 픽셀 캐릭터" decoding="async">';
-    } else {
-      a = (!id || id === 'isol' || id === PH_ID) ? null : avatarById(id);
-      inner = a
-        ? avSvg(a)
-        : '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async">';
-      if (a && deco) inner = inner.replace(' role="img" aria-label="픽셀 캐릭터"', ' aria-hidden="true"');
-    }
+    var a = (!id || id === 'isol') ? null : avatarById(id);
+    var inner = a
+      ? avSvg(a)
+      : '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async">';
+    if (a && deco) inner = inner.replace(' role="img" aria-label="픽셀 캐릭터"', ' aria-hidden="true"');
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '"' +
       (act ? ' role="button" tabindex="0" data-act="' + act + '" aria-label="내 캐릭터 바꾸기"' : '') +
       '>' + inner + '</span>';
@@ -4308,36 +3912,6 @@
       '</button>';
   }
 
-  /* 고르기 화면 맨 위 — 내 사진으로 만들기 (사진은 이 기기 안에서만 처리) */
-  function photoCardHtml() {
-    var url = photoUrl(), size = photoSize(), out = [], sizes, i;
-    out.push('<section class="avphoto" aria-label="내 사진으로 만들기">');
-    out.push('<div class="avphoto-h"><span class="avphoto-i" aria-hidden="true">📷</span>' +
-      '<b>내 사진으로 만들기</b></div>');
-    out.push('<p class="avphoto-p">사진을 올리면 가운데를 정사각으로 잘라 도트 캐릭터로 그려요. ' +
-      '눈·입은 사진 그대로 두고 색만 앱 톤으로 줄여요.</p>');
-    out.push('<div class="avphoto-row">');
-    out.push('<label class="avphoto-btn"><span>' + (url ? '다른 사진으로 바꾸기' : '사진 올리기') + '</span>' +
-      '<input type="file" id="avPhotoIn" accept="image/*" aria-label="사진 고르기"></label>');
-    if (url) out.push('<button type="button" class="avphoto-del" data-act="photo-remove">사진 지우기</button>');
-    out.push('</div>');
-    /* 픽셀 굵기 3단계 */
-    sizes = [[24, '굵게'], [32, '보통'], [40, '섬세']];
-    out.push('<div class="avphoto-sizes" role="group" aria-label="픽셀 굵기">');
-    out.push('<span class="avphoto-sz-l">픽셀 굵기</span>');
-    for (i = 0; i < sizes.length; i++) {
-      out.push('<button type="button" class="avphoto-sz' + (size === sizes[i][0] ? ' on' : '') +
-        '" data-act="photo-size" data-val="' + sizes[i][0] + '" aria-pressed="' +
-        (size === sizes[i][0] ? 'true' : 'false') + '">' + sizes[i][1] + '</button>');
-    }
-    out.push('</div>');
-    if (S.photoBusy) out.push('<p class="avphoto-msg" role="status">사진을 픽셀로 바꾸는 중이에요…</p>');
-    else if (S.photoErr) out.push('<p class="avphoto-msg err" role="status">' + esc(S.photoErr) + '</p>');
-    out.push('<p class="avphoto-fine">사진은 이 기기에서만 처리되고 어디로도 전송되지 않아요</p>');
-    out.push('</section>');
-    return out.join('');
-  }
-
   function viewAvatars() {
     var out = [];
     out.push('<header class="mast small">' +
@@ -4345,11 +3919,9 @@
       '<h1 class="mast-h">내 캐릭터</h1>' +
       '<p class="mast-p">헤더 · 시작 카드 · 완료 배너에 함께 쓰여요</p>' +
       '</header>');
-    out.push(photoCardHtml());
     out.push('<section class="avpick" aria-label="내 캐릭터">');
     out.push('<p class="avpick-p">마음에 드는 캐릭터를 누르면 바로 바뀌어요. 13가지 모두 무료예요.</p>');
     out.push('<div class="avg">');
-    if (photoUrl()) out.push(avCellHtml(PH_ID));   /* 사진 아바타는 맨 앞 칸 */
     out.push(avCellHtml('isol'));
     for (var i = 0; i < AVATARS.length; i++) out.push(avCellHtml(AVATARS[i].id));
     out.push('</div>');
@@ -4507,16 +4079,6 @@
         showToast(val === 'isol' ? '기본 캐릭터로 바꿨어요' : '캐릭터를 바꿨어요');
       }
       render(true);
-      return;
-    }
-    if (act === 'photo-remove') {
-      clearPhoto();
-      render(true);
-      showToast('사진을 지웠어요');
-      return;
-    }
-    if (act === 'photo-size') {
-      photoSetSize(val);
       return;
     }
     if (act === 'toggle') {
@@ -4709,24 +4271,6 @@
     if (t && t.id === 'proCode') S.proDraft = t.value || '';
   }
 
-  /* 사진 파일 선택 — input[type=file] 은 화면을 다시 그려도 같은 #app 안에 있어 여기서 받습니다 */
-  function onChange(e) {
-    var t = e && e.target;
-    if (t && t.id === 'avPhotoIn' && t.files && t.files.length) photoLoad(t.files[0]);
-  }
-
-  function onDragOver(e) {
-    if (!S.avatarPick) return;
-    if (e && e.preventDefault) e.preventDefault();   /* 놓을 수 있게 */
-  }
-
-  function onDrop(e) {
-    if (!S.avatarPick) return;
-    if (e && e.preventDefault) e.preventDefault();
-    var dt = e && e.dataTransfer;
-    if (dt && dt.files && dt.files.length) photoLoad(dt.files[0]);
-  }
-
   function onKey(e) {
     var t = e && e.target;
     if (!t) return;
@@ -4746,9 +4290,6 @@
       app.sgBound = true;
       app.addEventListener('click', onClick);
       app.addEventListener('input', onInput);
-      app.addEventListener('change', onChange);
-      app.addEventListener('dragover', onDragOver);
-      app.addEventListener('drop', onDrop);
       app.addEventListener('keydown', onKey);
     }
     if (typeof document !== 'undefined' && document.querySelectorAll) {
@@ -4895,28 +4436,7 @@
       reset: function () { avStore = null; },
       svg: function (id) { var a = avatarById(id); return a ? avSvg(a) : ''; },
       html: function (cls) { return mascot(cls); },
-      row: avatarRowHtml,
-      /* 사진 → 픽셀 캐릭터 (검사·검수용 창구) */
-      photo: {
-        key: PH_KEY,
-        id: PH_ID,
-        sizes: PH_SIZES.slice(),
-        size: photoSize,
-        setSize: photoSetSize,
-        tones: PH_TONES.slice(),
-        plate: PH_PLATE,
-        outline: PH_OUT,
-        grid: phGrid,
-        png: phPngUrl,
-        build: phBuild,
-        url: photoUrl,
-        set: function (url) { var k = setPhoto(url); render(); return k; },
-        clear: function () { clearPhoto(); render(); },
-        fail: photoFail,
-        reset: function () { phStore = null; },
-        loaded: function () { return !!phImg; },
-        html: photoCardHtml
-      }
+      row: avatarRowHtml
     },
     data: {
       FLOW: FLOW,
