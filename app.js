@@ -68,6 +68,7 @@
      광고 차단기·오프라인·count.js 미로드 상태에서도 오류 없이 넘어갑니다. */
   var TRACK_SEEN = {};
   var TRACK_VIEW = '';
+  var TRACK_QUEUE = [];   /* count.js가 아직 안 왔을 때(느린 3G·광고차단기) 잠시 모아 두는 이벤트 */
 
   function track(ev, once) {
     try {
@@ -77,8 +78,21 @@
       var gc = (typeof window !== 'undefined') ? window.goatcounter : null;
       if (gc && typeof gc.count === 'function') {
         gc.count({ path: ev, title: ev, event: true });
+      } else if (TRACK_QUEUE.length < 20) {
+        TRACK_QUEUE.push(ev);
       }
     } catch (e) { /* 통계 실패는 앱 동작에 영향을 주지 않습니다 */ }
+  }
+
+  function flushTrack() {
+    try {
+      var gc = (typeof window !== 'undefined') ? window.goatcounter : null;
+      if (!gc || typeof gc.count !== 'function') return;
+      while (TRACK_QUEUE.length) {
+        var ev = TRACK_QUEUE.shift();
+        gc.count({ path: ev, title: ev, event: true });
+      }
+    } catch (e) { /* 그대로 두고 넘어갑니다 */ }
   }
 
   /* 지금 화면이 바뀔 때만 단계 이벤트를 보냅니다 (다시 그릴 때 중복 0). */
@@ -4165,7 +4179,19 @@
     }
     useLang(pickLang());
     applyChrome();
-    if (LANG === 'en') track('skin-en-visit', true);   /* 영어권 트래픽 — 경로(/en)와 별도로 이벤트로도 남깁니다 */
+    if (LANG === 'en') {
+      /* 영어권 트래픽 — 경로(/en)와 별도로 이벤트로도 남깁니다. count.js가 늦게 와도 놓치지 않게 load 뒤에 보냅니다. */
+      if (typeof window !== 'undefined' && window.addEventListener) {
+        window.addEventListener('load', function () { track('skin-en-visit', true); });
+      } else {
+        track('skin-en-visit', true);
+      }
+    }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('load', function () { setTimeout(flushTrack, 300); });
+    } else if (typeof setTimeout === 'function') {
+      setTimeout(flushTrack, 1200);
+    }
     loadPro();
     /* Play 결제 감지 — 일반 브라우저에서는 아무 것도 바뀌지 않는다. */
     detectPlayBilling();
