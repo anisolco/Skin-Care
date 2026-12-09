@@ -316,6 +316,8 @@
     opts = opts || {};
     var changed = lang !== LANG;
     useLang(lang);
+    syncProBody();      /* 영어는 잠금이 없으니 탭 자물쇠도 함께 감춥니다 */
+    syncLangLocks();    /* 언어마다 다른 잠금을 그 언어의 방침에 맞춥니다 */
     if (!opts.keepSaved) {
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* 저장 못 해도 화면은 바뀝니다 */ }
     }
@@ -717,10 +719,12 @@
     return '';
   }
 
-  /* ---------------- Q1 잠금 (무료 3 · PRO 15) --------------
+  /* ---------------- Q1 잠금 (한국어 무료 3 · PRO 25 / 영어 전면 무료) --------------
 
      FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-     무료는 여드름·흔적(acne) 3개, 나머지 13묶음 23개는 PRO입니다. */
+     한국어는 여드름·흔적(acne) 3개만 무료, 나머지 25개는 PRO입니다.
+     영어는 2026-12-09 사용자 방침(해외엔 안 팔기 — 영어판 전면 무료, 아마존 제휴만)에 따라
+     잠금 없이 28개 전부 열립니다. 판정은 아래 proOpen() 하나만 봅니다. */
 
   function groupIsPro(g) {
     var gs = FLOW.steps.q1.groups || [];
@@ -730,7 +734,7 @@
 
   function concernLocked(id) {
     var o = q1Option(id);
-    return !!(o && groupIsPro(o.group) && !isPro());
+    return !!(o && groupIsPro(o.group) && !proOpen());
   }
 
   /* 잠긴 고민을 눌렀을 때(또는 내부 경로로 들어왔을 때) PRO 안내 화면으로 */
@@ -793,7 +797,7 @@
   }
 
   function guardEntry() {
-    if (isPro()) return false;
+    if (proOpen()) return false;
     var key = hashLockedTarget();
     if (!key) return false;
     var o = q1Option(key);
@@ -1865,7 +1869,7 @@
     out.push(barHtml());
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
     out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
-    if (!isPro() && proN) {
+    if (!proOpen() && proN) {
       out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 볼 수 있어요. 나머지 ' + proN +
         '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
     }
@@ -1876,7 +1880,7 @@
       if (o.group && o.group !== lastGroup) {
         lastGroup = o.group;
         out.push('<div class="pick-group">' + esc(groupLabel(o.group)) +
-          (groupIsPro(o.group) && !isPro() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
+          (groupIsPro(o.group) && !proOpen() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
       }
       var on = S.picked.indexOf(o.id) > -1;
       var locked = concernLocked(o.id);
@@ -3015,9 +3019,48 @@
 
   function isPro() { return !!S.pro; }
 
+  /* 이 화면에서 PRO 잠금이 열려 있는지.
+     한국어는 코드·Play 결제로 등록한 이용권(isPro), 영어는 전면 무료라 항상 열려 있습니다.
+     잠금과 관계된 판정은 모두 이 함수를 거치게 해 두 언어가 서로 새지 않게 합니다. */
+  function proOpen() { return LANG === 'en' || isPro(); }
+
+  /* 언어를 바꿀 때 잠금 상태를 새 방침에 맞춥니다.
+     · 영어로 가면 잠금 화면·이용권 안내를 닫습니다(전면 무료).
+     · 한국어로 돌아오면 영어에서 골라 둔 PRO 고민을 다시 잠그고,
+       그 고민으로 결과를 보고 있었다면 질문 첫 화면으로 돌려 놓습니다.
+       (한국어 화면에서 잠금을 벗어나는 길을 만들지 않기 위해서입니다.) */
+  function syncLangLocks() {
+    if (LANG === 'en') {
+      S.lockQuiz = false;
+      S.lockHint = '';
+      S.lockConcern = '';
+      S.lockConcernId = '';
+      S.proNotice = '';
+      S.proMsg = '';
+      S.proMsgType = '';
+      return;
+    }
+    var kept = [], dropped = false;
+    for (var i = 0; i < S.picked.length; i++) {
+      if (concernLocked(S.picked[i])) { dropped = true; continue; }
+      kept.push(S.picked[i]);
+    }
+    if (!dropped) return;
+    S.picked = kept;
+    S.answers = {};
+    S.idx = 0;
+    S.stage = 'q1';
+    S.saved = [];
+    S.lockQuiz = false;
+    S.lockHint = '';
+    S.lockConcern = '';
+    S.lockConcernId = '';
+  }
+
   function syncProBody() {
     if (typeof document === 'undefined' || !document.body || !document.body.classList) return;
-    if (S.pro) document.body.classList.add('is-pro');
+    /* is-pro 는 탭의 자물쇠 표시를 감추는 데도 쓰입니다 — 영어는 잠금이 없으니 함께 감춥니다. */
+    if (proOpen()) document.body.classList.add('is-pro');
     else document.body.classList.remove('is-pro');
   }
 
@@ -3094,6 +3137,7 @@
   /* 기간이 화면을 켜 둔 사이에 끝날 수 있으니 그릴 때마다 확인합니다.
      방금 만료됐으면 true 를 돌려 주어 바깥에서 안내를 띄울 수 있게 합니다. */
   function proCheck() {
+    if (LANG === 'en') return false;   /* 영어는 만료될 이용권이 없습니다 */
     if (!S.pro || !S.proInfo || !proIsExpired(S.proInfo)) return false;
     applyProRecord(S.proInfo);
     return true;
@@ -3101,6 +3145,7 @@
 
   /* 화면 맨 위 배너 — PRO면 남은 기간, 기간이 끝났으면 새 이용권 안내 */
   function proBannerHtml() {
+    if (LANG === 'en') return '';   /* 영어는 이용권 개념이 없습니다 */
     if (S.pro) return proStatusHtml();
     if (S.proNotice) return '<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>';
     return '';
@@ -3108,7 +3153,7 @@
 
   /* 남은 기간 표시 — "PRO 이용 중 (남은 기간: D-90)" */
   function proStatusHtml() {
-    if (!S.pro) return '';
+    if (LANG === 'en' || !S.pro) return '';
     var line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
     return '<p class="pro-status" role="status">' + line + '</p>';
   }
@@ -3765,9 +3810,9 @@
   function viewHtml() {
     if (S.legal) return viewLegal(S.legal);
     if (S.tab === 'table') return viewTable();
-    if (S.lockQuiz) return viewLock('quiz');
-    if (S.tab === 'kit') return S.pro ? viewKit() : viewLock('kit');
-    if (S.tab === 'log') return S.pro ? viewLog() : viewLock('log');
+    if (S.lockQuiz && !proOpen()) return viewLock('quiz');
+    if (S.tab === 'kit') return proOpen() ? viewKit() : viewLock('kit');
+    if (S.tab === 'log') return proOpen() ? viewLog() : viewLock('log');
     if (S.stage === 'result') return viewResult();
     if (S.stage === 'ask') return viewAsk();
     return viewQ1();
@@ -3803,7 +3848,7 @@
       /* 잠긴 탭은 화면 읽기 프로그램에도 PRO 이용권이 필요하다고 알립니다 */
       if (t === 'kit' || t === 'log') {
         var label = (UI.proTitles && UI.proTitles[t]) || t;
-        tabs[i].setAttribute('aria-label', S.pro ? label : label + UI.proRequiredSuffix);
+        tabs[i].setAttribute('aria-label', proOpen() ? label : label + (UI.proRequiredSuffix || ''));
       }
     }
   }
@@ -3895,8 +3940,8 @@
       return;
     }
     if (act === 'save') {
-      /* 무료 사용자는 내 기록(PRO)으로 안내 */
-      if (!isPro()) {
+      /* 한국어 무료 사용자는 내 기록(PRO)으로 안내 — 영어는 전부 열려 있습니다 */
+      if (!proOpen()) {
         S.lockHint = 'save';
         goTab('log');
         showToast('내 기록은 PRO 이용권으로 열려요');
