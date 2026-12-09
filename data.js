@@ -461,6 +461,7 @@ var RESULTS = [
     id: 'blackhead', name: '좁쌀·블랙헤드', short: '좁쌀', badge: '일반의약품', status: 'ok',
     act: 'bha',
     oint: 'acrin',
+    shopIds: ['bha'],
     ing: '살리실산 2%',
     ingNote: '모공 입구의 각질·피지를 녹여 비워요',
     prod: '애크린겔', dose: '하루 1번 · 저녁',
@@ -473,6 +474,7 @@ var RESULTS = [
     id: 'red', name: '붓고 아픈 빨간 뾰루지', short: '빨간 뾰루지', badge: '일반의약품', status: 'worse',
     act: 'nsaid',
     oint: 'acnon',
+    shopIds: [],
     ing: '이부프로펜피코놀 + IPMP',
     ingNote: '부은 염증을 가라앉히고 균 번식을 막아요',
     prod: '애크논 크림', dose: '뾰루지에만 콕',
@@ -484,6 +486,7 @@ var RESULTS = [
     id: 'pus', name: '노란 고름·화농성', short: '고름', badge: '일반의약품', status: 'worse',
     act: 'bpo',
     oint: 'patima',
+    shopIds: [],
     ing: '벤조일퍼옥사이드 2.5%',
     ingNote: '산소로 여드름균을 줄여 고름을 가라앉혀요',
     prod: '파티마겔 2.5%', dose: '밤 1번',
@@ -495,6 +498,7 @@ var RESULTS = [
     id: 'mild', name: '살짝 올라온 예민 트러블', short: '예민 트러블', badge: '일반의약품', status: 'sensitive',
     act: 'niacinamide',
     oint: 'sevita',
+    shopIds: ['niacinamide'],
     ing: '니코틴산아미드 4%',
     ingNote: '자극 적게 피지와 붉은기를 진정해요',
     prod: '세비타비겔', dose: '하루 2번',
@@ -507,6 +511,7 @@ var RESULTS = [
     id: 'redness', name: '여드름 + 전체 붉은기', short: '붉은기', badge: '일반의약품', status: 'sensitive',
     act: 'azelaic',
     oint: 'azelia',
+    shopIds: ['azelaic'],
     ing: '아젤라산 20%',
     ingNote: '여드름·각질·붉은기를 한 번에 정리해요',
     prod: '아젤리아 크림', dose: '하루 2번',
@@ -519,6 +524,7 @@ var RESULTS = [
     id: 'open', name: '피·진물 나는 열린 상처', short: '열린 상처', badge: '패치', status: 'worse',
     act: 'patch',
     oint: 'patch',
+    shopIds: ['patch'],
     ing: '하이드로콜로이드 패치',
     ingNote: '진물을 흡수하고 세균을 막아 아물게 해요',
     prod: '여드름 패치', dose: '12~24시간',
@@ -530,6 +536,7 @@ var RESULTS = [
   {
     id: 'healed', name: '막 닫힌 상처', short: '막 닫힘', badge: '보습 + 차단', status: 'ok',
     act: 'barrier',
+    shopIds: ['panthenol', 'ceramide'],
     ing: '판테놀 · 세라마이드',
     ingNote: '새로 닫힌 장벽을 채워 자리 잡게 해요',
     prod: '판테놀 크림', dose: '하루 2번 · 얇게',
@@ -540,7 +547,7 @@ var RESULTS = [
   {
     id: 'pie', name: '붉은 자국 (PIE)', short: '붉은 자국', badge: '보습 + 차단', status: 'ok',
     act: 'soothing',
-    shopIds: ['madecassoside', 'sun-cream'],
+    shopIds: ['madecassoside', 'panthenol'],
     ing: '진정 보습 (병풀·판테놀)',
     ingNote: '염증이 남은 자국 — 진정·차단이 먼저예요',
     prod: '병풀·판테놀 크림', dose: '하루 2번',
@@ -553,6 +560,7 @@ var RESULTS = [
     id: 'mark', name: '갈색·어두운 자국 (PIH)', short: '갈색 자국', badge: '일반의약품', status: 'ok',
     act: 'hydroquinone',
     oint: 'melatoning',
+    shopIds: ['sun-cream'],
     ing: '히드로퀴논 2% + 선크림',
     ingNote: '멜라닌 색소를 막아 자국을 옅게 해요',
     prod: '멜라토닝 크림', dose: '하루 2번 · 자국에만',
@@ -563,6 +571,7 @@ var RESULTS = [
   {
     id: 'dry', name: '살짝 건조·각질', short: '건조·각질', badge: '보습', status: 'sensitive',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol'],
     ing: '세라마이드 · 판테놀',
     ingNote: '벗겨진 각질 사이를 채워 당김을 줄여요',
     prod: '세라마이드 보습 크림', dose: '하루 2번',
@@ -573,6 +582,7 @@ var RESULTS = [
   {
     id: 'burn', name: '따갑고 붉고 열감', short: '따갑고 열감', badge: '연고 중단', status: 'worse',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol', 'ha-serum'],
     ing: '장벽 회복 4총사',
     ingNote: '세라마이드·판테놀·히알루론산·스쿠알란으로 채워요',
     prod: '세라마이드 장벽 크림', dose: '하루 2~3번',
@@ -584,6 +594,7 @@ var RESULTS = [
   {
     id: 'urgent', name: '물집·심한 가려움·붓기', short: '물집·붓기', badge: '진료 필요', status: 'alert', tone: 'alert',
     act: 'none',
+    shopIds: [],
     ing: '지금은 성분보다 진료가 먼저',
     ingNote: '물집·심한 가려움·붓기는 접촉피부염 신호일 수 있어요',
     prod: '피부과 진료', dose: '오늘 안에',
@@ -595,6 +606,7 @@ var RESULTS = [
   {
     id: 'flake-oil', name: '유분 많은 T존 각질', short: 'T존 각질', badge: '각질 케어', status: 'ok', cat: 'flake',
     act: 'bha',
+    shopIds: ['bha', 'lha-pad'],
     ing: 'BHA(살리실산) · LHA',
     ingNote: '모공 속 피지와 묵은 각질을 녹여 정돈해요',
     prod: 'BHA 토너·세럼', dose: '주 2~3회 · 저녁',
@@ -605,7 +617,7 @@ var RESULTS = [
   {
     id: 'flake-dry', name: '하얗게 뜨는 각질', short: '하얀 각질', badge: '순한 각질 케어', status: 'sensitive', cat: 'flake',
     act: 'pha',
-    shopIds: ['pha-toner', 'lha-pad'],
+    shopIds: ['pha-toner', 'ceramide'],
     ing: 'PHA(글루코노락톤) + 세라마이드',
     ingNote: '자극 없이 각질만 정돈하고 보습막을 채워요',
     prod: 'PHA 토너 + 세라마이드 크림', dose: '주 2~3회 · 밤',
@@ -616,7 +628,7 @@ var RESULTS = [
   {
     id: 'flake-dull', name: '거칠고 칙칙한 각질', short: '거친 각질', badge: '결·광채', status: 'ok', cat: 'flake',
     act: 'aha',
-    shopIds: ['aha-toner', 'sun-cream'],
+    shopIds: ['aha-toner', 'lactic'],
     ing: 'AHA(글리콜산·락틱산)',
     ingNote: '표면 묵은 각질을 정돈해 결·광채를 살려요',
     prod: 'AHA 토너·세럼', dose: '주 2~3회 · 밤만',
@@ -627,6 +639,7 @@ var RESULTS = [
   {
     id: 'dry-watery', name: '수부지 (속당김·번들거림)', short: '수부지', badge: '수분 보습', status: 'sensitive', cat: 'dry',
     act: 'ha',
+    shopIds: ['ha-serum', 'panthenol'],
     ing: '히알루론산 + 판테놀 B5',
     ingNote: '가벼운 수분을 끌어당겨 속당김을 풀어요',
     prod: '수분 세럼 + 판테놀 로션', dose: '하루 2번',
@@ -637,7 +650,7 @@ var RESULTS = [
   {
     id: 'dry-tight', name: '땅기고 갈라지는 건성', short: '땅기는 건성', badge: '장벽 보습', status: 'sensitive', cat: 'dry',
     act: 'barrier',
-    shopIds: ['panthenol', 'ceramide', 'squalane'],
+    shopIds: ['ceramide', 'squalane'],
     ing: '세라마이드 + 스쿠알란',
     ingNote: '장벽 틈새를 메우고 수분 증발을 막아요',
     prod: '세라마이드 크림 + 스쿠알란 오일', dose: '하루 2~3번',
@@ -648,6 +661,7 @@ var RESULTS = [
   {
     id: 'dry-lift', name: '탄력 저하·잔주름 동반 건조', short: '탄력·잔주름', badge: '주름·탄력', status: 'sensitive', cat: 'dry',
     act: 'bakuchiol',
+    shopIds: ['bakuchiol', 'egf-cream'],
     ing: '바쿠치올 + EGF',
     ingNote: '순한 레티놀 대안 + 회복 단백질로 탄력·보습을 같이',
     prod: '바쿠치올 세럼 + EGF 크림', dose: '하루 2번',
@@ -658,6 +672,7 @@ var RESULTS = [
   {
     id: 'dry-red', name: '세안 뒤 붉고 예민한 건조', short: '예민한 건조', badge: '진정 보습', status: 'sensitive', cat: 'dry',
     act: 'soothing',
+    shopIds: ['madecassoside', 'panthenol'],
     ing: '마데카소사이드 + 판테놀',
     ingNote: '자극받은 피부를 진정하고 수분 장벽을 회복해요',
     prod: '병풀·판테놀 진정 크림', dose: '하루 2번',
@@ -668,6 +683,7 @@ var RESULTS = [
   {
     id: 'flush', name: '열감 오르는 홍조', short: '열감 홍조', badge: '홍조 케어', status: 'sensitive', cat: 'sensitive',
     act: 'azelaic',
+    shopIds: ['azelaic', 'madecassoside'],
     ing: '아젤라산 10~20% + 병풀',
     ingNote: '붉은기·열감을 진정하고 피부 톤을 골라요',
     prod: '아젤라산 크림 + 병풀 세럼', dose: '하루 1~2번',
@@ -678,7 +694,7 @@ var RESULTS = [
   {
     id: 'barrier', name: '무너진 장벽 (따갑고 붉음)', short: '장벽 손상', badge: '장벽 회복', status: 'worse', cat: 'sensitive',
     act: 'barrier',
-    shopIds: ['panthenol', 'ceramide', 'egf-cream'],
+    shopIds: ['panthenol', 'ceramide', 'madecassoside'],
     ing: '판테놀 + 세라마이드 + 마데카소사이드',
     ingNote: '무너진 장벽을 지키고 진정에 집중해요',
     prod: '장벽 크림 + 진정 앰플', dose: '하루 2~3번',
@@ -693,6 +709,7 @@ var RESULTS = [
     id: 'itch-follicle', name: '간지러운 좁쌀 (모낭염 의심)', short: '가려운 좁쌀', badge: '일반의약품', status: 'sensitive', cat: 'itch',
     act: 'niacinamide', prodK: '대표 약국 연고',
     oint: 'sevita',
+    shopIds: ['niacinamide'],
     ing: '니코틴산아미드 4%',
     ingNote: '자극 적게 피지와 붉은기를 진정해요',
     prod: '세비타비겔', dose: '하루 2번',
@@ -704,6 +721,7 @@ var RESULTS = [
   {
     id: 'itch-dry', name: '건조·장벽 손상 간지러움', short: '건조 가려움', badge: '장벽 보습', status: 'sensitive', cat: 'itch',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol'],
     ing: '세라마이드 + 판테놀',
     ingNote: '벗겨진 장벽을 채워 가려움을 줄여요',
     prod: '세라마이드 크림', dose: '하루 2~3번',
@@ -714,6 +732,7 @@ var RESULTS = [
   {
     id: 'itch-contact', name: '접촉 후 간지러움 (의심)', short: '접촉 후 가려움', badge: '중단 + 진정', status: 'worse', cat: 'itch',
     act: 'soothing',
+    shopIds: ['madecassoside', 'panthenol'],
     ing: '병풀·판테놀 진정 크림',
     ingNote: '자극받은 부위를 진정하고 장벽을 덮어요',
     prod: '병풀·판테놀 크림', dose: '하루 2번 · 얇게',
@@ -728,7 +747,7 @@ var RESULTS = [
   {
     id: 'cd-face', name: '접촉성 피부염 · 화장품', short: '접촉성 피부염', badge: '중단 + 진정', status: 'worse', cat: 'itch',
     act: 'soothing',
-    shopIds: ['panthenol', 'madecassoside', 'ceramide', 'cleanser-dry'],
+    shopIds: ['panthenol', 'madecassoside'],
     ing: '판테놀 + 마데카소사이드',
     ingNote: '원인 제품을 끊고 붉은기·따가움을 가라앉혀요',
     prod: '시카 보습 크림', dose: '하루 2번 · 얇게',
@@ -749,7 +768,7 @@ var RESULTS = [
   {
     id: 'cd-metal', name: '접촉성 피부염 · 금속', short: '금속 접촉', badge: '중단 + 진정', status: 'worse', cat: 'itch',
     act: 'barrier',
-    shopIds: ['panthenol', 'vaseline', 'ceramide'],
+    shopIds: ['panthenol', 'vaseline'],
     ing: '판테놀 + 바셀린 막',
     ingNote: '땀·마찰을 막고 자극받은 자리를 덮어요',
     prod: '판테놀 밤 + 바셀린', dose: '하루 2번',
@@ -770,7 +789,7 @@ var RESULTS = [
   {
     id: 'cd-hand', name: '접촉성 피부염 · 손', short: '손 접촉', badge: '중단 + 진정', status: 'worse', cat: 'itch',
     act: 'barrier',
-    shopIds: ['panthenol', 'ceramide', 'cleanser-dry', 'vaseline'],
+    shopIds: ['panthenol', 'ceramide'],
     ing: '판테놀 + 세라마이드',
     ingNote: '물·세제로 벗겨진 손 피부 장벽을 채워요',
     prod: '무향 핸드크림', dose: '하루 3~5번',
@@ -791,6 +810,7 @@ var RESULTS = [
   {
     id: 'cd-urgent', name: '접촉성 피부염 · 물집', short: '물집·부기', badge: '진료 필요', status: 'alert', tone: 'alert',
     cat: 'itch', act: 'none',
+    shopIds: [],
     ing: '지금은 성분보다 진료가 먼저',
     ingNote: '물집·진물·눈가 부기는 진료가 먼저예요',
     prod: '피부과 진료', dose: '오늘 안에',
@@ -805,7 +825,7 @@ var RESULTS = [
   {
     id: 'foll-shave', name: '모낭염 · 면도 자리', short: '면도 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
     act: 'soothing',
-    shopIds: ['shave-gel', 'panthenol', 'cleanser-acne', 'niacinamide'],
+    shopIds: ['niacinamide', 'panthenol', 'shave-gel'],
     ing: '나이아신아마이드 + 판테놀',
     ingNote: '모낭 주변 붉은기와 자극을 가라앉혀요',
     prod: '진정 젤 + 무향 보습', dose: '하루 2번',
@@ -826,7 +846,7 @@ var RESULTS = [
   {
     id: 'foll-body', name: '모낭염 · 등·가슴', short: '몸 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
     act: 'soothing',
-    shopIds: ['body-wash', 'cleanser-acne', 'niacinamide', 'face-towel'],
+    shopIds: ['body-wash', 'niacinamide'],
     ing: '약산성 바디 클렌저 + 나이아신아마이드',
     ingNote: '땀·마찰로 자극받은 모낭을 순하게 씻어요',
     prod: '약산성 바디워시', dose: '하루 1번',
@@ -847,6 +867,7 @@ var RESULTS = [
   {
     id: 'foll-boil', name: '모낭염 · 큰 종기', short: '붓는 종기', badge: '진료 권장', status: 'alert', cat: 'acne',
     act: 'none',
+    shopIds: [],
     ing: '짠다고 해결되지 않아요',
     ingNote: '큰 종기는 처방이 필요할 수 있어요',
     prod: '피부과·외과 진료', dose: '2~3일 안에',
@@ -860,6 +881,7 @@ var RESULTS = [
   {
     id: 'nodule', name: '딱딱한 결절·낭종 여드름', short: '결절·낭종', badge: '진료 권장', status: 'worse', cat: 'acne',
     act: 'soothing',
+    shopIds: ['madecassoside', 'panthenol'],
     ing: '병풀·판테놀 진정 크림',
     ingNote: '깊은 염증은 바르는 것만으로 빠지지 않아요',
     prod: '진정 크림 (진료 전까지)', dose: '하루 2번',
@@ -873,7 +895,7 @@ var RESULTS = [
   {
     id: 'heat-sun', name: '야외·운동 후 달아오름', short: '야외 후 열감', badge: '쿨링 + 진정', status: 'sensitive', cat: 'heat',
     act: 'soothing',
-    shopIds: ['madecassoside', 'allantoin', 'sun-cream', 'cotton-pad'],
+    shopIds: ['madecassoside'],
     ing: '병풀·마데카소사이드',
     ingNote: '열 오른 피부를 빠르게 진정해요',
     prod: '진정 젤·병풀 세럼', dose: '열 오를 때마다',
@@ -884,6 +906,7 @@ var RESULTS = [
   {
     id: 'heat-flush', name: '히터·홍조로 화끈거림', short: '화끈거림', badge: '홍조 진정', status: 'sensitive', cat: 'heat',
     act: 'soothing',
+    shopIds: ['panthenol', 'madecassoside'],
     ing: '판테놀 + 마데카소사이드',
     ingNote: '화끈거리는 홍조를 가라앉히고 장벽을 덮어요',
     prod: '진정 크림', dose: '하루 2번',
@@ -895,6 +918,7 @@ var RESULTS = [
     id: 'heat-inflamed', name: '염증 부위가 뜨거움', short: '염증 열감', badge: '일반의약품', status: 'worse', cat: 'heat',
     act: 'nsaid', prodK: '대표 약국 연고',
     oint: 'acnon',
+    shopIds: [],
     ing: '이부프로펜피코놀 + IPMP',
     ingNote: '뜨겁게 부은 염증을 가라앉혀요',
     prod: '애크논 크림', dose: '뜨거운 곳에만 콕',
@@ -906,7 +930,7 @@ var RESULTS = [
   {
     id: 'heat-sudden', name: '이유 없이 갑자기 달아오름', short: '이유 없는 열감', badge: '저자극 진정', status: 'sensitive', cat: 'heat',
     act: 'soothing', acts: ['soothing'],
-    shopIds: ['panthenol', 'madecassoside', 'allantoin'],
+    shopIds: ['panthenol', 'madecassoside'],
     ing: '판테놀 + 마데카소사이드',
     ingNote: '자극 없이 오르는 열감을 진정하고 수분으로 식혀요',
     prod: '저자극 진정 크림', dose: '열 오를 때마다 · 하루 2~3번',
@@ -920,7 +944,7 @@ var RESULTS = [
   {
     id: 'pore-oily', name: '피지로 넓어진 모공', short: '피지형 모공', badge: '피지·모공 케어', status: 'ok', cat: 'pore',
     act: 'niacinamide', acts: ['niacinamide', 'bha'],
-    shopIds: ['niacinamide', 'bha', 'cleansing-oil', 'pillowcase'],
+    shopIds: ['niacinamide', 'bha'],
     ing: '나이아신아마이드 + BHA',
     ingNote: '피지를 줄이고 모공 입구 각질을 비워요',
     prod: '나이아신아마이드 세럼', dose: '하루 2번 · BHA는 주 2회',
@@ -932,7 +956,7 @@ var RESULTS = [
   {
     id: 'pore-loose', name: '처진 세로 모공', short: '세로 모공', badge: '탄력·모공', status: 'sensitive', cat: 'pore',
     act: 'bakuchiol', acts: ['bakuchiol', 'niacinamide'],
-    shopIds: ['bakuchiol', 'niacinamide'],
+    shopIds: ['bakuchiol'],
     ing: '저자극 레티놀 · 바쿠치올',
     ingNote: '모공 벽을 채워 늘어진 모공을 조여요',
     prod: '레티놀 시카 모공 앰플', dose: '밤 1번 · 이틀에 하루부터',
@@ -944,7 +968,7 @@ var RESULTS = [
   {
     id: 'comedo-black', name: 'T존 블랙헤드', short: '블랙헤드', badge: '각질·피지 케어', status: 'ok', cat: 'comedo',
     act: 'bha', acts: ['bha', 'niacinamide'],
-    shopIds: ['bha', 'niacinamide', 'cleansing-oil'],
+    shopIds: ['bha'],
     ing: 'BHA (살리실산 2%)',
     ingNote: '모공 입구의 산화된 피지를 녹여 비워요',
     prod: 'BHA 세럼 (살리실산 2%)', dose: '주 2~3회 · 저녁',
@@ -957,7 +981,7 @@ var RESULTS = [
   {
     id: 'comedo-white', name: '닫힌 화이트헤드', short: '화이트헤드', badge: '닫힌 좁쌀 케어', status: 'sensitive', cat: 'comedo',
     act: 'pha', acts: ['pha', 'azelaic'],
-    shopIds: ['azelaic', 'niacinamide', 'pha-toner'],
+    shopIds: ['pha-toner', 'azelaic'],
     ing: 'PHA + 아젤라산',
     ingNote: '자극 없이 묵은 각질을 풀어 좁쌀을 가라앉혀요',
     prod: 'PHA 토너 · 아젤라산 크림', dose: 'PHA 주 2회 · 아젤라는 밤',
@@ -969,7 +993,7 @@ var RESULTS = [
   {
     id: 'wrinkle-dry', name: '건조한 잔주름', short: '건조 잔주름', badge: '보습·탄력', status: 'ok', cat: 'wrinkle',
     act: 'barrier', acts: ['barrier', 'ha'],
-    shopIds: ['ceramide', 'panthenol', 'sun-cream', 'humidifier'],
+    shopIds: ['ceramide', 'ha-serum'],
     ing: '세라마이드 + 히알루론산',
     ingNote: '마른 각질 사이를 채워 잔주름을 덜 보이게 해요',
     prod: '세라마이드 크림 + 수분 세럼', dose: '하루 2~3번 · 얇게',
@@ -981,7 +1005,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'sun-cream', 'egf-cream'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: '처진 볼·팔자 주름에 탄력을 채워요',
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
@@ -993,7 +1017,7 @@ var RESULTS = [
   {
     id: 'pore-hair', name: '모공 속 털 (잔털·속모증)', short: '모공 속 털', badge: '구분이 먼저', status: 'sensitive', cat: 'pore',
     act: 'pha', acts: ['pha', 'soothing'],
-    shopIds: ['panthenol', 'bha', 'cleansing-oil', 'face-towel'],
+    shopIds: ['pha-toner', 'bha'],
     ing: 'PHA · 약한 BHA 연화',
     ingNote: '모공 입구 각질을 풀어 털이 덜 도드라지게',
     prod: 'PHA 토너 + 오일 클렌저', dose: 'PHA 주 2회 · 오일 1분',
@@ -1013,7 +1037,7 @@ var RESULTS = [
   {
     id: 'pore-hair-shave', name: '면도 자국·거뭇한 털자리', short: '면도 자국', badge: '털자리 케어', status: 'sensitive', cat: 'pore',
     act: 'soothing', acts: ['soothing', 'pha'],
-    shopIds: ['madecassoside', 'panthenol', 'shave-gel'],
+    shopIds: ['panthenol', 'madecassoside', 'pha-toner', 'shave-gel'],
     ing: '판테놀 + 마데카소사이드',
     ingNote: '면도로 예민해진 털자리 모공을 진정해요',
     prod: '진정 크림 + 순한 PHA 토너', dose: '면도 후 · PHA 주 2회',
@@ -1064,7 +1088,7 @@ var RESULTS = [
   {
     id: 'scalp-folliculitis', name: '반복되는 두피 모낭염', short: '반복 모낭염', badge: '두피 각질 케어', status: 'sensitive', cat: 'scalp',
     act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
-    shopIds: ['bha', 'dandruff-shampoo'],
+    shopIds: ['bha'],
     ing: '살리실산(BHA) 두피 토너',
     ingNote: '모공 입구 각질과 피지를 비워 반복되는 뾰루지를 줄여요',
     prod: '두피 BHA 토너·외용액', prodK: '약국·두피 외용액', dose: '주 2~3회 · 두피에만',
@@ -1077,7 +1101,7 @@ var RESULTS = [
   {
     id: 'kp-rough', name: '오돌토돌 모공각화증 (닭살)', short: '모공각화증', badge: '바디 각질 케어', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
-    shopIds: ['urea-lotion', 'ceramide'],
+    shopIds: ['urea-lotion', 'lactic', 'ceramide'],
     ing: '우레아 10% + 락틱애씨드(AHA)',
     ingNote: '굳은 각질을 불려 풀고 세라마이드로 보습을 채워요',
     prod: '우레아 10% 바디로션', prodK: '바디 케어', dose: '하루 1~2번 · 샤워 후',
@@ -1089,7 +1113,7 @@ var RESULTS = [
   {
     id: 'kp-red', name: '붉은기 동반 모공각화증', short: '붉은기 각화증', badge: '순한 바디 각질', status: 'sensitive', cat: 'body',
     act: 'bodyacid', acts: ['bodyacid', 'barrier'],
-    shopIds: ['ceramide', 'panthenol'],
+    shopIds: ['pha-toner', 'lactic', 'ceramide'],
     ing: 'PHA·락틱애씨드(AHA) + 세라마이드',
     ingNote: '자극 적은 PHA·락틱으로 각질을 풀고 붉은기를 진정해요',
     prod: 'PHA·락틱 바디로션', prodK: '바디 케어', dose: '하루 1번 · 밤',
@@ -1125,7 +1149,7 @@ var RESULTS = [
   {
     id: 'underarm-dark', name: '겨드랑이·사타구니 착색', short: '접힌 부위 착색', badge: '바디 색소 케어', status: 'sensitive', cat: 'body',
     act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
-    shopIds: ['niacinamide', 'tranexamic', 'alpha-arbutin', 'lactic'],
+    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic'],
     ing: '나이아신아마이드 · 알부틴 · 트라넥사민산 + 저농도 락틱(5%)',
     ingNote: '마찰·제모로 생긴 색소는 한두 톤 옅어질 수 있어요',
     prod: '나이아신아마이드 세럼 + 락틱 5% 세럼', prodK: '바디 케어', dose: '하루 1번 · 밤',
@@ -1138,7 +1162,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['retinol', 'shea-butter'],
+    shopIds: ['retinol'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
     ingNote: '카페인은 붓기를 잠깐 가라앉히고, 레티놀은 오래 써야 결이 조금 나아져요',
     prod: '카페인 바디 크림 또는 레티놀 바디 로션', prodK: '바디 케어', dose: '하루 1~2번 · 마사지 3분',
@@ -1200,7 +1224,7 @@ var RESULTS = [
   {
     id: 'wash-sensitive', name: '민감 · 붉어짐 · 열감 세안제', short: '세안제 · 민감', badge: '세안제 가이드', status: 'sensitive', kind: 'wash', cat: 'heat',
     act: 'cleanser-sensitive',
-    shopIds: ['cleanser-dry'],
+    shopIds: ['cleanser-acne'],
     ing: '무향 · 무색소 약산성 젤',
     ingNote: '거품 적은 젤 · 노워시 워터도 가능',
     prod: '판테놀 · 마데카소사이드 · 알란토인', dose: '하루 1회',
@@ -1213,7 +1237,7 @@ var RESULTS = [
   {
     id: 'wash-blackhead', name: '블랙헤드 · 모공 · 선크림 세정', short: '세안제 · 모공', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-pore',
-    shopIds: ['cleansing-oil'],
+    shopIds: ['cleansing-oil', 'cleanser-acne'],
     ing: '클렌징 오일 + 약산성 2차 폼',
     ingNote: '선크림·화장한 날 밤에만',
     prod: '호호바·해바라기씨 오일 · PHA·LHA', dose: '밤 1회',
@@ -1226,7 +1250,7 @@ var RESULTS = [
   {
     id: 'wash-body', name: '몸 · 두피 세안제', short: '세안제 · 몸·두피', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'body',
     act: 'cleanser-body',
-    shopIds: ['body-wash', 'acid-shampoo', 'dandruff-shampoo'],
+    shopIds: ['body-wash', 'acid-shampoo'],
     ing: '약산성 바디워시 · 두피 샴푸',
     ingNote: '부위별로 따로 고르세요',
     prod: '몸 판테놀·세라미드 / 두피 아연·살리실산', dose: '하루 1회',
@@ -1254,7 +1278,7 @@ var RESULTS = [
   {
     id: 'eye-lid', name: '오후·화면 볼 때 피로한 눈 (눈꺼풀 세정)', short: '피로·눈곱', badge: '눈가 케어 가이드', status: 'sensitive', kind: 'eye', cat: 'eye',
     act: 'eyecare',
-    shopIds: ['eye-warm-mask', 'eye-lid-cleanser'],
+    shopIds: ['eye-lid-cleanser', 'eye-warm-mask'],
     ing: '눈꺼풀 세정 + 환경 케어',
     ingNote: '속눈썹 뿌리 노폐물·눈곱을 닦아 자극을 줄여요',
     diff: '마이봄샘 기름막보다 눈꺼풀 위생과 건조한 환경이 원인인 경우예요. 안구건조증과 겹쳐 생기기도 해요.',
@@ -1760,7 +1784,7 @@ var RESULTS = [
   {
     id: 'so-asiaticoside', name: '아시아티코사이드 회복 케어', short: '아시아티코사이드', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
     soId: 'asiaticoside', act: 'soothing',
-    shopIds: [],
+    shopIds: ['madecassoside'],
     ing: '아시아티코사이드', ingNote: '병풀 유효 성분 · 회복 & 피부 컨디션',
     prod: '시카(병풀) 진정 크림', dose: '하루 2번',
     how: ['민감한 부위에 얇게 펴기', '흡수되면 한 번 더 덧바르기'],
@@ -2867,7 +2891,8 @@ var SOOTHE = [
     for: '민감성 · 장벽 관리',
     desc: '병풀의 유효 성분으로 피부 회복과 컨디션 관리를 도와요. 마데카소사이드와 함께 시카 제품에 자주 들어가요.',
     pairs: ['마데카소사이드', '판테놀'],
-    note: '전성분에 시카·병풀 제품으로 확인'
+    note: '전성분에 시카·병풀 제품으로 확인',
+    shop: 'madecassoside'
   },
   {
     id: 'allantoin', name: '알란토인', en: 'Allantoin',
@@ -3108,7 +3133,7 @@ var SHOP_LINKS = [
     short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
-    so: ['centella', 'madecassoside'],
+    so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
@@ -4010,6 +4035,7 @@ var RESULTS = [
     id: 'blackhead', name: 'Congestion & blackheads', short: 'Congestion', badge: 'OTC active', status: 'ok',
     act: 'bha',
     oint: 'sa2',
+    shopIds: ['bha'],
     ing: 'Salicylic acid 2%',
     ingNote: 'Dissolves the buildup and oil plugging the pore',
     prod: 'Stridex Maximum pads (2% salicylic) or Paula\'s Choice 2% BHA',
@@ -4023,6 +4049,7 @@ var RESULTS = [
     id: 'red', name: 'Swollen, painful red bump', short: 'Red bump', badge: 'OTC active', status: 'worse',
     act: 'nsaid',
     oint: 'bpo',
+    shopIds: [],
     ing: 'Benzoyl peroxide 2.5%',
     ingNote: 'Kills the acne bacteria with oxygen to bring down the swelling',
     prod: 'PanOxyl 4% wash or a 2.5% benzoyl peroxide spot gel',
@@ -4035,6 +4062,7 @@ var RESULTS = [
     id: 'pus', name: 'Pus-filled whitehead', short: 'Pus', badge: 'OTC active', status: 'worse',
     act: 'bpo',
     oint: 'bpo',
+    shopIds: [],
     ing: 'Benzoyl peroxide 2.5–4%',
     ingNote: 'Reduces acne bacteria so the pus settles',
     prod: 'PanOxyl 4% Acne Creamy Wash',
@@ -4047,6 +4075,7 @@ var RESULTS = [
     id: 'mild', name: 'Small sensitive spot', short: 'Sensitive spot', badge: 'OTC active', status: 'sensitive',
     act: 'niacinamide',
     oint: 'niacinamide',
+    shopIds: ['niacinamide'],
     ing: 'Niacinamide 4–5%',
     ingNote: 'Calms oil and redness with little irritation',
     prod: 'The Ordinary Niacinamide 10% + Zinc 1% (diluted) or CeraVe PM',
@@ -4060,6 +4089,7 @@ var RESULTS = [
     id: 'redness', name: 'Breakouts with overall redness', short: 'Redness', badge: 'OTC active', status: 'sensitive',
     act: 'azelaic',
     oint: 'azelaic',
+    shopIds: ['azelaic'],
     ing: 'Azelaic acid 10–20%',
     ingNote: 'Handles breakouts, buildup and redness in one',
     prod: 'The Ordinary Azelaic Acid 10% or Paula\'s Choice 10% Azelaic',
@@ -4073,6 +4103,7 @@ var RESULTS = [
     id: 'open', name: 'Open, weeping wound', short: 'Open wound', badge: 'Patch', status: 'worse',
     act: 'patch',
     oint: 'patch',
+    shopIds: ['patch'],
     ing: 'Hydrocolloid patch',
     ingNote: 'Absorbs fluid and blocks bacteria so it can heal',
     prod: 'Mighty Patch Original (COSRX or Hero)',
@@ -4085,6 +4116,7 @@ var RESULTS = [
   {
     id: 'healed', name: 'Just-closed wound', short: 'Just closed', badge: 'Moisture + seal', status: 'ok',
     act: 'barrier',
+    shopIds: ['panthenol', 'ceramide'],
     ing: 'Panthenol · ceramides',
     ingNote: 'Refills the new barrier so the spot settles',
     prod: 'La Roche-Posay Cicaplast Baume B5+ or CeraVe Moisturizing Cream',
@@ -4096,7 +4128,7 @@ var RESULTS = [
   {
     id: 'pie', name: 'Red marks (PIE)', short: 'Red marks', badge: 'Moisture + seal', status: 'ok',
     act: 'soothing',
-    shopIds: ['madecassoside', 'sun-cream'],
+    shopIds: ['madecassoside', 'panthenol'],
     ing: 'Soothing moisture (cica · panthenol)',
     ingNote: 'Inflammation is still there — calm and protect first',
     prod: 'Centella (cica) cream with panthenol',
@@ -4110,6 +4142,7 @@ var RESULTS = [
     id: 'mark', name: 'Brown or dark marks (PIH)', short: 'Brown marks', badge: 'OTC active', status: 'ok',
     act: 'hydroquinone',
     oint: 'hydroquinone',
+    shopIds: ['sun-cream'],
     ing: 'Hydroquinone 2% + sunscreen',
     ingNote: 'Blocks melanin so the mark fades',
     prod: 'Ambi Fade Cream (2% hydroquinone)',
@@ -4121,6 +4154,7 @@ var RESULTS = [
   {
     id: 'dry', name: 'A little dry and flaky', short: 'Dry & flaky', badge: 'Moisture', status: 'sensitive',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol'],
     ing: 'Ceramides · panthenol',
     ingNote: 'Fills the gaps between lifted flakes and eases tightness',
     prod: 'CeraVe Moisturizing Cream or Illiyoon Ceramide Ato Concentrate',
@@ -4132,6 +4166,7 @@ var RESULTS = [
   {
     id: 'burn', name: 'Stinging, red and hot', short: 'Stinging & hot', badge: 'Pause the treatment', status: 'worse',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol', 'ha-serum'],
     ing: 'The barrier four: ceramides, panthenol, HA, squalane',
     ingNote: 'Rebuild with ceramides, panthenol, hyaluronic acid and squalane',
     prod: 'CeraVe Moisturizing Cream + La Roche-Posay Cicaplast B5+',
@@ -4144,6 +4179,7 @@ var RESULTS = [
   {
     id: 'urgent', name: 'Blisters, intense itching or swelling', short: 'Blisters & swelling', badge: 'See a doctor today', status: 'alert', tone: 'alert',
     act: 'none',
+    shopIds: [],
     ing: 'A doctor comes before any ingredient now',
     ingNote: 'Blisters, intense itching and swelling can signal contact dermatitis',
     prod: 'See a dermatologist',
@@ -4156,6 +4192,7 @@ var RESULTS = [
   {
     id: 'flake-oil', name: 'Oily flakes on the T-zone', short: 'T-zone flakes', badge: 'Gentle exfoliation', status: 'ok', cat: 'flake',
     act: 'bha',
+    shopIds: ['bha', 'lha-pad'],
     ing: 'BHA (salicylic) · LHA',
     ingNote: 'Dissolves oil and old buildup inside the pore',
     prod: 'Paula\'s Choice 2% BHA or a salicylic toner',
@@ -4167,7 +4204,7 @@ var RESULTS = [
   {
     id: 'flake-dry', name: 'Fine white flakes', short: 'White flakes', badge: 'Gentle exfoliation', status: 'sensitive', cat: 'flake',
     act: 'pha',
-    shopIds: ['pha-toner', 'lha-pad'],
+    shopIds: ['pha-toner', 'ceramide'],
     ing: 'PHA (gluconolactone) + ceramides',
     ingNote: 'Smooths flakes without irritation and refills the moisture film',
     prod: 'A PHA toner plus CeraVe Moisturizing Cream',
@@ -4179,7 +4216,7 @@ var RESULTS = [
   {
     id: 'flake-dull', name: 'Rough, dull flakes', short: 'Rough flakes', badge: 'Texture & glow', status: 'ok', cat: 'flake',
     act: 'aha',
-    shopIds: ['aha-toner', 'sun-cream'],
+    shopIds: ['aha-toner', 'lactic'],
     ing: 'AHA (glycolic · lactic)',
     ingNote: 'Clears surface buildup for smoother, brighter skin',
     prod: 'The Ordinary Glycolic Acid 7% Toner',
@@ -4191,6 +4228,7 @@ var RESULTS = [
   {
     id: 'dry-watery', name: 'Oily outside, dry inside', short: 'Oily-dehydrated', badge: 'Hydration', status: 'sensitive', cat: 'dry',
     act: 'ha',
+    shopIds: ['ha-serum', 'panthenol'],
     ing: 'Hyaluronic acid + panthenol B5',
     ingNote: 'Pulls light water in to release the tight feeling underneath',
     prod: 'The Ordinary Hyaluronic Acid 2% + B5 and a panthenol lotion',
@@ -4202,7 +4240,7 @@ var RESULTS = [
   {
     id: 'dry-tight', name: 'Tight, cracking dryness', short: 'Tight & dry', badge: 'Barrier moisture', status: 'sensitive', cat: 'dry',
     act: 'barrier',
-    shopIds: ['panthenol', 'ceramide', 'squalane'],
+    shopIds: ['ceramide', 'squalane'],
     ing: 'Ceramides + squalane',
     ingNote: 'Fills the gaps in the barrier and stops water loss',
     prod: 'CeraVe Moisturizing Cream + The Ordinary 100% Squalane',
@@ -4214,6 +4252,7 @@ var RESULTS = [
   {
     id: 'dry-lift', name: 'Dryness with less firmness and fine lines', short: 'Firmness & lines', badge: 'Firmness care', status: 'sensitive', cat: 'dry',
     act: 'bakuchiol',
+    shopIds: ['bakuchiol', 'egf-cream'],
     ing: 'Bakuchiol + EGF',
     ingNote: 'A gentle retinol alternative plus a recovery protein for firmness and moisture',
     prod: 'A bakuchiol serum + an EGF cream',
@@ -4225,6 +4264,7 @@ var RESULTS = [
   {
     id: 'dry-red', name: 'Red, sensitive dryness after washing', short: 'Sensitive dryness', badge: 'Soothing moisture', status: 'sensitive', cat: 'dry',
     act: 'soothing',
+    shopIds: ['madecassoside', 'panthenol'],
     ing: 'Madecassoside + panthenol',
     ingNote: 'Calms irritated skin and restores the moisture barrier',
     prod: 'A cica and panthenol calming cream',
@@ -4236,6 +4276,7 @@ var RESULTS = [
   {
     id: 'flush', name: 'Flushing with heat', short: 'Heat flushing', badge: 'Flush care', status: 'sensitive', cat: 'sensitive',
     act: 'azelaic',
+    shopIds: ['azelaic', 'madecassoside'],
     ing: 'Azelaic acid 10–20% + centella',
     ingNote: 'Calms redness and heat and evens the tone',
     prod: 'The Ordinary Azelaic Acid 10% + a cica serum',
@@ -4247,7 +4288,7 @@ var RESULTS = [
   {
     id: 'barrier', name: 'Damaged barrier (stings and red)', short: 'Damaged barrier', badge: 'Barrier repair', status: 'worse', cat: 'sensitive',
     act: 'barrier',
-    shopIds: ['panthenol', 'ceramide', 'egf-cream'],
+    shopIds: ['panthenol', 'ceramide', 'madecassoside'],
     ing: 'Panthenol + ceramides + madecassoside',
     ingNote: 'Protect the broken barrier and focus on calming',
     prod: 'CeraVe Moisturizing Cream + a cica ampoule',
@@ -4263,6 +4304,7 @@ var RESULTS = [
     id: 'itch-follicle', name: 'Itchy little bumps (possible folliculitis)', short: 'Itchy bumps', badge: 'OTC active', status: 'sensitive', cat: 'itch',
     act: 'niacinamide', prodK: 'OTC pick',
     oint: 'niacinamide',
+    shopIds: ['niacinamide'],
     ing: 'Niacinamide 4–5%',
     ingNote: 'Calms oil and redness with little irritation',
     prod: 'CeraVe PM or The Ordinary Niacinamide 10% (diluted)',
@@ -4275,6 +4317,7 @@ var RESULTS = [
   {
     id: 'itch-dry', name: 'Dry, barrier-damaged itching', short: 'Dry itch', badge: 'Barrier moisture', status: 'sensitive', cat: 'itch',
     act: 'barrier',
+    shopIds: ['ceramide', 'panthenol'],
     ing: 'Ceramides + panthenol',
     ingNote: 'Refills the stripped barrier to reduce the itch',
     prod: 'CeraVe Moisturizing Cream',
@@ -4286,6 +4329,7 @@ var RESULTS = [
   {
     id: 'itch-contact', name: 'Itching after contact (suspected)', short: 'Itch after contact', badge: 'Reduce first', status: 'worse', cat: 'itch',
     act: 'soothing',
+    shopIds: ['madecassoside', 'panthenol'],
     ing: 'Cica and panthenol calming cream',
     ingNote: 'Calms the irritated area and covers the barrier',
     prod: 'La Roche-Posay Cicaplast B5+',
@@ -4300,7 +4344,7 @@ var RESULTS = [
   {
     id: 'heat-sun', name: 'Flushed after sun or exercise', short: 'Heat after outdoors', badge: 'Cooling + calming', status: 'sensitive', cat: 'heat',
     act: 'soothing',
-    shopIds: ['madecassoside', 'allantoin', 'sun-cream', 'cotton-pad'],
+    shopIds: ['madecassoside'],
     ing: 'Centella · madecassoside',
     ingNote: 'Cools hot skin quickly',
     prod: 'A soothing gel or cica serum',
@@ -4312,6 +4356,7 @@ var RESULTS = [
   {
     id: 'heat-flush', name: 'Burning from heating or flushing', short: 'Burning flush', badge: 'Flush calming', status: 'sensitive', cat: 'heat',
     act: 'soothing',
+    shopIds: ['panthenol', 'madecassoside'],
     ing: 'Panthenol + madecassoside',
     ingNote: 'Settles the burning flush and covers the barrier',
     prod: 'A calming cream',
@@ -4324,6 +4369,7 @@ var RESULTS = [
     id: 'heat-inflamed', name: 'Hot, inflamed spot', short: 'Hot inflamed spot', badge: 'OTC active', status: 'worse', cat: 'heat',
     act: 'nsaid', prodK: 'OTC pick',
     oint: 'bpo',
+    shopIds: [],
     ing: 'Benzoyl peroxide 2.5%',
     ingNote: 'Brings down hot, swollen inflammation',
     prod: 'A 2.5% benzoyl peroxide spot gel',
@@ -4336,7 +4382,7 @@ var RESULTS = [
   {
     id: 'heat-sudden', name: 'Sudden heat with no clear cause', short: 'Sudden heat', badge: 'Gentle calming', status: 'sensitive', cat: 'heat',
     act: 'soothing', acts: ['soothing'],
-    shopIds: ['panthenol', 'madecassoside', 'allantoin'],
+    shopIds: ['panthenol', 'madecassoside'],
     ing: 'Panthenol + madecassoside',
     ingNote: 'Calms heat that rises without a trigger and cools it with water',
     prod: 'A gentle calming cream', dose: 'Whenever it heats up · 2–3 times a day',
@@ -4350,7 +4396,7 @@ var RESULTS = [
   {
     id: 'pore-oily', name: 'Pores widened by oil', short: 'Oily pores', badge: 'Oil & pore care', status: 'ok', cat: 'pore',
     act: 'niacinamide', acts: ['niacinamide', 'bha'],
-    shopIds: ['niacinamide', 'bha', 'cleansing-oil', 'pillowcase'],
+    shopIds: ['niacinamide', 'bha'],
     ing: 'Niacinamide + BHA',
     ingNote: 'Reduces oil and clears the buildup at the pore opening',
     prod: 'The Ordinary Niacinamide 10% + Zinc 1%',
@@ -4363,7 +4409,7 @@ var RESULTS = [
   {
     id: 'pore-loose', name: 'Sagging, elongated pores', short: 'Vertical pores', badge: 'Firmness & pores', status: 'sensitive', cat: 'pore',
     act: 'bakuchiol', acts: ['bakuchiol', 'niacinamide'],
-    shopIds: ['bakuchiol', 'niacinamide'],
+    shopIds: ['bakuchiol'],
     ing: 'Gentle retinol · bakuchiol',
     ingNote: 'Supports the pore wall to tighten stretched pores',
     prod: 'A gentle retinol or bakuchiol serum',
@@ -4376,7 +4422,7 @@ var RESULTS = [
   {
     id: 'comedo-black', name: 'T-zone blackheads', short: 'Blackheads', badge: 'Buildup & oil care', status: 'ok', cat: 'comedo',
     act: 'bha', acts: ['bha', 'niacinamide'],
-    shopIds: ['bha', 'niacinamide', 'cleansing-oil'],
+    shopIds: ['bha'],
     ing: 'BHA (salicylic acid 2%)',
     ingNote: 'Dissolves oxidized oil at the pore opening',
     prod: 'Paula\'s Choice 2% BHA Liquid Exfoliant',
@@ -4390,7 +4436,7 @@ var RESULTS = [
   {
     id: 'comedo-white', name: 'Closed whiteheads', short: 'Whiteheads', badge: 'Congestion care', status: 'sensitive', cat: 'comedo',
     act: 'pha', acts: ['pha', 'azelaic'],
-    shopIds: ['azelaic', 'niacinamide', 'pha-toner'],
+    shopIds: ['pha-toner', 'azelaic'],
     ing: 'PHA + azelaic acid',
     ingNote: 'Loosens old buildup without irritation to settle the congestion',
     prod: 'A PHA toner + The Ordinary Azelaic Acid 10%',
@@ -4403,7 +4449,7 @@ var RESULTS = [
   {
     id: 'wrinkle-dry', name: 'Dry fine lines', short: 'Dry fine lines', badge: 'Moisture & firmness', status: 'ok', cat: 'wrinkle',
     act: 'barrier', acts: ['barrier', 'ha'],
-    shopIds: ['ceramide', 'panthenol', 'sun-cream', 'humidifier'],
+    shopIds: ['ceramide', 'ha-serum'],
     ing: 'Ceramides + hyaluronic acid',
     ingNote: 'Plumps the dry layer so fine lines look softer',
     prod: 'CeraVe Moisturizing Cream + The Ordinary HA 2% + B5',
@@ -4416,7 +4462,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: 'Sagging firmness and pore lines', short: 'Sagging firmness', badge: 'Firmness & lines', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'sun-cream', 'egf-cream'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: 'Gentle retinol · peptides',
     ingNote: 'Builds firmness in sagging cheeks and smile lines',
     prod: 'A retinol or bakuchiol serum + an EGF cream',
@@ -4429,7 +4475,7 @@ var RESULTS = [
   {
     id: 'pore-hair', name: 'Hair inside pores (peach fuzz)', short: 'Pore hair', badge: 'Identify first', status: 'sensitive', cat: 'pore',
     act: 'pha', acts: ['pha', 'soothing'],
-    shopIds: ['panthenol', 'bha', 'cleansing-oil', 'face-towel'],
+    shopIds: ['pha-toner', 'bha'],
     ing: 'PHA · mild BHA softening',
     ingNote: 'Loosens buildup at the pore opening so hair stands out less',
     prod: 'A PHA toner + Anua cleansing oil',
@@ -4450,7 +4496,7 @@ var RESULTS = [
   {
     id: 'pore-hair-shave', name: 'Shave shadow and dark hair spots', short: 'Shave shadow', badge: 'Hair-follicle care', status: 'sensitive', cat: 'pore',
     act: 'soothing', acts: ['soothing', 'pha'],
-    shopIds: ['madecassoside', 'panthenol', 'shave-gel'],
+    shopIds: ['panthenol', 'madecassoside', 'pha-toner', 'shave-gel'],
     ing: 'Panthenol + madecassoside',
     ingNote: 'Calms pores irritated by shaving',
     prod: 'A calming cream + a mild PHA toner',
@@ -4502,7 +4548,7 @@ var RESULTS = [
   {
     id: 'scalp-folliculitis', name: 'Recurring scalp folliculitis', short: 'Recurring bumps', badge: 'Scalp exfoliation', status: 'sensitive', cat: 'scalp',
     act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
-    shopIds: ['bha', 'dandruff-shampoo'],
+    shopIds: ['bha'],
     ing: 'Salicylic acid (BHA) scalp toner',
     ingNote: 'Clears buildup and oil at the follicle to reduce recurring bumps',
     prod: 'A scalp BHA toner or topical', prodK: 'Scalp topical', dose: '2–3 times a week · scalp only',
@@ -4515,7 +4561,7 @@ var RESULTS = [
   {
     id: 'kp-rough', name: 'Chicken skin (keratosis pilaris)', short: 'Keratosis pilaris', badge: 'Body exfoliation', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
-    shopIds: ['urea-lotion', 'ceramide'],
+    shopIds: ['urea-lotion', 'lactic', 'ceramide'],
     ing: 'Urea 10% + lactic acid (AHA)',
     ingNote: 'Softens hard keratin and refills moisture with ceramides',
     prod: 'Eucerin Roughness Relief (10% urea) or CeraVe SA lotion', prodK: 'Body care', dose: 'Once or twice a day · after showering',
@@ -4527,7 +4573,7 @@ var RESULTS = [
   {
     id: 'kp-red', name: 'Keratosis pilaris with redness', short: 'KP with redness', badge: 'Gentle body exfoliation', status: 'sensitive', cat: 'body',
     act: 'bodyacid', acts: ['bodyacid', 'barrier'],
-    shopIds: ['ceramide', 'panthenol'],
+    shopIds: ['pha-toner', 'lactic', 'ceramide'],
     ing: 'PHA or lactic acid + ceramides',
     ingNote: 'Loosens buildup with gentle acids and calms the redness',
     prod: 'A PHA or lactic body lotion', prodK: 'Body care', dose: 'Once a day · night',
@@ -4563,7 +4609,7 @@ var RESULTS = [
   {
     id: 'underarm-dark', name: 'Underarm & inner-thigh darkening', short: 'Fold darkening', badge: 'Body tone care', status: 'sensitive', cat: 'body',
     act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
-    shopIds: ['niacinamide', 'tranexamic', 'alpha-arbutin', 'lactic'],
+    shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic'],
     ing: 'Niacinamide · arbutin · tranexamic acid + low-strength lactic acid (5%)',
     ingNote: 'Pigment from friction and hair removal can fade a shade or two, slowly',
     prod: 'A niacinamide serum + a 5% lactic acid serum', prodK: 'Body care', dose: 'Once a day · night',
@@ -4576,7 +4622,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['retinol', 'shea-butter'],
+    shopIds: ['retinol'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
     ingNote: 'Caffeine settles puffiness for a while; retinol needs months to soften the look',
     prod: 'A caffeine body cream or a retinol body lotion', prodK: 'Body care', dose: 'Once or twice a day · 3-minute massage',
@@ -4638,7 +4684,7 @@ var RESULTS = [
   {
     id: 'wash-sensitive', name: 'Cleanser for sensitivity, redness and heat', short: 'Cleanser · sensitive', badge: 'Cleanser guide', status: 'sensitive', kind: 'wash', cat: 'heat',
     act: 'cleanser-sensitive',
-    shopIds: ['cleanser-dry'],
+    shopIds: ['cleanser-acne'],
     ing: 'Fragrance-free, dye-free low-pH gel',
     ingNote: 'A low-foam gel — a no-rinse water cleanser also works',
     prod: 'La Roche-Posay Toleriane Hydrating Gentle Cleanser', dose: 'Once a day',
@@ -4651,7 +4697,7 @@ var RESULTS = [
   {
     id: 'wash-blackhead', name: 'Cleanser for blackheads, pores and sunscreen', short: 'Cleanser · pores', badge: 'Cleanser guide', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-pore',
-    shopIds: ['cleansing-oil'],
+    shopIds: ['cleansing-oil', 'cleanser-acne'],
     ing: 'Cleansing oil + a low-pH second foam',
     ingNote: 'At night only, on sunscreen or makeup days',
     prod: 'Anua Heartleaf Pore Control Cleansing Oil', dose: 'Once at night',
@@ -4664,7 +4710,7 @@ var RESULTS = [
   {
     id: 'wash-body', name: 'Cleanser for body and scalp', short: 'Cleanser · body', badge: 'Cleanser guide', status: 'ok', kind: 'wash', cat: 'body',
     act: 'cleanser-body',
-    shopIds: ['body-wash', 'acid-shampoo', 'dandruff-shampoo'],
+    shopIds: ['body-wash', 'acid-shampoo'],
     ing: 'Low-pH body wash · scalp shampoo',
     ingNote: 'Pick separately for each area',
     prod: 'CeraVe SA Body Wash for Rough & Bumpy Skin', dose: 'Once a day',
@@ -4692,7 +4738,7 @@ var RESULTS = [
   {
     id: 'eye-lid', name: 'Tired afternoon eyes at screens (eyelid hygiene)', short: 'Tired & crusty', badge: 'Eye care guide', status: 'sensitive', kind: 'eye', cat: 'eye',
     act: 'eyecare',
-    shopIds: ['eye-warm-mask', 'eye-lid-cleanser'],
+    shopIds: ['eye-lid-cleanser', 'eye-warm-mask'],
     ing: 'Eyelid hygiene + environment care',
     ingNote: 'Cleaning debris and discharge at the lash line reduces irritation',
     diff: 'Here eyelid hygiene and dry air matter more than the oil layer. It often overlaps with dry eye.',
@@ -5195,7 +5241,7 @@ var RESULTS = [
   {
     id: 'so-asiaticoside', name: 'Asiaticoside recovery care', short: 'Asiaticoside', badge: 'Soothing ingredient', status: 'sensitive', kind: 'so', cat: 'sensitive',
     soId: 'asiaticoside', act: 'soothing',
-    shopIds: [],
+    shopIds: ['madecassoside'],
     ing: 'Asiaticoside', ingNote: 'Active cica component · recovery and condition',
     prod: 'A cica (centella) calming cream', dose: 'Twice a day',
     how: ['Spread thin over sensitive areas', 'Add another layer once absorbed'],
@@ -6495,7 +6541,7 @@ var SHOP_LINKS = [
     id: 'madecassoside', ing: 'Centella · madecassoside',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     product: 'SKIN1004 Madagascar Centella Ampoule', q: 'SKIN1004 Madagascar Centella Ampoule',
-    so: ['centella', 'madecassoside'],
+    so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
@@ -7013,9 +7059,7 @@ RESULTS.push.apply(RESULTS, [
     "act": "soothing",
     "shopIds": [
       "panthenol",
-      "madecassoside",
-      "ceramide",
-      "cleanser-dry"
+      "madecassoside"
     ],
     "ing": "Panthenol + madecassoside",
     "ingNote": "Stop the product that caused it and calm the redness and sting",
@@ -7068,8 +7112,7 @@ RESULTS.push.apply(RESULTS, [
     "act": "barrier",
     "shopIds": [
       "panthenol",
-      "vaseline",
-      "ceramide"
+      "vaseline"
     ],
     "ing": "Panthenol + a vaseline seal",
     "ingNote": "Keeps sweat and friction out and covers the irritated patch",
@@ -7120,9 +7163,7 @@ RESULTS.push.apply(RESULTS, [
     "act": "barrier",
     "shopIds": [
       "panthenol",
-      "ceramide",
-      "cleanser-dry",
-      "vaseline"
+      "ceramide"
     ],
     "ing": "Panthenol + ceramides",
     "ingNote": "Refills the hand barrier stripped by water and detergent",
@@ -7174,6 +7215,7 @@ RESULTS.push.apply(RESULTS, [
     "tone": "alert",
     "cat": "itch",
     "act": "none",
+    "shopIds": [],
     "ing": "A doctor comes before any ingredient today",
     "ingNote": "Blisters, oozing or swelling near the eyes needs care today",
     "prod": "Dermatology visit",
@@ -7203,10 +7245,9 @@ RESULTS.push.apply(RESULTS, [
     "cat": "acne",
     "act": "soothing",
     "shopIds": [
-      "shave-gel",
+      "niacinamide",
       "panthenol",
-      "cleanser-acne",
-      "niacinamide"
+      "shave-gel"
     ],
     "ing": "Niacinamide + panthenol",
     "ingNote": "Brings down redness and irritation around the follicle",
@@ -7257,9 +7298,7 @@ RESULTS.push.apply(RESULTS, [
     "act": "soothing",
     "shopIds": [
       "body-wash",
-      "cleanser-acne",
-      "niacinamide",
-      "face-towel"
+      "niacinamide"
     ],
     "ing": "pH-balanced body wash + niacinamide",
     "ingNote": "Washes sweat- and friction-irritated follicles gently",
@@ -7308,6 +7347,7 @@ RESULTS.push.apply(RESULTS, [
     "status": "alert",
     "cat": "acne",
     "act": "none",
+    "shopIds": [],
     "ing": "Squeezing will not fix this",
     "ingNote": "A large boil may need a prescription",
     "prod": "Dermatology or clinic visit",
@@ -7334,6 +7374,10 @@ RESULTS.push.apply(RESULTS, [
     "status": "worse",
     "cat": "acne",
     "act": "soothing",
+    "shopIds": [
+      "madecassoside",
+      "panthenol"
+    ],
     "ing": "Cica + panthenol calming cream",
     "ingNote": "Deep inflammation does not clear with creams alone",
     "prod": "Calming cream (until your appointment)",
