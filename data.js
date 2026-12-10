@@ -9098,7 +9098,6 @@ RESULTS.push.apply(RESULTS, [
     "cat": "acne",
     "act": "niacinamide",
     "shopIds": [
-      "shopIds",
       "body-wash",
       "niacinamide",
       "body-mist"
