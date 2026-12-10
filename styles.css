@@ -661,6 +661,207 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .recent { margin-top: 16px; }
 
+/* --- 내 현재 고민 · 맞춤 케어 순서 (2026-12-10) --- */
+
+.sect-h { display: flex; align-items: baseline; gap: 7px; margin: 0 2px 5px; }
+.sect-h h2 {
+  margin: 0;
+  font-family: var(--round);
+  font-size: calc(14px * var(--fs));
+  font-weight: 400;
+  color: var(--ink);
+}
+.sect-n {
+  font-family: var(--mono);
+  font-size: calc(10.5px * var(--fs));
+  color: var(--muted);
+}
+.sect-sub {
+  margin: 0 2px 8px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.myc { margin-top: 16px; }
+
+.myc-empty {
+  margin: 0;
+  padding: 16px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.myc-go {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: inherit;
+  font-size: calc(12px * var(--fs));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.myc-list {
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .04);
+}
+
+.myc-i { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.myc-i + .myc-i { border-top: 1px solid var(--line-soft); }
+
+.myc-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+
+.myc-area {
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--fs));
+  letter-spacing: .03em;
+  color: var(--accent);
+}
+
+.myc-name { font-size: calc(12.5px * var(--fs)); word-break: keep-all; }
+
+.myc-prod {
+  font-size: calc(10.5px * var(--fs));
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myc-done {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: calc(10px * var(--fs));
+  cursor: pointer;
+}
+
+.myc-done svg {
+  width: 12px; height: 12px;
+  fill: none; stroke: currentColor;
+  stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.careo { margin-top: 18px; }
+
+.co {
+  margin-top: 8px;
+  padding: 11px 12px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .04);
+}
+
+.co-h { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.co-e { font-size: calc(14px * var(--fs)); line-height: 1; }
+.co-h h3 {
+  margin: 0;
+  font-family: var(--round);
+  font-size: calc(13px * var(--fs));
+  font-weight: 400;
+}
+.co-n {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  color: var(--muted);
+}
+
+.co-day {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  padding: 5px 0;
+}
+.co-day + .co-day { border-top: 1px dashed var(--line-soft); }
+
+.co-k {
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  color: var(--muted);
+}
+
+.co-l {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 4px;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.co-l i {
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-wash);
+}
+
+.co-l b {
+  font-weight: 400;
+  font-size: calc(10px * var(--fs));
+  color: var(--muted);
+}
+
+.co-tips {
+  margin: 7px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px dashed var(--line-soft);
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.co-tips li {
+  position: relative;
+  padding-left: 11px;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.co-tips li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 359px) {
+  .co-day { grid-template-columns: 1fr; gap: 2px; }
+  .co-k { padding-top: 0; }
+}
+
+
 .recent-h { margin: 0 0 6px 2px; font-family: var(--round); font-size: calc(13px * var(--fs)); font-weight: 400; color: var(--muted); }
 
 .rows { padding: 2px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }

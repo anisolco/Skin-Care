@@ -61,6 +61,7 @@
     lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
     legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
     panel: false,    /* 맞춤 보기(글자 크기·컬러 테마) 시트를 연 상태 */
+    mycKey: '',      /* 방금 담은 내 고민 조합 (같은 조합은 다시 저장하지 않음) */
     toastTimer: null
   };
 
@@ -1094,7 +1095,7 @@
     var q = queue();
     if (!q.length) {
       /* 세부 질문 없이 바로 결과가 나오는 고민만 골랐을 때 */
-      if (S.picked.length) { S.saved = []; S.stage = 'result'; render(); return; }
+      if (S.picked.length) { S.saved = []; S.stage = 'result'; mycRemember(); render(); return; }
       showToast('고민을 하나 이상 골라 주세요'); return;
     }
     var first = -1;
@@ -1102,7 +1103,7 @@
       if (!S.answers[q[i].step]) { first = i; break; }
     }
     S.saved = [];
-    if (first === -1) { S.stage = 'result'; }
+    if (first === -1) { S.stage = 'result'; mycRemember(); }
     else { S.stage = 'ask'; S.idx = first; }
     render();
   }
@@ -1116,7 +1117,7 @@
     var at = -1;
     for (var i = 0; i < q.length; i++) if (q[i].step === stepId) at = i;
     if (at < 0) return;
-    if (at + 1 >= q.length) { S.stage = 'result'; }
+    if (at + 1 >= q.length) { S.stage = 'result'; mycRemember(); }
     else { S.stage = 'ask'; S.idx = at + 1; }
     render();
   }
@@ -1699,8 +1700,6 @@
 
   /* ---------------- 루틴 · 홈케어 체크리스트 ---------------- */
 
-  function rtDay() { return S.viewDate || todayISO(); }
-
   function recordOn(date) {
     var raw = safeGet(LOG_PREFIX + 'd' + date);
     if (raw) {
@@ -1739,12 +1738,6 @@
 
   function rtDone(date, sec, text) {
     return safeGet(rtKey(date, sec, text)) === '1';
-  }
-
-  function rtToggle(date, sec, text) {
-    var key = rtKey(date, sec, text);
-    if (safeGet(key) === '1') safeRemove(key);
-    else safeSet(key, '1');
   }
 
   function countDone(date, sec, arr) {
@@ -1788,27 +1781,6 @@
       out.push(d);
     }
     return out;
-  }
-
-  /* 달력으로 돌아볼 수 있는 가장 이른 날 — 최근 90일 또는 기록이 있는 가장 오래된 날 */
-  function rtOldest() {
-    var min = lastDays(90)[0];
-    var logs = allLogs(), dts = rtDates(), i;
-    for (i = 0; i < logs.length; i++) if (/^\d{4}-\d{2}-\d{2}$/.test(logs[i].date) && logs[i].date < min) min = logs[i].date;
-    for (i = 0; i < dts.length; i++) if (dts[i] < min) min = dts[i];
-    return min;
-  }
-
-  function shiftDay(step) {
-    var d = parseISO(rtDay());
-    d.setDate(d.getDate() + step);
-    var next = isoOf(d);
-    if (next > todayISO()) next = todayISO();
-    var oldest = rtOldest();
-    if (next < oldest) next = oldest;
-    S.viewDate = next === todayISO() ? '' : next;
-    S.calM = next.slice(0, 7);
-    render();
   }
 
   /* ---------------- 부위(얼굴·두피·바디) 나누기 (2026-12-10) --------------
@@ -4137,14 +4109,17 @@
     return out;
   }
 
-  function calCellHtml(date, rec, sel, td) {
+  /* 2026-12-10 — 달력은 지난 기록을 한눈에 보는 자리로만 남깁니다.
+     날짜를 눌러 증상을 고치던 '오늘 체크'는 없앴고, 대신 아래 '내 현재 고민'이
+     고민 질문에서 고른 상태를 모아 케어 순서를 만들어 줍니다. */
+  function calCellHtml(date, rec, td) {
     if (!date) return '<span class="cal-b" aria-hidden="true"></span>';
     var ids = stateIds(rec);
     var syms = unique(ids.map(symOf));
     var shown = syms.slice(0, 2);
     var marked = rtMarked(date);
     var future = date > td;
-    var cls = 'cal-c' + (date === td ? ' today' : '') + (date === sel ? ' sel' : '') +
+    var cls = 'cal-c' + (date === td ? ' today' : '') +
       (syms.length ? ' has' : '') + (future ? ' fut' : '');
     var names = [];
     for (var i = 0; i < ids.length; i++) {
@@ -4159,23 +4134,15 @@
       (syms.length > 2 ? '<b class="p2">+' + (syms.length - 2) + '</b>' : '') +
       (syms.length > 1 ? '<b class="p1">+' + (syms.length - 1) + '</b>' : '') + '</span>' +
       (marked ? '<span class="cal-rt" aria-hidden="true"></span>' : '');
-    /* 아직 오지 않은 날은 고를 수 없음 (미리 루틴 체크가 쌓이지 않게) */
-    if (future) {
-      return '<button type="button" class="' + cls + '" data-val="' + date + '" disabled aria-disabled="true" aria-label="' +
-        esc(label) + '">' + inner + '</button>';
-    }
-    return '<button type="button" class="' + cls + '" data-act="cal-day" data-val="' + date + '"' +
-      ' aria-pressed="' + (date === sel ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
-      inner + '</button>';
+    return '<span class="' + cls + '" role="img" aria-label="' + esc(label) + '">' + inner + '</span>';
   }
 
   function calHtml(logs) {
     var m = calMonth();
     var map = logsMap(logs);
-    var sel = rtDay();
     var td = todayISO();
     var canNext = m < td.slice(0, 7);
-    var cells = monthCells(m).map(function (d) { return calCellHtml(d, d ? map[d] : null, sel, td); }).join('');
+    var cells = monthCells(m).map(function (d) { return calCellHtml(d, d ? map[d] : null, td); }).join('');
     var wk = ['일', '월', '화', '수', '목', '금', '토'];
     var out = [];
     out.push('<section class="cal" aria-label="기록 달력">');
@@ -4184,135 +4151,12 @@
       '<span class="cal-m">' + monthLabel(m) + '</span>' +
       '<button type="button" class="cal-nav" data-act="cal-next" aria-label="다음 달"' +
       (canNext ? '' : ' disabled') + '>' + CHEV + '</button>' +
-      '<button type="button" class="cal-today' + (sel === td ? ' on' : '') + '" data-act="cal-today">오늘</button>' +
       '</div>');
     out.push('<div class="cal-w">' + wk.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>');
     out.push('<div class="cal-grid">' + cells + '</div>');
     out.push('<div class="cal-leg">' + SYM_LEGEND.map(function (l) {
       return '<span><em>' + l[0] + '</em>' + l[1] + '</span>';
     }).join('') + '</div>');
-    out.push('</section>');
-    return out.join('');
-  }
-
-  /* 그날 실제로 체크한 루틴 — 문장 한 줄씩 */
-  function rtLineHtml(date) {
-    var rt = routineForDate(date);
-    var sum = rtSummary(date);
-    var am = [], pm = [], i;
-    for (i = 0; i < rt.am.length; i++) if (rtDone(date, 'am', rt.am[i])) am.push(rt.am[i]);
-    for (i = 0; i < rt.pm.length; i++) if (rtDone(date, 'pm', rt.pm[i])) pm.push(rt.pm[i]);
-    if (!am.length && !pm.length && !sum.hc.n) return '<p class="d-none">아직 루틴 체크가 없어요.</p>';
-    var out = [];
-    if (am.length) out.push('<div class="d-line"><b>아침</b>' + am.map(esc).join(' · ') + '</div>');
-    if (pm.length) out.push('<div class="d-line"><b>저녁</b>' + pm.map(esc).join(' · ') + '</div>');
-    if (sum.hc.n) out.push('<div class="d-line"><b>홈케어</b>' + sum.hc.n + '/' + sum.hc.total + '</div>');
-    return out.join('');
-  }
-
-  /* 그날 증상에 맞는 케어 + 제품함 매칭 (이미 바른 연고는 빼고) */
-  function dayCareHtml(ids, ong) {
-    if (!ids.length) return '';
-    var applied = {};
-    for (var a = 0; a < (ong || []).length; a++) applied[ointName(ong[a])] = true;
-    var care = [], seen = {}, i;
-    for (i = 0; i < ids.length; i++) {
-      var r = resultById(ids[i]);
-      if (!r || !r.prod || seen[r.prod]) continue;
-      seen[r.prod] = true;
-      care.push({ name: r.prod, dose: r.dose || '' });
-    }
-    var rest = care.filter(function (c) { return !applied[c.name]; });
-    if (rest.length) care = rest;
-    var out = [];
-    if (care.length) {
-      var careLabel = '이 고민엔 이걸 발라요';
-      for (var e = 0; e < ids.length; e++) {
-        var er = resultById(ids[e]);
-        if (er && er.kind === 'eye') { careLabel = '이 고민엔 이렇게 케어해요'; break; }
-      }
-      out.push('<div class="t-label">' + careLabel + '</div>' +
-        '<ul class="d-list">' + care.slice(0, 2).map(function (c) {
-          return '<li><b>' + esc(c.name) + '</b>' + (c.dose ? '<span>' + esc(c.dose) + '</span>' : '') + '</li>';
-        }).join('') + '</ul>');
-    }
-    var hits = kitMatchProducts(ids.map(function (id) { return { id: id }; }));
-    if (hits.length) {
-      var names = unique(hits.map(function (h) { return h.p.name; }));
-      out.push('<div class="t-label">제품함에 있어요</div>' +
-        '<p class="d-kit">' + names.slice(0, 3).map(esc).join(' · ') + '</p>');
-    }
-    return out.join('');
-  }
-
-  function ointName(id) {
-    for (var i = 0; i < OINTMENTS.length; i++) if (OINTMENTS[i].id === id) return OINTMENTS[i].name;
-    return id;
-  }
-
-  /* 달력에서 고른 날의 기록 — 오늘이면 바로 체크, 지난 날이면 읽기 */
-  function dayCardHtml(date) {
-    var rec = recordOn(date);
-    var ids = stateIds(rec);
-    var ong = rec ? (rec.ointments || []) : [];
-    var isToday = date === todayISO();
-    var status = rec ? (rec.status || 'ok') : '';
-    var out = [];
-
-    out.push('<section class="today dayrec' + (isToday ? '' : ' past') + '" aria-label="' +
-      (isToday ? '오늘 체크' : fmtShort(date) + ' 기록') + '">');
-    out.push('<div class="t-head"><h2>' + (isToday ? '오늘 체크' : fmtShort(date) + ' 체크') + '</h2>' +
-      (isToday
-        ? '<span class="t-saved' + (ids.length || ong.length ? ' on' : '') + '">' +
-          (ids.length || ong.length ? '저장됨' : '탭하면 바로 저장돼요') + '</span>'
-        : (rec ? '<span class="d-badge s-' + esc(status) + '">' + esc(STATUS_LABEL[status] || '기록') + '</span>'
-               : '<span class="d-badge">기록 없음</span>')) +
-      '</div>');
-    out.push('<p class="t-sub">' + dateWithDay(date) +
-      (isToday ? '<em>오늘</em>' : '<em class="past">지난 기록</em>') + '</p>');
-
-    if (isToday) {
-      var chipIds = LOG_STATES.slice();
-      for (var c = 0; c < ids.length; c++) if (chipIds.indexOf(ids[c]) === -1) chipIds.push(ids[c]);
-      out.push('<div class="t-label">오늘 신경 쓰이는 것 <em>(여러 개 가능)</em></div>');
-      out.push('<div class="chips">' + chipIds.map(function (id) {
-        var s = stateById(id);
-        if (!s) return '';
-        var on = ids.indexOf(id) > -1;
-        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="log-state" data-val="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s.short) + '</button>';
-      }).join('') + '</div>');
-      out.push('<div class="t-label">오늘 바른 연고</div>');
-      out.push('<div class="checks">' + OINTMENTS.map(function (o) {
-        var on = ong.indexOf(o.id) > -1;
-        return '<button type="button" class="chk' + (on ? ' on' : '') + '" data-act="log-ong" data-val="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-          '<span class="box">' + (on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') + '</span>' +
-          '<span class="chk-name">' + esc(o.name) + '</span></button>';
-      }).join('') + '</div>');
-    } else {
-      out.push('<div class="t-label">이 날의 증상</div>');
-      if (ids.length) {
-        out.push('<div class="d-pills">' + ids.map(function (id) {
-          var s = stateById(id);
-          return '<span class="d-pill"><em>' + symOf(id) + '</em>' + esc(s ? s.short : id) + '</span>';
-        }).join('') + '</div>');
-      } else {
-        out.push('<p class="d-none">이 날은 아직 기록이 없어요. 아래 루틴 체크로 바른 것만 남길 수 있어요.</p>');
-      }
-      if (ong.length) {
-        out.push('<div class="t-label">바른 연고</div>');
-        out.push('<ul class="d-list">' + ong.map(function (id) {
-          return '<li><b>' + esc(ointName(id)) + '</b></li>';
-        }).join('') + '</ul>');
-      }
-    }
-
-    out.push('<div class="t-label">' + (isToday ? '오늘 바른 루틴' : '바른 루틴') + '</div>');
-    out.push('<div class="d-rt">' + rtLineHtml(date) + '</div>');
-
-    out.push(dayCareHtml(ids, ong));
-
-    if (rec && rec.src === 'analysis') out.push('<p class="d-src">고민 질문에서 저장한 기록이에요.</p>');
-    if (!isToday) out.push('<button type="button" class="d-go" data-act="cal-today">오늘 기록하기</button>');
     out.push('</section>');
     return out.join('');
   }
@@ -4324,7 +4168,7 @@
     var rtOnly = rtDates();
     for (ri = 0; ri < rtOnly.length; ri++) dates.push(rtOnly[ri]);
     dates = unique(dates).sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; }).slice(0, 7);
-    if (!dates.length) return '<p class="empty">아직 기록이 없어요. 오늘 하나만 눌러 보세요.</p>';
+    if (!dates.length) return '<p class="empty">아직 기록이 없어요. 고민 결과를 저장하면 여기에 쌓여요.</p>';
     return '<section class="recent"><h2 class="recent-h">최근 기록</h2><div class="rows">' +
       dates.map(function (d) {
         var r = logMap[d] || null;
@@ -4334,7 +4178,7 @@
         if (ids.length > 1) label += ' 외 ' + (ids.length - 1);
         var extra = r && r.ointments && r.ointments.length ? '연고 ' + r.ointments.length : '';
         var sum = rtSummary(d);
-        return '<div class="row row-go" data-act="cal-day" data-val="' + d + '">' +
+        return '<div class="row">' +
           '<div class="row-main">' +
           '<span class="row-d">' + fmtShort(d) + '<i>' + weekdayShort(d) + '</i></span>' +
           '<span class="row-s">' + (st ? '<em class="row-e">' + symOf(ids[0]) + '</em>' : '') + esc(label) + '</span>' +
@@ -4346,45 +4190,259 @@
       '</div></section>';
   }
 
-  function rtCheckHtml(date) {
-    var rt = routineForDate(date);
-    var sum = rtSummary(date);
-    var hc = homecareItems();
-    var isToday = date === todayISO();
-    var oldest = rtOldest();
-    var out = [];
+  /* ---------------- 내 고민 · 맞춤 케어 순서 (2026-12-10) ----------------
 
-    function grp(sec, title, arr, cnt) {
-      var full = cnt.total > 0 && cnt.n >= cnt.total;
-      var lis = arr.map(function (t) {
-        var on = rtDone(date, sec, t);
-        return '<li><button type="button" class="rt-i' + (on ? ' on' : '') + '"' +
-          ' data-act="rt" data-sec="' + sec + '" data-val="' + esc(t) + '"' +
-          ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
-          '<span class="rt-box">' +
-          (on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') +
-          '</span><span class="rt-t">' + esc(t) + '</span></button></li>';
-      }).join('');
-      return '<div class="rt-grp' + (full ? ' full' : '') + '">' +
-        '<div class="rt-h"><b>' + esc(title) + '</b>' +
-        '<span class="rt-n">' + (full ? '완료' : cnt.n + '/' + cnt.total) + '</span></div>' +
-        '<ul class="rt-list">' + lis + '</ul></div>';
+     고민 질문에서 결과 화면까지 가면 그 답이 가리키는 결과 id와 고른 고민(Q1)을
+     sg_my_concerns 에 한 줄씩 쌓아 둡니다. 내 기록 탭은 그 목록을 '내 현재 고민'
+     으로 보여 주고, '해결됨'을 누르면 그 줄을 지워서 아래 케어 순서를 남은 고민
+     으로 다시 조합합니다. */
+
+  var MYC_KEY = 'sg_my_concerns';
+  var MYC_MAX = 20;                    /* 쌓아 두는 최대 줄 수 */
+  var CARE_KINDS = { eye: 1, hyd: 1, bar: 1, bri: 1, wr: 1, ex: 1, so: 1, ao: 1 };
+
+  /* 내 기록 탭 새 문구 — ISG_UI[언어].mycare */
+  function mc(key) {
+    var m = (UI && UI.mycare) || (ISG_UI.ko && ISG_UI.ko.mycare) || {};
+    return m[key] || '';
+  }
+
+  function mycId(r) { return String(r[0]); }
+
+  function mycLoad() {
+    var raw = safeGet(MYC_KEY), box = null, out = [], i, j;
+    try { box = raw ? JSON.parse(raw) : null; } catch (e) { box = null; }
+    if (!box || !box.items) return out;
+    for (i = 0; i < box.items.length; i++) {
+      var it = box.items[i], ids = [];
+      if (!it || !it.r || !it.r.length) continue;
+      for (j = 0; j < it.r.length; j++) if (resultById(it.r[j])) ids.push(it.r[j]);
+      if (!ids.length) continue;
+      out.push({ r: ids, q: it.q || [], at: it.at || '' });
     }
+    return out;
+  }
 
-    out.push('<section class="rt" aria-label="루틴 홈케어 체크">');
-    out.push('<div class="rt-top">' +
-      '<button type="button" class="rt-arrow" data-act="rt-prev"' +
-      (date > oldest ? '' : ' disabled') + ' aria-label="이전 날">' + BACKV + '</button>' +
-      '<span class="rt-day">' + fmtShort(date) + ' <i>' + weekdayShort(date) + '</i>' +
-      (isToday ? '<em>오늘</em>' : '<em class="past">지난 날</em>') + '</span>' +
-      '<button type="button" class="rt-arrow" data-act="rt-next"' +
-      (isToday ? ' disabled' : '') + ' aria-label="다음 날">' + CHEV + '</button>' +
-      '</div>');
-    out.push(grp('am', (isToday ? '오늘 ' : '') + '아침 루틴', rt.am, sum.am));
-    out.push(grp('pm', (isToday ? '오늘 ' : '') + '저녁 루틴', rt.pm, sum.pm));
-    out.push(grp('hc', '매일 지키는 홈케어 5', hc, sum.hc));
-    if (rt.base) out.push('<p class="rt-note">고민 결과를 저장하면 그 고민에 맞춘 루틴으로 바뀌어요.</p>');
-    else if (rt.note) out.push('<p class="rt-note">' + esc(rt.note) + '</p>');
+  function mycSave(items) {
+    var out = [], seen = {}, i;
+    for (i = 0; i < items.length && out.length < MYC_MAX; i++) {
+      var k = mycId(items[i].r);
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(items[i]);
+    }
+    return safeSet(MYC_KEY, JSON.stringify({ v: 1, items: out }));
+  }
+
+  /* 결과 화면에 닿을 때마다 한 번 — 같은 조합이면 다시 쓰지 않습니다 */
+  function mycRemember() {
+    var list = resolvedList();
+    if (!list.length) return;
+    var ids = [], key = '', i;
+    for (i = 0; i < list.length; i++) ids.push(list[i].id);
+    key = ids.join(',');
+    if (S.mycKey === key) return;
+    S.mycKey = key;
+    var items = mycLoad(), have = {}, changed = false;
+    for (i = 0; i < items.length; i++) have[mycId(items[i].r)] = true;
+    for (i = 0; i < list.length; i++) {
+      if (have[list[i].id]) continue;
+      items.push({ r: [list[i].id], q: [list[i].item], at: todayISO() });
+      have[list[i].id] = true;
+      changed = true;
+    }
+    if (changed) mycSave(items);
+  }
+
+  function mycDrop(id) {
+    var items = mycLoad(), keep = [], i;
+    for (i = 0; i < items.length; i++) if (mycId(items[i].r) !== id) keep.push(items[i]);
+    mycSave(keep);
+    S.mycKey = '';
+  }
+
+  /* 결과 → 4개 영역. 물어본 4대 카테고리(피부 · 바디 · 두피·헤어 · 관리)와 같은 이름을 씁니다 */
+  function myAreaOf(id) {
+    var r = resultById(id);
+    if (!r) return 'skin';
+    if (CARE_KINDS[r.kind]) return 'care';
+    /* 머릿결 고민(hair-*)은 두피·헤어 영역으로 — 샴푸 → 헤어 케어 순서에 붙습니다 */
+    if (/^hair-/.test(r.id) || r.cat === 'hair' || r.part === 'scalp') return 'scalp';
+    var p = partOf(r);
+    return p === 'scalp' ? 'scalp' : p === 'body' ? 'body' : 'skin';
+  }
+
+  function areaMeta(id) {
+    var c = q1Cat(id);
+    return { label: c ? c.label : id, emoji: c ? (c.emoji || '') : '' };
+  }
+
+  /* 그 영역 고민들의 아침·저녁 단계만 모읍니다 */
+  function areaSteps(ids, sec) {
+    var out = [], i, k;
+    for (i = 0; i < ids.length; i++) {
+      var r = resultById(ids[i]);
+      if (!r) continue;
+      var arr = (sec === 'am' ? r.am : r.pm) || [], ra = actsOf(r);
+      for (k = 0; k < arr.length; k++) out.push({ t: arr[k], acts: ra });
+    }
+    return out;
+  }
+
+  /* 영역별 아침·저녁 순서 — 기존 루틴 규칙(세안 → 수분 → 보습 → 연고 → 오일 → 선크림)을
+     그대로 쓰고, 관리 영역만 세안·선크림 없이 성분 겹침 순서만 남깁니다. */
+  function areaRoutine(area, ids) {
+    var amE = areaSteps(ids, 'am'), pmE = areaSteps(ids, 'pm');
+    var clashAm = clashActs(amE), clashPm = clashActs(pmE);
+    var lim = area === 'care' ? 4 : 3;
+    var amT = cap(uniqTexts(amE, clashAm), lim);
+    var pmT = cap(uniqTexts(pmE, clashPm), lim);
+    if (area === 'skin') return { am: faceLine(true, amT), pm: faceLine(false, pmT) };
+    if (area === 'scalp') return { am: amT, pm: scalpLine(false, pmT) };
+    if (area === 'body') return { am: amT, pm: bodyLine(false, pmT) };
+    return { am: orderSteps(unique(amT)), pm: orderSteps(unique(pmT)) };
+  }
+
+  function firstSentence(t) {
+    var m = String(t).match(/^[^.!?]*[.!?]/);
+    return m ? m[0] : String(t);
+  }
+
+  function actsIn(ids) {
+    var acts = {}, i, k;
+    for (i = 0; i < ids.length; i++) {
+      var ra = actsOf(resultById(ids[i])) || [];
+      for (k = 0; k < ra.length; k++) acts[ra[k]] = true;
+    }
+    return acts;
+  }
+
+  /* 이 영역 고민의 성분이 걸린 '같은 날 겹치면 안 되는' 줄 —
+     상대가 다른 영역(관리 ↔ 피부)에 있어도 놓치지 않도록 남은 고민 전체로 봅니다 */
+  function areaConflicts(ids, allIds) {
+    var mine = actsIn(ids), out = [], tags = conflictTags(allIds.map(function (id) { return { id: id }; }));
+    for (var i = 0; i < tags.length; i++) {
+      var pair = String((tags[i].pairs && tags[i].pairs[0]) || '').split('|');
+      if (mine[pair[0]] || mine[pair[1]]) out.push(tags[i].line);
+    }
+    return out;
+  }
+
+  function areaTips(area, ids, allIds) {
+    var tips = [], seen = {}, i, j;
+    function add(t) {
+      t = String(t || '').trim();
+      if (!t || seen[t] || tips.length >= 4) return;
+      seen[t] = 1;
+      tips.push(t);
+    }
+    var tags = areaConflicts(ids, allIds);
+    for (i = 0; i < tags.length; i++) add(tags[i]);
+
+    if (area === 'skin') {
+      /* 약국 연고는 바른 뒤 말리는 시간이 다음 단계를 정합니다 */
+      for (i = 0; i < ids.length; i++) {
+        var r = resultById(ids[i]);
+        if (!r || !r.oint) continue;
+        for (j = 0; j < OINT_TIPS.length; j++) {
+          if (OINT_TIPS[j].id === r.oint) {
+            add(OINT_TIPS[j].name + ' — ' + firstSentence(OINT_TIPS[j].tip));
+          }
+        }
+      }
+    }
+    if (area === 'body') add(mc('bodyFast'));
+    if (area === 'care') {
+      var hasEye = false, joined = '';
+      for (i = 0; i < ids.length; i++) {
+        var cr = resultById(ids[i]);
+        if (cr && cr.kind === 'eye') hasEye = true;
+      }
+      joined = areaRoutine('care', ids).pm.join(' ');
+      add(mc('layer'));
+      if (hasEye) add(mc('eyeLine'));
+      if (/레티놀|레티날|AHA|BHA|PHA|멜라토닝|바쿠치올|retinol|retinal|glycolic|lactic|salicylic|hydroquinone|bakuchiol/i.test(joined)) {
+        add(mc('nightLine'));
+      }
+    }
+    /* 고민마다 '이건 피해요' 첫 줄 */
+    for (i = 0; i < ids.length; i++) {
+      var rr = resultById(ids[i]);
+      if (!rr || !rr.bans || !rr.bans.length) continue;
+      add(mc('avoid') + ' · ' + rr.bans[0]);
+    }
+    return tips;
+  }
+
+  function areaHtml(area, ids, allIds) {
+    var meta = areaMeta(area), rt = areaRoutine(area, ids), tips = areaTips(area, ids, allIds);
+    var out = [];
+    out.push('<section class="co co-' + area + '">');
+    out.push('<div class="co-h"><span class="co-e" aria-hidden="true">' + esc(meta.emoji) + '</span>' +
+      '<h3>' + esc(meta.label) + '</h3><span class="co-n">' + ids.length + '</span></div>');
+    var days = [['am', rt.am], ['pm', rt.pm]];
+    for (var d = 0; d < days.length; d++) {
+      if (!days[d][1].length) continue;
+      out.push('<div class="co-day"><span class="co-k">' + esc(mc(days[d][0])) + '</span>' +
+        '<p class="co-l">' + days[d][1].map(function (st, i) {
+          return (i ? '<b aria-hidden="true">→</b>' : '') + '<i>' + esc(st) + '</i>';
+        }).join('') + '</p></div>');
+    }
+    if (tips.length) {
+      out.push('<ul class="co-tips">' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
+    }
+    out.push('</section>');
+    return out.join('');
+  }
+
+  function myConcernsHtml() {
+    var items = mycLoad(), out = [], i;
+    out.push('<section class="myc" aria-label="' + esc(mc('title')) + '">');
+    out.push('<div class="sect-h"><h2>' + esc(mc('title')) + '</h2>' +
+      (items.length ? '<span class="sect-n">' + items.length + '</span>' : '') + '</div>');
+    if (!items.length) {
+      out.push('<p class="myc-empty">' + esc(mc('empty')) + '</p>');
+      out.push('<button type="button" class="myc-go" data-act="go-pick">' + esc(mc('go')) + '</button>');
+      out.push('</section>');
+      return out.join('');
+    }
+    out.push('<p class="sect-sub">' + esc(mc('sub')) + '</p>');
+    out.push('<ul class="myc-list">');
+    for (i = items.length - 1; i >= 0; i--) {
+      var r = resultById(items[i].r[0]);
+      if (!r) continue;
+      var area = myAreaOf(r.id), meta = areaMeta(area);
+      out.push('<li class="myc-i">' +
+        '<div class="myc-main">' +
+        '<span class="myc-area">' + esc(meta.emoji) + ' ' + esc(meta.label) + '</span>' +
+        '<b class="myc-name">' + esc(r.name) + '</b>' +
+        '<span class="myc-prod">' + esc(r.prod) + (r.dose ? ' · ' + esc(r.dose) : '') + '</span>' +
+        '</div>' +
+        '<button type="button" class="myc-done" data-act="myc-done" data-val="' + esc(mycId(items[i].r)) + '"' +
+        ' aria-label="' + esc(mc('doneAria')) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' +
+        esc(mc('done')) + '</button></li>');
+    }
+    out.push('</ul></section>');
+    return out.join('');
+  }
+
+  function careOrderHtml() {
+    var items = mycLoad(), ids = [], by = {}, live = [], i;
+    var AREAS = ['skin', 'scalp', 'body', 'care'];
+    for (i = 0; i < AREAS.length; i++) by[AREAS[i]] = [];
+    for (i = 0; i < items.length; i++) {
+      var id = items[i].r[0];
+      by[myAreaOf(id)].push(id);
+      ids.push(id);
+    }
+    for (i = 0; i < AREAS.length; i++) if (by[AREAS[i]].length) live.push(AREAS[i]);
+    if (!live.length) return '';
+    var out = [];
+    out.push('<section class="careo" aria-label="' + esc(mc('orderTitle')) + '">');
+    out.push('<div class="sect-h"><h2>' + esc(mc('orderTitle')) + '</h2></div>');
+    out.push('<p class="sect-sub">' + esc(mc('orderSub').split('{n}').join(String(ids.length))) + '</p>');
+    for (i = 0; i < live.length; i++) out.push(areaHtml(live[i], by[live[i]], ids));
     out.push('</section>');
     return out.join('');
   }
@@ -4401,10 +4459,10 @@
 
     out.push(proBannerHtml());
 
-    /* 달력에서 날을 고르면 그 날 카드와 루틴 체크리스트가 따라갑니다 */
+    /* 달력은 지난 기록을 한눈에 보는 자리 — 그 아래로 내 고민과 케어 순서가 이어집니다 */
     out.push(calHtml(logs));
-    out.push(dayCardHtml(rtDay()));
-    out.push(rtCheckHtml(rtDay()));
+    out.push(myConcernsHtml());
+    out.push(careOrderHtml());
     out.push(recentHtml(logs));
 
     out.push(privacyNote());
@@ -4598,24 +4656,15 @@
       showToast('오늘 기록에 저장했어요');
       return;
     }
-    if (act === 'log-state') {
-      var rec = todayRecord();
-      var list = rec && rec.states ? rec.states.slice() : (rec && rec.state ? [rec.state] : []);
-      var at = list.indexOf(val);
-      if (at > -1) list.splice(at, 1);
-      else list.push(val);
-      saveToday({ states: list });
+    if (act === 'myc-done') {
+      mycDrop(val);
       render(true);
+      showToast(mc('toastDone'));
       return;
     }
-    if (act === 'log-ong') {
-      var r2 = todayRecord();
-      var list2 = r2 ? r2.ointments.slice() : [];
-      var i2 = list2.indexOf(val);
-      if (i2 > -1) list2.splice(i2, 1);
-      else list2.push(val);
-      saveToday({ ointments: list2 });
-      render(true);
+    if (act === 'go-pick') {
+      goTab('pick');
+      restart();
       return;
     }
     if (act === 'hyd') {
@@ -4672,19 +4721,6 @@
       goTab('kit');
       return;
     }
-    if (act === 'rt') {
-      rtToggle(rtDay(), node.getAttribute('data-sec'), val);
-      render(true);
-      return;
-    }
-    if (act === 'rt-prev') { shiftDay(-1); return; }
-    if (act === 'rt-next') { shiftDay(1); return; }
-    if (act === 'rt-today') {
-      S.viewDate = '';
-      S.calM = '';
-      render();
-      return;
-    }
     if (act === 'cal-prev') {
       S.calM = monthShift(calMonth(), -1);
       render(true);
@@ -4694,20 +4730,6 @@
       var nm = monthShift(calMonth(), 1);
       if (nm <= todayISO().slice(0, 7)) S.calM = nm;
       render(true);
-      return;
-    }
-    if (act === 'cal-today') {
-      S.viewDate = '';
-      S.calM = '';
-      render();
-      return;
-    }
-    if (act === 'cal-day') {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) return;
-      if (val > todayISO()) return;
-      S.viewDate = val === todayISO() ? '' : val;
-      S.calM = String(val).slice(0, 7);
-      render();
       return;
     }
   }
@@ -4897,10 +4919,6 @@
     recordOn: recordOn,
     rtSummary: rtSummary,
     rtDone: rtDone,
-    rtToggle: rtToggle,
-    rtDay: rtDay,
-    shiftDay: shiftDay,
-    rtOldest: rtOldest,
     cal: {
       html: calHtml,
       month: calMonth,
@@ -4910,7 +4928,6 @@
       legend: function () { return SYM_LEGEND.slice(); },
       label: function (st) { return STATUS_LABEL[st] || ''; }
     },
-    dayCard: dayCardHtml,
     view: { kit: viewKit, log: viewLog },
     data: {
       FLOW: FLOW,
