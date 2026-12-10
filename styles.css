@@ -2716,12 +2716,17 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   background: var(--accent-soft);
 }
 
+/* 2026-12-11 사용자 요청:
+   `레스베라트롤 대표 상품`·`함께 쓰면 시너지 나는 기본 기초` 제목이 본문과 같은
+   크기·굵기라 그냥 설명 문장처럼 보인다는 지적 → 블록 제목만 16.5px·굵기 800·
+   진한 본문색으로 키우고, 앞에 포인트 색 세로 막대를 붙여 한눈에 띄게 했습니다.
+   글자 크기 3단계(--fs)와 4가지 테마는 각자 값(--ink·--accent)을 그대로 씁니다. */
 .shop-head {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .shop-hk {
@@ -2736,11 +2741,28 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 }
 
 .shop-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  font-family: var(--pixel);
-  font-size: calc(13px * var(--fs));
-  font-weight: 400;
-  letter-spacing: -.01em;
+  font-family: var(--read);
+  font-size: calc(16.5px * var(--fs));
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.26;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 제목 앞 포인트 막대 — 제목이 두 줄로 넘어가도 첫 줄 높이에만 맞춥니다 */
+.shop-h::before {
+  content: "";
+  flex: none;
+  align-self: flex-start;
+  width: 3.5px;
+  height: 1.12em;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 /* 실버 픽셀 버튼 */
@@ -2842,29 +2864,27 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 
 .shop-mini:active { transform: translateY(1px); }
 
-/* 고민별 추천 카드 안 — 인기 제품 2개 + 차이 (2026-12-10) */
-.mix-i .shop-in-card {
-  margin: 9px 0 0;
-  padding: 8px 9px 9px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 11px;
-  background: var(--accent-soft);
-}
-
-.mix-i .shop-in-card .shop-head {
+/* 고민별 추천 카드 안 — 인기 제품 2개 + 차이 (2026-12-10)
+   2026-12-11: 카드 안 제목(`이 고민 인기 제품`)도 같이 굵고 진하게. 다만 카드 제목
+   (`쓴살·블랙헤드`)보다 커지지 않게 14.5px로 두고 막대도 조금 가늘게 했습니다.
+   (예전 `.shop-in-card` 선택자는 지금 화면에 없는 클래스라 실제 구조인 `.shop`으로 맞춤) */
+.mix-i .shop-head {
   gap: 5px;
-  margin-bottom: 2px;
+  margin-bottom: 6px;
 }
 
-.mix-i .shop-in-card .shop-hk {
-  font-size: calc(7.5px * var(--fs));
-  padding: 0 4px;
-}
-
-.mix-i .shop-in-card .shop-h {
+.mix-i .shop-h {
+  gap: 6px;
   font-family: var(--round);
-  font-size: calc(11.5px * var(--fs));
-  font-weight: 400;
+  font-size: calc(14.5px * var(--fs));
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+
+.mix-i .shop-h::before {
+  width: 3px;
+  margin: 0;
 }
 
 .shop-a-sm {
