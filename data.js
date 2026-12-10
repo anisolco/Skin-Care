@@ -558,6 +558,8 @@ var RESULTS = [
   {
     id: 'healed', name: '막 닫힌 상처', short: '막 닫힘', badge: '보습 + 차단', status: 'ok',
     act: 'barrier',
+    /* 딱지가 떨어진 뒤(아문 뒤)라야 흉터 연고(scar)가 붙습니다 */
+    acts: ['barrier', 'scar'],
     shopIds: ['panthenol', 'ceramide'],
     ing: '판테놀 · 세라마이드',
     ingNote: '새로 닫힌 장벽을 채워 자리 잡게 해요',
@@ -569,6 +571,8 @@ var RESULTS = [
   {
     id: 'pie', name: '붉은 자국 (PIE)', short: '붉은 자국', badge: '보습 + 차단', status: 'ok',
     act: 'soothing',
+    /* 아문 자리의 붉은 자국 — 흉터·자국 연고(scar)까지는 여기서만 */
+    acts: ['soothing', 'scar'],
     shopIds: ['madecassoside', 'panthenol'],
     ing: '진정 보습 (병풀·판테놀)',
     ingNote: '염증이 남은 자국 — 진정·차단이 먼저예요',
@@ -903,6 +907,8 @@ var RESULTS = [
   {
     id: 'nodule', name: '딱딱한 결절·낭종 여드름', short: '결절·낭종', badge: '진료 권장', status: 'worse', cat: 'acne',
     act: 'soothing',
+    /* 진행 중 염증 — 진정(soothing)과 보습 장벽(barrier)만. 흉터 연고(scar)는 붙지 않습니다 */
+    acts: ['soothing', 'barrier'],
     shopIds: ['madecassoside', 'panthenol'],
     ing: '병풀·판테놀 진정 크림',
     ingNote: '깊은 염증은 바르는 것만으로 빠지지 않아요',
@@ -3283,7 +3289,9 @@ var PRODUCTS = [
   { id: 'sevita', name: '세비타비겔', ing: '니코틴산아미드 4%', acts: ['niacinamide'], group: '약국 연고', use: '예민한 트러블에 하루 2번' },
   { id: 'azelia', name: '아젤리아 크림', ing: '아젤라산 20%', acts: ['azelaic'], group: '약국 연고', use: '여드름 + 붉은기에' },
   { id: 'melatoning', name: '멜라토닝 크림', ing: '히드로퀴논 2%', acts: ['hydroquinone'], group: '약국 연고', use: '갈색 자국에 자국만' },
-  { id: 'noscarna', name: '노스카나겔', ing: '헤파리노이드', acts: ['soothing'], group: '약국 연고', use: '닫힌 흉터·자국에' },
+  /* 노스카나겔(헤파리노이드·알란토인·덱스판테놀)은 흉터 연고 — 진행 중인 여드름·결절·낭종·
+     화농성 트러블과 열린 상처에는 붙지 않도록 'soothing'이 아니라 'scar' 계열로 둡니다. */
+  { id: 'noscarna', name: '노스카나겔', ing: '헤파리노이드', acts: ['scar'], group: '약국 연고', use: '닫힌 흉터·자국에' },
   { id: 'acne-patch', name: '여드름 패치', ing: '하이드로콜로이드', acts: ['patch'], group: '약국 연고', use: '터진 상처에 붙이기' },
   { id: 'panthenol', name: '판테놀(B5) 크림', ing: '판테놀', acts: ['barrier'], group: '스킨케어', use: '건조·따가운 곳에 하루 2번' },
   { id: 'cica', name: '병풀·시카 크림', ing: '마데카소사이드', acts: ['soothing'], group: '스킨케어', use: '붉어지고 따가운 곳에' },
@@ -3317,7 +3325,9 @@ var ACT_WORDS = [
   { act: 'bakuchiol', re: /레티놀|바쿠치올|아다팔렌|레티노이드/i },
   { act: 'vitaminc', re: /비타민\s*C|아스코빅/i },
   { act: 'barrier', re: /판테놀|세라마이드|장벽|스쿠알란/i },
-  { act: 'soothing', re: /병풀|시카|마데카|알로에|오트밀|진정|노스카나/i },
+  { act: 'soothing', re: /병풀|시카|마데카|알로에|오트밀|진정/i },
+  /* 흉터·자국 전용 — 진행 중 염증·열린 상처에는 붙이지 않습니다 */
+  { act: 'scar', re: /노스카나|헤파리노이드|흉터|켈로이드/i },
   { act: 'ha', re: /히알루론|수분|아쿠아/i },
   { act: 'patch', re: /패치/i }
 ];
@@ -4826,6 +4836,8 @@ var RESULTS = [
   {
     id: 'healed', name: 'Just-closed wound', short: 'Just closed', badge: 'Moisture + seal', status: 'ok',
     act: 'barrier',
+    /* Only once the scab has fallen off (skin closed) does a scar treatment apply */
+    acts: ['barrier', 'scar'],
     shopIds: ['panthenol', 'ceramide'],
     ing: 'Panthenol · ceramides',
     ingNote: 'Refills the new barrier so the spot settles',
@@ -4838,6 +4850,8 @@ var RESULTS = [
   {
     id: 'pie', name: 'Red marks (PIE)', short: 'Red marks', badge: 'Moisture + seal', status: 'ok',
     act: 'soothing',
+    /* The closed spot's red mark — the only place a scar mark product may follow */
+    acts: ['soothing', 'scar'],
     shopIds: ['madecassoside', 'panthenol'],
     ing: 'Soothing moisture (cica · panthenol)',
     ingNote: 'Inflammation is still there — calm and protect first',
@@ -7416,6 +7430,8 @@ var ACT_WORDS = [
   { act: 'vitaminc', re: /vitamin\s*C|ascorbic/i },
   { act: 'barrier', re: /panthenol|ceramide|barrier|squalane|B5/i },
   { act: 'soothing', re: /cica|centella|madeca|aloe|oat|soothing|calming/i },
+  /* Scar and mark care only — never on active inflammation or open skin */
+  { act: 'scar', re: /scar|heparin|silicone gel|mederma/i },
   { act: 'ha', re: /hyaluronic|hydrating|aqua/i },
   { act: 'patch', re: /patch/i }
 ];
@@ -8605,6 +8621,10 @@ RESULTS.push.apply(RESULTS, [
     "status": "worse",
     "cat": "acne",
     "act": "soothing",
+    "acts": [
+      "soothing",
+      "barrier"
+    ],
     "shopIds": [
       "madecassoside",
       "panthenol"

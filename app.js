@@ -1325,6 +1325,14 @@
   }
 
   /* 추천 결과와 보유 제품을 성분 계열로 이어 줍니다 */
+  /* 흉터·자국 전용 제품(노스카나겔 등) — 이름으로도 한 번 더 막습니다.
+     예전에 담아 둔 '직접 추가' 제품에 soothing 이 저장돼 있어도
+     진행 중 염증·열린 상처 결과에는 붙지 않게 하려는 안전장치입니다. */
+  var SCAR_NAME_RE = /노스카나|헤파리노이드|흉터|켈로이드|scar|heparin/i;
+  function isScarName(p) {
+    return SCAR_NAME_RE.test(String(p.name || '') + ' ' + String(p.ing || ''));
+  }
+
   function kitMatchProducts(list) {
     var owned = kitOwned();
     var out = [], seen = {}, i, k;
@@ -1334,9 +1342,14 @@
       if (!r || !ra.length) continue;
       for (k = 0; k < owned.length; k++) {
         var p = owned[k];
-        if (!p.acts) continue;
         var hit = false;
-        for (var a = 0; a < ra.length; a++) if (p.acts.indexOf(ra[a]) > -1) hit = true;
+        if (isScarName(p)) {
+          /* 흉터·자국 전용 제품은 아문 뒤 결과(scar)에서만 — 저장된 acts 와 관계없이 */
+          if (ra.indexOf('scar') === -1) continue;
+          hit = true;
+        } else if (p.acts) {
+          for (var a = 0; a < ra.length; a++) if (p.acts.indexOf(ra[a]) > -1) hit = true;
+        }
         if (!hit) continue;
         if (seen[p.id]) continue;
         seen[p.id] = true;
