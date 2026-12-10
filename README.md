@@ -767,4 +767,4 @@ python3 -m http.server 8080
 - **상품 짝 유지** — `kp-rough`(세라마이드 크림)·`body-odor`(AHA 토너)는 카드에 연결된 상품의 성분 이름이 문장에 남도록 적었습니다.
 - **길이** — 한국어 최대 42자(카드 11.5px에서 1~2줄), 영어 최대 84자. 390px·320px 모두 가로 넘침 0.
 - **검사**: `spec.js`의 성분 역할 1줄·성분표 배지·고민 선택지 역할 힌트 기대값을 새 문장으로 맞췄고, `web_check.py`의 카드별 역할 기대값도 갱신했습니다.
-  `run_tests.py` 1,168 · `lang_check.py` 70 · `part_check.py` 43 · `pair_check.py` 51 · `unit_check.py` 5 · `cat_split_check.py` 390 · `web_check.py` 전부 통과.
+  `run_tests.py` 1,169(빈 `ingNote` 0 검사 추가) · `lang_check.py` 70 · `part_check.py` 43 · `pair_check.py` 51 · `unit_check.py` 5 · `cat_split_check.py` 390 · `web_check.py` 전부 통과.
