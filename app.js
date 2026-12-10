@@ -2045,7 +2045,8 @@
   var PART_IDS = {
     scalp: ['scalp-dry', 'scalp-oily', 'scalp-bump', 'scalp-folliculitis',
       'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'],
-    hair: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'],
+    hair: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
+      'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'],
     body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
       'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body']
   };
@@ -2152,10 +2153,15 @@
     /* 스케일러는 샴푸 전에 문지르는 단계 — 두피 고민 4종(2026-12-10)이 들어오며 앞으로 옮겼습니다 */
     { r: 5, re: /스케일러|scaler|스케일링|scalp ?scrub/i },
     { r: 10, re: /샴푸|shampoo/i },
+    /* 노워시 트리트먼트·디탱글링 미스트는 헹구지 않고 바르는 단계 — 트리트먼트 뒤, 미스트와 같은 자리 */
+    { r: 45, re: /노워시|leave-?in/i },
     { r: 20, re: /트리트먼트|헤어팩|헤어 ?마스크|컨디셔너|린스|treatment|hair ?mask|conditioner|\brinse\b/i },
     { r: 30, re: /두피 ?토너|스케일러|두피 ?에센스|토닉|scaler|scalp ?tonic|scalp ?essence/i },
     { r: 40, re: /미스트|mist/i },
-    { r: 50, re: /세럼|에센스|오일|serum|essence|oil/i }
+    /* 헤어 고민 5종(2026-12-10): 크림 → 오일, 잔머리 스틱은 맨 마무리 */
+    { r: 45, re: /헤어 ?크림|헤어크림|크림|cream/i },
+    { r: 50, re: /세럼|에센스|오일|serum|essence|oil/i },
+    { r: 60, re: /스틱|픽서|stick|fixer/i }
   ];
 
   function hairRank(t) {

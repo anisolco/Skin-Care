@@ -66,7 +66,9 @@ var FLOW = {
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
-        { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 반곱슬 · 가는 모발', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
+        { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 열 · 윤기 · 엉킴',
+          options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
+                    'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [
@@ -102,6 +104,11 @@ var FLOW = {
         { id: 'hair-damaged', label: '염색·탈색·열 손상모예요', short: '손상모', icon: 'line', group: 'body', hint: '끊어짐·갈라짐', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: '부스스하고 엉키는 반곱슬이에요', short: '부스스 반곱슬', icon: 'fuzz', group: 'body', hint: '습기·정전기', result: 'hair-frizzy' },
         { id: 'hair-flat', label: '힘없이 축 처지는 가는 모발이에요', short: '가늘고 처짐', icon: 'spark', group: 'body', hint: '볼륨 부족·금방 떡짐', result: 'hair-flat' },
+        { id: 'hair-heat', label: '고데기·드라이 열 손상이 걱정돼요', short: '열 손상 보호', icon: 'heat', group: 'body', hint: '히트 프로텍트', result: 'hair-heat' },
+        { id: 'hair-shine', label: '머릿결에 윤기가 없고 칙칙해요', short: '윤기·칙칙함', icon: 'spark', group: 'body', hint: '광택·윤기', result: 'hair-shine' },
+        { id: 'hair-color', label: '염색·탈색한 머리가 노랗게 빠져요', short: '물빠짐·노란기', icon: 'drop', group: 'body', hint: '컬러 유지', result: 'hair-color' },
+        { id: 'hair-tangle', label: '머리가 심하게 엉켜 빗질에 끊겨요', short: '엉킴·끊어짐', icon: 'fuzz', group: 'body', hint: '디탱글링', result: 'hair-tangle' },
+        { id: 'hair-static', label: '겨울에 정전기로 잔머리가 들떠요', short: '정전기·잔머리', icon: 'spark', group: 'body', hint: '안티 스태틱', result: 'hair-static' },
         { id: 'scalp-greasy', label: '두피가 기름지고 떡져요 (정수리 냄새)', short: '기름·떡짐', icon: 'drop', group: 'body', hint: '피지·냄새', result: 'scalp-greasy' },
         { id: 'scalp-tight', label: '두피가 건조하고 당기거나 가려워요', short: '건조·가려움', icon: 'dry', group: 'body', hint: '당김·각질', result: 'scalp-tight' },
         { id: 'scalp-hairloss', label: '머리카락이 많이 빠져요 (탈모 고민)', short: '머리카락 빠짐', icon: 'line', group: 'body', hint: '가르마·정수리', result: 'scalp-hairloss' },
@@ -1232,6 +1239,67 @@ var RESULTS = [
     tip: '가라앉는 건 대개 유분과 무게 때문이에요 — 뿌리를 말리고 가벼운 제품만 쓰세요.',
     am: [], pm: ['볼륨 샴푸', '뿌리 에센스 (드라이 전)']
   },
+  /* ---- 헤어 고민 5종 (2026-12-10 밤 · 사용자가 넣기로 고른 항목) ---- */
+  {
+    id: 'hair-heat', name: '고데기·드라이 열 손상 보호', short: '열 손상 보호', badge: '히트 프로텍트', status: 'ok', cat: 'hair',
+    act: 'heatshield', acts: ['heatshield'],
+    shopIds: ['heat-mist', 'heat-essence'],
+    ing: '아미노산·실리콘 히트 프로텍트 + 판테놀',
+    ingNote: '열기구 전 모발을 코팅해 큐티클 손상을 줄여요',
+    prod: '히트 프로텍트 미스트 + 열 보호 에센스', prodK: '헤어 열 보호', dose: '열기구 전 매번 · 마른 뒤',
+    how: ['타월 드라이 후 미스트 3~4번 뿌리기', '1~2분 말린 뒤 고데기·드라이 사용'],
+    bans: ['젖은 머리에 바로 고데기', '열 보호 없이 200도 이상'],
+    tip: '열 보호제는 손상을 줄여 줄 뿐 되돌리지는 않아요 — 180도 아래, 같은 자리 2~3초만.',
+    am: ['열 보호 미스트 (드라이 전)'], pm: []
+  },
+  {
+    id: 'hair-shine', name: '윤기 없이 칙칙한 머릿결', short: '칙칙한 머릿결', badge: '광택·윤기', status: 'ok', cat: 'hair',
+    act: 'hairgloss', acts: ['hairgloss'],
+    shopIds: ['silk-gloss-oil', 'argan-oil'],
+    ing: '실크 단백질·아르간 광택 오일',
+    ingNote: '큐티클을 코팅해 빛 반사를 살리고 칙칙함을 덜어요',
+    prod: '실크·아르간 광택 오일', prodK: '헤어 오일', dose: '하루 1번 · 마른 끝에 1펌프',
+    how: ['마른 머리 끝에 1펌프, 겉면만 펴 바르기', '빗으로 한 번 정돈해 광택 고르게'],
+    bans: ['뿌리에 오일 발라 떡지게', '하루 2펌프 넘게 바르기'],
+    tip: '윤기는 유분보다 큐티클을 눕히는 게 먼저 — 미온수 헹굼과 찬 바람 마무리가 도와요.',
+    am: ['광택 오일 1펌프 (끝만)'], pm: []
+  },
+  {
+    id: 'hair-color', name: '염색·탈색 물빠짐과 노란기', short: '물빠짐·노란기', badge: '컬러 유지', status: 'ok', cat: 'hair',
+    act: 'colorcare', acts: ['colorcare'],
+    shopIds: ['purple-shampoo', 'color-treatment'],
+    ing: '보색(퍼플) 샴푸 + 컬러 케어 트리트먼트',
+    ingNote: '보라 색소로 노란기를 중화하고 색 빠짐을 늦춰요',
+    prod: '퍼플 보색 샴푸 + 컬러 트리트먼트', prodK: '컬러 케어', dose: '퍼플 샴푸 주 2~3회 · 트리트먼트 매번',
+    how: ['퍼플 샴푸는 3~5분 두었다 헹구기', '일반 샴푸와 번갈아 주 2~3회'],
+    bans: ['뜨거운 물·고온 드라이로 헹구기', '퍼플 샴푸를 매일 쓰기'],
+    tip: '탈색모는 물만 닿아도 노랗게 돌아요 — 염색 뒤 2주는 3일에 1번, 그 뒤엔 주 1~2회.',
+    am: [], pm: ['보색 샴푸 (주 2~3회)', '컬러 케어 트리트먼트']
+  },
+  {
+    id: 'hair-tangle', name: '심하게 엉키고 빗질에 끊기는 모발', short: '엉킴·끊어짐', badge: '디탱글링', status: 'ok', cat: 'hair',
+    act: 'detangle', acts: ['detangle'],
+    shopIds: ['detangle-mist', 'leavein-treatment'],
+    ing: '디탱글링 미스트 + 노워시 트리트먼트',
+    ingNote: '마찰을 줄여 빗이 걸리지 않게 풀어 줘요',
+    prod: '디탱글링 미스트 + 노워시 트리트먼트', prodK: '헤어 엉킴 케어', dose: '젖은 모발 · 빗질 전',
+    how: ['엉킨 부위에 미스트를 넉넉히 뿌리기', '넓은 살 빗으로 끝부터 천천히'],
+    bans: ['젖은 머리에 촘촘한 빗질', '엉킨 채로 드라이 하기'],
+    tip: '젖은 모발은 힘이 30% 약해요 — 빗질은 트리트먼트 바른 상태에서 끝부터.',
+    am: [], pm: ['디탱글링 미스트 (빗질 전)', '노워시 트리트먼트']
+  },
+  {
+    id: 'hair-static', name: '겨울철 정전기·잔머리 들뜸', short: '정전기·잔머리', badge: '안티 스태틱', status: 'ok', cat: 'hair',
+    act: 'antistatic', acts: ['antistatic'],
+    shopIds: ['flyaway-stick', 'anti-static-cream'],
+    ing: '잔머리 픽서 스틱 + 안티스태틱 크림',
+    ingNote: '보습막으로 정전기를 막고 들뜬 잔머리를 눌러요',
+    prod: '잔머리 픽서 스틱 + 헤어 크림', prodK: '헤어 스타일링', dose: '스틱은 마무리 · 크림은 아침 소량',
+    how: ['마른 잔머리에 스틱을 2~3번 쓸기', '크림은 손에 펴서 겉면만 눌러 정돈'],
+    bans: ['물만 뿌려 누르기 (다시 들뜸)', '뿌리에 크림 덧바르기'],
+    tip: '정전기는 건조할수록 심해져요 — 실내 습도 40~60%, 금속 빗 대신 나무 빗.',
+    am: ['잔머리 스틱 (마무리)'], pm: []
+  },
   {
     id: 'kp-rough', name: '오돌토돌 모공각화증 (닭살)', short: '모공각화증', badge: '바디 각질 케어', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
@@ -2211,6 +2279,11 @@ var HOME = {
   'hair-damaged': ['트리트먼트는 두피가 아니라 모발에만', '열 도구는 180도 아래로', '2~3개월마다 갈라진 끝 정리'],
   'hair-frizzy': ['젖은 머리는 눌러서 물기 빼기', '세럼은 끝에만 소량', '빗은 넓은 살 빗으로 아래부터'],
   'hair-flat': ['린스·오일은 뿌리에 닿지 않게', '뿌리는 아래에서 위로 말리기', '잘 때 머리 묶지 말고 베개에 올리기'],
+  'hair-heat': ['열기구는 180도 아래로', '열 보호제는 마른 모발에 먼저', '같은 자리에 3초 이상 대지 않기'],
+  'hair-shine': ['미온수로 헹구고 찬 바람 마무리', '오일은 끝에만 한 펌프', '과한 드라이·매직은 주 2회까지'],
+  'hair-color': ['염색 뒤 첫 헹굼은 미지근한 물', '퍼플 샴푸는 주 1~2회', '자외선·열에 색이 빨리 빠져요'],
+  'hair-tangle': ['빗은 끝부터 넓은 살로', '젖은 머리는 눌러서 물기 빼기', '엉킨 채로 드라이하지 않기'],
+  'hair-static': ['실내 습도 40~60% 유지', '금속 빗 대신 나무 빗 쓰기', '니트 벗을 때 머리를 감싸기'],
   'kp-rough': ['때수건·거친 스크럽 금지', '샤워 후 3분 안에 바디로션', '오돌토돌 손으로 뜯지 않기'],
   'kp-red': ['뜨거운 물·사우나 피하기', '샤워 후 3분 안에 얇게 바르기', '각질제는 이틀에 1번부터'],
   'callus-thick': ['마른 발에 칼·면도날 금지', '미온수 족욕 후 크림 바르기', '크림 위에 면양말 신고 자기'],
@@ -4233,6 +4306,92 @@ var SHOP_LINKS = [
     price: 10900, url: 'https://link.coupang.com/a/jm41DsaZwG',
     acts: [], care: [], kit: []
   },
+  /* ---- 2026-12-10 헤어 고민 5종 전용 7종 + 기존 아르간 오일 1종 (열·윤기·컬러·엉킴·정전기) ---- */
+  {
+    id: 'heat-mist', ing: '히트 프로텍트 미스트',
+    short: '토코보 히트 프루프', feel: '드라이·고데기 전 뿌리는 미스트',
+    desc: '아미노산·실리콘 히트 프로텍트 미스트 100ml. 젖은 모발에 뿌려 1~2분 말린 뒤 열기구를 쓰면 큐티클 손상이 덜해요.',
+    size: 100, su: 'ml',
+    product: '토코보 히트 프루프 헤어 미스트 02 마이 디폴트, 100ml, 1개',
+    price: 10710, url: 'https://link.coupang.com/a/jm5VTEk7l6',
+    vs: { 'heat-essence': "토코보는 드라이 전 뿌리는 가벼운 미스트, 미센트01은 젖은 끝에 펴 바르는 에센스입니다 — 고데기만 쓸 땐 미스트, 열기구를 자주 쓰면 에센스." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'heat-essence', ing: '열 보호 헤어 에센스',
+    short: '미센트01 헤어에센스', feel: '열기구 전 소량 펴 바르는 에센스',
+    desc: '열보호 표기 헤어 에센스 200ml. 고데기·드라이 전 모발에 소량 펴 바르고, 젖은 채로 열기구를 대지 않게 마른 뒤 쓰세요.',
+    size: 200, su: 'ml',
+    product: '미센트01 헤어에센스 헤어미스트 열보호 헤어케어 미용실전용제품, 1개, 200ml',
+    price: 15500, url: 'https://link.coupang.com/a/jm5Xt1Mace',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'silk-gloss-oil', ing: '실크 단백질 광택 오일',
+    short: '실크테라피 오리지널', feel: '마른 끝에 윤기 한 펌프',
+    desc: '실크 단백질 광택 에센스 130ml. 마른 모발 끝에 1~2펌프만 발라 큐티클을 코팅하고, 칙칙한 겉면을 매끈하게 정돈해 윤기를 살려요.',
+    size: 130, su: 'ml',
+    product: '실크테라피 오리지널 헤어에센스, 130ml, 1개',
+    price: 18900, url: 'https://link.coupang.com/a/jm5Y3iDaQC',
+    vs: { 'argan-oil': "실크테라피는 실크 단백질 코팅으로 광택이 오래가고, 하라즈 아르간은 가볍게 스며들어 끈적임이 적어요 — 중요한 날엔 실크, 매일 가볍게는 아르간." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'purple-shampoo', ing: '보색(퍼플) 샴푸',
+    short: '파놀라 노옐로우', feel: '노란기 잡는 보라색 샴푸',
+    desc: '노옐로우 보색샴푸 1L. 보라 색소가 탈색모의 노란기를 중화하고, 3~5분 두었다 헹구되 매일보다 주 2~3회 일반 샴푸와 번갈아 쓰세요.',
+    size: 1000, su: 'ml',
+    product: '파놀라 노옐로우 보색샴푸, 1L, 1개',
+    price: 16140, url: 'https://link.coupang.com/a/jm52Z2qebY',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'color-treatment', ing: '컬러 케어 트리트먼트',
+    short: '헤어플러스 컬러본드', feel: '염색모 색 유지 보색 트리트먼트',
+    desc: '보라 피그먼트 컬러 트리트먼트 300ml. 염색·탈색모의 노란기를 중화하며 단백질로 채우고, 샴푸 후 2~3분 두었다 헹구세요.',
+    size: 300, su: 'ml',
+    product: '헤어플러스 컬러본드 보색 트리트먼트, 1개, 300ml',
+    price: 15100, url: 'https://link.coupang.com/a/jm54rB7v7R',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'detangle-mist', ing: '디탱글링 노워시 미스트',
+    short: '미쟝센 엉킴제로', feel: '젖은 머리 빗질 전에 뿌리기',
+    desc: '엉킴 해소 노워시 트리트먼트 미스트 150ml. 타월 드라이 후 엉킨 부위에 뿌리고 넓은 살 빗으로 끝부터 빗으면 끊어짐 없이 풀려요.',
+    size: 150, su: 'ml',
+    product: '미쟝센 퍼펙트 엉킴제로 노워시 트리트먼트 헤어에센스, 150ml, 1개',
+    price: 7770, url: 'https://link.coupang.com/a/jm5500eI2e',
+    vs: { 'leavein-treatment': "미쟝센 엉킴제로는 엉킨 부분에 뿌려 바로 빗질하는 데 특화, 실크테라피 노워시는 단백질·오일로 젖은 모발 전체를 코팅합니다 — 엉킴이 심하면 미쟝센, 손상모를 함께 보려면 실크테라피." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'leavein-treatment', ing: '노워시 트리트먼트 (단백질·오일)',
+    short: '실크테라피 노워시', feel: '샴푸 뒤 뿌리고 마는 노워시',
+    desc: '젖은 모발에 뿌려 마는 노워시 트리트먼트 200ml. 단백질과 오일이 모발을 코팅해 엉킴·정전기를 줄이고 드라이 시간도 짧아져요.',
+    size: 200, su: 'ml',
+    product: '실크테라피 노워시 트리트먼트, 200ml, 1개',
+    price: 17520, url: 'https://link.coupang.com/a/jm5ZMSFxQW',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'flyaway-stick', ing: '잔머리 픽서 스틱',
+    short: '아임핑키 잔머리 스틱', feel: '마무리 잔머리 눌러 붙이기',
+    desc: '잔머리 픽서 스틱 왁스 20g. 마른 머리 잔머리에 쓱쓱 문질러 눌러 붙이고, 기름지지 않게 소량만 써야 떡지지 않아요.',
+    size: 20, su: 'g',
+    product: '아임핑키 잔머리 스틱 왁스, 20g, 1개',
+    price: 12250, url: 'https://link.coupang.com/a/jm57jCBgui',
+    vs: { 'anti-static-cream': "아임핑키 스틱은 들뜬 잔머리만 콕 찍어 고정하고, 실크테라피 크림은 정전기로 부스스한 겉면을 전체적으로 눌러 줍니다 — 몇 가닥만 뜨면 스틱, 하루 종일 부스스하면 크림." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'anti-static-cream', ing: '프리즈 컨트롤 헤어 크림',
+    short: '실크테라피 프리즈 크림', feel: '정전기·부스스함 눌러 주는 크림',
+    desc: '정전기·부스스함용 헤어 크림 에센스. 마른 머리에 소량 펴 바르면 수분 밸런스를 맞춰 들뜬 잔머리와 겉면을 차분하게 정돈해요.',
+    size: 300, su: 'ml',
+    product: '실크테라피 프리즈 컨트롤 헤어 크림 에센스, 2개, 150ml',
+    price: 38880, url: 'https://link.coupang.com/a/jm51r0CmKy',
+    acts: [], care: [], kit: []
+  },
   /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
   {
     id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
@@ -4467,7 +4626,9 @@ var FLOW = {
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
-        { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · frizzy · flat', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
+        { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · heat · shine · static',
+          options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
+                    'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [
@@ -4501,6 +4662,11 @@ var FLOW = {
         { id: 'hair-damaged', label: 'My hair is dyed, bleached or heat-damaged', short: 'Damaged hair', icon: 'line', group: 'body', hint: 'Snaps and splits', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: 'My hair is frizzy and tangles (semi-curly)', short: 'Frizzy hair', icon: 'fuzz', group: 'body', hint: 'Humidity and static', result: 'hair-frizzy' },
         { id: 'hair-flat', label: 'My hair is fine and falls flat', short: 'Flat fine hair', icon: 'spark', group: 'body', hint: 'No volume, goes limp', result: 'hair-flat' },
+        { id: 'hair-heat', label: 'I worry about heat damage from my straightener', short: 'Heat protection', icon: 'heat', group: 'body', hint: 'Heat protectant', result: 'hair-heat' },
+        { id: 'hair-shine', label: 'My hair looks dull with no shine', short: 'Dull hair', icon: 'spark', group: 'body', hint: 'Gloss and shine', result: 'hair-shine' },
+        { id: 'hair-color', label: 'My dyed or bleached hair turns yellow', short: 'Colour fade', icon: 'drop', group: 'body', hint: 'Hold the colour', result: 'hair-color' },
+        { id: 'hair-tangle', label: 'My hair tangles badly and snaps when combed', short: 'Tangles', icon: 'fuzz', group: 'body', hint: 'Detangling', result: 'hair-tangle' },
+        { id: 'hair-static', label: 'Static lifts my flyaways in winter', short: 'Static & flyaways', icon: 'spark', group: 'body', hint: 'Anti-static', result: 'hair-static' },
         { id: 'scalp-greasy', label: 'My scalp is oily and gets greasy (crown odor)', short: 'Oily scalp', icon: 'drop', group: 'body', hint: 'Oil and odor', result: 'scalp-greasy' },
         { id: 'scalp-tight', label: 'My scalp is dry, tight or itchy', short: 'Dry, itchy scalp', icon: 'dry', group: 'body', hint: 'Tight and flaky', result: 'scalp-tight' },
         { id: 'scalp-hairloss', label: 'My hair is shedding (thinning concern)', short: 'Hair shedding', icon: 'line', group: 'body', hint: 'Parting and crown', result: 'scalp-hairloss' },
@@ -5483,6 +5649,67 @@ var RESULTS = [
     tip: 'Flat hair is usually oil and weight — dry the roots and keep products light.',
     am: [], pm: ['Volume shampoo', 'Root essence (before drying)']
   },
+  /* ---- five hair concerns (2026-12-10 night) ---- */
+  {
+    id: 'hair-heat', name: 'Heat damage from straighteners and dryers', short: 'Heat protection', badge: 'Heat protect', status: 'ok', cat: 'hair',
+    act: 'heatshield', acts: ['heatshield'],
+    shopIds: ['heat-mist', 'heat-essence'],
+    ing: 'Amino acid and silicone heat protectant + panthenol',
+    ingNote: 'Coats the hair before hot tools so the cuticle takes less damage',
+    prod: 'A heat-protect mist + a heat-protect essence', prodK: 'Heat protection', dose: 'Before every hot tool · once dry',
+    how: ['Mist 3–4 times after towel drying', 'Let it dry a minute or two, then use the iron'],
+    bans: ['Straightening soaking wet hair', 'Above 200°C with no protectant'],
+    tip: 'A heat protectant slows damage, it does not undo it — stay under 180°C and keep the iron moving.',
+    am: ['Heat-protect mist (before drying)'], pm: []
+  },
+  {
+    id: 'hair-shine', name: 'Dull hair with no shine', short: 'Dull hair', badge: 'Gloss and shine', status: 'ok', cat: 'hair',
+    act: 'hairgloss', acts: ['hairgloss'],
+    shopIds: ['silk-gloss-oil', 'argan-oil'],
+    ing: 'Silk protein and argan gloss oil',
+    ingNote: 'Coats the cuticle so light reflects and the dullness fades',
+    prod: 'A silk and argan gloss oil', prodK: 'Hair oil', dose: 'Once a day · one pump on dry ends',
+    how: ['One pump on dry ends, spread over the surface', 'Comb through once more for even shine'],
+    bans: ['Oil on the roots that weighs hair down', 'More than two pumps a day'],
+    tip: 'Shine comes from a smooth cuticle more than from oil — warm rinses and a cool finish help.',
+    am: ['One pump of gloss oil (ends only)'], pm: []
+  },
+  {
+    id: 'hair-color', name: 'Colour fading and brassiness after dyeing', short: 'Colour fade', badge: 'Colour care', status: 'ok', cat: 'hair',
+    act: 'colorcare', acts: ['colorcare'],
+    shopIds: ['purple-shampoo', 'color-treatment'],
+    ing: 'Purple (toning) shampoo + colour-care treatment',
+    ingNote: 'Neutralises yellow with violet pigment and slows colour loss',
+    prod: 'A purple toning shampoo + a colour treatment', prodK: 'Colour care', dose: 'Purple shampoo 2–3× a week · treatment every wash',
+    how: ['Leave the purple shampoo 3–5 minutes before rinsing', 'Alternate with regular shampoo 2–3× a week'],
+    bans: ['Hot water and high heat that strip colour', 'Using purple shampoo every day'],
+    tip: 'Bleached hair turns yellow with water alone — three days apart for two weeks after colouring, then once or twice a week.',
+    am: [], pm: ['Purple shampoo (2–3× a week)', 'Colour-care treatment']
+  },
+  {
+    id: 'hair-tangle', name: 'Hair that tangles badly and snaps when combed', short: 'Tangles', badge: 'Detangling', status: 'ok', cat: 'hair',
+    act: 'detangle', acts: ['detangle'],
+    shopIds: ['detangle-mist', 'leavein-treatment'],
+    ing: 'Detangling mist + leave-in treatment',
+    ingNote: 'Cuts friction so the comb glides instead of pulling',
+    prod: 'A detangling mist + a leave-in treatment', prodK: 'Tangle care', dose: 'On damp hair · before combing',
+    how: ['Spray the tangled sections generously', 'Comb from the ends up with a wide-tooth comb'],
+    bans: ['A fine comb on soaking wet hair', 'Blow-drying hair that is still tangled'],
+    tip: 'Wet hair is about 30% weaker — comb it with conditioner in, starting at the ends.',
+    am: [], pm: ['Detangling mist (before combing)', 'Leave-in treatment']
+  },
+  {
+    id: 'hair-static', name: 'Winter static and flyaway hair', short: 'Static & flyaways', badge: 'Anti-static', status: 'ok', cat: 'hair',
+    act: 'antistatic', acts: ['antistatic'],
+    shopIds: ['flyaway-stick', 'anti-static-cream'],
+    ing: 'Flyaway fixer stick + anti-static hair cream',
+    ingNote: 'A moisture film stops static and presses flyaways down',
+    prod: 'A flyaway fixer stick + a hair cream', prodK: 'Hair styling', dose: 'Stick to finish · a little cream in the morning',
+    how: ['Swipe the stick over dry flyaways 2–3 times', 'Spread cream on your palms and press the surface'],
+    bans: ['Pressing it down with water only', 'Laying cream on the roots'],
+    tip: 'Static gets worse as the air dries out — keep indoor humidity at 40–60% and use a wooden comb, not metal.',
+    am: ['Flyaway stick (to finish)'], pm: []
+  },
   {
     id: 'kp-rough', name: 'Chicken skin (keratosis pilaris)', short: 'Keratosis pilaris', badge: 'Body exfoliation', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
@@ -6451,6 +6678,11 @@ var HOME = {
   'hair-damaged': ['Treatment on the hair, never the scalp', 'Heat tools under 180°C', 'Trim split ends every 2–3 months'],
   'hair-frizzy': ['Press water out, do not rub', 'A small amount of serum on the ends', 'Comb from the ends up with a wide-tooth comb'],
   'hair-flat': ['Keep conditioner and oil off the roots', 'Dry the roots from below upwards', 'Do not tie hair tightly to sleep'],
+  'hair-heat': ['Keep hot tools under 180°C', 'Heat protectant on dry hair first', 'Never hold the iron in one spot'],
+  'hair-shine': ['Rinse lukewarm and finish cool', 'One pump of oil on the ends only', 'Hot tools no more than twice a week'],
+  'hair-color': ['First rinse after colouring lukewarm', 'Purple shampoo once or twice a week', 'Sun and heat strip colour fast'],
+  'hair-tangle': ['Comb from the ends with a wide tooth', 'Press water out, do not rub', 'Never blow-dry tangled hair'],
+  'hair-static': ['Keep indoor humidity at 40–60%', 'Use a wooden comb, not metal', 'Wrap your hair when pulling off a knit'],
   'kp-rough': ['No scrub mitts or coarse scrubs', 'Body lotion within 3 minutes of showering', 'Do not pick the bumps'],
   'kp-red': ['Avoid hot water and saunas', 'A thin layer within 3 minutes of showering', 'Exfoliate every other day to start'],
   'callus-thick': ['No blades or razors on dry feet', 'Soak in warm water, then apply cream', 'Cotton socks over the cream overnight'],
@@ -8237,6 +8469,74 @@ var SHOP_LINKS = [
     short: 'Labsin Deo-Reset Wash', feel: 'wash that cuts sweat odour',
     desc: 'A deodorizing body wash for sweat and body odour — lather on underarms, chest and feet, then rinse within a minute in lukewarm water.',
     product: 'A deodorizing body wash', q: 'deodorizing body wash sweat odour',
+    acts: [], care: [], kit: []
+  },
+  /* ---- nine hair concern picks (heat · shine · colour · tangle · static) ---- */
+  {
+    id: 'heat-mist', ing: 'Heat-protect mist',
+    short: 'Tocobo Heat Proof', feel: 'a mist before dryers and irons',
+    desc: 'An amino-acid and silicone heat-protect mist — spray on damp hair, let it dry a minute or two, then use hot tools to limit cuticle damage.',
+    product: 'Tocobo Heat Proof Hair Mist 02 My Default, 100ml', q: 'Tocobo Heat Proof Hair Mist',
+    vs: { 'heat-essence': "Tocobo is a light mist you spray before drying; the Mise-en-scène essence is spread on damp ends — a mist if you only use a straightener, an essence if you use hot tools often." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'heat-essence', ing: 'Heat-protect hair essence',
+    short: 'Mise-en-scène Heat Essence', feel: 'a light essence before hot tools',
+    desc: 'A heat-protect essence and mist — spread a little on the hair before straightening or blow-drying, and never use hot tools on soaking wet hair.',
+    product: 'Mise-en-scène Heat Protect Hair Essence, 200ml', q: 'Mise en scene heat protect hair essence',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'silk-gloss-oil', ing: 'Silk protein gloss oil',
+    short: 'Silk Therapy Original', feel: 'one pump of shine on dry ends',
+    desc: 'A silk protein gloss essence — one or two pumps on dry ends coat the cuticle and smooth a dull surface into shine without weighing hair down.',
+    product: 'Silk Therapy Original Hair Essence, 130ml', q: 'Silk Therapy original hair essence',
+    vs: { 'argan-oil': "Silk Therapy coats with silk protein for a longer-lasting gloss; the Haraz argan oil sinks in lighter with less tack — silk for a big day, argan for everyday." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'purple-shampoo', ing: 'Purple (toning) shampoo',
+    short: 'Fanola No Yellow', feel: 'violet shampoo that cancels brass',
+    desc: 'A violet toning shampoo — the purple pigment neutralises yellow in bleached hair; leave it 3–5 minutes and use it two or three times a week, not daily.',
+    product: 'Fanola No Yellow Shampoo, 1L', q: 'Fanola No Yellow shampoo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'color-treatment', ing: 'Colour-care treatment',
+    short: 'Hair Plus Color Bond', feel: 'violet treatment that holds colour',
+    desc: 'A violet pigment colour treatment — it tones down brassiness in dyed or bleached hair while protein refills the strand; leave 2–3 minutes after shampoo.',
+    product: 'Hair Plus Color Bond Treatment, 300ml', q: 'Hair Plus color bond treatment',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'detangle-mist', ing: 'Detangling leave-in mist',
+    short: 'Mise-en-scène Detangler', feel: 'spray before combing damp hair',
+    desc: 'A leave-in detangling mist — spray the tangled sections after towel drying and comb from the ends up with a wide-tooth comb so hair does not snap.',
+    product: 'Mise-en-scène Perfect Detangling Leave-in Treatment, 150ml', q: 'Mise en scene detangling leave in treatment',
+    vs: { 'leavein-treatment': "The Mise-en-scène detangler is made for spraying tangles and combing straight away; the Silk Therapy leave-in coats all damp hair with protein and oil — very tangled, the detangler; damaged hair too, Silk Therapy." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'leavein-treatment', ing: 'Leave-in treatment (protein and oil)',
+    short: 'Silk Therapy Leave-in', feel: 'spray and go after washing',
+    desc: 'A leave-in treatment sprayed on damp hair — protein and oils coat the strand, cutting tangles and static and shortening drying time.',
+    product: 'Silk Therapy No-Wash Treatment, 200ml', q: 'Silk Therapy no wash treatment',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'flyaway-stick', ing: 'Flyaway fixer stick',
+    short: 'Im Pinky Flyaway Stick', feel: 'presses down flyaways to finish',
+    desc: 'A flyaway fixer wax stick — swipe it over dry flyaways to press them down; a small amount keeps it from looking greasy.',
+    product: 'Im Pinky Flyaway Hair Wax Stick, 20g', q: 'flyaway hair wax stick',
+    vs: { 'anti-static-cream': "The Im Pinky stick pins only the flyaways you touch; the Silk Therapy cream presses down the whole fluffy, static surface — a few strands, the stick; fluffy all day, the cream." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'anti-static-cream', ing: 'Frizz control hair cream',
+    short: 'Silk Therapy Frizz Cream', feel: 'cream that calms static and frizz',
+    desc: 'A frizz-control hair cream — a small amount on dry hair balances moisture and settles static and the fluffy surface without stickiness.',
+    product: 'Silk Therapy Frizz Control Hair Cream, 150ml', q: 'Silk Therapy frizz control hair cream',
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-10 scalp concern picks (oily · dry · shedding · heat) ---- */
