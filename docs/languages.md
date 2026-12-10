@@ -74,11 +74,12 @@
 
 | 명령 | 확인 |
 | --- | --- |
-| `python3 miniapps/skin-guide-checks/run_tests.py` | 자료·로직 단위 검사(1013개) + 공개 웹 data.js의 한국어 부분이 미니앱과 같은지 |
+| `python3 miniapps/skin-guide-checks/run_tests.py` | 자료·로직 단위 검사(1,137개) + 공개 웹 data.js의 한국어 부분이 미니앱과 같은지 |
 | `python3 miniapps/skin-guide-checks/web_check.py` | 공개 웹 한국어 화면(390·320, 라이트·다크) 배치·잠금·순서 |
 | `python3 miniapps/skin-guide-checks/term_check.py` | 90일 이용권 등록·만료·자동 잠금 |
-| `python3 miniapps/skin-guide-checks/lang_check.py` | 언어 선택·저장·주소 파라미터·상품 링크·가격·잠금(한국어 25 / 영어 0)·영어 잠금 잔재 0·콘솔 오류(70개) |
+| `python3 miniapps/skin-guide-checks/lang_check.py` | 언어 선택·저장·주소 파라미터·상품 링크·가격·잠금(한국어 42 / 영어 0)·영어 잠금 잔재 0·콘솔 오류(70개) |
 
 `web_check.py`·`term_check.py`는 `?lang=ko`로 열도록 바꿨습니다(기본 언어가 기기 언어를 따르게 되었기 때문).
-`web_check.py`의 기대값(고민 32개·잠금 29개·묶음 15개)은 12/09 신체 고민 4개 추가에 맞춰 갱신했습니다 — 지금은 0건 실패입니다.
+`web_check.py`의 기대값은 2026-12-10 밤 다섯 카테고리·바디 고민 5종 추가에 맞춰
+고민 45개(피부 16·바디 11·두피 6·헤어 4·관리 8)·잠금 42개·상품 97종으로 갱신했습니다 — 지금은 0건 실패입니다.
 `term_check.py`의 코드 해시 기대값도 실제와 같은 70개로 맞췄습니다.

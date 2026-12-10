@@ -1595,6 +1595,8 @@
 
   /* 블록 제목 — 카드에 보이는 제품 성분 1~2개 + `대표 상품` (세안제·눈가는 그 이름으로) */
   function shopTitle(r, links) {
+    /* data.js에서 결과마다 제목을 따로 정한 경우 (예: 등드름 = 살리실산·징크) */
+    if (r && r.shopHead) return r.shopHead;
     if (r && r.kind === 'wash') return UI.shop.titleWash;
     if (r && r.kind === 'eye') return UI.shop.titleEye;
     var names = [], seen = {}, i, n, out;
@@ -2173,11 +2175,29 @@
     return out;
   }
 
-  /* 바디 — 샤워 뒤에 바르는 흐름 하나 */
+  /* 바디 — 샤워 → 스크럽·패드 → 미스트·세럼 → 크림·로션 → 스팟·데오 (2026-12-10 밤)
+     고른 바디 고민이 여러 개여도 단계가 뒤섞이지 않게 순서만 맞춥니다. */
+  var BODY_RULES = [
+    { r: 50, re: /데오|스팟|파우더|deo|spot|powder/i },
+    { r: 10, re: /스크럽|패드|필링|각질 ?액|닦아|엑스폴리|scrub|pad|peel|liquid|exfoli/i },
+    { r: 40, re: /크림|로션|버터|오일|젤|밤|cream|lotion|butter|oil|gel|balm/i },
+    { r: 30, re: /미스트|세럼|앰플|토너|mist|serum|ampoule|toner/i },
+    { r: 5, re: /샤워|워시|shower|wash/i }
+  ];
+
+  function bodyRank(t) {
+    for (var i = 0; i < BODY_RULES.length; i++) if (BODY_RULES[i].re.test(t)) return BODY_RULES[i].r;
+    return 35;
+  }
+
   function bodyLine(isAm, steps) {
-    var seq = steps.slice();
+    var seq = steps.slice(), box = [], i;
     if (!isAm && !hasWash(seq)) seq.unshift('샤워');
-    return seq;
+    for (i = 0; i < seq.length; i++) box.push({ t: seq[i], r: bodyRank(seq[i]), i: i });
+    box.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    var out = [];
+    for (i = 0; i < box.length; i++) out.push(box[i].t);
+    return out;
   }
 
   function cap(arr, n) {
@@ -2270,8 +2290,10 @@
     var hint = routineHint(ids);
     for (i = 0; i < PART_KEYS.length; i++) {
       var key = PART_KEYS[i], b = bucket[key];
-      var amSteps = cap(uniqTexts(b.am, clashAm), 3);
-      var pmSteps = cap(uniqTexts(b.pm, clashPm), 3);
+      /* 바디는 샤워 → 각질 → 미스트·세럼 → 크림 → 데오 다섯 단계까지 남깁니다 */
+      var partLim = (key === 'body') ? 5 : 3;
+      var amSteps = cap(uniqTexts(b.am, clashAm), partLim);
+      var pmSteps = cap(uniqTexts(b.pm, clashPm), partLim);
       if (!amSteps.length && !pmSteps.length) continue;
       /* 두피 줄이 함께 있으면 헤어 줄은 샴푸 없이(두피 줄에서 한 번만 감기) */
       var noWash = key === 'hair' && !!byKey.scalp;
@@ -4598,7 +4620,7 @@
     var amE = areaSteps(ids, 'am'), pmE = areaSteps(ids, 'pm');
     var clashAm = clashActs(amE), clashPm = clashActs(pmE);
     /* 두피·헤어 영역은 샴푸·트리트먼트·미스트·오일까지 단계가 많아 4개까지 남깁니다 */ 
-    var lim = (area === 'care' || area === 'scalp' || area === 'hair') ? 4 : 3;
+    var lim = (area === 'care' || area === 'scalp' || area === 'hair') ? 4 : (area === 'body') ? 5 : 3;
     var amT = cap(uniqTexts(amE, clashAm), lim);
     var pmT = cap(uniqTexts(pmE, clashPm), lim);
     if (area === 'skin') return { am: faceLine(true, amT), pm: faceLine(false, pmT) };

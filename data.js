@@ -28,7 +28,7 @@ var FLOW = {
       multi: true,
       /* 목록이 길어져 열다섯 묶음으로 나눕니다 (id 순서는 그대로)
          pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 25개는 PRO입니다.
+         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 42개는 PRO입니다.
          '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음,
          '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
          '장벽 · 유분 보호 성분'은 장벽·유분 보호 성분 9종으로 들어가는 독립 묶음,
@@ -63,7 +63,8 @@ var FLOW = {
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
         { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'], badge: '무료 3종 포함' },
-        { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
+        { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
+          'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
         { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 반곱슬 · 가는 모발', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
@@ -92,6 +93,11 @@ var FLOW = {
         { id: 'cellulite', label: '허벅지·엉덩이가 울퉁불퉁해요 (셀룰라이트)', short: '셀룰라이트', icon: 'pores', group: 'body', hint: '피하지방 결', result: 'cellulite' },
         { id: 'stretchred', label: '튼살이 붉거나 보라색이에요 (초기)', short: '붉은 튼살', icon: 'line', group: 'body', hint: '최근에 생김', result: 'stretch-red' },
         { id: 'stretchwhite', label: '튼살이 흰색·살색으로 오래됐어요', short: '흰 튼살', icon: 'line', group: 'body', hint: '오래된 흉터 조직', result: 'stretch-white' },
+        { id: 'body-bacne', label: '등·가슴에 여드름(등드름)이 올라와요', short: '등드름·가슴드름', icon: 'bump', group: 'body', hint: '땀·마찰 뒤 반복', result: 'body-bacne' },
+        { id: 'body-elbows', label: '팔꿈치·무릎이 까맣고 각질이 일어요', short: '팔꿈치·무릎', icon: 'mark', group: 'body', hint: '색소·두꺼운 각질', result: 'body-elbows' },
+        { id: 'body-dry', label: '몸이 심하게 건조하고 뱀살·가려움이 있어요', short: '바디 극건조', icon: 'dry', group: 'body', hint: '겨울·샤워 뒤 당김', result: 'body-dry' },
+        { id: 'body-odor', label: '땀·체취·겨드랑이 냄새가 신경 쓰여요', short: '땀·체취', icon: 'drop', group: 'body', hint: '데오도란트·데오 세정', result: 'body-odor' },
+        { id: 'body-ingrown', label: '제모·면도한 자리에 붉은 뾰루지가 반복돼요', short: '인그로운 헤어', icon: 'fuzz', group: 'body', hint: '면도·왁싱 뒤', result: 'body-ingrown' },
         { id: 'hair-dry', label: '푸석하고 건조한 머릿결이에요', short: '푸석한 머릿결', icon: 'dry', group: 'body', hint: '수분·윤기 부족', result: 'hair-dry' },
         { id: 'hair-damaged', label: '염색·탈색·열 손상모예요', short: '손상모', icon: 'line', group: 'body', hint: '끊어짐·갈라짐', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: '부스스하고 엉키는 반곱슬이에요', short: '부스스 반곱슬', icon: 'fuzz', group: 'body', hint: '습기·정전기', result: 'hair-frizzy' },
@@ -1323,6 +1329,69 @@ var RESULTS = [
     tip: '흰 튼살은 크림으로 거의 없어지지 않아요. 레이저·미세침도 완전한 제거는 아니고 시술 영역이라, 시술 전 피부과 상담이 필요합니다.',
     am: [], pm: ['시어버터 바디 크림 + 마사지 2분']
   },
+  /* ---- 바디 고민 5종 (2026-12-10 밤 · 사용자가 넣기로 고른 항목) ---- */
+  {
+    id: 'body-bacne', name: '등·가슴 여드름(등드름)', short: '등드름·가슴드름', badge: '바디 트러블 케어', status: 'sensitive', cat: 'body',
+    shopHead: '살리실산(BHA)·징크 대표 상품',
+    act: 'bodybha', acts: ['bodybha', 'barrier'],
+    shopIds: ['body-wash', 'body-mist'],
+    ing: '살리실산(BHA) + 징크·나이아신아마이드',
+    ingNote: '피지와 각질을 씻어 내고 땀·마찰을 줄여요',
+    prod: '살리실산(BHA) 바디워시', prodK: '바디 케어', dose: '하루 1번 · 샤워 때',
+    how: ['샤워할 때 등·가슴에 1~2분 두었다 헹구기', '운동 뒤엔 30분 안에 씻고 옷 갈아입기'],
+    bans: ['등드름 손으로 짜거나 때수건 밀기', '땀에 젖은 옷 오래 입기'],
+    tip: '등드름은 땀·마찰과 샴푸·린스 잔여물로 반복돼요. 크고 아픈 결절이 여러 개면 피부과 진료가 먼저예요.',
+    am: [], pm: ['등드름 BHA 바디워시 (1~2분)']
+  },
+  {
+    id: 'body-elbows', name: '팔꿈치·무릎 색소침착·각질', short: '팔꿈치·무릎', badge: '바디 색소·각질', status: 'sensitive', cat: 'body',
+    act: 'bodyacid', acts: ['bodyacid', 'barrier'],
+    shopIds: ['urea-lotion', 'lactic-body'],
+    ing: '우레아 10% + 락틱애씨드(AHA)',
+    ingNote: '두꺼운 각질을 불려 풀고 색소를 천천히 옅게 해요',
+    prod: '우레아 10% 바디로션', prodK: '바디 케어', dose: '하루 1~2번 · 샤워 후',
+    how: ['샤워 후 3분 안에 팔꿈치·무릎에 두껍게', '일주일에 한 번만 부드럽게 문지르기'],
+    bans: ['마른 팔꿈치에 거친 스크럽·칼', '각질을 손으로 뜯거나 긁기'],
+    tip: '색소는 각질이 정리되고 보습이 유지돼야 천천히 옅어져요. 얼굴용 미백 제품을 몸에 바르면 따가울 수 있어요.',
+    am: [], pm: ['우레아 바디로션 (팔꿈치·무릎 두껍게)']
+  },
+  {
+    id: 'body-dry', name: '바디 극건조·뱀살·가려움', short: '바디 극건조', badge: '고보습 바디 케어', status: 'sensitive', cat: 'body',
+    shopHead: '세라마이드·오트밀 대표 상품',
+    act: 'barrier', acts: ['barrier'],
+    shopIds: ['ceramide', 'oatmeal'],
+    ing: '세라마이드 + 콜로이드 오트밀·시어버터',
+    ingNote: '장벽을 채우고 가려움을 가라앉혀요',
+    prod: '세라마이드 고보습 바디크림', prodK: '바디 케어', dose: '하루 2번 · 샤워 후',
+    how: ['샤워 후 물기를 살짝만 닦고 3분 안에', '종아리·허벅지 뱀살엔 한 번 더 덧바르기'],
+    bans: ['뜨거운 물·때수건·거친 스크럽', '향 강한 로션·알코올 토너'],
+    tip: '뱀살과 심한 가려움이 해마다 겨울에 반복되면 어린선·피부건조증일 수 있어 피부과 진료를 받아 보세요.',
+    am: [], pm: ['고보습 바디크림 (샤워 후 3분)']
+  },
+  {
+    id: 'body-odor', name: '땀·체취·겨드랑이 냄새', short: '땀·체취', badge: '데오 케어', status: 'ok', cat: 'body',
+    act: 'deodorant', acts: ['deodorant', 'bodyacid'],
+    shopIds: ['deo-stick', 'body-wash-deo', 'aha-toner'],
+    ing: '무향 데오도란트 + 데오리셋 바디워시',
+    ingNote: '냄새 원인 균을 씻고 AHA 토너로 각질을 정돈해요',
+    prod: '무향 데오도란트 스틱', prodK: '바디 케어', dose: '하루 1~2번 · 씻고 마른 뒤',
+    how: ['씻고 완전히 말린 뒤 겨드랑이에 얇게', '겨드랑이 각질은 AHA 토너로 주 2회만'],
+    bans: ['향 강한 데오도란트로 냄새 덮기', '겨드랑이에 거친 스크럽·면도날'],
+    tip: '냄새가 갑자기 심해지거나 겨드랑이에 단단한 멍울·통증이 있으면 진료를 받아 보세요.',
+    am: [], pm: ['무향 데오도란트 (마른 겨드랑이)']
+  },
+  {
+    id: 'body-ingrown', name: '제모·면도 후 인그로운 헤어', short: '인그로운 헤어', badge: '제모 후 진정', status: 'sensitive', cat: 'body',
+    act: 'bodybha', acts: ['bodybha', 'soothing'],
+    shopIds: ['bha', 'pha-toner', 'aloe'],
+    ing: 'BHA·PHA 각질 정돈 + 알로에·판테놀',
+    ingNote: '묻힌 털이 올라오게 하고 붉은 자리를 진정해요',
+    prod: 'BHA 2% 각질 액', prodK: '바디 케어', dose: '주 2~3회 · 밤',
+    how: ['제모 48시간 뒤부터 붉은 자리에 얇게', '다음 날은 알로에 젤로 진정만 하기'],
+    bans: ['면도·왁싱 직후 각질 제거', '뾰루지 짜거나 털 파고 들추기'],
+    tip: '자주 반복되면 면도를 그만두고 전기면도·제모크림으로 바꿔 보세요. 붓고 곪는 자리가 크면 피부과 진료가 먼저예요.',
+    am: [], pm: ['BHA 각질 액 (주 2~3회) 또는 알로에 젤']
+  },
   {
     id: 'wash-oily', name: '여드름 · 지성 · T존 피지 세안제', short: '세안제 · 지성', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-oily',
@@ -2149,6 +2218,11 @@ var HOME = {
   'cellulite': ['샤워 후 위로 쓸어 올리듯 3분 마사지', '레티놀은 밤에 주 2~3회부터', '근력 운동과 체중 관리 같이 하기'],
   'stretch-red': ['레티놀은 밤에 주 2~3회 얇게', '센텔라·판테놀 보습을 하루 2~3번', '생긴 뒤 3~6개월 안에 시작하기'],
   'stretch-white': ['샤워 후 크림을 두껍게, 위로 밀어 올리기', '건조하면 바로 덧바르기', '레이저·미세침은 피부과 상담 뒤에'],
+  'body-bacne': ['운동 뒤 30분 안에 샤워하기', '땀에 젖은 옷은 바로 갈아입기', '등은 손으로만 씻고 때수건 금지'],
+  'body-elbows': ['샤워 후 3분 안에 로션 바르기', '팔꿈치·무릎은 크림 덮어 두기', '각질은 손으로 뜯지 않기'],
+  'body-dry': ['샤워는 미지근한 물로 10분 안에', '물기를 살짝만 닦고 3분 안에 크림', '가려우면 긁지 말고 한 번 더 덧바르기'],
+  'body-odor': ['샤워 뒤 겨드랑이까지 잘 말리기', '데오도란트는 마른 피부에 바르기', '같은 옷 이틀 연속 입지 않기'],
+  'body-ingrown': ['면도는 같은 방향으로 한 번만', '면도 직후 각질 제거·스크럽 금지', '붉은 자리는 짜지 말고 진정만'],
   'wash-oily': ['거품은 손에서 충분히 내기', 'T존부터 30초 안에 헹구기', '세안 후 3분 안에 보습하기'],
   'wash-dry': ['아침은 미온수 물세안만 하기', '저녁 세안은 30초로 짧게', '3분 안에 보습제 바르기'],
   'wash-sensitive': ['향료 없는 세안제만 쓰기', '물은 32~34도로 맞추기', '씻고 3분 안에 진정 보습'],
@@ -3473,6 +3547,7 @@ var SHOP_LINKS = [
     short: '아비노 오트밀 로션', feel: '가려운 극건조 로션',
     desc: '콜로이드 오트밀 베이스의 도톰한 로션. 가렵고 당기는 극건조 피부에 향 없이 넉넉히 바르기 좋고, 얼굴보다 몸에 잘 맞아요.',
     size: 532, su: 'ml',
+    vs: { 'ceramide': "아비노 오트밀 로션은 가렵고 당기는 몸에 향 없이 넉넉히, 세라마이드 크림은 얼굴·몸 모두 매일 얇게 — 얼굴까지 함께 건조하면 세라마이드, 몸만 가렵고 당기면 오트밀." },
     product: '아비노 스킨 릴리프 로션, 532ml, 1개',
     price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
     so: ['oatmeal'],
@@ -3676,6 +3751,7 @@ var SHOP_LINKS = [
     short: 'SA 바디워시', feel: '피지·각질 씻는 바디워시',
     desc: '살리실산을 더한 바디워시. 등·가슴 피지와 팔뚝 닭살을 씻어 내고, 1~2분 두었다 헹구면 각질이 덜 쌓여요.',
     size: 473, su: 'ml',
+    vs: { 'body-mist': "세타필 SA는 샤워할 때 등 전체를 씻어 내는 BHA 워시, 낫포유는 샤워 뒤 손이 안 닿는 등에 뿌리는 BHA 미스트 — 등 전체가 고르게 올라오면 워시, 가운데 몇 개만 반복되면 미스트." },
     product: '세타필 등드름 각질제거 SA 바디워시, 473ml, 1개',
     price: 17760, url: 'https://link.coupang.com/a/jh5Ts34poW',
     acts: [], care: [], kit: []
@@ -4138,6 +4214,25 @@ var SHOP_LINKS = [
     webOnly: true,
     acts: [], care: [], kit: []
   },
+  /* ---- 2026-12-10 바디 고민 5종 전용 2종 (땀·체취) ---- */
+  {
+    id: 'deo-stick', ing: '무향 미네랄 데오도란트 스틱',
+    short: '크리스탈 데오 스틱', feel: '겨드랑이 무향 데오도란트',
+    desc: '무향 미네랄 데오도란트 스틱 40g. 씻고 완전히 말린 겨드랑이에 두세 번 굴려 바르고, 향·알루미늄 없이 냄새만 잡아요.',
+    size: 40, su: 'g',
+    product: '크리스탈 데오드란트 40g 무향 미니스틱, 1개',
+    price: 6900, url: 'https://link.coupang.com/a/jm4ZbBNVi8',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-wash-deo', ing: '데오리셋 바디워시',
+    short: '랩신 제로시스', feel: '땀·체취 씻어 내는 워시',
+    desc: '땀·체취용 데오리셋 바디워시 500ml. 겨드랑이·가슴·발을 거품으로 씻고 1분 안에 헹구면 냄새 원인 균과 피지가 덜 남아요.',
+    size: 500, su: 'ml',
+    product: '랩신 제로시스 데오리셋 바디워시, 1개, 500ml',
+    price: 10900, url: 'https://link.coupang.com/a/jm41DsaZwG',
+    acts: [], care: [], kit: []
+  },
   /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
   {
     id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
@@ -4369,7 +4464,8 @@ var FLOW = {
          (flakes and bumps) and `Hair` (four hair-texture concerns). */
       categories: [
         { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'] },
-        { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
+        { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
+          'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
         { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · frizzy · flat', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
@@ -4396,6 +4492,11 @@ var FLOW = {
         { id: 'cellulite', label: 'My thighs and bottom look dimpled (cellulite)', short: 'Cellulite', icon: 'pores', group: 'body', hint: 'Dimpling of the fat layer', result: 'cellulite' },
         { id: 'stretchred', label: 'My stretch marks are red or purple (new)', short: 'Red stretch marks', icon: 'line', group: 'body', hint: 'Recent stretch marks', result: 'stretch-red' },
         { id: 'stretchwhite', label: 'My stretch marks are white or skin-coloured (old)', short: 'White stretch marks', icon: 'line', group: 'body', hint: 'Settled scar tissue', result: 'stretch-white' },
+        { id: 'body-bacne', label: 'I get acne on my back and chest (bacne)', short: 'Bacne', icon: 'bump', group: 'body', hint: 'Returns after sweat and friction', result: 'body-bacne' },
+        { id: 'body-elbows', label: 'My elbows and knees are dark and flaky', short: 'Elbows & knees', icon: 'mark', group: 'body', hint: 'Colour and thick flakes', result: 'body-elbows' },
+        { id: 'body-dry', label: 'My body is very dry, with snake skin and itching', short: 'Very dry body', icon: 'dry', group: 'body', hint: 'Winter, tight after showering', result: 'body-dry' },
+        { id: 'body-odor', label: 'Sweat and body or underarm odour bother me', short: 'Sweat & odour', icon: 'drop', group: 'body', hint: 'Deodorant and deo wash', result: 'body-odor' },
+        { id: 'body-ingrown', label: 'Red bumps keep coming back after shaving or waxing', short: 'Ingrown hairs', icon: 'fuzz', group: 'body', hint: 'After shaving or waxing', result: 'body-ingrown' },
         { id: 'hair-dry', label: 'My hair is dry and straw-like', short: 'Dry hair', icon: 'dry', group: 'body', hint: 'Lacks moisture and shine', result: 'hair-dry' },
         { id: 'hair-damaged', label: 'My hair is dyed, bleached or heat-damaged', short: 'Damaged hair', icon: 'line', group: 'body', hint: 'Snaps and splits', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: 'My hair is frizzy and tangles (semi-curly)', short: 'Frizzy hair', icon: 'fuzz', group: 'body', hint: 'Humidity and static', result: 'hair-frizzy' },
@@ -5479,6 +5580,69 @@ var RESULTS = [
     tip: 'Cream will barely change white stretch marks. Laser or microneedling does not erase them either and is a clinic treatment, so talk to a dermatologist first.',
     am: [], pm: ['Shea body cream + 2-minute massage']
   },
+  /* ---- five body concerns (2026-12-10 night) ---- */
+  {
+    id: 'body-bacne', name: 'Back and chest acne (bacne)', short: 'Bacne', badge: 'Body breakout care', status: 'sensitive', cat: 'body',
+    shopHead: 'Salicylic acid (BHA) & zinc picks',
+    act: 'bodybha', acts: ['bodybha', 'barrier'],
+    shopIds: ['body-wash', 'body-mist'],
+    ing: 'Salicylic acid (BHA) + zinc · niacinamide',
+    ingNote: 'Washes away oil and flakes and cuts sweat and friction',
+    prod: 'An SA (BHA) body wash', prodK: 'Body care', dose: 'Once a day · in the shower',
+    how: ['Leave it on the back and chest 1–2 minutes, then rinse', 'Shower within 30 minutes of exercise and change clothes'],
+    bans: ['Picking at bacne or scrubbing with a towel', 'Sitting in sweat-soaked clothes'],
+    tip: 'Bacne repeats with sweat, friction and shampoo or conditioner residue. Several large, painful lumps need a dermatologist first.',
+    am: [], pm: ['Bacne BHA body wash (1–2 minutes)']
+  },
+  {
+    id: 'body-elbows', name: 'Dark, rough elbows and knees', short: 'Elbows & knees', badge: 'Body tone and texture', status: 'sensitive', cat: 'body',
+    act: 'bodyacid', acts: ['bodyacid', 'barrier'],
+    shopIds: ['urea-lotion', 'lactic-body'],
+    ing: '10% urea + lactic acid (AHA)',
+    ingNote: 'Softens thick flakes and slowly fades the colour',
+    prod: 'A 10% urea body lotion', prodK: 'Body care', dose: 'Once or twice a day · after showering',
+    how: ['Within three minutes of showering, layer it on elbows and knees', 'Buff gently only once a week'],
+    bans: ['Coarse scrubs or a blade on dry elbows', 'Picking or scratching the flakes'],
+    tip: 'The colour fades only while flakes are cleared and moisture stays. Face brightening products can sting on the body.',
+    am: [], pm: ['Urea body lotion (thick on elbows and knees)']
+  },
+  {
+    id: 'body-dry', name: 'Very dry, itchy body (snake skin)', short: 'Very dry body', badge: 'Intense body moisture', status: 'sensitive', cat: 'body',
+    shopHead: 'Ceramide & oat picks',
+    act: 'barrier', acts: ['barrier'],
+    shopIds: ['ceramide', 'oatmeal'],
+    ing: 'Ceramides + colloidal oatmeal · shea butter',
+    ingNote: 'Refills the barrier and calms the itch',
+    prod: 'A ceramide body cream', prodK: 'Body care', dose: 'Twice a day · after showering',
+    how: ['Pat the water off and cream within three minutes', 'Add a second layer on shins and thighs with snake skin'],
+    bans: ['Hot water, a scrub towel or coarse scrubs', 'Heavily fragranced lotions or alcohol toners'],
+    tip: 'If snake skin and severe itch come back every winter, it may be ichthyosis or winter dry skin — ask a dermatologist.',
+    am: [], pm: ['Rich body cream (within 3 minutes of showering)']
+  },
+  {
+    id: 'body-odor', name: 'Sweat, body odour and underarm smell', short: 'Sweat & odour', badge: 'Deo care', status: 'ok', cat: 'body',
+    act: 'deodorant', acts: ['deodorant', 'bodyacid'],
+    shopIds: ['deo-stick', 'body-wash-deo', 'aha-toner'],
+    ing: 'Fragrance-free deodorant + deodorizing body wash',
+    ingNote: 'Washes odour bacteria away and keeps sweat down',
+    prod: 'A fragrance-free deodorant stick', prodK: 'Body care', dose: 'Once or twice a day · on dry skin',
+    how: ['On clean, fully dry underarms, glide a thin layer', 'Exfoliate underarms with an AHA toner twice a week only'],
+    bans: ['Covering it with heavily fragranced deodorant', 'Coarse scrubs or a razor on underarms'],
+    tip: 'A sudden strong odour, or a hard lump or pain in the armpit, needs a doctor.',
+    am: [], pm: ['Fragrance-free deodorant (dry underarms)']
+  },
+  {
+    id: 'body-ingrown', name: 'Ingrown hairs after shaving or waxing', short: 'Ingrown hairs', badge: 'Post-hair-removal care', status: 'sensitive', cat: 'body',
+    act: 'bodybha', acts: ['bodybha', 'soothing'],
+    shopIds: ['bha', 'pha-toner', 'aloe'],
+    ing: 'BHA and PHA exfoliation + aloe · panthenol',
+    ingNote: 'Lets trapped hairs surface and calms the red spots',
+    prod: 'A 2% BHA liquid', prodK: 'Body care', dose: '2–3 times a week · at night',
+    how: ['From 48 hours after hair removal, a thin layer on red spots', 'The next day, aloe gel only to calm the skin'],
+    bans: ['Exfoliating right after shaving or waxing', 'Squeezing spots or digging for the hair'],
+    tip: 'If it keeps coming back, switch from a razor to an electric shaver or hair-removal cream. A large, swollen, pus-filled spot needs a dermatologist first.',
+    am: [], pm: ['BHA liquid (2–3× a week) or aloe gel']
+  },
   {
     id: 'wash-oily', name: 'Cleanser for acne, oil and T-zone shine', short: 'Cleanser · oily', badge: 'Cleanser guide', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-oily',
@@ -6294,6 +6458,11 @@ var HOME = {
   'cellulite': ['Sweep upward for 3 minutes after showering', 'Retinol at night, 2–3 times a week to start', 'Pair it with strength training and weight management'],
   'stretch-red': ['Retinol thin at night, 2–3 times a week', 'Centella or panthenol moisture 2–3 times a day', 'Start within the first 3–6 months'],
   'stretch-white': ['Thick cream after showering, swept upward', 'Reapply as soon as it feels dry', 'Ask a dermatologist before laser or microneedling'],
+  'body-bacne': ['Shower within 30 minutes of exercise', 'Change out of sweaty clothes right away', 'Wash your back with your hands, no scrub towel'],
+  'body-elbows': ['Lotion within 3 minutes of showering', 'Cover elbows and knees with cream', 'Do not pick at the flakes'],
+  'body-dry': ['Lukewarm showers, 10 minutes or less', 'Pat dry and cream within 3 minutes', 'When it itches, add a layer instead of scratching'],
+  'body-odor': ['Dry underarms fully after showering', 'Apply deodorant to dry skin', 'Do not wear the same top two days running'],
+  'body-ingrown': ['Shave in one direction, once', 'No exfoliating or scrubs after shaving', 'Do not squeeze red spots, just calm them'],
   'wash-oily': ['Lather fully in your hands', 'Start at the T-zone and rinse within 30 seconds', 'Moisturize within 3 minutes of washing'],
   'wash-dry': ['In the morning, water only', 'Keep the evening wash to 30 seconds', 'Moisturize within 3 minutes'],
   'wash-sensitive': ['Fragrance-free cleansers only', 'Keep water at 32–34 °C (90–93 °F)', 'Calm and moisturize within 3 minutes'],
@@ -7541,6 +7710,7 @@ var SHOP_LINKS = [
     id: 'oatmeal', ing: 'Colloidal oatmeal',
     short: 'Aveeno Skin Relief Lotion', feel: 'colloidal oatmeal lotion for itchy dry skin',
     desc: 'A colloidal oatmeal lotion for itchy, tight, very dry skin — fragrance-free, and generous layers absorb without much stickiness.',
+    vs: { 'ceramide': "Aveeno oat lotion is for itchy, tight body skin and you can layer it generously; the ceramide cream is a light daily layer for face and body — dry all over including the face, ceramide; itchy body only, oat." },
     product: 'Aveeno Skin Relief Moisturizing Lotion', q: 'Aveeno Skin Relief Moisturizing Lotion',
     so: ['oatmeal'],
     acts: [], care: ['oatmeal'], kit: ['oat']
@@ -7699,6 +7869,7 @@ var SHOP_LINKS = [
     id: 'body-wash', ing: 'SA body wash for body acne and KP',
     short: 'CeraVe SA Body Wash', feel: 'SA body wash for bumpy skin',
     desc: 'An SA body wash for back and chest oil and bumpy arms — leave it a minute or two before rinsing so flakes build up less.',
+    vs: { 'body-mist': "CeraVe SA is a BHA wash for the whole back in the shower; the Nopuyu mist is BHA you spray on hard-to-reach spots afterwards — the whole back breaks out, take the wash; a few spots keep returning, take the mist." },
     product: 'CeraVe SA Body Wash for Rough & Bumpy Skin', q: 'CeraVe SA Body Wash Rough Bumpy Skin',
     acts: [], care: [], kit: []
   },
@@ -8051,6 +8222,21 @@ var SHOP_LINKS = [
     desc: 'A tranexamic acid and niacinamide lotion for folds like underarms and the groin. If it stings, use it every other day.',
     product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
     webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  /* ---- two deo products for the body concerns (2026-12-10 night) ---- */
+  {
+    id: 'deo-stick', ing: 'Fragrance-free mineral deodorant stick',
+    short: 'Crystal Deodorant Stick', feel: 'unscented mineral stick for underarms',
+    desc: 'An unscented mineral salt deodorant stick — glide it on clean, dry underarms to keep odour down without fragrance or aluminium.',
+    product: 'Crystal Body Deodorant Stick, unscented', q: 'Crystal unscented deodorant stick',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-wash-deo', ing: 'Deodorizing body wash for body odour',
+    short: 'Labsin Deo-Reset Wash', feel: 'wash that cuts sweat odour',
+    desc: 'A deodorizing body wash for sweat and body odour — lather on underarms, chest and feet, then rinse within a minute in lukewarm water.',
+    product: 'A deodorizing body wash', q: 'deodorizing body wash sweat odour',
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-10 scalp concern picks (oily · dry · shedding · heat) ---- */
