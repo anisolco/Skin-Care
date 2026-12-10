@@ -132,6 +132,20 @@ var ISG_EN_DICT = {
   '진행': 'Progress',
   '한국어': '한국어',
   '한국어로 보기': '한국어로 보기',
+
+  /* ---- 맞춤 보기 · 글자 크기 · 컬러 테마 (2026-12-10) ---- */
+  '보기 설정': 'Display',
+  '글자 크기': 'Text size',
+  '보통': 'Normal',
+  '크게': 'Large',
+  '아주 크게': 'XL',
+  '컬러 테마': 'Theme',
+  '빈티지 핑크': 'Vintage pink',
+  '크림 화이트': 'Cream white',
+  '세이지 그린': 'Sage green',
+  '다크 모드': 'Dark',
+  '닫기': 'Close',
+  '고른 설정은 이 기기에 저장돼요.': 'Your display settings are saved on this device.',
   '의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.':
     'This does not replace medical judgement or a prescription. If it is badly infected or will not heal, see a dermatologist.',
 

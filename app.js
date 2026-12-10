@@ -60,6 +60,7 @@
     lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
     lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
     legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
+    panel: false,    /* 맞춤 보기(글자 크기·컬러 테마) 시트를 연 상태 */
     toastTimer: null
   };
 
@@ -297,6 +298,107 @@
     });
   }
 
+  /* ---------------- 맞춤 보기 — 글자 크기 3단계 · 컬러 테마 4종 (2026-12-10) ----------------
+     기기마다 따로 남는 설정이라 localStorage(sg_font · sg_theme)에 저장하고,
+     화면은 html의 data-fs · data-theme 으로 바꿉니다. 저장 값이 없으면 예전처럼
+     기기 다크 모드 설정을 그대로 따릅니다. */
+  var FONT_KEY = 'sg_font';
+  var THEME_KEY = 'sg_theme';
+  var FONT_LEVELS = ['md', 'lg', 'xl'];
+  var THEME_LEVELS = ['pink', 'cream', 'sage', 'dark'];
+  var VIEW_FONT = 'md';
+  var VIEW_THEME = '';
+  var THEME_PAPER = { pink: '#FAF3F0', cream: '#FBF8F2', sage: '#F4F6F1', dark: '#241C20' };
+
+  function readPref(key, allowed) {
+    var v = null;
+    try { v = localStorage.getItem(key); } catch (e) { v = null; }
+    return (v && allowed.indexOf(v) > -1) ? v : '';
+  }
+
+  function systemDark() {
+    try {
+      return !!(window && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { return false; }
+  }
+
+  /* 화면에 실제로 적용 중인 테마 — 저장 값이 없으면 기기 설정을 따릅니다 */
+  function shownTheme() {
+    return VIEW_THEME || (systemDark() ? 'dark' : 'pink');
+  }
+
+  function applyView() {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    var h = document.documentElement;
+    if (VIEW_FONT && VIEW_FONT !== 'md') h.setAttribute('data-fs', VIEW_FONT);
+    else h.removeAttribute('data-fs');
+    if (VIEW_THEME) h.setAttribute('data-theme', VIEW_THEME);
+    else h.removeAttribute('data-theme');
+    /* 주소창 색 — 고른 테마의 종이색에 맞춥니다 (저장 값이 없으면 원래 값으로) */
+    if (typeof document.querySelectorAll === 'function') {
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) {
+        var meta = metas[i];
+        if (!meta.getAttribute('data-base')) meta.setAttribute('data-base', meta.getAttribute('content') || '');
+        meta.setAttribute('content', VIEW_THEME ? (THEME_PAPER[VIEW_THEME] || '') : meta.getAttribute('data-base'));
+      }
+    }
+  }
+
+  function setViewFont(val) {
+    if (FONT_LEVELS.indexOf(val) === -1) return;
+    VIEW_FONT = val;
+    safeSet(FONT_KEY, val);
+    applyView();
+    render(true);
+  }
+
+  function setViewTheme(val) {
+    if (THEME_LEVELS.indexOf(val) === -1) return;
+    VIEW_THEME = val;
+    safeSet(THEME_KEY, val);
+    applyView();
+    render(true);
+  }
+
+  /* 헤더 오른쪽 — EN 칩 옆의 작은 'Aa' 버튼 */
+  function viewSwitch() {
+    var plain = (VIEW_FONT === 'md' || VIEW_FONT === '') && !VIEW_THEME;
+    return '<button type="button" class="view-btn' + (plain ? '' : ' on') + '" data-act="panel"' +
+      ' aria-label="보기 설정" title="보기 설정" aria-expanded="' + (S.panel ? 'true' : 'false') + '">' +
+      '<span aria-hidden="true">Aa</span></button>';
+  }
+
+  /* 맞춤 보기 시트 — 글자 크기 3단계 + 컬러 테마 4종 */
+  function viewPanel() {
+    function fsBtn(val, label, cls) {
+      var on = (VIEW_FONT || 'md') === val;
+      return '<button type="button" class="vp-opt' + (on ? ' on' : '') + '" data-act="fs" data-val="' + val +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="vp-a ' + cls + '" aria-hidden="true">A</span>' + label + '</button>';
+    }
+    function thBtn(val, label) {
+      var on = shownTheme() === val;
+      return '<button type="button" class="vp-theme' + (on ? ' on' : '') + '" data-act="theme" data-val="' + val +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<i class="th-dot ' + (val === 'pink' ? '' : val) + '" aria-hidden="true"></i>' +
+        '<span>' + label + '</span></button>';
+    }
+    return '<div class="vpanel-wrap">' +
+      '<div class="vpanel-scrim" data-act="panel-close"></div>' +
+      '<div class="vpanel" data-act="panel-keep" role="dialog" aria-modal="true" aria-label="보기 설정">' +
+      '<div class="vpanel-h"><b>보기 설정</b>' +
+      '<button type="button" class="vpanel-x" data-act="panel-close" aria-label="닫기">×</button></div>' +
+      '<p class="vpanel-k">글자 크기</p>' +
+      '<div class="vp-fs">' + fsBtn('md', '보통', 'vp-a-md') + fsBtn('lg', '크게', 'vp-a-lg') +
+      fsBtn('xl', '아주 크게', 'vp-a-xl') + '</div>' +
+      '<p class="vpanel-k">컬러 테마</p>' +
+      '<div class="vp-th">' + thBtn('pink', '빈티지 핑크') + thBtn('cream', '크림 화이트') +
+      thBtn('sage', '세이지 그린') + thBtn('dark', '다크 모드') + '</div>' +
+      '<p class="vpanel-note">고른 설정은 이 기기에 저장돼요.</p>' +
+      '</div></div>';
+  }
+
   function langSwitch() {
     var other = LANG === 'ko' ? 'en' : 'ko';
     var label = LANG === 'ko' ? 'EN' : '한국어';
@@ -309,7 +411,7 @@
   function mastTop() {
     return '<div class="mast-top">' + mascot('xs') +
       '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span>' +
-      langSwitch() + '</div>';
+      viewSwitch() + langSwitch() + '</div>';
   }
 
   /* 고른 언어의 제목·설명·탭 이름·주소를 맞춥니다 */
@@ -2091,7 +2193,8 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + mascot('xs') +
-      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span></div>' +
+      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span>' +
+      viewSwitch() + '</div>' +
       '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +
       '<p class="mast-p">시행일 2026-12-10 · 운영 이솔스 · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
       '</header>');
@@ -4228,7 +4331,7 @@
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
     trackView();
     var miss = [];
-    app.innerHTML = trHtml(viewHtml(), miss);
+    app.innerHTML = trHtml(viewHtml() + (S.panel ? viewPanel() : ''), miss);
     for (var mi = 0; mi < miss.length; mi++) TR_MISSING[miss[mi]] = true;
     syncNav();
     if (justExpired) showToast(PRO_MSG_EXPIRED_SHORT);
@@ -4287,6 +4390,25 @@
 
     if (act === 'lang') {
       setLang(val);
+      return;
+    }
+    if (act === 'panel') {
+      S.panel = !S.panel;
+      render(true);
+      return;
+    }
+    if (act === 'panel-close') {
+      S.panel = false;
+      render(true);
+      return;
+    }
+    if (act === 'panel-keep') return;
+    if (act === 'fs') {
+      setViewFont(val);
+      return;
+    }
+    if (act === 'theme') {
+      setViewTheme(val);
       return;
     }
     if (act === 'legal') {
@@ -4522,6 +4644,9 @@
     }
     useLang(pickLang());
     applyChrome();
+    VIEW_FONT = readPref(FONT_KEY, FONT_LEVELS) || 'md';
+    VIEW_THEME = readPref(THEME_KEY, THEME_LEVELS);
+    applyView();
     if (LANG === 'en') {
       /* 영어권 트래픽 — 경로(/en)와 별도로 이벤트로도 남깁니다. count.js가 늦게 와도 놓치지 않게 load 뒤에 보냅니다. */
       if (typeof window !== 'undefined' && window.addEventListener) {

@@ -14,7 +14,20 @@
 <link rel="alternate" hreflang="en" href="https://anisolco.github.io/Skin-Care/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://anisolco.github.io/Skin-Care/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="stylesheet" href="styles.css?v=20261210f">
+<link rel="stylesheet" href="styles.css?v=20261210g">
+
+<!-- 맞춤 보기 — 저장해 둔 글자 크기·테마를 첫 화면부터 적용해 깜빡임을 막습니다 -->
+<script>
+  (function () {
+    try {
+      var h = document.documentElement;
+      var f = localStorage.getItem('sg_font');
+      if (f === 'lg' || f === 'xl') h.setAttribute('data-fs', f);
+      var t = localStorage.getItem('sg_theme');
+      if (t === 'pink' || t === 'cream' || t === 'sage' || t === 'dark') h.setAttribute('data-theme', t);
+    } catch (e) { /* 저장 값을 못 읽어도 기본 화면으로 열립니다 */ }
+  })();
+</script>
 
 <!-- 홈 화면에 추가 · 파비콘 -->
 <link rel="manifest" href="manifest.json?v=20261209d">
@@ -246,8 +259,8 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261210f"></script>
-<script src="i18n.js?v=20261210f"></script>
-<script src="app.js?v=20261210f"></script>
+<script src="data.js?v=20261210g"></script>
+<script src="i18n.js?v=20261210g"></script>
+<script src="app.js?v=20261210g"></script>
 </body>
 </html>
