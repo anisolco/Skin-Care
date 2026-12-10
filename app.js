@@ -24,7 +24,7 @@
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
       BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [],
-      ROUTINE_BASE = { am: [], pm: [] };
+      ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] };
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
 
@@ -243,7 +243,7 @@
     HYDRATION = d.HYDRATION; BARRIER = d.BARRIER; BRIGHT = d.BRIGHT; WRINKLE = d.WRINKLE;
     EXFOL = d.EXFOL; SOOTHE = d.SOOTHE; ANTIOX = d.ANTIOX; BANS = d.BANS; PRODUCTS = d.PRODUCTS;
     ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
-    SHOP_LINKS = d.SHOP_LINKS; ROUTINE_BASE = d.ROUTINE_BASE;
+    SHOP_LINKS = d.SHOP_LINKS; ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
     refreshExposed();
@@ -259,6 +259,7 @@
     d.CONFLICTS = CONFLICTS; d.MIX_RULES = MIX_RULES; d.HOME = HOME; d.HOMECARE_BASE = HOMECARE_BASE;
     d.PRODUCTS = PRODUCTS; d.CONFLICT_WARN = CONFLICT_WARN; d.ROUTINE_BASE = ROUTINE_BASE;
     d.SHOP_LINKS = SHOP_LINKS; d.SHOP_NOTE = SHOP_NOTE; d.NAVER_NOTE = NAVER_NOTE; d.REVIEW_NOTE = REVIEW_NOTE;
+    d.SYNERGY = SYNERGY;
     d.OINT_RULES = OINT_RULES; d.OINT_TIPS = OINT_TIPS; d.RED_FLAGS = RED_FLAGS;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
   }
@@ -1633,6 +1634,90 @@
       '</div>';
   }
 
+  /* ---------------- 증상별 시너지 기본 기초 (2026-12-10) ----------------
+     결과 카드에 `그 증상·성분과 함께 쓰면 시너지가 나는` 수분 세럼 + 보습 크림을
+     한 쌍으로 붙이고, 왜 함께 쓰면 좋은지 두 줄로 설명합니다.
+     카드에 이미 보여 준 대표 상품(`taken`)과 같은 제품은 건너뛰고 다음 후보를 씁니다 —
+     같은 제품이 한 화면에 두 번 나오지 않게 하기 위해서입니다. */
+
+  function synTitle() { return (SYNERGY && SYNERGY.title) || ''; }
+
+  function synGroups() { return (SYNERGY && SYNERGY.groups) || []; }
+
+  /* 결과 id 목록 → 그 고민들이 쓰는 시너지 묶음 (고른 순서대로, 중복 없이) */
+  function synergyGroupsOf(ids) {
+    var out = [], seen = {}, G = synGroups(), i, g;
+    for (i = 0; i < (ids || []).length; i++) {
+      for (g = 0; g < G.length; g++) {
+        if (seen[G[g].key]) continue;
+        if ((G[g].ids || []).indexOf(ids[i]) > -1) { seen[G[g].key] = true; out.push(G[g]); }
+      }
+    }
+    return out;
+  }
+
+  function synergiesFor(r) { return r ? synergyGroupsOf([r.id]) : []; }
+
+  /* 묶음 하나의 제품 두 개 — taken 에 없는 첫 후보만 (없으면 그 자리는 비웁니다) */
+  function synergyItems(group, taken) {
+    var out = [], slots = ['serum', 'cream'], s, i, cands, link;
+    for (s = 0; s < slots.length; s++) {
+      cands = group[slots[s]] || [];
+      for (i = 0; i < cands.length; i++) {
+        if (taken[cands[i].id]) continue;
+        link = shopById(cands[i].id);
+        if (!link) continue;
+        taken[cands[i].id] = true;
+        out.push({ link: link, role: cands[i].role || '' });
+        break;
+      }
+    }
+    return out;
+  }
+
+  /* 왜 시너지가 나는지 — 두 줄 */
+  function synWhyHtml(lines) {
+    if (!lines || !lines.length) return '';
+    var out = [], i;
+    for (i = 0; i < lines.length; i++) out.push('<span class="syn-l">' + esc(lines[i]) + '</span>');
+    return '<p class="syn-why">' + out.join('') + '</p>';
+  }
+
+  /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 */
+  function synergyBlockHtml(groups, takenIds, limit) {
+    var taken = {}, rows = [], name, items, i, max = limit || 9;
+    for (i = 0; i < (takenIds || []).length; i++) taken[takenIds[i]] = true;
+    for (i = 0; i < (groups || []).length && rows.length < max; i++) {
+      items = synergyItems(groups[i], taken);
+      if (!items.length) continue;
+      rows.push({ g: groups[i], items: items });
+    }
+    if (!rows.length || !synTitle()) return '';
+    var body = '', many = rows.length > 1;
+    for (i = 0; i < rows.length; i++) {
+      name = many ? '<p class="syn-g">' + esc(rows[i].g.name || '') + '</p>' : '';
+      body += name + synWhyHtml(rows[i].g.why) + rows[i].items.map(function (it) {
+        return '<div class="syn-item">' +
+          (it.role ? '<span class="syn-role">' + esc(it.role) + '</span>' : '') +
+          '<div class="shop-row">' + shopAnchorShort(it.link) + shopDescHtml(it.link) + '</div>' +
+          '</div>';
+      }).join('');
+    }
+    return '<section class="shop syn" aria-label="' + esc(synTitle()) + '">' +
+      '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
+      '<h2 class="shop-h">' + esc(synTitle()) + '</h2></div>' + body + '</section>';
+  }
+
+  /* 루틴의 수분·보습 단계에 붙일 증상별 제형 힌트 (고른 얼굴 고민의 첫 묶음 기준) */
+  function routineHint(ids) {
+    var gs = synergyGroupsOf(ids), h = {}, i;
+    for (i = 0; i < gs.length; i++) {
+      if (gs[i].hydTxt && !h.hyd) h.hyd = gs[i].hydTxt;
+      if (gs[i].moTxt && !h.mo) h.mo = gs[i].moTxt;
+    }
+    return h;
+  }
+
   /* 공정위 대가성 고지 — 쿠팡 링크가 보이는 화면 하단에 */
   function shopNoteHtml() {
     /* 쿠팡 파트너스 고지 + 네이버 쇼핑 커넥트 고지를 한 블록에 이어 씁니다 */
@@ -1958,10 +2043,12 @@
 
   /* 얼굴 — 세안 → (각질·수분 토너) → 수분 → 보습 → 연고 → 오일 → 선크림
      기본 뼈대(수분 → 보습 → 아침 선크림)는 어떤 조합에서도 빠지지 않습니다. */
-  function faceLine(isAm, steps) {
+  function faceLine(isAm, steps, hint) {
     var seq = orderSteps(steps.slice());
-    if (!hasHydration(seq)) seq.push('수분 세럼');
-    if (!hasMoisture(seq)) seq.push('보습 크림');
+    /* 2026-12-10 — 고른 고민에 맞는 제형을 단계 이름에 함께 적습니다
+       (예: 수분 세럼(저분자 히알루론산) · 보습 크림(가벼운 젤크림)) */
+    if (!hasHydration(seq)) seq.push((hint && hint.hyd) || '수분 세럼');
+    if (!hasMoisture(seq)) seq.push((hint && hint.mo) || '보습 크림');
     seq = orderSteps(seq);
     /* 선크림은 늘 같은 이름으로 마지막에 한 번만 */
     var out = [], i;
@@ -2100,6 +2187,7 @@
 
     /* ② 부위마다 자기 줄을 만듭니다 (고른 단계는 부위마다 3개까지) */
     var parts = [], byKey = {};
+    var hint = routineHint(ids);
     for (i = 0; i < PART_KEYS.length; i++) {
       var key = PART_KEYS[i], b = bucket[key];
       var amSteps = cap(uniqTexts(b.am, clashAm), 3);
@@ -2109,10 +2197,10 @@
       var noWash = key === 'hair' && !!byKey.scalp;
       var item = {
         key: key,
-        am: key === 'face' ? faceLine(true, amSteps)
+        am: key === 'face' ? faceLine(true, amSteps, hint)
           : key === 'scalp' ? scalpLine(true, amSteps)
           : key === 'hair' ? scalpLine(true, amSteps) : bodyLine(true, amSteps),
-        pm: key === 'face' ? faceLine(false, pmSteps)
+        pm: key === 'face' ? faceLine(false, pmSteps, hint)
           : key === 'scalp' ? scalpLine(false, pmSteps)
           : key === 'hair' ? scalpLine(false, pmSteps, noWash) : bodyLine(false, pmSteps)
       };
@@ -2785,6 +2873,10 @@
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
     out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : ''), shopDiffHtml(shops)));
+    /* 그 증상·성분과 함께 쓰면 시너지 나는 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
+    var synHtml = (r.status === 'alert') ? '' : synergyBlockHtml(synergiesFor(r),
+      shops.map(function (l) { return l.id; }));
+    out.push(synHtml);
     /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
     out.push(warnBadgeHtml([item]));
     if (!isWash && !isEye) out.push(routineHtml(routine));
@@ -2794,7 +2886,7 @@
     out.push('</div>');
     out.push(medNotice());
     out.push(footNote(true));
-    if (shops.length || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
+    if (shops.length || synHtml || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -2854,6 +2946,20 @@
       list.map(mixCard).join('') +
       '</section>');
 
+    /* ③-1 함께 쓰면 시너지 나는 기본 기초 — 고른 얼굴 고민을 합쳐 한 번만 */
+    var faceIds = [], seenId = {}, cardIds = [], ci2, rr2, pp2;
+    for (ci2 = 0; ci2 < list.length; ci2++) {
+      rr2 = resultById(list[ci2].id);
+      if (!rr2 || seenId[rr2.id] || partOf(rr2) !== 'face') continue;
+      seenId[rr2.id] = true;
+      faceIds.push(rr2.id);
+      pp2 = shopPair(rr2);
+      for (var pi2 = 0; pi2 < pp2.length; pi2++) cardIds.push(pp2[pi2].id);
+    }
+    /* 복합은 카드마다 제품이 이미 있어, 앞의 두 묶음(세럼·크림 최대 네 개)만 붙입니다 */
+    var synHtml = faceIds.length ? synergyBlockHtml(synergyGroupsOf(faceIds), cardIds, 2) : '';
+    out.push(synHtml);
+
     /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */
     out.push(warnBadgeHtml(list));
 
@@ -2880,7 +2986,7 @@
     for (var ci = 0; ci < list.length; ci++) {
       if (shopPair(resultById(list[ci].id)).length) { cardShop = true; break; }
     }
-    if (cardShop) out.push(shopNoteHtml());
+    if (cardShop || synHtml) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 

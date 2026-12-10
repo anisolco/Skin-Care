@@ -5197,3 +5197,50 @@ html[data-theme="dark"] {
   .catcard { min-height: calc(104px * var(--fs)); padding: 12px 10px 10px; }
   .cat-name { font-size: calc(15.5px * var(--fs)); }
 }
+
+/* ---------------- 증상별 시너지 기본 기초 (2026-12-10) ----------------
+   결과 카드의 `함께 쓰면 시너지 나는 기본 기초` — 왜 함께 쓰면 좋은지 두 줄,
+   그 아래 수분 세럼 · 보습 크림을 역할 이름과 함께 차례로 놓습니다. */
+.syn { border-style: dashed; }
+
+.syn-why {
+  margin: 2px 0 2px;
+  font-size: calc(12px * var(--fs));
+  line-height: 1.5;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.syn-why .syn-l { display: block; }
+
+.syn-why .syn-l + .syn-l { margin-top: 2px; }
+
+.syn-g {
+  margin: 9px 0 0;
+  font-family: var(--pixel);
+  font-size: calc(11px * var(--fs));
+  color: var(--accent);
+}
+
+.syn-g:first-of-type { margin-top: 3px; }
+
+.syn-item { margin-top: 8px; }
+
+.syn-item + .syn-item { margin-top: 10px; }
+
+.syn-role {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.6;
+  letter-spacing: -.01em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.syn .shop-desc { margin-top: 5px; }
