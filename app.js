@@ -1793,7 +1793,8 @@
 
   /* 목록에 없는 결과는 cat을 보고, 그것도 아니면 얼굴로 봅니다. */
   var PART_IDS = {
-    scalp: ['scalp-dry', 'scalp-oily', 'scalp-bump', 'scalp-folliculitis'],
+    scalp: ['scalp-dry', 'scalp-oily', 'scalp-bump', 'scalp-folliculitis',
+      'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'],
     hair: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'],
     body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
       'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body']
@@ -1896,6 +1897,8 @@
      → 노워시 미스트 → 세럼·오일. 머릿결 고민(2026-12-10)이 함께 들어와도
      바르는 순서가 뒤섞이지 않게 합니다. */
   var HAIR_RULES = [
+    /* 스케일러는 샴푸 전에 문지르는 단계 — 두피 고민 4종(2026-12-10)이 들어오며 앞으로 옮겼습니다 */
+    { r: 5, re: /스케일러|scaler|스케일링|scalp ?scrub/i },
     { r: 10, re: /샴푸|shampoo/i },
     { r: 20, re: /트리트먼트|헤어팩|헤어 ?마스크|컨디셔너|린스|treatment|hair ?mask|conditioner|\brinse\b/i },
     { r: 30, re: /두피 ?토너|스케일러|두피 ?에센스|토닉|scaler|scalp ?tonic|scalp ?essence/i },

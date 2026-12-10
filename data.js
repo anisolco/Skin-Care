@@ -64,7 +64,7 @@ var FLOW = {
       categories: [
         { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'], badge: '무료 3종 포함' },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 각질 · 뾰루지', options: ['dandruff', 'scalpacne'] },
+        { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
         { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 반곱슬 · 가는 모발', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
@@ -96,6 +96,10 @@ var FLOW = {
         { id: 'hair-damaged', label: '염색·탈색·열 손상모예요', short: '손상모', icon: 'line', group: 'body', hint: '끊어짐·갈라짐', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: '부스스하고 엉키는 반곱슬이에요', short: '부스스 반곱슬', icon: 'fuzz', group: 'body', hint: '습기·정전기', result: 'hair-frizzy' },
         { id: 'hair-flat', label: '힘없이 축 처지는 가는 모발이에요', short: '가늘고 처짐', icon: 'spark', group: 'body', hint: '볼륨 부족·금방 떡짐', result: 'hair-flat' },
+        { id: 'scalp-greasy', label: '두피가 기름지고 떡져요 (정수리 냄새)', short: '기름·떡짐', icon: 'drop', group: 'body', hint: '피지·냄새', result: 'scalp-greasy' },
+        { id: 'scalp-tight', label: '두피가 건조하고 당기거나 가려워요', short: '건조·가려움', icon: 'dry', group: 'body', hint: '당김·각질', result: 'scalp-tight' },
+        { id: 'scalp-hairloss', label: '머리카락이 많이 빠져요 (탈모 고민)', short: '머리카락 빠짐', icon: 'line', group: 'body', hint: '가르마·정수리', result: 'scalp-hairloss' },
+        { id: 'scalp-heat', label: '두피가 뜨겁고 붉어요', short: '두피 열감', icon: 'heat', group: 'body', hint: '열감·붉음', result: 'scalp-heat' },
         { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: '장벽·유분 보호, 어떤 성분이 맞을까요?', short: '장벽 성분 고르기', icon: 'shield', group: 'barrier', next: 'q2br' },
@@ -1116,6 +1120,57 @@ var RESULTS = [
     tip: '베개커버를 자주 갈고 감은 뒤 두피까지 바로 말리세요.',
     am: [], pm: ['두피 BHA 토너 (주 2~3회)']
   },
+  /* ---- 두피 고민 4종 (2026-12-10 밤 · 사용자가 넣기로 고른 항목) ---- */
+  {
+    id: 'scalp-greasy', name: '기름지고 떡지는 두피 (정수리 냄새)', short: '기름·떡짐', badge: '딥클렌징', status: 'ok', cat: 'scalp',
+    act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
+    shopIds: ['tea-tree-shampoo', 'scalp-salt-scaler'],
+    ing: '살리실산(BHA) · 아연PCA · 티트리',
+    ingNote: '피지와 묵은 각질을 씻어 내 떡짐·냄새의 원인을 줄여요',
+    prod: '딥클렌징 샴푸 + 두피 스케일러', prodK: '두피 클렌징', dose: '샴푸 하루 1번 · 스케일러 주 1~2회',
+    how: ['미지근한 물로 두피까지 충분히 적시기', '샴푸 거품을 두피에 2~3분 두었다 헹구기'],
+    bans: ['뜨거운 물로 감기', '기름진 린스·오일을 두피에 바르기'],
+    alt: '아연 피리치온 샴푸도 같은 계열이에요',
+    tip: '하루 만에 다시 떡지면 저녁에 한 번 더 감고, 베개커버를 주 1~2회 갈아 주세요.',
+    am: [], pm: ['티트리 딥클렌징 샴푸', '두피 스케일러 (주 1~2회)']
+  },
+  {
+    id: 'scalp-tight', name: '건조하고 당기는 두피 (가려움)', short: '건조·가려움', badge: '두피 보습', status: 'sensitive', cat: 'scalp',
+    act: 'scalpbarrier', acts: ['scalpbarrier'],
+    shopIds: ['cica-shampoo', 'scalp-moist-ampoule'],
+    ing: '판테놀 · 세라마이드 · 병풀',
+    ingNote: '세정 뒤 두피 수분을 붙잡아 당김·가려움을 줄여요',
+    prod: '약산성 진정 샴푸 + 두피 보습 앰플', prodK: '두피 스킨케어', dose: '샴푸 하루 1번 · 앰플 매일',
+    how: ['미온수로 거품 내어 1분 안에 헹구기', '물기 있는 두피에 보습 앰플을 3~4방울'],
+    bans: ['뜨거운 물 + 두피 스크럽', '감고 나서 젖은 채로 두기'],
+    tip: '가려워도 손톱으로 긁지 말고 손끝으로만 문지른 뒤 바로 말리세요.',
+    am: [], pm: ['약산성 진정 샴푸', '두피 보습 앰플']
+  },
+  {
+    id: 'scalp-hairloss', name: '머리카락이 빠지는 탈모 고민', short: '머리카락 빠짐', badge: '탈모증상완화 기능성', status: 'sensitive', cat: 'scalp',
+    act: 'scalpcare', acts: ['scalpcare'],
+    shopIds: ['ryo-hairloss-shampoo', 'laboh-tonic'],
+    ing: '덱스판테놀 · 살리실산 · 나이아신아마이드 · 카페인',
+    ingNote: '탈모증상완화 기능성 성분으로 두피 환경을 관리해요',
+    prod: '탈모증상완화 기능성 샴푸 + 두피강화 토닉', prodK: '기능성 두피 케어', dose: '샴푸 하루 1번 · 토닉 아침·저녁',
+    how: ['거품을 두피에 3분 두었다가 헹구기', '마른 두피 가르마·정수리에 토닉 3~4방울'],
+    bans: ['뿌리까지 무거운 오일·왁스', '머리 감고 젖은 채로 자기'],
+    alt: '기능성 제품은 유전성 탈모의 진행 자체를 막지는 못해요',
+    tip: '하루 100가닥 이상 빠지거나 동전 모양으로 비면(원형 탈모) 피부과 진료를 먼저 받으세요. 보통 3~6개월은 써 봐야 달라집니다.',
+    am: ['두피 토닉 (가르마·정수리)'], pm: ['탈모증상완화 샴푸', '두피 토닉']
+  },
+  {
+    id: 'scalp-heat', name: '뜨겁고 붉은 두피 (열감)', short: '두피 열감', badge: '쿨링·진정', status: 'sensitive', cat: 'scalp',
+    act: 'scalpsoothe', acts: ['scalpsoothe'],
+    shopIds: ['cooling-scalp-mist', 'scalp-spa-tonic'],
+    ing: '멘톨 · 알란토인 · 알로에',
+    ingNote: '올라온 열을 내리고 붉어진 두피를 진정시켜요',
+    prod: '쿨링 두피 미스트 + 진정 두피 토닉', prodK: '두피 진정', dose: '미스트 수시 · 토닉 하루 1~2번',
+    how: ['두피에서 15cm 떨어져 미스트 2~3번', '샴푸 뒤 물기 있는 두피에 토닉 3~4방울'],
+    bans: ['뜨거운 물·고온 드라이', '모자 쓴 채 오래 두기'],
+    tip: '붉은 반점이 번지거나 진물이 나면 제품보다 피부과 진료가 먼저예요.',
+    am: [], pm: ['진정 두피 토닉', '쿨링 두피 미스트']
+  },
   /* ---- 머릿결 (2026-12-10 추가) ---- */
   {
     id: 'hair-dry', name: '푸석하고 건조한 머릿결', short: '푸석한 머릿결', badge: '수분·윤기', status: 'ok', cat: 'scalp',
@@ -2073,6 +2128,10 @@ var HOME = {
   'scalp-oily': ['샴푸 거품은 두피에 3~5분 두기', '린스는 모발 끝에만 바르기', '베개커버를 주 1회 갈기'],
   'scalp-bump': ['뾰루지는 짜거나 긁지 않기', '감은 뒤 두피까지 바로 말리기', '모자·헤드셋은 오늘 쉬기'],
   'scalp-folliculitis': ['린스·오일은 두피에 닿지 않게', '베개커버를 주 2회 갈기', '샴푸 후 두피까지 바로 말리기'],
+  'scalp-greasy': ['샴푸 거품은 두피에 2~3분 두기', '린스·오일은 모발 끝에만', '베개커버를 주 1~2회 갈기'],
+  'scalp-tight': ['샴푸는 미온수, 1분 안에 헹구기', '손끝으로만 문지르고 바로 말리기', '실내 습도를 40~60%로 두기'],
+  'scalp-hairloss': ['가르마 위치를 조금씩 바꾸기', '머리 묶을 때 너무 당기지 않기', '밤 11시 전에 자기'],
+  'scalp-heat': ['모자·헤드셋은 한 시간마다 벗어 두기', '드라이는 찬 바람으로 마무리', '열 오르면 목·손목을 차갑게'],
   'hair-dry': ['린스는 귀 아래 머리끝에만', '샤워 후 3분 안에 미스트', '드라이는 중온·찬 바람으로 마무리'],
   'hair-damaged': ['트리트먼트는 두피가 아니라 모발에만', '열 도구는 180도 아래로', '2~3개월마다 갈라진 끝 정리'],
   'hair-frizzy': ['젖은 머리는 눌러서 물기 빼기', '세럼은 끝에만 소량', '빗은 넓은 살 빗으로 아래부터'],
@@ -3823,6 +3882,63 @@ var SHOP_LINKS = [
     webOnly: true,
     acts: [], care: [], kit: []
   },
+  /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
+  {
+    id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
+    short: '아로마티카 티트리 샴푸', feel: '지성·냄새 두피 매일 세정',
+    product: '아로마티카 티트리 퓨리파잉 샴푸, 400ml, 1개',
+    price: 14200, url: 'https://link.coupang.com/a/jmPyKARmoK',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-salt-scaler', ing: '씨솔트 두피 스케일러',
+    short: '닥터포헤어 씨솔트', feel: '샴푸 전 주 1~2회 각질·피지',
+    product: '닥터포헤어 딥 클렌징 씨솔트 두피 스케일러, 250g, 1개',
+    price: 16900, url: 'https://link.coupang.com/a/jmPwwJ3NJY',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cica-shampoo', ing: '약산성 시카 진정 샴푸',
+    short: '라운드랩 소나무 샴푸', feel: '건조·가려운 두피 순하게',
+    product: '라운드랩 소나무 진정 시카 샴푸, 1개, 400ml',
+    price: 15900, url: 'https://link.coupang.com/a/jmPBlC1xcW',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-moist-ampoule', ing: '두피 보습 앰플',
+    short: '두피부 드라이 앰플', feel: '건조 두피 수분 잠금',
+    product: '두피부 스칼프 모이스처라이징 드라이 앰플, 250ml, 1개',
+    price: 23860, url: 'https://link.coupang.com/a/jmPD1yTmRU',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ryo-hairloss-shampoo', ing: '탈모증상완화 기능성 샴푸',
+    short: '려 함빛 샴푸', feel: '기능성 샴푸 매일',
+    product: '려 함빛 극손상 앤 영양 탈모증상완화 샴푸 플로럴 파우더리향, 480ml, 2개',
+    price: 14610, url: 'https://link.coupang.com/a/jmPF6ZRN36',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'laboh-tonic', ing: '두피강화 토닉세럼',
+    short: '라보에이치 토닉세럼', feel: '가르마·정수리 뿌리 케어',
+    product: '라보에이치 두피강화클리닉 토닉세럼, 100ml, 1개',
+    price: 14900, url: 'https://link.coupang.com/a/jmPHHdthJY',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cooling-scalp-mist', ing: '쿨링 두피 미스트',
+    short: '제이숲 쿨링 미스트', feel: '열 오를 때 수시로',
+    product: '제이숲 카밍 세라 두피 쿨링 미스트 헤어 스프레이, 200ml, 1개',
+    price: 13860, url: 'https://link.coupang.com/a/jmPI4AQJ2q',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-spa-tonic', ing: '헤드스파 진정 토닉',
+    short: '쿤달 두피 토닉', feel: '샴푸 뒤 붉은 두피 진정',
+    product: '쿤달 헤드 스파 앤 스칼프 케어 토닉, 100ml, 1개',
+    price: 10900, url: 'https://link.coupang.com/a/jmPKngfbdQ',
+    acts: [], care: [], kit: []
+  },
   /* ---- 2026-12-10 머릿결 전용 8종 (푸석·손상모·반곱슬·가느다란 모발) ---- */
   {
     id: 'hair-mist', ing: '판테놀 노워시 수분 미스트',
@@ -3939,7 +4055,7 @@ var FLOW = {
       categories: [
         { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · buildup · bumps', options: ['dandruff', 'scalpacne'] },
+        { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
         { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · frizzy · flat', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
@@ -3969,6 +4085,10 @@ var FLOW = {
         { id: 'hair-damaged', label: 'My hair is dyed, bleached or heat-damaged', short: 'Damaged hair', icon: 'line', group: 'body', hint: 'Snaps and splits', result: 'hair-damaged' },
         { id: 'hair-frizzy', label: 'My hair is frizzy and tangles (semi-curly)', short: 'Frizzy hair', icon: 'fuzz', group: 'body', hint: 'Humidity and static', result: 'hair-frizzy' },
         { id: 'hair-flat', label: 'My hair is fine and falls flat', short: 'Flat fine hair', icon: 'spark', group: 'body', hint: 'No volume, goes limp', result: 'hair-flat' },
+        { id: 'scalp-greasy', label: 'My scalp is oily and gets greasy (crown odor)', short: 'Oily scalp', icon: 'drop', group: 'body', hint: 'Oil and odor', result: 'scalp-greasy' },
+        { id: 'scalp-tight', label: 'My scalp is dry, tight or itchy', short: 'Dry, itchy scalp', icon: 'dry', group: 'body', hint: 'Tight and flaky', result: 'scalp-tight' },
+        { id: 'scalp-hairloss', label: 'My hair is shedding (thinning concern)', short: 'Hair shedding', icon: 'line', group: 'body', hint: 'Parting and crown', result: 'scalp-hairloss' },
+        { id: 'scalp-heat', label: 'My scalp feels hot and looks red', short: 'Hot, red scalp', icon: 'heat', group: 'body', hint: 'Heat and redness', result: 'scalp-heat' },
         { id: 'eyedry', label: 'Dry, gritty eyes (dry eye)', short: 'Dry eye care', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'hydcare', label: 'Which hydrating ingredient fits me?', short: 'Pick a hydrator', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: 'Which barrier or oil ingredient fits me?', short: 'Pick a barrier', icon: 'shield', group: 'barrier', next: 'q2br' },
@@ -4842,6 +4962,57 @@ var RESULTS = [
     alt: 'A face BHA works on the scalp only with a thin cotton pad — a scalp topical is better',
     tip: 'Change pillowcases often and dry the scalp right after washing.',
     am: [], pm: ['Scalp BHA toner (2–3× a week)']
+  },
+  /* ---- scalp concerns (four, 2026-12-10 night) ---- */
+  {
+    id: 'scalp-greasy', name: 'Oily, greasy scalp (crown odor)', short: 'Oily scalp', badge: 'Deep cleanse', status: 'ok', cat: 'scalp',
+    act: 'scalpbha', acts: ['scalpbha', 'scalpbarrier'],
+    shopIds: ['tea-tree-shampoo', 'scalp-salt-scaler'],
+    ing: 'Salicylic acid (BHA) · zinc PCA · tea tree',
+    ingNote: 'Washes out oil and built-up flakes — what makes the scalp heavy and smelly',
+    prod: 'A deep-cleansing shampoo + a scalp scaler', prodK: 'Scalp cleansing', dose: 'Shampoo daily · scaler 1–2× a week',
+    how: ['Soak the scalp with lukewarm water first', 'Leave the lather on the scalp 2–3 minutes, then rinse'],
+    bans: ['Washing with hot water', 'Rich conditioner or oil on the scalp'],
+    alt: 'A zinc pyrithione shampoo is the same family',
+    tip: 'If it goes greasy again within a day, wash once more at night and change the pillowcase once or twice a week.',
+    am: [], pm: ['Tea tree deep-cleansing shampoo', 'Scalp scaler (1–2× a week)']
+  },
+  {
+    id: 'scalp-tight', name: 'Dry, tight or itchy scalp', short: 'Dry, itchy scalp', badge: 'Scalp moisture', status: 'sensitive', cat: 'scalp',
+    act: 'scalpbarrier', acts: ['scalpbarrier'],
+    shopIds: ['cica-shampoo', 'scalp-moist-ampoule'],
+    ing: 'Panthenol · ceramide · centella',
+    ingNote: 'Holds water in the scalp after washing so tightness and itch settle',
+    prod: 'A low-pH soothing shampoo + a hydrating scalp ampoule', prodK: 'Scalp skin care', dose: 'Shampoo daily · ampoule every day',
+    how: ['Lather with lukewarm water and rinse within a minute', '3–4 drops of the ampoule on damp scalp'],
+    bans: ['Hot water with a scalp scrub', 'Leaving the scalp wet after washing'],
+    tip: 'Do not scratch with your nails — use fingertips only and dry the scalp right away.',
+    am: [], pm: ['Low-pH soothing shampoo', 'Hydrating scalp ampoule']
+  },
+  {
+    id: 'scalp-hairloss', name: 'Hair shedding and thinning concern', short: 'Hair shedding', badge: 'Hair-loss functional', status: 'sensitive', cat: 'scalp',
+    act: 'scalpcare', acts: ['scalpcare'],
+    shopIds: ['ryo-hairloss-shampoo', 'laboh-tonic'],
+    ing: 'Dexpanthenol · salicylic acid · niacinamide · caffeine',
+    ingNote: 'Uses Korea MFDS hair-loss relief functional ingredients to keep the scalp in shape',
+    prod: 'A hair-loss relief functional shampoo + a scalp strengthening tonic', prodK: 'Functional scalp care', dose: 'Shampoo daily · tonic morning and night',
+    how: ['Leave the lather on the scalp 3 minutes, then rinse', '3–4 drops of tonic on the parting and crown of dry hair'],
+    bans: ['Heavy oil or wax on the roots', 'Sleeping with wet hair'],
+    alt: 'Functional products do not stop hereditary hair loss itself',
+    tip: 'If you lose more than 100 hairs a day or see a coin-sized bald patch (alopecia areata), see a dermatologist first. Give it 3–6 months to show a change.',
+    am: ['Scalp tonic (parting and crown)'], pm: ['Hair-loss relief shampoo', 'Scalp tonic']
+  },
+  {
+    id: 'scalp-heat', name: 'Hot, red scalp (heat)', short: 'Hot, red scalp', badge: 'Cooling & calming', status: 'sensitive', cat: 'scalp',
+    act: 'scalpsoothe', acts: ['scalpsoothe'],
+    shopIds: ['cooling-scalp-mist', 'scalp-spa-tonic'],
+    ing: 'Menthol · allantoin · aloe',
+    ingNote: 'Cools the built-up heat and calms the reddened scalp',
+    prod: 'A cooling scalp mist + a soothing scalp tonic', prodK: 'Scalp soothing', dose: 'Mist as needed · tonic 1–2× a day',
+    how: ['Mist 2–3 times from 15 cm away', '3–4 drops of tonic on damp scalp after washing'],
+    bans: ['Hot water and high-heat drying', 'Wearing a hat for hours'],
+    tip: 'If red patches spread or ooze, see a dermatologist before adding products.',
+    am: [], pm: ['Soothing scalp tonic', 'Cooling scalp mist']
   },
   /* ---- hair texture ---- */
   {
@@ -5789,6 +5960,10 @@ var HOME = {
   'scalp-oily': ['Leave the lather on the scalp 3–5 minutes', 'Put conditioner on the ends only', 'Change the pillowcase once a week'],
   'scalp-bump': ['Do not squeeze or scratch the bump', 'Dry the scalp right after washing', 'Give hats and headsets a day off'],
   'scalp-folliculitis': ['Keep conditioner and oil off the scalp', 'Change the pillowcase twice a week', 'Dry the scalp right after washing'],
+  'scalp-greasy': ['Leave the lather on the scalp 2–3 minutes', 'Conditioner and oil on the ends only', 'Change the pillowcase once or twice a week'],
+  'scalp-tight': ['Lukewarm water, rinse within a minute', 'Fingertips only, then dry right away', 'Keep indoor humidity at 40–60%'],
+  'scalp-hairloss': ['Move your parting a little every few months', 'Do not tie the hair too tight', 'Sleep before 11 p.m.'],
+  'scalp-heat': ['Take off hats and headsets every hour', 'Finish drying on the cool setting', 'Cool your neck and wrists when it flushes'],
   'hair-dry': ['Conditioner below the ears only', 'Mist within 3 minutes of washing', 'Finish drying on medium or cool'],
   'hair-damaged': ['Treatment on the hair, never the scalp', 'Heat tools under 180°C', 'Trim split ends every 2–3 months'],
   'hair-frizzy': ['Press water out, do not rub', 'A small amount of serum on the ends', 'Comb from the ends up with a wide-tooth comb'],
@@ -7383,6 +7558,55 @@ var SHOP_LINKS = [
     short: 'APLB Tranexamic Lotion', feel: 'brightening body care for folds',
     product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
     webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-10 scalp concern picks (oily · dry · shedding · heat) ---- */
+  {
+    id: 'tea-tree-shampoo', ing: 'Tea tree purifying shampoo',
+    short: 'Tea tree shampoo', feel: 'a daily wash for an oily, odorous scalp',
+    product: 'A tea tree purifying shampoo', q: 'tea tree purifying shampoo oily scalp',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-salt-scaler', ing: 'Sea salt scalp scaler',
+    short: 'Sea salt scaler', feel: 'scrubbed in before shampoo once or twice a week',
+    product: 'A sea salt scalp scaler', q: 'sea salt scalp scaler',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cica-shampoo', ing: 'Low-pH centella soothing shampoo',
+    short: 'Cica soothing shampoo', feel: 'gentle wash for a dry, itchy scalp',
+    product: 'A low-pH centella soothing shampoo', q: 'low pH cica soothing shampoo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-moist-ampoule', ing: 'Hydrating scalp ampoule',
+    short: 'Scalp hydrating ampoule', feel: 'locks water into a dry scalp',
+    product: 'A hydrating scalp ampoule', q: 'hydrating scalp ampoule panthenol',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ryo-hairloss-shampoo', ing: 'Hair-loss relief functional shampoo',
+    short: 'Hair-loss relief shampoo', feel: 'an everyday functional wash',
+    product: 'A hair-loss relief functional shampoo', q: 'hair loss relief functional shampoo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'laboh-tonic', ing: 'Scalp strengthening tonic serum',
+    short: 'Scalp strengthening tonic', feel: 'root care along the parting and crown',
+    product: 'A scalp strengthening tonic serum', q: 'scalp strengthening tonic serum caffeine',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cooling-scalp-mist', ing: 'Cooling scalp mist',
+    short: 'Cooling scalp mist', feel: 'a spritz whenever the scalp heats up',
+    product: 'A cooling scalp mist', q: 'cooling scalp mist menthol',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-spa-tonic', ing: 'Soothing head spa tonic',
+    short: 'Soothing scalp tonic', feel: 'calms a flushed scalp after washing',
+    product: 'A soothing scalp tonic', q: 'soothing scalp tonic aloe',
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-10 hair texture picks (dry · damaged · frizzy · flat) ---- */
