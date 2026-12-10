@@ -4225,12 +4225,14 @@
 
   function mycSave(items) {
     var out = [], seen = {}, i;
-    for (i = 0; i < items.length && out.length < MYC_MAX; i++) {
+    for (i = 0; i < items.length; i++) {
       var k = mycId(items[i].r);
       if (seen[k]) continue;
       seen[k] = 1;
       out.push(items[i]);
     }
+    /* 넘치면 오래된 줄부터 버리고 최근 것만 남깁니다 */
+    if (out.length > MYC_MAX) out = out.slice(out.length - MYC_MAX);
     return safeSet(MYC_KEY, JSON.stringify({ v: 1, items: out }));
   }
 
