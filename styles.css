@@ -2840,8 +2840,10 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 
 .shop-a-sm {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 6px;
   margin-top: 5px;
   padding: 5px 8px 6px;
   border-radius: 9px;
@@ -2854,14 +2856,44 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 }
 
 .shop-a-sm .shop-t {
+  flex: 1 1 auto;
   margin-top: 0;
   min-width: 0;
   font-size: calc(10.5px * var(--fs));
   color: var(--ink);
-  white-space: nowrap;
+  white-space: normal;
+  word-break: keep-all;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
+
+/* 용량 · 10g(10ml)당 단가 — 버튼 안에서 제품명 아래 한 줄 */
+.shop-u {
+  flex: 0 0 100%;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: calc(9px * var(--fs));
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 고민 카드 안 — 상품 하나 = 버튼 + 설명 */
+.shop-row { margin-top: 7px; }
+.shop-row:first-of-type { margin-top: 6px; }
+.shop-row > .shop-a-sm,
+.shop-row > .shop-pair-sm { margin-top: 0; }
+
+.shop-desc {
+  margin: 6px 1px 0;
+  font-size: calc(12.5px * var(--fs));
+  line-height: 1.45;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.shop .shop-row + .shop-diff { margin-top: 12px; }
 
 /* 두 제품의 차이 한 줄 */
 .shop-diff {
@@ -2976,10 +3008,15 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 
 .shop-naver-card:active { transform: translateY(1px); }
 
-.shop-pair-sm { gap: 4px; margin-top: 5px; }
+.shop-pair-sm { gap: 4px; margin-top: 5px; align-items: flex-start; }
 .shop-pair-sm .shop-naver { padding: 4px 6px; border-radius: 9px; }
 .shop-pair-sm .shop-naver .shop-k { font-size: calc(8.5px * var(--fs)); }
 .shop-pair-sm .shop-naver b { font-size: calc(8.5px * var(--fs)); }
+.shop-pair-sm .shop-naver .shop-u { font-size: calc(7.5px * var(--fs)); }
+.shop-naver .shop-u { flex: none; width: 100%; white-space: normal; text-align: center; }
+/* 성분 추천 제품 블록 — 한 줄 링크 안에서는 블록으로 */
+.shop-a > .shop-u { display: block; }
+.shop-pair-sm .shop-naver-col { gap: 4px; }
 
 @media (prefers-color-scheme: dark) {
   .shop-k { color: var(--accent); }

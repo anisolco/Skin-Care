@@ -1403,6 +1403,61 @@
     return out + '원';
   }
 
+  /* 230 → 230, 1000 → 1,000 (금액이 아닌 용량·매수 표기) */
+  function numFmt(n) {
+    var s = String(Math.round(Number(n) || 0)), out = '';
+    for (var i = 0; i < s.length; i++) {
+      if (i && (s.length - i) % 3 === 0) out += ',';
+      out += s.charAt(i);
+    }
+    return out;
+  }
+
+  /* ---------------- 제품 용량 · 10g(10ml)당 단가 (2026-12-10 사용자 요청) ----------------
+     data.js SHOP_LINKS/네이버 상품의 `size`(su = ml | g) 또는 `pk`(pu = 매 | 개 | 장)는
+     실제 상품 표기에서 확인한 값만 넣었습니다. 가격이 없거나 용량을 확인하지 못한
+     제품(기기·도구 등)은 단가를 지어내지 않고 용량 표기만 하거나 아무것도 쓰지 않습니다. */
+  function sizeLabel(l) {
+    if (!l) return '';
+    if (l.size && (l.su === 'ml' || l.su === 'g')) return numFmt(l.size) + l.su;
+    if (l.pk && l.pu) return numFmt(l.pk) + l.pu;
+    return '';
+  }
+
+  /* 가격 ÷ 용량 × 10 (또는 가격 ÷ 매수) — 확인된 값만으로 계산 */
+  function unitPrice(l) {
+    if (!l) return '';
+    var p = Number(l.price) || 0;
+    if (!p) return '';
+    if (l.size && (l.su === 'ml' || l.su === 'g')) {
+      var v = Number(l.size) || 0;
+      if (!v) return '';
+      var per = Math.round(p / v * 10);
+      if (LANG === 'en') return 'KRW ' + numFmt(per) + ' / 10' + l.su;
+      return '10' + l.su + '당 약 ' + won(per);
+    }
+    if (l.pk && l.pu) {
+      var c = Number(l.pk) || 0;
+      if (!c) return '';
+      var each = Math.round(p / c);
+      if (LANG === 'en') return 'KRW ' + numFmt(each) + ' / ' + l.pu;
+      return '1' + l.pu + '당 약 ' + won(each);
+    }
+    return '';
+  }
+
+  /* '40ml · 10ml당 약 5,523원' — 용량만 확인되면 용량만 */
+  function unitLine(l) {
+    var size = sizeLabel(l), unit = unitPrice(l);
+    if (size && unit) return size + ' · ' + unit;
+    return size || unit || '';
+  }
+
+  function unitHtml(l, cls) {
+    var line = unitLine(l);
+    return line ? '<' + (cls === 'span' ? 'span' : 'i') + ' class="shop-u">' + esc(line) + '</' + (cls === 'span' ? 'span' : 'i') + '>' : '';
+  }
+
   /* 추천 결과에 붙일 대표 상품 — 약국 전용 일반의약품 결과에는 붙이지 않습니다 */
   function shopLinksForResult(r) {
     if (!r) return [];
@@ -1447,7 +1502,8 @@
       ' title="' + esc(o.product + (o.store ? ' · ' + o.store : '')) + '"' +
       ' aria-label="' + esc(o.product + UI.shop.naverAria) + '">' +
       '<span class="shop-k">' + esc(UI.shop.naverK) + '</span>' +
-      (o.price ? '<b>' + won(o.price) + '</b>' : '') + '</a>';
+      (o.price ? '<b>' + won(o.price) + '</b>' : '') +
+      unitHtml(o) + '</a>';
   }
 
   /* 쿠팡 상품이 없는 성분(비사보롤) — 네이버 상품 카드 */
@@ -1470,6 +1526,7 @@
       '<span class="shop-top"><span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
       '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
       '<span class="shop-t">· ' + esc(l.product) + price + '</span>' +
+      unitHtml(l, 'span') +
       '</a>' : '';
     var nv = hasNaver(l) ? (l.naver.length > 1
       ? '<span class="shop-naver-col">' + l.naver.map(naverPill).join('') + '</span>'
@@ -1533,16 +1590,34 @@
     return '<p class="shop-diff"><b>' + esc(UI.shop.diffK) + '</b>' + esc(' ' + line) + '</p>';
   }
 
-  /* 카드 안 — 짧은 이름으로 두 줄 */
+  /* 카드 안 — 짧은 이름 + 용량·10g 단가 */
   function shopAnchorShort(l) {
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
     var co = '<a class="shop-a shop-a-sm" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc((l.short || l.product) + UI.shop.ariaSuffix) + '">' +
       '<span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
       '<span class="shop-t">' + esc(l.short || l.product) + price + '</span>' +
+      unitHtml(l, 'span') +
       '</a>';
     if (!hasNaver(l)) return co;
-    return '<div class="shop-pair shop-pair-sm">' + co + l.naver.map(naverPill).join('') + '</div>';
+    /* 네이버 상품이 둘이면 세로로 쌓아 쿠팡 버튼 폭을 지킵니다 */
+    var nv = l.naver.length > 1
+      ? '<span class="shop-naver-col shop-naver-col-sm">' + l.naver.map(naverPill).join('') + '</span>'
+      : l.naver.map(naverPill).join('');
+    return '<div class="shop-pair shop-pair-sm">' + co + nv + '</div>';
+  }
+
+  /* 제품 설명 — 성분·사용감·민감도·후기 포인트 (data.js `desc`) */
+  function shopDescHtml(l) {
+    if (!l || !l.desc) return '';
+    return '<p class="shop-desc">' + esc(l.desc) + '</p>';
+  }
+
+  /* 상품 하나 = 버튼(쿠팡 + 네이버) + 바로 아래 설명 */
+  function shopItemHtml(l) {
+    var anchor = shopAnchorShort(l);
+    if (!anchor) return '';
+    return '<div class="shop-row">' + anchor + shopDescHtml(l) + '</div>';
   }
 
 
@@ -1553,7 +1628,7 @@
     return '<div class="shop" role="group" aria-label="' + esc(UI.shop.cardAria) + '">' +
       '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
       '<b class="shop-h">' + esc(UI.shop.pickTitle) + '</b></div>' +
-      pair.map(shopAnchorShort).join('') +
+      pair.map(shopItemHtml).join('') +
       shopDiffHtml(pair) +
       '</div>';
   }

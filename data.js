@@ -3299,36 +3299,44 @@ var SHOP_LINKS = [
   {
     id: 'panthenol', ing: '판테놀',
     short: '시카플라스트 B5+ 밤', feel: '진한 장벽 밤 · 건조·진정',
-    vs: { 'ceramide': "시카플라스트 B5+는 판테놀 5%로 진정·회복에 초점을 둔 꾸덕한 밤, 일리윤 세라마이드 크림은 세라마이드로 장벽을 매일 채우는 무향 크림이에요(후기 다수 '끈적임 적고 유분감 적당') — 따가운 부위엔 밤, 얼굴·몸 데일리 보습엔 세라마이드.", 'madecassoside': "시카플라스트 B5+는 판테놀 5%·시어버터의 꾸덕한 밤이라 갈라진 각질을 덮어 주지만 바른 뒤 살짝 하얗게 뜨고, 마데카 크림은 병풀 베이스의 부드러운 크림이라 붉은기·번들거리는 날 가볍게 발려요 — 건조·각질엔 밤, 붉은기·지성엔 마데카." },
+    desc: '판테놀 5%·시어버터의 꾸덕한 밤. 갈라진 각질과 붉은기를 덮어 주지만 살짝 하얗게 떠 지성엔 얇게.',
+    size: 40, su: 'ml',
+    vs: { 'ceramide': "시카플라스트 밤은 판테놀 5%로 좁은 부위 진정, 세라마이드 크림은 230ml 대용량으로 얼굴·몸 데일리 — 따가운 날 밤, 매일 보습엔 세라마이드.", 'madecassoside': "판테놀 5% 시카플라스트 밤은 갈라진 각질·진정에, 마데카 크림은 붉은기·번들거리는 날 가볍게 — 건조엔 밤, 지성·붉은기엔 마데카." },
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
-    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세' }],
+    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세', size: 100, su: 'ml'}],
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: '병풀·마데카소사이드',
     short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
+    desc: '병풀 유래 마데카식애씨드·아시아티코사이드에 판테놀·알란토인. 산뜻한 크림이지만 시트러스·라벤더 향이 있어 향에 예민하면 주의.',
+    size: 80, su: 'ml',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
-    naver: [{ url: 'https://naver.me/FtoRPRZa', product: '동국제약 센텔리안24 마데카크림 올뉴 타이트리프팅 50ml 4개+15ml 2개', price: 49100, store: '동국제약 센텔리안24 공식몰' }],
+    naver: [{ url: 'https://naver.me/FtoRPRZa', product: '동국제약 센텔리안24 마데카크림 올뉴 타이트리프팅 50ml 4개+15ml 2개', price: 49100, store: '동국제약 센텔리안24 공식몰', size: 230, su: 'ml'}],
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
     id: 'ceramide', ing: '세라마이드',
     short: '세라마이드 크림', feel: '매일 바르는 장벽 크림',
+    desc: '세라마이드 CPP-40 7,622ppm에 세라마이드엔피를 더한 무향·무에탄올 크림. 끈적임이 적어 얼굴·몸에 매일 바르기 좋아요.',
+    size: 230, su: 'ml',
     product: '일리윤 세라마이드 아토 집중크림, 230ml, 1개',
     price: 11900, url: 'https://link.coupang.com/a/jfYgMDYXnw',
     naver: [
-      { url: 'https://naver.me/FP8PlPma', product: '일리윤 세라마이드 아토 인텐시브 바디로션 350ml', price: 15300, store: '아모레퍼시픽몰' },
-      { url: 'https://naver.me/5qLZrZFy', product: '에스트라 아토베리어365 로션 플러스 180ml 2개 + 바디로션 50ml 2개', price: 69000, store: '홍콩픽샵' }
+      { url: 'https://naver.me/FP8PlPma', product: '일리윤 세라마이드 아토 인텐시브 바디로션 350ml', price: 15300, store: '아모레퍼시픽몰', size: 350, su: 'ml'},
+      { url: 'https://naver.me/5qLZrZFy', product: '에스트라 아토베리어365 로션 플러스 180ml 2개 + 바디로션 50ml 2개', price: 69000, store: '홍콩픽샵', size: 460, su: 'ml'}
     ],
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide']
   },
   {
     id: 'niacinamide', ing: '나이아신아마이드',
     short: '나이아신 세럼', feel: '피지·잡티 잡는 가벼운 세럼',
-    vs: { 'alpha-arbutin': "나이아신아마이드 10%+징크는 피지 조절과 톤을 함께 보지만 물처럼 가볍고 따가울 수 있어요. 알파알부틴 2% 세럼은 색소 침착에 집중해 접힌 부위에 얇게 쓰기 좋아요 — 넓은 톤엔 나이아신, 국소 착색엔 알부틴." },
+    desc: '나이아신아마이드 10%+징크 1%. 물처럼 가벼워 피지와 톤을 함께 보지만 따가울 수 있어 하루 1번 소량부터.',
+    size: 60, su: 'ml',
+    vs: { 'alpha-arbutin': "나이아신 세럼은 피지·넓은 톤, 알파알부틴 세럼은 접힌 부위 국소 착색 — 넓게 톤 정리엔 나이아신, 점처럼 진한 자국엔 알부틴." },
     product: '디오디너리 나이아신아마이드 10% + 징크 1% 에센스, 60ml, 1개',
     price: 14250, url: 'https://link.coupang.com/a/jfYigg0MEK',
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
@@ -3336,7 +3344,9 @@ var SHOP_LINKS = [
   {
     id: 'bha', ing: 'BHA (살리실산)',
     short: '폴라초이스 BHA 각질제거액', feel: '모공 각질·피지를 닦는 액',
-    vs: { 'scalp-scaler': "폴라초이스 BHA는 두피에 남겨 두는 액상 토너로 매일 모공 피지를 닦아요. 라보에이치 스칼프 스케일러는 씨솔트·살리실산을 샴푸 전 2~3분 문질러 헹구는 각질 스케일링(멘톨 쿨링) — 매일엔 토너, 묵은 각질·냄새엔 주 1~2회 스케일러.", 'lha-pad': "폴라초이스 BHA는 살리실산 2% 액상 토너로 피지·블랙헤드를 강하게 비우지만 민감하면 따가워요. 아비브 LHA 패드는 살리실산 0.45%+LHA 10ppm의 무향·무알코올 패드로 닦거나 5~10분 붙여 매일 순하게 — 강한 각질엔 BHA, 매일 저자극엔 패드." },
+    desc: '살리실산 2% 액상 토너. 모공 피지·블랙헤드를 강하게 비우지만 민감하면 따가워 주 2~3회부터, 판테놀로 진정.',
+    size: 118, su: 'ml',
+    vs: { 'scalp-scaler': "폴라초이스 BHA는 매일 모공 피지를 닦는 토너, 라보에이치 스케일러는 샴푸 전 주 1~2회 각질·냄새용 — 매일엔 토너, 묵은 각질엔 스케일러.", 'lha-pad': "폴라초이스 BHA는 강하게 비우는 2% 액, 아비브 LHA 패드는 매일 닦는 저자극 패드 — 강한 각질·블랙헤드엔 BHA, 매일 순하게엔 패드." },
     product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
     price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
     ex: ['salicylic'],
@@ -3345,14 +3355,18 @@ var SHOP_LINKS = [
   {
     id: 'bakuchiol', ing: '바쿠치올·저자극 레티놀',
     short: '레티놀 시카 앰플', feel: '순한 레티놀 대체 앰플',
+    desc: '레티놀 0.03%(1,000IU/g)에 시카·나이아신아마이드를 더한 산뜻한 앰플. 저녁에만, 다음 날 자외선 차단은 필수예요.',
+    size: 30, su: 'ml',
     product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
     price: 20590, url: 'https://link.coupang.com/a/jfYlN3SnS0',
-    naver: [{ url: 'https://naver.me/G6ReJTzY', product: '이니스프리 레티놀 시카 흔적 앰플 80ml', price: 50920, store: '이니스프리 공식몰' }],
+    naver: [{ url: 'https://naver.me/G6ReJTzY', product: '이니스프리 레티놀 시카 흔적 앰플 80ml', price: 50920, store: '이니스프리 공식몰', size: 80, su: 'ml'}],
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
   },
   {
     id: 'oatmeal', ing: '콜로이드 오트밀',
     short: '아비노 오트밀 로션', feel: '가려운 극건조 로션',
+    desc: '콜로이드 오트밀 베이스의 도톰한 로션. 가렵고 당기는 극건조 피부에 향 없이 넉넉히 바르기 좋고, 얼굴보다 몸에 잘 맞아요.',
+    size: 532, su: 'ml',
     product: '아비노 스킨 릴리프 로션, 532ml, 1개',
     price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
     so: ['oatmeal'],
@@ -3361,7 +3375,9 @@ var SHOP_LINKS = [
   {
     id: 'azelaic', ing: '아젤라산',
     short: '아젤라산 크림', feel: '붉은기·좁쌀 크림',
-    vs: { 'madecassoside': "아젤라산 크림(함익병 아제라인산)은 붉은기와 여드름 자국을 잡는 치료 크림, 마데카 크림은 병풀의 진정 보습 크림이에요 — 붉은 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
+    desc: '아젤라산 크림. 붉은기와 좁쌀 여드름을 함께 겨냥하며 바르면 살짝 따끔할 수 있어 소량부터, 자국엔 저녁에 얇게.',
+    size: 20, su: 'g',
+    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 잡는 치료 크림, 마데카 크림은 진정 보습 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
     product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
     price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
     acts: ['azelaic'], care: [], kit: []
@@ -3369,6 +3385,8 @@ var SHOP_LINKS = [
   {
     id: 'aloe', ing: '알로에·수분 진정 젤',
     short: '알로에 수딩젤', feel: '열감 내리는 수분 젤',
+    desc: '알로에베라잎즙 96% 수딩젤. 무향·무에탄올이라 열감 오를 때 냉장 보관해 얇게 바르고, 마르면 크림으로 덮어 주세요.',
+    size: 500, su: 'ml',
     product: '아로마티카 수딩 알로에 베라 젤, 500ml, 1개',
     price: 10700, url: 'https://link.coupang.com/a/jfYrkVzoo8',
     so: ['aloe'],
@@ -3377,6 +3395,8 @@ var SHOP_LINKS = [
   {
     id: 'patch', ing: '하이드로콜로이드 스팟 패치',
     short: '이지덤 스팟패치', feel: '진물 흡수 스팟패치',
+    desc: '하이드로콜로이드 스팟패치. 진물 나는 뾰루지를 덮어 흡수하고 손대지 않게 막아 주며, 42매입이라 부담이 적어요.',
+    pk: 42, pu: '매',
     product: '이지덤 뷰티 스팟패치, 42개입, 1개',
     price: 7190, url: 'https://link.coupang.com/a/jfYsZPuayG',
     acts: ['patch'], care: [], kit: []
@@ -3384,7 +3404,9 @@ var SHOP_LINKS = [
   {
     id: 'urea-lotion', ing: '우레아 10% 바디로션',
     short: '우레아 10% 로션', feel: '각질 부드럽게 하는 바디로션',
-    vs: { 'lactic-body': "우레아 10%는 각질을 불려 매일 바르기 좋고, 엠락틴 12%는 락틱애씨드로 묵은 각질을 벗겨 효과가 빠른 대신 따가울 수 있어요 — 순하게 오래엔 우레아, 빨리 매끈해지려면 엠락틴(주 3~4회부터)." },
+    desc: '우레아 10% 바디밀크 500g. 팔·다리 각질을 불려 매일 바르기 좋고, 얼굴엔 쓰지 말고 샤워 후 3분 안에 두껍게.',
+    size: 500, su: 'g',
+    vs: { 'lactic-body': "우레아 10% 로션은 매일 순하게, 엠락틴 12%는 묵은 각질을 빨리 벗기는 대신 따가울 수 있어 — 오래 순하게엔 우레아, 빨리 매끈해지려면 엠락틴(주 3~4회부터)." },
     product: '파마라인 우레아 10% 바디밀크, 500g, 1개',
     price: 23800, url: 'https://link.coupang.com/a/jf6Nex3OVg',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
@@ -3392,7 +3414,9 @@ var SHOP_LINKS = [
   {
     id: 'urea-foot', ing: '우레아 9.8% 풋크림',
     short: '우레아 풋크림', feel: '갈라진 발 전용 크림',
-    vs: { 'urea-foot-nella': "더마비 우레아 9.8%는 80ml에 후기 3천 건대, 넬라 우레아 10%는 100ml로 더 크고 저렴해요. 성분은 거의 같아요 — 발뒤꿈치만 손볼 땐 더마비, 굳은살에 넉넉히 바를 땐 넬라." },
+    desc: '우레아 9.8% 풋크림. 갈라진 뒤꿈치에 두껍게 바르고 양말을 신으면 다음 날 부드러워지며, 후기 3천 건대의 스테디셀러예요.',
+    size: 80, su: 'ml',
+    vs: { 'urea-foot-nella': "더마비 우레아 9.8%는 80ml로 뒤꿈치만, 넬라 우레아 10%는 100ml로 굳은살에 넉넉히 — 성분은 거의 같아 용량과 가격으로 고르세요." },
     product: '더마비 우레아 9.8 풋크림, 80ml, 1개',
     price: 6800, url: 'https://link.coupang.com/a/jf6ajtWYcS',
     acts: ['urea'], care: ['urea'], kit: []
@@ -3400,6 +3424,8 @@ var SHOP_LINKS = [
   {
     id: 'vaseline', ing: '바셀린 (오클루시브)',
     short: '바세린 젤리', feel: '밀폐해서 막는 젤',
+    desc: '페트롤라툼 100% 젤리. 크림 위에 얇게 덮어 수분을 막고, 갈라진 발·입술에 소량 — 얼굴 전체엔 무거워요.',
+    size: 200, su: 'ml',
     product: '바세린 프로텍팅 젤리 멀티밤, 오리지널, 100ml, 2개',
     price: 4330, url: 'https://link.coupang.com/a/jf6b9FN2t2',
     acts: ['occlusive'], care: ['vaseline'], kit: []
@@ -3407,6 +3433,8 @@ var SHOP_LINKS = [
   {
     id: 'acid-shampoo', ing: '약산성 두피 샴푸',
     short: '약산성 두피 샴푸', feel: '매일 쓰는 순한 샴푸',
+    desc: '약산성 두피 샴푸. 매일 써도 당김이 적어 민감·건조 두피에 맞고, 미온수로 1분 안에 헹궈 두피 열을 줄이세요.',
+    size: 500, su: 'ml',
     product: '편강율 약산성 두피 샴푸, 500ml, 1개',
     price: 13620, url: 'https://link.coupang.com/a/jf6hQU5FGT',
     acts: ['scalpbarrier'], care: [], kit: []
@@ -3414,14 +3442,18 @@ var SHOP_LINKS = [
   {
     id: 'ha-serum', ing: '히알루론산 수분 세럼',
     short: '히알루론 세럼', feel: '물처럼 가벼운 수분 세럼',
+    desc: '저분자 히알루론산 1,000ppm에 판테놀·엑토인을 더한 무향 세럼. 물처럼 스며 세안 직후 쓰고, 위에 크림을 덮어야 오래가요.',
+    size: 50, su: 'ml',
     product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
     price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
-    naver: [{ url: 'https://naver.me/5eDos4O3', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (다이브인 크림 20ml)', price: 29900, store: '여우비랜드' }],
+    naver: [{ url: 'https://naver.me/5eDos4O3', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (다이브인 크림 20ml)', price: 29900, store: '여우비랜드', size: 90, su: 'ml'}],
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
     id: 'egf-cream', ing: 'EGF 재생·보습 크림',
     short: 'EGF 재생 크림', feel: '재생까지 챙기는 보습 크림',
+    desc: 'EGF·어성초·시카를 담은 재생 보습 크림. 자극 뒤 붉은기와 건조를 함께 달래며, 상처가 열려 있으면 먼저 진료받으세요.',
+    size: 80, su: 'ml',
     product: '피부과 EGF 자생크림 그링드 어성초 시카 크림, 80ml, 1개',
     price: 19400, url: 'https://link.coupang.com/a/jgBnxSE4I0',
     acts: [], care: ['egf'], kit: []
@@ -3429,14 +3461,18 @@ var SHOP_LINKS = [
   {
     id: 'squalane', ing: '스쿠알란 보습',
     short: '스쿠알란 세럼', feel: '가벼운 유분 세럼',
+    desc: '스쿠알란 세럼. 피부 유분과 비슷해 끈적임이 적고, 크림 뒤 마지막 단계에 2~3방울 덮으면 건조가 덜해요.',
+    size: 70, su: 'ml',
     product: '에스네이처 아쿠아 스쿠알란 세럼, 70ml, 1개',
     price: 19360, url: 'https://link.coupang.com/a/jgBo8Ak8Mm',
-    naver: [{ url: 'https://naver.me/GsBthNXu', product: '에스네이처 아쿠아 스쿠알란 세럼 50ml', price: 21110, store: '아비트라몰' }],
+    naver: [{ url: 'https://naver.me/GsBthNXu', product: '에스네이처 아쿠아 스쿠알란 세럼 50ml', price: 21110, store: '아비트라몰', size: 50, su: 'ml'}],
     acts: [], care: ['squalane'], kit: []
   },
   {
     id: 'allantoin', ing: '알란토인 진정 크림',
     short: '엑토인 진정 크림', feel: '보호막을 덧대는 크림',
+    desc: '알란토인·엑토인 진정 크림. 보호막을 덧대 자극받은 피부를 달래며, 향이 강한 제품과 겹치지 말고 한 겹만 발라요.',
+    size: 50, su: 'g',
     product: '엘릭서랩 엑소 베리어 엑토인 크림, 50g, 1개',
     price: 13500, url: 'https://link.coupang.com/a/jgBqNUevrU',
     so: ['allantoin'],
@@ -3445,6 +3481,8 @@ var SHOP_LINKS = [
   {
     id: 'vitaminc', ing: '고함량 비타민C 세럼',
     short: '비타민C 23 세럼', feel: '톤·산화 방어 세럼',
+    desc: '비타민C 23% 세럼. 톤과 산화 방어에 강하지만 자극이 있을 수 있어 저녁 소량부터, 개봉 뒤엔 냉장 보관하세요.',
+    size: 20, su: 'ml',
     product: '코스알엑스 어드밴스드 더 비타민C 23 세럼, 20ml, 1개',
     price: 17130, url: 'https://link.coupang.com/a/jgBsv4xhls',
     acts: ['vitaminc'], care: [], kit: ['vitc']
@@ -3452,7 +3490,9 @@ var SHOP_LINKS = [
   {
     id: 'aha-toner', ing: 'AHA 토너',
     short: '글리콜릭 토너', feel: '결 정돈 각질 토너',
-    vs: { 'lactic': "글리콜릭 7%는 분자가 작아 결·광채가 빠르지만 따갑고 건조해지기 쉬워요. 락틱 5%+히알루론산은 분자가 커 자극이 덜하고 촉촉해요 — 두꺼운 각질·기름진 피부엔 글리콜릭, 건조·민감이면 락틱." },
+    desc: '글리콜릭애씨드 7% 토너. 묵은 각질과 결을 정돈하지만 건조해지기 쉬워 주 2회부터, 다음 날 선크림은 필수예요.',
+    size: 100, su: 'ml',
+    vs: { 'lactic': "글리콜릭 7% 토너는 결·광채가 빠르지만 건조해지기 쉽고, 락틱 5% 세럼은 히알루론산을 더해 촉촉 — 기름진 두꺼운 각질엔 글리콜릭, 건조·민감엔 락틱." },
     product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
     price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
     ex: ['glycolic'],
@@ -3461,7 +3501,9 @@ var SHOP_LINKS = [
   {
     id: 'pha-toner', ing: 'PHA 토너',
     short: 'PHA 토너', feel: '자극 적은 각질 토너',
-    vs: { 'lactic': "PHA는 표면 각질만 부드럽게, 락틱 5%는 히알루론산을 더해 촉촉하게 각질을 풀어요 — 붉은기가 있으면 PHA, 각질이 두껍고 당기면 락틱.", 'bha': "PHA는 분자가 커 표면 각질만 부드럽게 정돈해 매일 쓰기 편하고, BHA는 기름에 녹아 모공 속 피지를 비워요 — 건조·민감엔 PHA, 모공·블랙헤드엔 BHA." },
+    desc: 'PHA 토너. 분자가 커 자극이 적어 민감·건조 피부도 매일 닦아 쓰기 좋고, 표면 각질만 부드럽게 정돈해요.',
+    size: 170, su: 'ml',
+    vs: { 'lactic': "PHA 토너는 표면만 부드럽게 매일, 락틱 5% 세럼은 촉촉하게 각질을 풀어 — 붉은기가 있으면 PHA, 각질이 두껍고 당기면 락틱.", 'bha': "PHA 토너는 건조·민감 피부의 매일 각질 정돈, 폴라초이스 BHA는 모공 속 피지를 비우는 액 — 건조·민감엔 PHA, 모공·블랙헤드엔 BHA." },
     product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
     price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
     ex: ['pha'],
@@ -3470,6 +3512,8 @@ var SHOP_LINKS = [
   {
     id: 'lha-pad', ing: 'LHA 모공 패드',
     short: 'LHA 모공 패드', feel: '모공 주변 닦는 패드',
+    desc: '살리실산 0.45%+LHA 10ppm 무향·무알코올 패드. 닦거나 5~10분 붙여 매일 순하게 모공 주변을 정돈해요.',
+    pk: 70, pu: '매',
     product: '아비브 그린 LHA 모공 패드 클리어 터치, 70매입, 230ml, 1개',
     price: 14680, url: 'https://link.coupang.com/a/jgBxmqs8OW',
     ex: ['lha'],
@@ -3478,6 +3522,8 @@ var SHOP_LINKS = [
   {
     id: 'cleansing-oil', ing: '블랙헤드 클렌징 오일',
     short: '블랙헤드 클렌징 오일', feel: '선크림·피지 녹이는 오일',
+    desc: 'PHA를 더한 클렌징 오일. 선크림·피지를 녹여 내고 물로 깨끗이 씻기며, 블랙헤드가 많은 코·턱에 30초 문지르세요.',
+    size: 300, su: 'ml',
     product: '한스킨 클렌징오일 앤 블랙헤드 PHA, 300ml, 1개',
     price: 18390, url: 'https://link.coupang.com/a/jgBy7BdQxo',
     acts: [], care: [], kit: []
@@ -3485,14 +3531,18 @@ var SHOP_LINKS = [
   {
     id: 'sun-cream', ing: '순한 선크림 SPF50+',
     short: '독도 선크림', feel: '매일 바르는 자외선 차단',
+    desc: '유기자차 SPF50+ PA++++. 무향·무에탄올 수분 제형이라 매일 얼굴에 바르기 좋고, 두 시간마다 덧바르세요.',
+    size: 50, su: 'ml',
     product: '라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개',
     price: 13990, url: 'https://link.coupang.com/a/jgBAL95MqG',
-    naver: [{ url: 'https://naver.me/FRoSTJz5', product: '라운드랩 자작나무 수분 선크림 50ml (+50ml+톤업 선세럼 30ml)', price: 25800, store: '시손느파세' }],
+    naver: [{ url: 'https://naver.me/FRoSTJz5', product: '라운드랩 자작나무 수분 선크림 50ml (+50ml+톤업 선세럼 30ml)', price: 25800, store: '시손느파세', size: 100, su: 'ml'}],
     acts: [], care: [], kit: []
   },
   {
     id: 'dandruff-shampoo', ing: '지루성 두피 샴푸',
     short: '메르필 지루성 샴푸', feel: '비듬·각질 두피용 샴푸',
+    desc: '지루성 두피용 약산성 샴푸. 비듬·각질과 냄새를 겨냥해 주 2~3회, 거품을 3~5분 두고 헹구면 더 좋아요.',
+    size: 310, su: 'ml',
     product: '메르필 지루성 두피 약산성 샴푸, 310ml, 1개',
     price: 13630, url: 'https://link.coupang.com/a/jgBGx5mydw',
     acts: [], care: ['zincpyrithione'], kit: []
@@ -3500,6 +3550,8 @@ var SHOP_LINKS = [
   {
     id: 'cleanser-acne', ing: '여드름·지성 약산성 젤 클렌저',
     short: '약산성 젤 폼', feel: '피지 씻는 젤 클렌저',
+    desc: '약산성 젤 폼. 피지를 씻어 내면서도 당김이 적어 지성·여드름 피부의 매일 세안에 맞고, 30초 안에 헹구세요.',
+    size: 200, su: 'ml',
     product: '닥터지 약산성 클렌징 젤 폼, 200ml, 1개',
     price: 11330, url: 'https://link.coupang.com/a/jh51TnV1Wu',
     acts: [], care: [], kit: []
@@ -3507,6 +3559,8 @@ var SHOP_LINKS = [
   {
     id: 'cleanser-dry', ing: '건조·속당김·민감용 순한 밀크 클렌저',
     short: '세타필 클렌저', feel: '속당김 적은 밀크 클렌저',
+    desc: '밀크 타입 순한 클렌저. 거품 없이 닦아 내 속당김이 적고, 건조·민감 피부의 아침 세안이나 물 세안이 따가울 때 좋아요.',
+    size: 473, su: 'ml',
     product: '세타필 젠틀 스킨 클렌저, 473ml, 1개',
     price: 9490, url: 'https://link.coupang.com/a/jh5SMKWkjQ',
     acts: [], care: [], kit: []
@@ -3514,6 +3568,8 @@ var SHOP_LINKS = [
   {
     id: 'body-wash', ing: '등드름·모공각화증 각질제거 바디워시',
     short: 'SA 바디워시', feel: '피지·각질 씻는 바디워시',
+    desc: '살리실산을 더한 바디워시. 등·가슴 피지와 팔뚝 닭살을 씻어 내고, 1~2분 두었다 헹구면 각질이 덜 쌓여요.',
+    size: 473, su: 'ml',
     product: '세타필 등드름 각질제거 SA 바디워시, 473ml, 1개',
     price: 17760, url: 'https://link.coupang.com/a/jh5Ts34poW',
     acts: [], care: [], kit: []
@@ -3521,6 +3577,7 @@ var SHOP_LINKS = [
   {
     id: 'eye-warm-mask', ing: '마이봄샘 온찜질용 온열 안대',
     short: '온열 안대', feel: '마이봄샘 온찜질 도구',
+    desc: '충전식 무선 온열 안대. 전자레인지 없이 따뜻한 온찜질로 마이봄샘 기름을 녹여, 10분씩 하루 1~2회 눈이 뻑뻑할 때.',
     product: '모레아 C타입 무선 온열 안대 (충전기 포함 구성), gray, MOR01',
     price: 36800, url: 'https://link.coupang.com/a/jh5XP841Bc',
     acts: [], care: [], kit: []
@@ -3528,6 +3585,8 @@ var SHOP_LINKS = [
   {
     id: 'eye-lid-cleanser', ing: '눈꺼풀 세정 티슈·리드 클리너',
     short: '리드 클리너', feel: '눈꺼풀 위생 티슈',
+    desc: '눈꺼풀 세정제. 속눈썹 뿌리의 눈곱·화장 잔여물을 닦아 다래끼·눈꺼풀 염증을 줄이며, 눈에 직접 넣지 마세요.',
+    pk: 30, pu: '매',
     product: '바이오옵틱스 아이클린 리드클리너 눈꺼풀세정제 30p, 60ml, 1개',
     price: 14690, url: 'https://link.coupang.com/a/jh5Yzp0SiW',
     acts: [], care: [], kit: []
@@ -3538,6 +3597,8 @@ var SHOP_LINKS = [
   {
     id: 'face-towel', ing: '일회용 순면 페이스 타월', tag: '일회용 타월', home: true,
     short: '일회용 페이스타월', feel: '위생용 일회용 타월',
+    desc: '일회용 순면 타월. 물기·세균 묻은 수건 대신 한 장씩 써서 여드름·트러블 반복을 줄이고, 100매입 2개로 오래 써요.',
+    pk: 200, pu: '매',
     product: '탐사 일회용 순면 페이스타올, 100매입, 2개',
     price: 9120, url: 'https://link.coupang.com/a/jig780dL52',
     acts: [], care: [], kit: []
@@ -3545,6 +3606,8 @@ var SHOP_LINKS = [
   {
     id: 'cotton-pad', ing: '순면 5겹 화장솜', tag: '5겹 화장솜', home: true,
     short: '5겹 화장솜', feel: '결 관리용 화장솜',
+    desc: '5겹 화장솜. 두툼해 토너를 적셔 닦아도 밀리지 않고, 한 장을 갈라 쓰면 두 배로 오래 써요.',
+    pk: 160, pu: '개',
     product: '비타할로 5겹 멀티 화장솜, 80개입, 2개',
     price: 5740, url: 'https://link.coupang.com/a/jiheVQGA7o',
     acts: [], care: [], kit: []
@@ -3552,6 +3615,7 @@ var SHOP_LINKS = [
   {
     id: 'humidifier', ing: '탁상용 미니 가습기', tag: '미니 가습기', home: true,
     short: '미니 가습기', feel: '건조한 방 습도 채우기',
+    desc: '600ml USB 미니 가습기. 책상 옆에서 건조한 방 습도를 40~60%로 올려 주고, 물은 매일 갈아 세균 번식을 막으세요.',
     product: '홈플래닛 무드 라이팅 미스트 분사 USB 미니 가습기 600ml, 화이트, LLD-J261',
     price: 9990, url: 'https://link.coupang.com/a/jihgwZNLYy',
     acts: [], care: [], kit: []
@@ -3559,6 +3623,8 @@ var SHOP_LINKS = [
   {
     id: 'pillowcase', ing: '순면 베개커버', tag: '베개커버', home: true,
     short: '베개커버', feel: '베개 위생 관리',
+    desc: '지퍼형 순면 베개커버 2장. 일주일에 두 번 갈아 주면 뺨·턱 트러블이 줄고, 지퍼라 베개가 밀리지 않아요.',
+    pk: 2, pu: '장',
     product: '퓨리리 지퍼형 순면 양면 베개커버 2p',
     price: 10900, url: 'https://link.coupang.com/a/jihh1wsYKq',
     acts: [], care: [], kit: []
@@ -3566,6 +3632,8 @@ var SHOP_LINKS = [
   {
     id: 'shave-gel', ing: '순한 저자극 쉐이빙 젤', tag: '쉐이빙 젤', home: true,
     short: '쉐이빙 젤', feel: '면도 자극 줄이는 젤',
+    desc: '민감 피부용 쉐이빙 젤. 면도날이 피부에 덜 끌리게 막을 만들어 자극·붉은기를 줄이며, 면도 뒤엔 무향 보습제를 바르세요.',
+    size: 195, su: 'g',
     product: '질레트 정품 시리즈젤 센서티브 스킨 쉐이빙 젤, 195g, 1개',
     price: 5890, url: 'https://link.coupang.com/a/jihjDHDrVs',
     acts: [], care: [], kit: []
@@ -3577,6 +3645,8 @@ var SHOP_LINKS = [
   {
     id: 'glycerin-serum', ing: '글리세린 앰플 세럼', hyd: ['glycerin'],
     short: '글리세린 앰플', feel: '기본 보습 앰플',
+    desc: '글리세린·비타민C 앰플. 물을 붙잡는 기본 보습에 톤 케어를 더했고, 세안 직후 2~3방울이면 충분해요.',
+    size: 40, su: 'ml',
     product: 'APLB 글리세린 비타민C 앰플 세럼, 40ml, 1개',
     price: 16680, url: 'https://link.coupang.com/a/jjch8mySmO',
     acts: [], care: [], kit: []
@@ -3584,6 +3654,8 @@ var SHOP_LINKS = [
   {
     id: 'betaglucan', ing: '베타글루칸 보습 세럼', hyd: ['betaglucan'],
     short: '베타글루칸 세럼', feel: '보습·진정 세럼',
+    desc: '베타글루칸 보습 세럼. 점도가 있어 피부에 오래 붙어 건조·자극받은 날 수분 진정용으로 좋고, 한 번에 2방울이면 넉넉해요.',
+    size: 50, su: 'ml',
     product: '아이유닉 베타글루칸 파워 모이스처 세럼, 50ml, 1개',
     price: 20910, url: 'https://link.coupang.com/a/jjckBRBUfB',
     acts: [], care: [], kit: []
@@ -3591,6 +3663,8 @@ var SHOP_LINKS = [
   {
     id: 'sodium-pca', ing: '소듐PCA 함유 보습 로션', hyd: ['sodiumpca'],
     short: '소듐PCA 로션', feel: '수분 붙잡는 로션',
+    desc: '소듐PCA를 담은 수분 로션. 피부 천연 보습인자와 비슷해 흡수가 빠르고, 지성·복합성 데일리 보습에 부담이 적어요.',
+    size: 88, su: 'ml',
     product: '세타필 데일리 하이드레이팅 로션, 1개, 88ml',
     price: 17480, url: 'https://link.coupang.com/a/jjcsnJVW0q',
     acts: [], care: [], kit: []
@@ -3598,6 +3672,8 @@ var SHOP_LINKS = [
   {
     id: 'trehalose', ing: '트레할로오스 보습 앰플', hyd: ['trehalose'],
     short: '트레할로스 앰플', feel: '수분 오래 잡는 앰플',
+    desc: '트레할로스 앰플. 수분이 날아가지 않게 덮어 주는 당류 보습으로, 앰플 뒤 크림을 꼭 발라 잠가 주세요.',
+    size: 50, su: 'ml',
     product: '[정품] 오브네쥬 10중 히알루론산 트레할로스 보습 앙퓨제 앰플 모공 탄력 세럼 에센스/PDRN 장벽회복 수분진정 고보습 앰플, 1개, 50ml',
     price: 10990, url: 'https://link.coupang.com/a/jjct3gGn36',
     acts: [], care: [], kit: []
@@ -3605,6 +3681,8 @@ var SHOP_LINKS = [
   {
     id: 'butylene-glycol', ing: '부틸렌글라이콜 베이스 토너', hyd: ['butyleneglycol'],
     short: '독도 토너', feel: '산뜻한 수분 토너',
+    desc: '부틸렌글라이콜 베이스 수분 토너. 산뜻하게 스며 500ml 대용량이라 화장솜 팩·레이어링에 넉넉히 쓰기 좋아요.',
+    size: 500, su: 'ml',
     product: '라운드랩 독도 토너, 500ml, 1개',
     price: 12300, url: 'https://link.coupang.com/a/jjcv8IFoXc',
     acts: [], care: [], kit: []
@@ -3612,6 +3690,8 @@ var SHOP_LINKS = [
   {
     id: 'propanediol', ing: '프로판다이올 베이스 보습 크림', hyd: ['propanediol'],
     short: '배리어디 크림', feel: '산뜻하게 스미는 보습 크림',
+    desc: '프로판다이올 베이스 보습 크림. 끈적임 없이 스미는 제형이라 지성·복합성도 겨울에 매일 바르기 좋아요.',
+    size: 100, su: 'ml',
     product: '닥터지 더모이스처 배리어디 인텐스 크림, 100ml, 1개',
     price: 13130, url: 'https://link.coupang.com/a/jjcw2Q4zmu',
     acts: [], care: [], kit: []
@@ -3619,6 +3699,8 @@ var SHOP_LINKS = [
   {
     id: 'cholesterol', ing: '콜레스테롤',
     short: '세지콜 지질 앰플', feel: '지질 균형 맞추는 앰플',
+    desc: '세라마이드·콜레스테롤·지방산을 함께 담은 지질 원액. 장벽이 얇게 느껴질 때 크림 전에 2~3방울 발라요.',
+    size: 30, su: 'ml',
     product: '원픽플렉스 세지콜 세라마이드 콜레스테롤 지방산 혼합 원액 지질 장벽 케어 수분 속건조, 1개, 30ml',
     price: 16800, url: 'https://link.coupang.com/a/jjtICjweFo',
     acts: [], care: [], kit: []
@@ -3626,6 +3708,8 @@ var SHOP_LINKS = [
   {
     id: 'fatty-acids', ing: '리놀레산(지방산) 로즈힙 오일',
     short: '로즈힙 오일', feel: '결 유연하게 하는 오일',
+    desc: '리놀레산이 많은 로즈힙 오일. 거친 결을 유연하게 하고, 크림에 1~2방울 섞거나 마지막에 얇게 덮어요.',
+    size: 30, su: 'ml',
     product: '아로마티카 유기농 로즈힙 오일, 30ml, 1개',
     price: 18600, url: 'https://link.coupang.com/a/jjtOqSlpym',
     acts: [], care: [], kit: []
@@ -3633,6 +3717,8 @@ var SHOP_LINKS = [
   {
     id: 'shea-butter', ing: '시어버터',
     short: '시어 버터', feel: '극건조 바디 버터',
+    desc: '시어버터 바디 버터. 극건조한 팔꿈치·종아리에 두껍게 발라 막을 만들고, 유분감이 커 여름엔 소량만 쓰세요.',
+    size: 200, su: 'ml',
     product: '더바디샵 시어 바디 버터, 200ml, 1개',
     price: 29600, url: 'https://link.coupang.com/a/jjtJuEB9z2',
     acts: [], care: [], kit: []
@@ -3640,6 +3726,8 @@ var SHOP_LINKS = [
   {
     id: 'phytosphingosine', ing: '피토스핑고신',
     short: '패리어 크림', feel: '장벽 다지는 크림',
+    desc: '피토스핑고신을 담은 약산성 장벽 크림. 세라마이드 전구 지질로 장벽을 다져, 붉어지고 당기는 날 매일 바르기 좋아요.',
+    size: 55, su: 'ml',
     product: '셀퓨전씨 약산성 패리어 크림, 55ml, 1개',
     price: 20000, url: 'https://link.coupang.com/a/jjtNhii2RE',
     acts: [], care: [], kit: []
@@ -3647,6 +3735,8 @@ var SHOP_LINKS = [
   {
     id: 'mineral-oil', ing: '미네랄오일',
     short: '베이비 오일', feel: '순한 오일막',
+    desc: '미네랄오일 베이비 오일. 목욕 후 물기 있는 피부에 발라 수분을 막고, 얼굴보다 몸·아기 피부에 맞아요.',
+    size: 500, su: 'ml',
     product: '존슨즈베이비 오일, 500ml, 1개',
     price: 10490, url: 'https://link.coupang.com/a/jjtKiMLK4O',
     acts: [], care: [], kit: []
@@ -3654,6 +3744,8 @@ var SHOP_LINKS = [
   {
     id: 'dimethicone', ing: '디메치콘',
     short: '피지오겔 크림', feel: '매끈하게 덮는 크림',
+    desc: '디메치콘을 담은 보습 크림. 매끈하게 덮어 발림성이 좋고 당김이 적어, 건조·민감 피부 데일리로 무난해요.',
+    size: 150, su: 'ml',
     product: '피지오겔 데일리 모이스쳐 테라피 페이셜 크림, 150ml, 1개',
     price: 21670, url: 'https://link.coupang.com/a/jjtK9DSMzk',
     acts: [], care: [], kit: []
@@ -3662,6 +3754,8 @@ var SHOP_LINKS = [
   {
     id: 'tranexamic', ing: '트라넥사믹애씨드',
     short: '트라넥삼산 세럼', feel: '기미·자국 집중 세럼',
+    desc: '트라넥삼산 10% 앰플. 기미·자국이 신경 쓰이는 부위에 하루 2번 얇게 바르고, 자외선 차단을 함께 해야 유지돼요.',
+    size: 30, su: 'ml',
     product: '코스드바하 공식 TT 트라넥삼산 10% 미백 앰플 세럼 30ml 잡티 색소침착, 1개',
     price: 13820, url: 'https://link.coupang.com/a/jjtZIZGZPw',
     acts: [], care: [], kit: []
@@ -3669,6 +3763,8 @@ var SHOP_LINKS = [
   {
     id: 'alpha-arbutin', ing: '알파알부틴',
     short: '알파알부틴 세럼', feel: '잡티 톤 집중 세럼',
+    desc: '알파알부틴 2% 세럼. 색소 침착 부위에 집중해 얇게 바르고, 나이아신아마이드와 함께 쓰면 톤 정리에 좋아요.',
+    size: 50, su: 'ml',
     product: '코스알엑스 더 알파 알부틴 2 디스컬러레이션 케어 세럼, 50ml, 1개',
     price: 15170, url: 'https://link.coupang.com/a/jjt0yfPpvM',
     acts: [], care: [], kit: []
@@ -3676,6 +3772,8 @@ var SHOP_LINKS = [
   {
     id: 'kojic-acid', ing: '코직애씨드',
     short: '코직 세럼', feel: '톤 균일하게 하는 세럼',
+    desc: '코직애씨드·나이아신아마이드 세럼. 칙칙한 톤과 자국을 함께 보며, 산 성분과 같은 날 겹쳐 바르지 마세요.',
+    size: 30, su: 'ml',
     product: '메디큐브 코직 애씨드 터메릭 나이아신아마이드 세럼, 1개, 30ml',
     price: 17590, url: 'https://link.coupang.com/a/jjt1ma6Oia',
     acts: [], care: [], kit: []
@@ -3683,6 +3781,8 @@ var SHOP_LINKS = [
   {
     id: 'glutathione', ing: '글루타티온',
     short: '글루타치온 앰플', feel: '톤을 맑게 하는 앰플',
+    desc: '글루타치온·비타민C 앰플. 흔적과 칙칙한 톤을 겨냥하며, 산화되기 쉬우니 뚜껑을 꼭 닫고 서늘한 곳에 두세요.',
+    size: 30, su: 'ml',
     product: '넘버즈인 5번 글루타치온C 흔적 앰플, 30ml, 1개',
     price: 17600, url: 'https://link.coupang.com/a/jjt2eEq5YG',
     acts: [], care: [], kit: []
@@ -3690,6 +3790,8 @@ var SHOP_LINKS = [
   {
     id: 'retinol', ing: '레티놀',
     short: '레티놀 0.3% 에멀전', feel: '주름·턴오버 에멀전',
+    desc: '레티놀 0.3% 에멀전. 스쿠알란 베이스라 자극이 덜해 입문용으로 좋고, 밤에 주 2~3회 소량부터 시작하세요.',
+    size: 30, su: 'ml',
     product: '디오디너리 레티놀 0.3% 에멀전, 1개, 30ml',
     price: 17500, url: 'https://link.coupang.com/a/jjwOsrPdsq',
     acts: [], care: [], kit: [],
@@ -3698,6 +3800,8 @@ var SHOP_LINKS = [
   {
     id: 'retinal', ing: '레티날',
     short: '레티날 시카 앰플', feel: '빠르게 쓰는 주름 앰플',
+    desc: '레티날 앰플. 레티놀보다 빠르게 작용하는 대신 자극이 있어, 밤에 주 2회부터 시카로 진정하며 늘려 가세요.',
+    size: 30, su: 'ml',
     product: '더마팩토리 레티날 시카 앰플, 30ml, 1개',
     price: 11210, url: 'https://link.coupang.com/a/jjvN7QiRu8',
     acts: [], care: [], kit: [],
@@ -3706,6 +3810,8 @@ var SHOP_LINKS = [
   {
     id: 'bakuchiol-b5', ing: '바쿠치올',
     short: '바쿠치올 5% 앰플', feel: '순한 탄력 앰플',
+    desc: '바쿠치올 5% 앰플. 레티놀 없이 탄력을 보고 싶거나 레티놀이 따가운 날 밤에 대신 쓰기 좋아요.',
+    size: 20, su: 'ml',
     product: '더마팩토리 바쿠치올 5% 앰플, 20ml, 1개',
     price: 15450, url: 'https://link.coupang.com/a/jjvPiNMulg',
     acts: [], care: [], kit: [],
@@ -3714,6 +3820,8 @@ var SHOP_LINKS = [
   {
     id: 'peptide', ing: '펩타이드',
     short: '6 펩타이드 세럼', feel: '피부 결 탄력 올리는 세럼',
+    desc: '6종 펩타이드 부스터. 물처럼 가벼워 세안 뒤 첫 단계로 붓고, 크림으로 덮어 결·탄력을 관리하세요.',
+    size: 150, su: 'ml',
     product: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼, 150ml, 1개',
     price: 14370, url: 'https://link.coupang.com/a/jjvP3ACE1s',
     acts: [], care: [], kit: [],
@@ -3722,6 +3830,8 @@ var SHOP_LINKS = [
   {
     id: 'adenosine', ing: '아데노신',
     short: '아데노신 앰플', feel: '주름 기능성 앰플',
+    desc: '아데노신·비타민C 앰플. 주름 개선 기능성 성분을 담아 잔주름 부위에 바르고, 낮엔 선크림을 함께 챙기세요.',
+    size: 40, su: 'ml',
     product: 'APLB 아데노신 비타민C 앰플 세럼, 40ml, 1개',
     price: 19670, url: 'https://link.coupang.com/a/jjvQVVwnoi',
     acts: [], care: [], kit: [],
@@ -3730,6 +3840,8 @@ var SHOP_LINKS = [
   {
     id: 'vitamin-e', ing: '비타민 E (토코페롤)',
     short: '비타민E 앰플', feel: '건조·산화 막는 앰플',
+    desc: '토코페롤 비타민E 앰플. 지질 산화를 막아 건조·노화 방어에 좋고, 비타민C 뒤에 발라 시너지를 내요.',
+    size: 50, su: 'ml',
     product: '텐제로 토코페롤 비타민E 앰플, 1개, 50ml',
     price: 7900, url: 'https://link.coupang.com/a/jjvRP6Sk3M',
     acts: [], care: [], kit: [],
@@ -3738,6 +3850,8 @@ var SHOP_LINKS = [
   {
     id: 'ferulic', ing: '페룰릭애씨드',
     short: '비타민C·E 페룰릭 앰플', feel: '항산화 시너지 앰플',
+    desc: '비타민C·E·페룰릭 앰플. 세 항산화 성분을 함께 담아 낮 산화 방어에 좋고, 개봉 뒤엔 빨리 쓰세요.',
+    size: 22, su: 'ml',
     product: '더마팩토리 퓨어 비타민 C E 페룰릭 앰플, 22ml, 1개',
     price: 11450, url: 'https://link.coupang.com/a/jjvSAlJ2Iu',
     acts: [], care: [], kit: [],
@@ -3746,6 +3860,8 @@ var SHOP_LINKS = [
   {
     id: 'lactic', ing: '락틱애씨드',
     short: '락틱 5% 세럼', feel: '보습 겸한 각질 세럼',
+    desc: '락틱애씨드 5%+히알루론산 세럼. 보습을 겸해 각질을 부드럽게 풀어, 건성·거친 결에 밤 주 2~3회.',
+    size: 30, su: 'ml',
     product: '디오디너리 랙틱 애시드 5% + HA 세럼, 1개, 30ml',
     price: 15300, url: 'https://link.coupang.com/a/jjvTOih8mG',
     acts: [], care: [], kit: [],
@@ -3754,6 +3870,8 @@ var SHOP_LINKS = [
   {
     id: 'mandelic', ing: '만델릭애씨드',
     short: '만델릭 10% 세럼', feel: '완만한 각질 세럼',
+    desc: '만델릭애씨드 10% 세럼. 분자가 커 자극이 완만해 민감 피부도 주 1~2회부터 시도할 수 있어요.',
+    size: 30, su: 'ml',
     product: '디오디너리 만델릭 애시드 10% HA 세럼, 30ml, 1개',
     price: 14800, url: 'https://link.coupang.com/a/jjvUzhtmiO',
     acts: [], care: [], kit: [],
@@ -3762,6 +3880,8 @@ var SHOP_LINKS = [
   {
     id: 'green-tea', ing: '녹차추출물',
     short: '그린티 세럼', feel: '항산화 수분 세럼',
+    desc: '녹차추출물·히알루론산 세럼. 산뜻한 수분에 항산화를 더해 아침 저자극 진정 세럼으로 쓰기 좋아요.',
+    size: 80, su: 'ml',
     product: '이니스프리 그린티 씨드 히알루론산 세럼, 80ml, 1개',
     price: 18950, url: 'https://link.coupang.com/a/jjvVCXVeJE',
     acts: [], care: [], kit: [],
@@ -3770,6 +3890,8 @@ var SHOP_LINKS = [
   {
     id: 'catechin', ing: '녹차 카테킨',
     short: '그린티 프레쉬 세럼', feel: '트러블 방어 세럼',
+    desc: '녹차 카테킨 세럼. 피지·트러블 방어에 초점을 둔 묽은 제형으로, 지성 피부가 아침에 가볍게 쓰기 좋아요.',
+    size: 50, su: 'ml',
     product: '이즈앤트리 그린티 프레쉬 세럼, 50ml, 1개',
     price: 19900, url: 'https://link.coupang.com/a/jjvWsXDCYm',
     acts: [], care: [], kit: [],
@@ -3778,6 +3900,8 @@ var SHOP_LINKS = [
   {
     id: 'licorice', ing: '감초추출물',
     short: '감초 수딩 앰플', feel: '붉은기 가라앉히는 앰플',
+    desc: '감초추출물·히알루론 앰플. 붉은기와 칙칙함을 함께 달래며, 민감해진 날 진정 앰플로 얇게 펴 바르세요.',
+    size: 30, su: 'ml',
     product: '잇츠스킨 감초수딩 히알루론 앰플, 1개, 30ml',
     price: 13500, url: 'https://link.coupang.com/a/jjvXwR02iO',
     acts: [], care: [], kit: [],
@@ -3786,6 +3910,8 @@ var SHOP_LINKS = [
   {
     id: 'coq10', ing: '코엔자임 Q10',
     short: 'Q10 앰플', feel: '노화 방어 앰플',
+    desc: '코엔자임Q10·레티놀 앰플. 노화 방어와 탄력을 함께 보되 레티놀이 들어 있어 밤에만, 낮엔 선크림 필수.',
+    size: 40, su: 'ml',
     product: 'APLB 코엔자임Q10 레티놀 앰플 세럼, 40ml, 1개',
     price: 19670, url: 'https://link.coupang.com/a/jjvYlcuPMi',
     acts: [], care: [], kit: [],
@@ -3794,6 +3920,8 @@ var SHOP_LINKS = [
   {
     id: 'resveratrol', ing: '레스베라트롤',
     short: '레스베라트롤 세럼', feel: '산화 방어 세럼',
+    desc: '레스베라트롤 3%+페룰릭애씨드 3% 세럼. 묽은 오일 타입이라 크림에 섞거나 마지막에 2~3방울 발라요.',
+    size: 30, su: 'ml',
     product: '디오디너리 레스베라트롤 3％ 페룰릭 애시드 3％ 세럼, 30ml, 1개',
     price: 15800, url: 'https://link.coupang.com/a/jjvZlekyya',
     acts: [], care: [], kit: [],
@@ -3802,6 +3930,8 @@ var SHOP_LINKS = [
   {
     id: 'astaxanthin', ing: '아스타잔틴',
     short: '아스타잔틴 앰플', feel: '광노화 방어 앰플',
+    desc: '아스타잔틴 캡슐 세럼. 광노화 방어에 초점을 둔 붉은빛 캡슐 제형으로, 밤에 소량 펴 바르고 낮엔 차단하세요.',
+    size: 30, su: 'ml',
     product: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼, 30ml, 1개',
     price: 8670, url: 'https://link.coupang.com/a/jjv0s1s9XV',
     acts: [], care: [], kit: [],
@@ -3811,6 +3941,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-scaler', ing: '두피 스케일러',
     short: '라보에이치 스케일러', feel: '지성·각질 두피 주 1~2회',
+    desc: '씨솔트·살리실산 스케일러. 샴푸 전 두피에 2~3분 문질러 헹구면 묵은 각질·냄새가 덜해지고, 주 1~2회면 충분해요.',
+    size: 208, su: 'g',
     product: '라보에이치 두피강화 클리닉 스칼프 스케일러, 208g, 1개',
     price: 12560, url: 'https://link.coupang.com/a/jlyij0Qfm0',
     acts: [], care: [], kit: []
@@ -3818,6 +3950,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-tonic', ing: '두피 진정 시카 토닉',
     short: '라운드랩 소나무 토닉', feel: '건조·민감 두피 수분 진정',
+    desc: '소나무·시카 두피 토닉. 건조하고 예민한 두피에 수분을 채워 당김을 줄이고, 샴푸 후 물기를 뺀 두피에 뿌려 두드려요.',
+    size: 100, su: 'ml',
     product: '라운드랩 소나무 진정 시카 두피 헤어토닉, 100ml, 1개',
     price: 12800, url: 'https://link.coupang.com/a/jlyheRwh0m',
     acts: [], care: [], kit: []
@@ -3825,6 +3959,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-tonic-teatree', ing: '지성 두피 티트리 토닉',
     short: '아로마티카 티트리 토닉', feel: '지성·비듬 두피 가볍게',
+    desc: '티트리 퓨리파잉 토닉. 지성·비듬 두피의 냄새와 열감을 가볍게 잡고, 뿌린 뒤 드라이로 시원하게 말리면 더 산뜻해요.',
+    size: 100, su: 'ml',
     product: '아로마티카 티트리 퓨리파잉 토닉, 100ml, 1개',
     price: 11190, url: 'https://link.coupang.com/a/jlyjaT6qNo',
     acts: [], care: [], kit: []
@@ -3832,6 +3968,8 @@ var SHOP_LINKS = [
   {
     id: 'body-mist', ing: '등드름 BHA 바디 미스트',
     short: '낫포유 바디미스트', feel: '샤워 뒤 등·가슴에 뿌리는 BHA',
+    desc: '만델릭·베타인살리실레이트·LHA를 담은 분사형 미스트. 등·가슴에 뿌려 피지·트러블을 겨냥하지만 에탄올이 있어 민감하면 따끔해요.',
+    size: 200, su: 'ml',
     product: '낫포유 클리어 바디미스트, 200ml, 1개',
     price: 17900, url: 'https://link.coupang.com/a/jlyj9tVgw8',
     acts: [], care: [], kit: []
@@ -3839,6 +3977,8 @@ var SHOP_LINKS = [
   {
     id: 'lactic-body', ing: '락틱애씨드 12% 바디로션',
     short: '엠락틴 12% 로션', feel: '닭살·거친 각질 집중',
+    desc: '락틱애씨드 12% 로션. 팔뚝·허벅지 닭살과 거친 각질에 빠르게 작용하지만 따가울 수 있어 주 3~4회부터.',
+    size: 225, su: 'g',
     product: '엠락틴 락틱애씨드 데일리 릴리프 12% 각질개선 고보습 젖산로션, 1개, 225g',
     price: 24890, url: 'https://link.coupang.com/a/jlykZ6VJ6G',
     acts: [], care: [], kit: []
@@ -3846,6 +3986,8 @@ var SHOP_LINKS = [
   {
     id: 'urea-foot-nella', ing: '우레아 10% 풋크림',
     short: '넬라 우레아 풋크림', feel: '굳은살·뒤꿈치 데일리',
+    desc: '우레아 10% 풋크림 100ml. 더마비와 성분이 비슷하면서 용량이 커 굳은살·뒤꿈치에 넉넉히 발라도 부담이 적어요.',
+    size: 100, su: 'ml',
     product: '넬라 우레아 10 풋크림, 1개, 100ml',
     price: 9410, url: 'https://link.coupang.com/a/jlylR0LyaO',
     acts: [], care: [], kit: []
@@ -3853,6 +3995,8 @@ var SHOP_LINKS = [
   {
     id: 'bio-oil', ing: '바이오오일 (튼살·보습)',
     short: '바이오오일', feel: '붉은 튼살 마사지 오일',
+    desc: '붉은 튼살 마사지 오일. 비타민A·E와 식물성 오일로 보습하며 하루 2번 돌리듯 마사지하고, 임신 중엔 성분 확인부터.',
+    size: 200, su: 'ml',
     product: '바이오오일 스킨케어 오일, 200ml, 1개',
     price: 28500, url: 'https://link.coupang.com/a/jlymJcT84O',
     webOnly: true,
@@ -3861,6 +4005,8 @@ var SHOP_LINKS = [
   {
     id: 'stretch-cream', ing: '튼살크림 (세라마이드)',
     short: '일리윤 튼살크림', feel: '흰 튼살 두껍게 보습',
+    desc: '세라마이드 튼살크림. 흰 튼살은 흔적을 옅게 하기보다 보습을 두껍게 유지하는 게 핵심이라, 하루 2번 넉넉히.',
+    size: 330, su: 'ml',
     product: '일리윤 튼살크림, 330ml, 1개',
     price: 26300, url: 'https://link.coupang.com/a/jlyny6Tf7Q',
     webOnly: true,
@@ -3869,6 +4015,8 @@ var SHOP_LINKS = [
   {
     id: 'caffeine-body', ing: '카페인·나이아신아마이드 바디로션',
     short: 'APLB 카페인 로션', feel: '셀룰라이트 마사지용',
+    desc: '카페인·나이아신아마이드 로션. 허벅지·종아리 셀룰라이트 부위에 마사지하듯 발라 흡수를 돕고, 꾸준히 발라야 해요.',
+    size: 300, su: 'ml',
     product: 'APLB 카페인 나이아신아마이드 바디로션, 1개, 300ml',
     price: 16240, url: 'https://link.coupang.com/a/jlyoC2Zv1o',
     webOnly: true,
@@ -3877,6 +4025,8 @@ var SHOP_LINKS = [
   {
     id: 'tranexamic-body', ing: '트라넥삼산·나이아신아마이드 바디로션',
     short: 'APLB 트라넥삼산 로션', feel: '접힌 부위 착색 바디 케어',
+    desc: '트라넥삼산·나이아신아마이드 로션. 겨드랑이·사타구니처럼 접히는 부위 착색에 바르고, 자극이 있으면 격일로.',
+    size: 300, su: 'ml',
     product: 'APLB 트라넥삼산 나이아신아마이드 바디로션, 300ml, 1개',
     price: 20300, url: 'https://link.coupang.com/a/jlypFlc24y',
     webOnly: true,
@@ -3886,6 +4036,8 @@ var SHOP_LINKS = [
   {
     id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
     short: '아로마티카 티트리 샴푸', feel: '지성·냄새 두피 매일 세정',
+    desc: '티트리 퓨리파잉 샴푸. 지성 두피의 피지·냄새를 매일 세정으로 잡고, 미온수로 1분 안에 헹궈 열과 냄새를 줄이세요.',
+    size: 400, su: 'ml',
     product: '아로마티카 티트리 퓨리파잉 샴푸, 400ml, 1개',
     price: 14200, url: 'https://link.coupang.com/a/jmPyKARmoK',
     acts: [], care: [], kit: []
@@ -3893,6 +4045,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-salt-scaler', ing: '씨솔트 두피 스케일러',
     short: '닥터포헤어 씨솔트', feel: '샴푸 전 주 1~2회 각질·피지',
+    desc: '씨솔트 두피 스케일러. 샴푸 전 주 1~2회 두피에 문질러 각질·피지를 벗기고, 긁지 말고 손끝으로 원을 그리세요.',
+    size: 250, su: 'g',
     product: '닥터포헤어 딥 클렌징 씨솔트 두피 스케일러, 250g, 1개',
     price: 16900, url: 'https://link.coupang.com/a/jmPwwJ3NJY',
     acts: [], care: [], kit: []
@@ -3900,6 +4054,8 @@ var SHOP_LINKS = [
   {
     id: 'cica-shampoo', ing: '약산성 시카 진정 샴푸',
     short: '라운드랩 소나무 샴푸', feel: '건조·가려운 두피 순하게',
+    desc: '약산성 시카 샴푸. 건조하고 가려운 두피를 순하게 씻어 당김을 줄이고, 두피에 거품을 30초 두었다 헹구세요.',
+    size: 400, su: 'ml',
     product: '라운드랩 소나무 진정 시카 샴푸, 1개, 400ml',
     price: 15900, url: 'https://link.coupang.com/a/jmPBlC1xcW',
     acts: [], care: [], kit: []
@@ -3907,6 +4063,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-moist-ampoule', ing: '두피 보습 앰플',
     short: '두피부 드라이 앰플', feel: '건조 두피 수분 잠금',
+    desc: '두피 보습 드라이 앰플. 샴푸 후 물기를 살짝 뺀 두피에 뿌려 수분을 잠그고, 끈적임 없이 마무리되는 타입이에요.',
+    size: 250, su: 'ml',
     product: '두피부 스칼프 모이스처라이징 드라이 앰플, 250ml, 1개',
     price: 23860, url: 'https://link.coupang.com/a/jmPD1yTmRU',
     acts: [], care: [], kit: []
@@ -3914,6 +4072,8 @@ var SHOP_LINKS = [
   {
     id: 'ryo-hairloss-shampoo', ing: '탈모증상완화 기능성 샴푸',
     short: '려 함빛 샴푸', feel: '기능성 샴푸 매일',
+    desc: '탈모증상완화 기능성 샴푸. 손상모 영양까지 겸해 매일 쓰기 좋고, 두피에 거품을 1~2분 두었다 미온수로 헹구세요.',
+    size: 960, su: 'ml',
     product: '려 함빛 극손상 앤 영양 탈모증상완화 샴푸 플로럴 파우더리향, 480ml, 2개',
     price: 14610, url: 'https://link.coupang.com/a/jmPF6ZRN36',
     acts: [], care: [], kit: []
@@ -3921,6 +4081,8 @@ var SHOP_LINKS = [
   {
     id: 'laboh-tonic', ing: '두피강화 토닉세럼',
     short: '라보에이치 토닉세럼', feel: '가르마·정수리 뿌리 케어',
+    desc: '두피강화 토닉세럼. 가르마·정수리 뿌리에 1~2ml씩 발라 두드리고, 드라이 전에 써서 흡수를 돕는 제품이에요.',
+    size: 100, su: 'ml',
     product: '라보에이치 두피강화클리닉 토닉세럼, 100ml, 1개',
     price: 14900, url: 'https://link.coupang.com/a/jmPHHdthJY',
     acts: [], care: [], kit: []
@@ -3928,6 +4090,8 @@ var SHOP_LINKS = [
   {
     id: 'cooling-scalp-mist', ing: '쿨링 두피 미스트',
     short: '제이숲 쿨링 미스트', feel: '열 오를 때 수시로',
+    desc: '두피 쿨링 미스트. 열이 오르고 땀이 찰 때 두피에 수시로 뿌려 열감을 낮추고, 뿌린 뒤 손끝으로 가볍게 두드려요.',
+    size: 200, su: 'ml',
     product: '제이숲 카밍 세라 두피 쿨링 미스트 헤어 스프레이, 200ml, 1개',
     price: 13860, url: 'https://link.coupang.com/a/jmPI4AQJ2q',
     acts: [], care: [], kit: []
@@ -3935,6 +4099,8 @@ var SHOP_LINKS = [
   {
     id: 'scalp-spa-tonic', ing: '헤드스파 진정 토닉',
     short: '쿤달 두피 토닉', feel: '샴푸 뒤 붉은 두피 진정',
+    desc: '헤드스파 진정 토닉. 샴푸 뒤 붉어진 두피에 수분과 진정을 더하고, 뿌린 뒤 드라이로 시원하게 마무리하면 좋아요.',
+    size: 100, su: 'ml',
     product: '쿤달 헤드 스파 앤 스칼프 케어 토닉, 100ml, 1개',
     price: 10900, url: 'https://link.coupang.com/a/jmPKngfbdQ',
     acts: [], care: [], kit: []
@@ -3943,6 +4109,8 @@ var SHOP_LINKS = [
   {
     id: 'hair-mist', ing: '판테놀 노워시 수분 미스트',
     short: '미샤 데미지드 미스트', feel: '타월 드라이 뒤 뿌리는 수분 미스트',
+    desc: '판테놀 노워시 수분 미스트. 타월 드라이 뒤 모발에 뿌려 헹구지 않고 수분을 채우며, 끝이 뻣뻣한 날 여러 번 뿌려도 돼요.',
+    size: 200, su: 'ml',
     product: '미샤 데미지드 헤어 테라피 미스트, 200ml, 1개',
     price: 5180, url: 'https://link.coupang.com/a/jmCNgZjoS4',
     acts: [], care: [], kit: []
@@ -3950,6 +4118,8 @@ var SHOP_LINKS = [
   {
     id: 'argan-oil', ing: '아르간 오일 헤어세럼',
     short: '하라즈 아르간 오일', feel: '끝부분에 1~2펌프 가볍게',
+    desc: '아르간 오일 헤어 세럼. 모발 끝에 1~2펌프만 발라 윤기를 더하고, 뿌리까지 바르면 금방 무거워지니 끝부분만.',
+    size: 100, su: 'ml',
     product: '하라즈 아르간 오일 헤어 세럼, 100ml, 1개',
     price: 5900, url: 'https://link.coupang.com/a/jmCN0riyFo',
     acts: [], care: [], kit: []
@@ -3957,14 +4127,18 @@ var SHOP_LINKS = [
   {
     id: 'unove-treatment', ing: '단백질·아미노산 트리트먼트',
     short: '어노브 딥 데미지 EX', feel: '끊어진 손상모 3~5분 집중 케어',
+    desc: '단백질·아미노산 트리트먼트. 끊어진 손상모에 3~5분 두고 헹구면 결이 정돈되고, 매일보다 주 2~3회가 적당해요.',
+    size: 320, su: 'ml',
     product: '어노브 딥 데미지 트리트먼트 EX 320ml, 1개',
     price: 17200, url: 'https://link.coupang.com/a/jmCLGaslrg',
-    vs: { 'jsoop-pack': "어노브 딥 데미지 EX는 단백질·아미노산을 진하게 채운 320ml 고농축 트리트먼트라 염색·탈색으로 끊어진 끝에 집중 케어용이고, 제이숲 실크 케라틴 헤어팩은 1L 대용량이라 온 가족이 매일 두껍게 쓸 수 있어요 — 손상이 심한 끝엔 어노브, 매일 넉넉히 바르며 관리하려면 제이숲." },
+    vs: { 'jsoop-pack': "어노브는 320ml 고농축으로 끊어진 끝 집중 케어, 제이숲은 1L 대용량으로 매일 두껍게 — 손상이 심한 끝엔 어노브, 매일 넉넉히엔 제이숲." },
     acts: [], care: [], kit: []
   },
   {
     id: 'jsoop-pack', ing: '케라틴 헤어팩(대용량)',
     short: '제이숲 케라틴 팩', feel: '매일 두껍게 바르는 1L 팩',
+    desc: '케라틴 헤어팩 1L 대용량. 매일 두껍게 발라도 부담이 없어 손상모가 심한 시기에 좋고, 3분 두고 헹구세요.',
+    size: 1000, su: 'ml',
     product: '제이숲 실크 케라틴 헤어팩 트리트먼트 피오니향, 1L, 1개',
     price: 19920, url: 'https://link.coupang.com/a/jmCMy819I4',
     acts: [], care: [], kit: []
@@ -3972,14 +4146,18 @@ var SHOP_LINKS = [
   {
     id: 'miseenscene-serum', ing: '실리콘 스무딩 세럼',
     short: '미쟝센 퍼펙트 세럼', feel: '엉킨 끝을 코팅해 매끈하게',
+    desc: '실리콘 스무딩 세럼. 엉킨 끝을 코팅해 매끈하게 정리하고, 소량만 발라야 겉도는 느낌이 적어요.',
+    size: 80, su: 'ml',
     product: '미쟝센 퍼펙트 오리지널 헤어 세럼, 80ml, 1개',
     price: 8480, url: 'https://link.coupang.com/a/jmCJsZgJTp',
-    vs: { 'camellia-oil': "미쟝센 퍼펙트 오리지널 세럼은 실리콘 계열 코팅 세럼이라 엉킨 끝이 바로 매끈해지지만 뿌리에 겹치면 무거워지고, 제주바담 동백 헤어오일은 식물성 동백 오일이라 손에 남는 느낌이 적고 부스스한 겉면에 가볍게 퍼져요 — 엉킴이 심하면 세럼, 무게 없이 정전기만 잡고 싶으면 동백 오일." },
+    vs: { 'camellia-oil': "미쟝센 세럼은 엉킨 끝을 코팅해 바로 매끈, 동백 오일은 가볍게 퍼져 부스스한 겉면에 — 엉킴이 심하면 세럼, 무게 없이 정전기만 잡으려면 동백." },
     acts: [], care: [], kit: []
   },
   {
     id: 'camellia-oil', ing: '동백 오일',
     short: '제주바담 동백 오일', feel: '가볍게 퍼지는 식물성 오일',
+    desc: '동백 오일. 아르간보다 가볍게 퍼져 뻣뻣한 모발에 소량 발라도 부담이 적고, 끝부분에 1~2방울이면 충분해요.',
+    size: 100, su: 'ml',
     product: '제주바담 동백 헤어오일, 1개, 100ml',
     price: 9720, url: 'https://link.coupang.com/a/jmCKT55dSK',
     acts: [], care: [], kit: []
@@ -3987,6 +4165,8 @@ var SHOP_LINKS = [
   {
     id: 'caffeine-shampoo', ing: '카페인 볼륨 샴푸',
     short: '힐링버드 볼륨 샴푸', feel: '뿌리를 세우는 1L 볼륨 샴푸',
+    desc: '카페인·PDRN 볼륨 샴푸 1L. 뿌리를 세워 힘없는 모발에 볼륨을 주고, 두피에 거품을 1분 두었다 헹구면 더 개운해요.',
+    size: 1000, su: 'ml',
     product: '힐링버드 카페인 PDRN 루트 볼륨 샴푸, 1개, 1L',
     price: 17900, url: 'https://link.coupang.com/a/jmCHGUSEGi',
     acts: [], care: [], kit: []
@@ -3994,6 +4174,8 @@ var SHOP_LINKS = [
   {
     id: 'root-essence', ing: '로즈마리 뿌리 에센스',
     short: '아로마티카 루트 에센스', feel: '드라이 전 뿌리에 가볍게',
+    desc: '로즈마리 뿌리 에센스. 드라이 전 뿌리에 가볍게 발라 볼륨과 두피 컨디션을 챙기고, 끈적임 없이 마무리돼요.',
+    size: 100, su: 'ml',
     product: '아로마티카 로즈마리 루트 인핸서 두피 에센스, 100ml, 1개',
     price: 11730, url: 'https://link.coupang.com/a/jmCIyQyVl6',
     acts: [], care: [], kit: []
@@ -7076,13 +7258,15 @@ var SHOP_LINKS = [
   {
     id: 'panthenol', ing: 'Panthenol',
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
-    vs: { 'ceramide': "Cicaplast B5+ leans on 5% panthenol for calming and repair in a rich balm; Illiyoon's ceramide cream is a fragrance-free daily barrier cream reviewers call light on stickiness — balm for raw spots, ceramide for daily face and body.", 'madecassoside': "Cicaplast B5+ is a thick balm (5% panthenol, shea butter) that seals flakes and cracks but can look faintly white; Madeca is a lighter centella cream for redness and oily days — balm for flakes, Madeca for redness." },
+    desc: '5% panthenol with shea in a thick balm that seals cracked, flaky skin and calms redness — it can look faintly white, so keep it thin on oily skin.',
+    vs: { 'ceramide': "The panthenol 5% balm is for small, raw patches; the ceramide cream comes in 230 ml for daily face and body — balm for stinging days, ceramide for everyday moisture.", 'madecassoside': "The 5% panthenol balm (Cicaplast) seals cracked, flaky skin; Madeca is lighter for red, oily days — dryness calls for the balm, redness for Madeca." },
     product: 'La Roche-Posay Cicaplast Baume B5+', q: 'La Roche-Posay Cicaplast Baume B5+',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: 'Centella · madecassoside',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
+    desc: 'Centella ampoule — madecassic acid and asiaticoside in a watery base. Light and calming for redness, and easy to layer under a cream.',
     product: 'SKIN1004 Madagascar Centella Ampoule', q: 'SKIN1004 Madagascar Centella Ampoule',
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
@@ -7090,20 +7274,23 @@ var SHOP_LINKS = [
   {
     id: 'ceramide', ing: 'Ceramides',
     short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
+    desc: 'Three ceramides with hyaluronic acid in a fragrance-free cream that is thick yet absorbs well — a daily face-and-body barrier pick.',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide'], bar: ['ceramide']
   },
   {
     id: 'niacinamide', ing: 'Niacinamide',
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
-    vs: { 'alpha-arbutin': "Niacinamide 10% + zinc controls oil and evens tone but is watery and can sting; alpha-arbutin 2% targets pigment, so it suits a thin layer on folds — niacinamide for overall tone, arbutin for dark patches." },
+    desc: '10% niacinamide with 1% zinc in a watery serum. It targets oil and uneven tone but can sting — start with a small amount once a day.',
+    vs: { 'alpha-arbutin': "Niacinamide for broad tone and oil, alpha-arbutin for isolated dark patches on folds — niacinamide all over, arbutin spot by spot." },
     product: 'The Ordinary Niacinamide 10% + Zinc 1%', q: 'The Ordinary Niacinamide 10% Zinc 1%',
     acts: ['niacinamide'], care: [], kit: ['niacinamide'], bri: ['niacinamide']
   },
   {
     id: 'bha', ing: 'BHA (salicylic acid)',
     short: 'Paula\'s Choice 2% BHA', feel: 'liquid exfoliant for pores and oil',
-    vs: { 'scalp-scaler': "Paula's Choice BHA is a leave-on liquid for daily pore clearing; Labo-H's scalp scaler is a sea-salt and salicylic scrub you massage in before shampoo for 2–3 minutes (menthol cooling) — liquid for daily, scaler once or twice a week for buildup and smell.", 'lha-pad': "Paula's Choice BHA is a 2% salicylic liquid that clears oil and blackheads fast but can sting; Abib's LHA pad is 0.45% salicylic + LHA, fragrance- and alcohol-free, for wiping daily — BHA for stubborn buildup, pads for gentle daily use." },
+    desc: 'A 2% salicylic liquid that clears pore oil and blackheads fast but stings on sensitive skin — two or three nights a week, with panthenol after.',
+    vs: { 'scalp-scaler': "Paula's Choice is a daily pore-clearing liquid; Labo-H's scaler is a once-or-twice-a-week scrub for buildup and smell — liquid daily, scaler weekly.", 'lha-pad': "Paula's Choice is the strong 2% liquid, Abib's LHA pads are the gentle daily wipe — stubborn buildup calls for BHA, daily low-irritation for pads." },
     product: 'Paula\'s Choice 2% BHA Liquid Exfoliant', q: 'Paulas Choice 2% BHA Liquid Exfoliant',
     ex: ['salicylic'],
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
@@ -7111,12 +7298,14 @@ var SHOP_LINKS = [
   {
     id: 'bakuchiol', ing: 'Bakuchiol · gentle retinol',
     short: 'bakuchiol 5% serum', feel: 'gentle retinol alternative',
+    desc: '5% bakuchiol, a plant retinol alternative for firmness and texture — night use, and sunscreen the next morning.',
     product: 'A bakuchiol serum (5%)', q: 'bakuchiol serum 5%',
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol'], wr: ['bakuchiol']
   },
   {
     id: 'oatmeal', ing: 'Colloidal oatmeal',
     short: 'Aveeno Skin Relief Lotion', feel: 'colloidal oatmeal lotion for itchy dry skin',
+    desc: 'A colloidal oatmeal lotion for itchy, tight, very dry skin — fragrance-free, and generous layers absorb without much stickiness.',
     product: 'Aveeno Skin Relief Moisturizing Lotion', q: 'Aveeno Skin Relief Moisturizing Lotion',
     so: ['oatmeal'],
     acts: [], care: ['oatmeal'], kit: ['oat']
@@ -7124,13 +7313,15 @@ var SHOP_LINKS = [
   {
     id: 'azelaic', ing: 'Azelaic acid',
     short: 'The Ordinary Azelaic 10%', feel: 'cream for redness and bumps',
-    vs: { 'madecassoside': "Azelaic cream treats redness and post-acne marks; Madeca is a centella cream for soothing moisture — azelaic when red bumps come with it, Madeca when skin only feels hot and tight." },
+    desc: 'A 10% azelaic acid suspension for redness and bumps. It can tingle and pills if you overdo it — a thin layer at night is enough.',
+    vs: { 'madecassoside': "Azelaic cream treats red bumps and marks; Madeca is soothing moisture — azelaic when bumps come with redness, Madeca when skin only feels hot." },
     product: 'The Ordinary Azelaic Acid Suspension 10%', q: 'The Ordinary Azelaic Acid Suspension 10%',
     acts: ['azelaic'], care: [], kit: []
   },
   {
     id: 'aloe', ing: 'Aloe · water gel',
     short: 'aloe 92% soothing gel', feel: 'cooling water gel for heat',
+    desc: 'A 90%+ aloe soothing gel, fragrance- and alcohol-free. Chill it, spread thin on hot skin, then cover with cream before it dries tight.',
     product: 'A 90%+ aloe soothing gel', q: 'aloe vera soothing gel 92',
     so: ['aloe'],
     acts: [], care: ['aloe'], kit: ['aloe']
@@ -7138,56 +7329,65 @@ var SHOP_LINKS = [
   {
     id: 'patch', ing: 'Hydrocolloid spot patches',
     short: 'Mighty Patch', feel: 'hydrocolloid spot patch',
+    desc: 'Hydrocolloid spot patches that absorb a weeping pimple and keep your hands off it — 36 patches to a pack.',
     product: 'Mighty Patch Original (Hero Cosmetics)', q: 'Mighty Patch Original hydrocolloid',
     acts: ['patch'], care: [], kit: []
   },
   {
     id: 'urea-lotion', ing: 'Urea 10% body lotion',
     short: 'Eucerin Roughness Relief', feel: 'urea body lotion for rough skin',
-    vs: { 'lactic-body': "Urea 10% softens flakes for daily use; AmLactin's 12% lactic acid lifts built-up flakes faster but can sting — urea for gentle daily care, AmLactin to get smooth faster (3–4 times a week at first)." },
+    desc: 'A 10% urea body lotion for rough arms and legs. Daily use softens flakes; never on the face, and thick within three minutes of a shower.',
+    vs: { 'lactic-body': "Urea 10% is the gentle daily lotion; AmLactin's 12% lifts old flakes faster but can sting — urea for steady daily care, AmLactin three or four times a week." },
     product: 'Eucerin Roughness Relief Lotion', q: 'Eucerin Roughness Relief 10% urea lotion',
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
     id: 'urea-foot', ing: 'Urea 10–20% foot cream',
     short: 'Kerasal Foot Repair', feel: 'urea foot cream for cracked heels',
-    vs: { 'urea-foot-nella': "Derma B urea 9.8% comes in 80 ml with 3,000+ reviews; Nella urea 10% is 100 ml for less — the formulas are close. Derma B when only the heels need care, Nella to apply generously on callus." },
+    desc: 'A 10% urea foot cream for cracked heels. A thick layer under socks softens callus overnight, and it stays cheap per use.',
+    vs: { 'urea-foot-nella': "Kerasal comes as a small tube for heels; Nella's 100 ml is bigger and cheaper for a thick layer on callus — nearly the same formula." },
     product: 'Kerasal Intensive Foot Repair', q: 'Kerasal Intensive Foot Repair urea',
     acts: ['urea'], care: ['urea'], kit: []
   },
   {
     id: 'vaseline', ing: 'Petrolatum (occlusive)',
     short: 'Vaseline Healing Jelly', feel: 'occlusive jelly that seals moisture in',
+    desc: '100% petrolatum jelly. A thin layer over cream seals water in; for cracked heels and lips only, since it feels heavy all over the face.',
     product: 'Vaseline Healing Jelly', q: 'Vaseline Healing Jelly original',
     acts: ['occlusive'], care: ['vaseline'], kit: []
   },
   {
     id: 'acid-shampoo', ing: 'Low-pH scalp shampoo',
     short: 'low-pH scalp shampoo', feel: 'gentle everyday shampoo',
+    desc: 'A low-pH scalp shampoo gentle enough for daily washing on dry, sensitive scalps — rinse in lukewarm water within a minute.',
     product: 'A low-pH scalp shampoo', q: 'low pH scalp shampoo',
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
     id: 'ha-serum', ing: 'Hyaluronic acid serum',
     short: 'The Ordinary HA 2% + B5', feel: 'water-light hyaluronic serum',
+    desc: 'Hyaluronic acid 2% with B5 — watery and light. It needs a cream on top or the water evaporates again.',
     product: 'The Ordinary Hyaluronic Acid 2% + B5', q: 'The Ordinary Hyaluronic Acid 2% B5',
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
     id: 'egf-cream', ing: 'EGF recovery cream',
     short: 'EGF recovery cream', feel: 'moisturising cream with EGF',
+    desc: 'An EGF recovery cream for post-irritation redness and dryness — one layer over serum. On open or oozing skin, see a doctor first.',
     product: 'An EGF recovery cream', q: 'EGF cream skin recovery',
     acts: [], care: ['egf'], kit: []
   },
   {
     id: 'squalane', ing: 'Squalane',
     short: 'The Ordinary Squalane', feel: 'light plant squalane oil',
+    desc: '100% plant squalane, close to skin\'s own oil and barely sticky. Two or three drops as the last step over cream hold dryness back.',
     product: 'The Ordinary 100% Plant-Derived Squalane', q: 'The Ordinary 100% Plant Derived Squalane',
     acts: [], care: ['squalane'], kit: [], bar: ['squalane']
   },
   {
     id: 'allantoin', ing: 'Allantoin calming cream',
     short: 'allantoin calming cream', feel: 'cream that adds a protective layer',
+    desc: 'An allantoin and ectoin calming cream that adds a protective layer over irritated skin — one layer only, without strong fragrance on top.',
     product: 'A barrier calming cream with allantoin', q: 'allantoin soothing barrier cream',
     so: ['allantoin'],
     acts: ['soothing'], care: ['allantoin'], kit: []
@@ -7195,13 +7395,15 @@ var SHOP_LINKS = [
   {
     id: 'vitaminc', ing: 'High-strength vitamin C serum',
     short: 'COSRX Vitamin C 23', feel: 'brightening antioxidant serum',
+    desc: 'A 23% vitamin C serum, strong on tone and oxidation. Start with a little at night, expect some sting, and keep it cold once opened.',
     product: 'COSRX The Vitamin C 23 Serum', q: 'COSRX Vitamin C 23 serum',
     acts: ['vitaminc'], care: [], kit: ['vitc'], bri: ['vitaminc']
   },
   {
     id: 'aha-toner', ing: 'AHA toner',
     short: 'The Ordinary Glycolic Toner', feel: 'glycolic exfoliating toner',
-    vs: { 'lactic': "Glycolic 7% is a small-molecule AHA that smooths fast but can sting and dry; lactic 5% + HA is milder and more hydrating — glycolic for thick, oily buildup, lactic for dry or sensitive skin." },
+    desc: 'A 7% glycolic toner that clears dull buildup but dries skin out — start twice a week, and sunscreen the next day is non-negotiable.',
+    vs: { 'lactic': "Glycolic 7% works fast on texture and glow but dries skin; lactic 5% with HA is softer and more hydrating — oily, thick buildup for glycolic, dry or sensitive for lactic." },
     product: 'The Ordinary Glycolic Acid 7% Toner', q: 'The Ordinary Glycolic Acid 7% Exfoliating Toner',
     ex: ['glycolic'],
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
@@ -7209,7 +7411,8 @@ var SHOP_LINKS = [
   {
     id: 'pha-toner', ing: 'PHA toner',
     short: 'PHA toner', feel: 'gentle gluconolactone toner',
-    vs: { 'lactic': "PHA smooths surface flakes gently; lactic 5% adds hyaluronic acid and hydrates while it exfoliates — PHA when there is redness, lactic when flakes feel thick and tight.", 'bha': "PHA is a larger molecule that only smooths surface flakes and is easy to use daily; BHA dissolves into oil to clear pores — PHA for dry or sensitive skin, BHA for pores and blackheads." },
+    desc: 'A PHA toner with larger molecules, gentle enough for sensitive, dry skin to wipe on daily. It only softens surface flakes.',
+    vs: { 'lactic': "PHA smooths the surface daily; lactic 5% loosens flakes while hydrating — redness calls for PHA, thick tight flakes for lactic.", 'bha': "PHA is the gentle everyday option for dry, sensitive skin; Paula's Choice BHA clears oil inside pores — dry or sensitive for PHA, pores and blackheads for BHA." },
     product: 'A gluconolactone PHA toner', q: 'PHA toner gluconolactone',
     ex: ['pha'],
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
@@ -7217,6 +7420,7 @@ var SHOP_LINKS = [
   {
     id: 'lha-pad', ing: 'LHA pore pads',
     short: 'Abib LHA pore pads', feel: 'pore pads for bumpy texture',
+    desc: 'Fragrance- and alcohol-free pads with 0.45% salicylic acid and LHA — wipe daily, or leave on five to ten minutes around the pores.',
     product: 'LHA pore pads (Abib Green LHA)', q: 'LHA pore pad',
     ex: ['lha'],
     acts: [], care: ['lha'], kit: []
@@ -7224,48 +7428,56 @@ var SHOP_LINKS = [
   {
     id: 'cleansing-oil', ing: 'Cleansing oil for pores',
     short: 'Anua Heartleaf cleansing oil', feel: 'pore cleansing oil',
+    desc: 'A heartleaf cleansing oil — it melts sunscreen and sebum and rinses clean, so work it 30 seconds into a blackhead-prone nose and chin.',
     product: 'Anua Heartleaf Pore Control Cleansing Oil', q: 'Anua Heartleaf Pore Control Cleansing Oil',
     acts: [], care: [], kit: []
   },
   {
     id: 'sun-cream', ing: 'Gentle sunscreen SPF 50',
     short: 'Anthelios SPF 60', feel: 'daily sunscreen',
+    desc: 'A lightweight SPF 60 milk that leaves little white cast — easy daily wear, but reapply every two hours outdoors.',
     product: 'La Roche-Posay Anthelios Melt-in Milk SPF 60', q: 'La Roche-Posay Anthelios sunscreen SPF 50',
     acts: [], care: [], kit: []
   },
   {
     id: 'dandruff-shampoo', ing: 'Seborrheic scalp shampoo',
     short: 'Nizoral A-D', feel: 'ketoconazole shampoo for flaky scalp',
+    desc: 'Ketoconazole 1% anti-dandruff shampoo — used twice a week, lathered and left three to five minutes before rinsing.',
     product: 'Nizoral A-D (1% ketoconazole)', q: 'Nizoral A-D ketoconazole shampoo',
     acts: [], care: ['zincpyrithione', 'ketoconazole'], kit: []
   },
   {
     id: 'cleanser-acne', ing: 'Low-pH gel cleanser for oily skin',
     short: 'CeraVe Foaming Cleanser', feel: 'foaming gel cleanser',
+    desc: 'A foaming gel cleanser with ceramides and niacinamide — it lifts oil without the tight after-feel. Rinse within 30 seconds.',
     product: 'CeraVe Foaming Facial Cleanser', q: 'CeraVe Foaming Facial Cleanser',
     acts: [], care: [], kit: []
   },
   {
     id: 'cleanser-dry', ing: 'Gentle milk or cream cleanser',
     short: 'CeraVe Hydrating Cleanser', feel: 'gentle cream cleanser',
+    desc: 'A cream cleanser with no foam and no tight feeling — good for dry, sensitive skin in the morning or when water stings.',
     product: 'CeraVe Hydrating Facial Cleanser', q: 'CeraVe Hydrating Facial Cleanser',
     acts: [], care: [], kit: []
   },
   {
     id: 'body-wash', ing: 'SA body wash for body acne and KP',
     short: 'CeraVe SA Body Wash', feel: 'SA body wash for bumpy skin',
+    desc: 'An SA body wash for back and chest oil and bumpy arms — leave it a minute or two before rinsing so flakes build up less.',
     product: 'CeraVe SA Body Wash for Rough & Bumpy Skin', q: 'CeraVe SA Body Wash Rough Bumpy Skin',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-warm-mask', ing: 'Warm eye compress',
     short: 'Bruder warm compress', feel: 'warm compress for the eyelids',
+    desc: 'A microwaveable moist heat compress. Ten minutes once or twice a day loosens meibomian oil when eyes feel gritty.',
     product: 'Bruder Moist Heat Eye Compress', q: 'Bruder Moist Heat Eye Compress',
     acts: [], care: [], kit: []
   },
   {
     id: 'eye-lid-cleanser', ing: 'Eyelid cleansing wipes',
     short: 'Ocusoft lid wipes', feel: 'eyelid cleansing wipes',
+    desc: 'Eyelid wipes for the crust and makeup at the lash line, cutting stye and lid irritation. Never in the eye itself.',
     product: 'Ocusoft Lid Scrub Plus wipes', q: 'Ocusoft Lid Scrub eyelid cleanser',
     acts: [], care: [], kit: []
   },
@@ -7274,30 +7486,35 @@ var SHOP_LINKS = [
   {
     id: 'face-towel', ing: 'Disposable cotton face towels', tag: 'Face towels', home: true,
     short: 'disposable face towels', feel: 'disposable cotton face towels',
+    desc: 'Disposable cotton face towels — one fresh sheet instead of a damp, germy towel helps break repeated breakouts.',
     product: 'Disposable cotton face towels', q: 'disposable cotton face towel',
     acts: [], care: [], kit: []
   },
   {
     id: 'cotton-pad', ing: '5-layer cotton pads', tag: 'Cotton pads', home: true,
     short: '5-layer cotton pads', feel: 'multi-layer cotton pads',
+    desc: 'Five-layer cotton pads, thick enough to wipe with toner without dragging — split one in two and the pack lasts twice as long.',
     product: 'Multi-layer cotton pads', q: 'cotton pads 5 layer',
     acts: [], care: [], kit: []
   },
   {
     id: 'humidifier', ing: 'Small humidifier', tag: 'Humidifier', home: true,
     short: 'small humidifier', feel: 'cool-mist humidifier for dry rooms',
+    desc: 'A small USB cool-mist humidifier for desk-side use — it lifts a dry room toward 40–60%. Change the water daily.',
     product: 'A small cool-mist humidifier', q: 'small cool mist humidifier bedroom',
     acts: [], care: [], kit: []
   },
   {
     id: 'pillowcase', ing: 'Cotton pillowcase', tag: 'Pillowcase', home: true,
     short: 'cotton pillowcase', feel: 'cotton pillowcase 2-pack',
+    desc: 'A zippered cotton pillowcase two-pack. Change it twice a week to cut cheek and jaw breakouts.',
     product: 'Cotton pillowcase (2-pack)', q: 'cotton pillowcase 2 pack',
     acts: [], care: [], kit: []
   },
   {
     id: 'shave-gel', ing: 'Gentle shaving gel', tag: 'Shaving gel', home: true,
     short: 'Gillette sensitive shave gel', feel: 'gentle shaving gel',
+    desc: 'A sensitive-skin shave gel — it cushions the blade and cuts dragging and redness. Follow with a fragrance-free moisturizer.',
     product: 'Gillette Series Sensitive Shave Gel', q: 'Gillette Series Sensitive Skin Shave Gel',
     acts: [], care: [], kit: []
   },
@@ -7306,36 +7523,42 @@ var SHOP_LINKS = [
   {
     id: 'glycerin-serum', ing: 'Glycerin serum', hyd: ['glycerin'],
     short: 'glycerin serum', feel: 'simple hydrating serum for any skin',
+    desc: 'A glycerin-based hydrating serum with vitamin C for tone. Two or three drops right after washing is enough.',
     product: 'A glycerin-based hydrating serum', q: 'glycerin hydrating serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'betaglucan', ing: 'Beta-glucan serum', hyd: ['betaglucan'],
     short: 'beta-glucan serum', feel: 'soothing hydrating serum',
+    desc: 'A beta-glucan serum that sits on skin longer than watery hyaluronic serums — good on dry, irritated days. Two drops is plenty.',
     product: 'A beta-glucan hydrating serum', q: 'beta glucan serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'sodium-pca', ing: 'Sodium PCA lotion', hyd: ['sodiumpca'],
     short: 'Cetaphil Hydrating Lotion', feel: 'sodium PCA hydrating lotion',
+    desc: 'A sodium PCA lotion close to skin\'s own moisturizing factor — it absorbs fast and stays light for oily or combination skin.',
     product: 'Cetaphil Daily Hydrating Lotion', q: 'Cetaphil Daily Hydrating Lotion',
     acts: [], care: [], kit: []
   },
   {
     id: 'trehalose', ing: 'Trehalose ampoule', hyd: ['trehalose'],
     short: 'trehalose ampoule', feel: 'ampoule that holds water in',
+    desc: 'A trehalose ampoule — a sugar that holds water in. Always seal it with a cream or the moisture goes.',
     product: 'A trehalose hydrating ampoule', q: 'trehalose hydrating ampoule',
     acts: [], care: [], kit: []
   },
   {
     id: 'butylene-glycol', ing: 'Butylene glycol toner', hyd: ['butyleneglycol'],
     short: 'Round Lab Dokdo Toner', feel: 'light hydrating toner',
+    desc: 'A light butylene-glycol hydrating toner that sinks in fast; the big bottle suits layering or cotton-pad packs.',
     product: 'Round Lab 1025 Dokdo Toner', q: 'Round Lab 1025 Dokdo Toner',
     acts: [], care: [], kit: []
   },
   {
     id: 'propanediol', ing: 'Propanediol cream', hyd: ['propanediol'],
     short: 'propanediol cream', feel: 'light moisturising cream',
+    desc: 'A propanediol-based moisturizing cream that sinks in without stickiness — daily winter wear even on oily or combination skin.',
     product: 'A propanediol moisturizing cream', q: 'propanediol moisturizing cream',
     acts: [], care: [], kit: []
   },
@@ -7343,36 +7566,42 @@ var SHOP_LINKS = [
   {
     id: 'cholesterol', ing: 'Cholesterol', bar: ['cholesterol'],
     short: 'lipid serum (ceramide + cholesterol)', feel: 'barrier lipid serum',
+    desc: 'A lipid concentrate of ceramides, cholesterol and fatty acids. Two or three drops before cream when the barrier feels thin.',
     product: 'A ceramide, cholesterol and fatty acid lipid serum', q: 'cholesterol ceramide fatty acid skin barrier serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'fatty-acids', ing: 'Linoleic acid (rosehip oil)', bar: ['fattyacids'],
     short: 'rosehip seed oil', feel: 'rosehip oil that softens texture',
+    desc: 'Rosehip seed oil, high in linoleic acid, to make rough texture supple — a drop or two mixed into cream or pressed on last.',
     product: 'A rosehip seed oil', q: 'rosehip seed oil cold pressed',
     acts: [], care: [], kit: []
   },
   {
     id: 'shea-butter', ing: 'Shea butter', bar: ['shea'],
     short: 'Shea Body Butter', feel: 'rich body butter for very dry skin',
+    desc: 'A shea body butter for very dry elbows and shins — thick enough to seal. It is rich, so a little goes far in summer.',
     product: 'The Body Shop Shea Body Butter', q: 'The Body Shop Shea Body Butter',
     acts: [], care: [], kit: []
   },
   {
     id: 'phytosphingosine', ing: 'Phytosphingosine', bar: ['phytosphingosine'],
     short: 'phytosphingosine cream', feel: 'barrier-building cream',
+    desc: 'A low-pH barrier cream with phytosphingosine, a ceramide precursor — daily wear for days when skin is red and tight.',
     product: 'A barrier cream with phytosphingosine', q: 'phytosphingosine barrier cream',
     acts: [], care: [], kit: []
   },
   {
     id: 'mineral-oil', ing: 'Mineral oil', bar: ['mineraloil'],
     short: 'Johnson\'s Baby Oil', feel: 'gentle mineral oil film',
+    desc: 'Baby oil — apply to damp skin after a bath to seal water in. Better for the body and baby skin than the face.',
     product: 'Johnson\'s Baby Oil', q: 'Johnsons Baby Oil',
     acts: [], care: [], kit: []
   },
   {
     id: 'dimethicone', ing: 'Dimethicone', bar: ['dimethicone'],
     short: 'Cetaphil Moisturizing Cream', feel: 'smooth protective cream',
+    desc: 'A dimethicone moisturizing cream — smooth to spread and low on tightness, a safe daily pick for dry, sensitive skin.',
     product: 'Cetaphil Moisturizing Cream', q: 'Cetaphil Moisturizing Cream',
     acts: [], care: [], kit: []
   },
@@ -7380,24 +7609,28 @@ var SHOP_LINKS = [
   {
     id: 'tranexamic', ing: 'Tranexamic acid', bri: ['tranexamic'],
     short: 'tranexamic 5% serum', feel: 'serum focused on dark spots',
+    desc: 'A 5% tranexamic acid serum for dark spots — thin layers twice a day, and it only holds with sunscreen alongside.',
     product: 'A 5% tranexamic acid serum', q: 'tranexamic acid 5% serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'alpha-arbutin', ing: 'Alpha-arbutin', bri: ['arbutin'],
     short: 'COSRX Alpha-Arbutin 2', feel: 'arbutin serum for uneven tone',
+    desc: 'A 2% alpha-arbutin serum. Layer it thin on dark patches; with niacinamide it also evens overall tone.',
     product: 'COSRX Alpha-Arbutin 2 Discoloration Care Serum', q: 'COSRX Alpha Arbutin 2 Discoloration Care Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'kojic-acid', ing: 'Kojic acid', bri: ['kojic'],
     short: 'kojic acid serum', feel: 'kojic and niacinamide tone serum',
+    desc: 'A kojic acid and niacinamide serum for dull tone and marks. Keep it off the same night as acids.',
     product: 'A kojic acid and niacinamide serum', q: 'kojic acid niacinamide serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'glutathione', ing: 'Glutathione', bri: ['glutathione'],
     short: 'glutathione ampoule', feel: 'brightening ampoule for dull tone',
+    desc: 'A glutathione and vitamin C ampoule for marks and dullness. It oxidizes easily — cap it tight and keep it cool.',
     product: 'A glutathione and vitamin C ampoule', q: 'glutathione vitamin C ampoule',
     acts: [], care: [], kit: []
   },
@@ -7405,42 +7638,49 @@ var SHOP_LINKS = [
   {
     id: 'retinol', ing: 'Retinol', wr: ['retinol'],
     short: 'The Ordinary Retinol 0.3%', feel: 'retinol emulsion for texture and lines',
+    desc: 'A 0.3% retinol in squalane — a gentle starting point. Twice or three times a week at night, a small amount at first.',
     product: 'The Ordinary Retinol 0.3% in Squalane', q: 'The Ordinary Retinol 0.3% in Squalane',
     acts: [], care: [], kit: []
   },
   {
     id: 'retinal', ing: 'Retinal', wr: ['retinal'],
     short: '0.05% retinal serum', feel: 'retinal serum, faster acting',
+    desc: 'A 0.05% retinal serum — faster acting than retinol but more irritating. Start twice a week at night and build up alongside cica.',
     product: 'A 0.05% retinal serum', q: 'retinal 0.05 serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'bakuchiol-b5', ing: 'Bakuchiol', wr: ['bakuchiol'],
     short: '5% bakuchiol serum', feel: 'gentle firming serum',
+    desc: 'A 5% bakuchiol serum for firmness without retinol — use it at night on days when retinol stings.',
     product: 'A 5% bakuchiol serum', q: 'bakuchiol 5% serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'peptide', ing: 'Peptide', wr: ['peptide'],
     short: 'COSRX 6 Peptide Serum', feel: 'peptide booster serum',
+    desc: 'A six-peptide booster, water-light as a first step after washing — pour it on and cover with cream.',
     product: 'COSRX The 6 Peptide Skin Booster Serum', q: 'COSRX The 6 Peptide Skin Booster Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'adenosine', ing: 'Adenosine', wr: ['adenosine'],
     short: 'adenosine ampoule', feel: 'ampoule for lines and firmness',
+    desc: 'An adenosine and vitamin C ampoule — adenosine is the wrinkle-function ingredient. Use it on fine lines and wear sunscreen by day.',
     product: 'An adenosine and vitamin C ampoule', q: 'adenosine ampoule serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'vitamin-e', ing: 'Vitamin E (tocopherol)', wr: ['vitamine'],
     short: 'tocopherol serum', feel: 'vitamin E antioxidant serum',
+    desc: 'A tocopherol serum that slows lipid oxidation — layer it after vitamin C for the classic antioxidant pairing.',
     product: 'A tocopherol vitamin E serum', q: 'tocopherol vitamin E serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'ferulic', ing: 'Ferulic acid', wr: ['ferulic'],
     short: 'Timeless C + E Ferulic', feel: 'vitamin C + E ferulic serum',
+    desc: '20% vitamin C with E and ferulic — the three antioxidants for daytime defence. It is acidic, so expect a sting; use it up quickly.',
     product: 'Timeless 20% Vitamin C + E Ferulic', q: 'Timeless 20% Vitamin C E Ferulic Acid Serum',
     acts: [], care: [], kit: []
   },
@@ -7448,12 +7688,14 @@ var SHOP_LINKS = [
   {
     id: 'lactic', ing: 'Lactic acid', ex: ['lactic'],
     short: 'The Ordinary Lactic 5%', feel: 'lactic acid serum with HA',
+    desc: 'A 5% lactic acid serum with hyaluronic acid. It softens flakes while hydrating — two or three nights a week for dry, rough texture.',
     product: 'The Ordinary Lactic Acid 5% + HA', q: 'The Ordinary Lactic Acid 5% HA',
     acts: [], care: ['lactic'], kit: []
   },
   {
     id: 'mandelic', ing: 'Mandelic acid', ex: ['mandelic'],
     short: 'The Ordinary Mandelic 10%', feel: 'mandelic acid serum, slow and gentle',
+    desc: 'A 10% mandelic acid serum. Larger molecules mean a slower, gentler peel — sensitive skin can start once or twice a week.',
     product: 'The Ordinary Mandelic Acid 10% + HA', q: 'The Ordinary Mandelic Acid 10% HA',
     acts: [], care: [], kit: []
   },
@@ -7461,18 +7703,21 @@ var SHOP_LINKS = [
   {
     id: 'green-tea', ing: 'Green tea extract', so: ['greentea'],
     short: 'Innisfree Green Tea Serum', feel: 'green tea hydrating serum',
+    desc: 'Green tea seed and hyaluronic serum — light hydration with antioxidants, a gentle morning serum.',
     product: 'Innisfree Green Tea Seed Hyaluronic Serum', q: 'Innisfree Green Tea Seed Hyaluronic Serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'catechin', ing: 'Green tea catechin', so: ['catechin'], ao: ['catechin'],
     short: 'green tea catechin serum', feel: 'catechin serum for blemish-prone skin',
+    desc: 'A green tea catechin serum aimed at oil and blemishes — thin enough for oily skin to wear lightly in the morning.',
     product: 'A green tea catechin serum', q: 'green tea catechin serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'licorice', ing: 'Licorice root extract', so: ['licorice'],
     short: 'licorice soothing ampoule', feel: 'gentle ampoule for red, irritated skin',
+    desc: 'A licorice and hyaluronic ampoule for redness and dullness at once — spread it thin as a calming step on reactive days.',
     product: 'A licorice and hyaluronic soothing ampoule', q: 'licorice root extract ampoule',
     acts: [], care: [], kit: []
   },
@@ -7480,18 +7725,21 @@ var SHOP_LINKS = [
   {
     id: 'coq10', ing: 'Coenzyme Q10', ao: ['q10'],
     short: 'coenzyme Q10 serum', feel: 'Q10 antioxidant serum',
+    desc: 'A coenzyme Q10 and retinol ampoule for ageing defence and firmness. Retinol means night only, with sunscreen by day.',
     product: 'A coenzyme Q10 serum', q: 'coenzyme Q10 serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'resveratrol', ing: 'Resveratrol', ao: ['resveratrol'],
     short: 'The Ordinary Resveratrol', feel: 'resveratrol antioxidant serum',
+    desc: 'A 3% resveratrol with 3% ferulic — thin, slightly oily. Mix two or three drops into cream or press on last.',
     product: 'The Ordinary Resveratrol 3% + Ferulic Acid 3%', q: 'The Ordinary Resveratrol 3% Ferulic Acid 3%',
     acts: [], care: [], kit: []
   },
   {
     id: 'astaxanthin', ing: 'Astaxanthin', ao: ['astaxanthin'],
     short: 'astaxanthin capsule serum', feel: 'astaxanthin antioxidant serum',
+    desc: 'An astaxanthin capsule serum for photo-ageing defence. Use a little at night — the capsules are deep red — and wear sunscreen by day.',
     product: 'An astaxanthin capsule serum', q: 'astaxanthin serum',
     acts: [], care: [], kit: []
   },
@@ -7499,42 +7747,49 @@ var SHOP_LINKS = [
   {
     id: 'scalp-scaler', ing: 'Scalp scaler',
     short: 'Labo-H Scalp Scaler', feel: 'weekly scaler for oily, flaky scalp',
+    desc: 'A sea-salt and salicylic scaler. Massage into the scalp two or three minutes before shampoo — once or twice a week is enough.',
     product: 'A scalp scaler for an oily, flaky scalp', q: 'scalp scaler oily flaky scalp',
     acts: [], care: [], kit: []
   },
   {
     id: 'scalp-tonic', ing: 'Calming cica scalp tonic',
     short: 'Round Lab Pine Scalp Tonic', feel: 'calming moisture for a dry scalp',
+    desc: 'A pine and cica scalp tonic for a dry, sensitive scalp — spray on a towel-dried scalp after washing and pat it in.',
     product: 'Round Lab Pine Calming Cica Scalp Tonic', q: 'Round Lab Pine Calming Cica scalp tonic',
     acts: [], care: [], kit: []
   },
   {
     id: 'scalp-tonic-teatree', ing: 'Tea tree tonic for oily scalp',
     short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
+    desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish.',
     product: 'Aromatica Tea Tree Purifying Tonic', q: 'Aromatica Tea Tree Purifying Tonic',
     acts: [], care: [], kit: []
   },
   {
     id: 'body-mist', ing: 'BHA body mist for back acne',
     short: 'Nopuyu Body Mist', feel: 'BHA mist for back and chest',
+    desc: 'A spray-on BHA mist for the back and chest — handy upside down, and easy to use daily after showering.',
     product: 'A bacne body mist with BHA', q: 'bacne body mist salicylic acid',
     acts: [], care: [], kit: []
   },
   {
     id: 'lactic-body', ing: '12% lactic acid body lotion',
     short: 'AmLactin 12% Lotion', feel: 'lactic acid for bumpy arms and legs',
+    desc: 'A 12% lactic acid lotion. It smooths bumpy arms and thighs faster than urea but can sting — start three or four times a week.',
     product: 'AmLactin Daily 12% Lactic Acid Lotion', q: 'AmLactin Daily 12% lactic acid lotion',
     acts: [], care: [], kit: []
   },
   {
     id: 'urea-foot-nella', ing: '10% urea foot cream',
     short: 'Nella Urea Foot Cream', feel: 'daily urea cream for callus and heels',
+    desc: 'A 10% urea foot cream in a larger 100 ml tube — close to Derma B\'s formula, so you can apply it generously for less.',
     product: 'A 10% urea foot cream', q: 'urea 10 foot cream cracked heels',
     acts: [], care: [], kit: []
   },
   {
     id: 'bio-oil', ing: 'Body oil for stretch marks',
     short: 'Bio-Oil', feel: 'massage oil for new stretch marks',
+    desc: 'A massage oil for new red stretch marks — vitamins A and E in plant oils, twice a day. In pregnancy, check the ingredients first.',
     product: 'Bio-Oil Skincare Oil', q: 'Bio-Oil Skincare Oil',
     webOnly: true,
     acts: [], care: [], kit: []
@@ -7542,6 +7797,7 @@ var SHOP_LINKS = [
   {
     id: 'stretch-cream', ing: 'Stretch mark cream with ceramides',
     short: 'Illiyoon Stretch Cream', feel: 'thick ceramide care for old stretch marks',
+    desc: 'A ceramide stretch-mark cream. With old white marks little fades, so the job is thick, steady moisture — twice a day.',
     product: 'A ceramide stretch mark cream', q: 'stretch mark cream ceramide',
     webOnly: true,
     acts: [], care: [], kit: []
@@ -7549,6 +7805,7 @@ var SHOP_LINKS = [
   {
     id: 'caffeine-body', ing: 'Caffeine and niacinamide body lotion',
     short: 'APLB Caffeine Lotion', feel: 'caffeine body lotion for cellulite massage',
+    desc: 'A caffeine and niacinamide body lotion — massage it into thighs and calves where cellulite shows; only steady use matters.',
     product: 'A caffeine and niacinamide body lotion', q: 'caffeine niacinamide body lotion',
     webOnly: true,
     acts: [], care: [], kit: []
@@ -7556,6 +7813,7 @@ var SHOP_LINKS = [
   {
     id: 'tranexamic-body', ing: 'Tranexamic acid and niacinamide body lotion',
     short: 'APLB Tranexamic Lotion', feel: 'brightening body care for folds',
+    desc: 'A tranexamic acid and niacinamide lotion for folds like underarms and the groin. If it stings, use it every other day.',
     product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
     webOnly: true,
     acts: [], care: [], kit: []
@@ -7564,48 +7822,56 @@ var SHOP_LINKS = [
   {
     id: 'tea-tree-shampoo', ing: 'Tea tree purifying shampoo',
     short: 'Tea tree shampoo', feel: 'a daily wash for an oily, odorous scalp',
+    desc: 'A tea tree purifying shampoo for daily washing of an oily, odorous scalp — rinse in lukewarm water within a minute.',
     product: 'A tea tree purifying shampoo', q: 'tea tree purifying shampoo oily scalp',
     acts: [], care: [], kit: []
   },
   {
     id: 'scalp-salt-scaler', ing: 'Sea salt scalp scaler',
     short: 'Sea salt scaler', feel: 'scrubbed in before shampoo once or twice a week',
+    desc: 'A sea-salt scalp scaler used before shampoo once or twice a week — work it in circles with fingertips, never scratch.',
     product: 'A sea salt scalp scaler', q: 'sea salt scalp scaler',
     acts: [], care: [], kit: []
   },
   {
     id: 'cica-shampoo', ing: 'Low-pH centella soothing shampoo',
     short: 'Cica soothing shampoo', feel: 'gentle wash for a dry, itchy scalp',
+    desc: 'A low-pH cica shampoo that washes a dry, itchy scalp gently with less tightness — leave the lather 30 seconds before rinsing.',
     product: 'A low-pH centella soothing shampoo', q: 'low pH cica soothing shampoo',
     acts: [], care: [], kit: []
   },
   {
     id: 'scalp-moist-ampoule', ing: 'Hydrating scalp ampoule',
     short: 'Scalp hydrating ampoule', feel: 'locks water into a dry scalp',
+    desc: 'A waterless scalp ampoule — spray it on a towel-dried scalp to lock moisture in, and it finishes without stickiness.',
     product: 'A hydrating scalp ampoule', q: 'hydrating scalp ampoule panthenol',
     acts: [], care: [], kit: []
   },
   {
     id: 'ryo-hairloss-shampoo', ing: 'Hair-loss relief functional shampoo',
     short: 'Hair-loss relief shampoo', feel: 'an everyday functional wash',
+    desc: 'A hair-loss relief functional shampoo that also treats damaged ends — daily use, lather left a minute or two before a lukewarm rinse.',
     product: 'A hair-loss relief functional shampoo', q: 'hair loss relief functional shampoo',
     acts: [], care: [], kit: []
   },
   {
     id: 'laboh-tonic', ing: 'Scalp strengthening tonic serum',
     short: 'Scalp strengthening tonic', feel: 'root care along the parting and crown',
+    desc: 'A scalp strengthening tonic serum — dot a millilitre or two along the parting and crown, pat it in, and use it before drying.',
     product: 'A scalp strengthening tonic serum', q: 'scalp strengthening tonic serum caffeine',
     acts: [], care: [], kit: []
   },
   {
     id: 'cooling-scalp-mist', ing: 'Cooling scalp mist',
     short: 'Cooling scalp mist', feel: 'a spritz whenever the scalp heats up',
+    desc: 'A cooling scalp mist to spritz whenever the scalp heats up or sweats — pat it in lightly with your fingertips.',
     product: 'A cooling scalp mist', q: 'cooling scalp mist menthol',
     acts: [], care: [], kit: []
   },
   {
     id: 'scalp-spa-tonic', ing: 'Soothing head spa tonic',
     short: 'Soothing scalp tonic', feel: 'calms a flushed scalp after washing',
+    desc: 'A soothing head-spa tonic for a scalp flushed after washing — add moisture and calm, then finish with a cool blow-dry.',
     product: 'A soothing scalp tonic', q: 'soothing scalp tonic aloe',
     acts: [], care: [], kit: []
   },
@@ -7613,50 +7879,58 @@ var SHOP_LINKS = [
   {
     id: 'hair-mist', ing: 'Panthenol leave-in mist',
     short: 'Panthenol hair mist', feel: 'a water-light mist on towel-dried hair',
+    desc: 'A panthenol leave-in mist — spray it on towel-dried hair for moisture without rinsing, and re-spray on dry, stiff days.',
     product: 'A panthenol leave-in hair mist', q: 'panthenol leave-in hair mist',
     acts: [], care: [], kit: []
   },
   {
     id: 'argan-oil', ing: 'Argan hair oil',
     short: 'Argan hair oil', feel: '1–2 pumps on the ends only',
+    desc: 'An argan oil hair serum — one or two pumps on the ends for shine, and keep it off the roots or hair goes flat fast.',
     product: 'An argan oil hair serum', q: 'argan oil hair serum',
     acts: [], care: [], kit: []
   },
   {
     id: 'unove-treatment', ing: 'Protein and amino acid treatment',
     short: 'Protein treatment', feel: 'a rich 3–5 minute mask for broken ends',
+    desc: 'A protein and amino acid treatment — three to five minutes on broken hair smooths the cuticle; two or three times a week.',
     product: 'A protein and amino acid hair treatment', q: 'protein amino acid hair treatment damaged',
-    vs: { 'jsoop-pack': "The protein treatment packs keratin and amino acids into a small concentrated tube for bleached, snapping ends, while the 1 L keratin mask is cheap enough to slather on every wash — reach for the concentrated one on the worst ends, the big tub for daily family use." },
+    vs: { 'jsoop-pack': "Unove is a 320 ml concentrated treatment for broken ends; Jsoop is a 1 L mask you can use thickly every wash — badly damaged ends for Unove, daily use for Jsoop." },
     acts: [], care: [], kit: []
   },
   {
     id: 'jsoop-pack', ing: 'Keratin hair mask (large)',
     short: 'Keratin hair mask', feel: 'a 1 L mask you can use every wash',
+    desc: 'A 1 L keratin hair mask — cheap enough to use thickly every wash when hair is badly damaged. Three minutes, then rinse.',
     product: 'A keratin hair mask, 1 L', q: 'keratin hair mask 1L',
     acts: [], care: [], kit: []
   },
   {
     id: 'miseenscene-serum', ing: 'Silicone smoothing serum',
     short: 'Smoothing hair serum', feel: 'coats tangled ends smooth',
+    desc: 'A silicone smoothing serum that coats tangled ends smooth — a small amount only, or it looks greasy.',
     product: 'A silicone smoothing hair serum', q: 'smoothing hair serum frizz',
-    vs: { 'camellia-oil': "The silicone serum coats the cuticle so tangles comb out at once, but it turns heavy if you take it to the roots; camellia oil is a light plant oil that spreads over frizz without a greasy hand feel — serum for real knots, camellia oil for static and a soft finish." },
+    vs: { 'camellia-oil': "The silicone serum smooths tangled ends instantly; camellia oil spreads light on a fuzzy surface — heavy tangles for the serum, weightless static control for the oil." },
     acts: [], care: [], kit: []
   },
   {
     id: 'camellia-oil', ing: 'Camellia oil',
     short: 'Camellia hair oil', feel: 'a light plant oil that spreads easily',
+    desc: 'Camellia oil, lighter than argan — a drop or two on the ends softens stiff hair without weighing it down.',
     product: 'A camellia hair oil', q: 'camellia oil hair',
     acts: [], care: [], kit: []
   },
   {
     id: 'caffeine-shampoo', ing: 'Caffeine volume shampoo',
     short: 'Caffeine shampoo', feel: 'a 1 L shampoo that lifts the roots',
+    desc: 'A caffeine root volume shampoo in a 1 L bottle — it lifts flat roots; leave the lather a minute before rinsing.',
     product: 'A caffeine root volume shampoo', q: 'caffeine biotin volume shampoo',
     acts: [], care: [], kit: []
   },
   {
     id: 'root-essence', ing: 'Rosemary root essence',
     short: 'Rosemary root essence', feel: 'a light root essence before drying',
+    desc: 'A rosemary root essence — apply lightly at the roots before drying for volume and scalp condition, without stickiness.',
     product: 'A rosemary scalp root essence', q: 'rosemary root scalp essence',
     acts: [], care: [], kit: []
   }
