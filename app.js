@@ -4325,7 +4325,7 @@
   function areaRoutine(area, ids, others) {
     var amE = areaSteps(ids, 'am'), pmE = areaSteps(ids, 'pm');
     var clashAm = clashActs(amE), clashPm = clashActs(pmE);
-    /* 두피·헤어는 샴푸·트리트먼트·미스트·오일까지 단계가 많아 4개까지 남깁니다 */ 
+    /* 두피·헤어 영역은 샴푸·트리트먼트·미스트·오일까지 단계가 많아 4개까지 남깁니다 */ 
     var lim = (area === 'care' || area === 'scalp' || area === 'hair') ? 4 : 3;
     var amT = cap(uniqTexts(amE, clashAm), lim);
     var pmT = cap(uniqTexts(pmE, clashPm), lim);
