@@ -1889,10 +1889,30 @@
   }
 
   /* 두피 — 샴푸(또는 두피 토너) 흐름 하나 */
+  /* 두피·헤어 한 줄 — 샴푸 → 헹구는 트리트먼트·헤어팩 → 두피 토너·에센스
+     → 노워시 미스트 → 세럼·오일. 머릿결 고민(2026-12-10)이 함께 들어와도
+     바르는 순서가 뒤섞이지 않게 합니다. */
+  var HAIR_RULES = [
+    { r: 10, re: /샴푸|shampoo/i },
+    { r: 20, re: /트리트먼트|헤어팩|헤어 ?마스크|컨디셔너|린스|treatment|hair ?mask|conditioner|\brinse\b/i },
+    { r: 30, re: /두피 ?토너|스케일러|두피 ?에센스|토닉|scaler|scalp ?tonic|scalp ?essence/i },
+    { r: 40, re: /미스트|mist/i },
+    { r: 50, re: /세럼|에센스|오일|serum|essence|oil/i }
+  ];
+
+  function hairRank(t) {
+    for (var i = 0; i < HAIR_RULES.length; i++) if (HAIR_RULES[i].re.test(t)) return HAIR_RULES[i].r;
+    return 35;
+  }
+
   function scalpLine(isAm, steps) {
-    var seq = steps.slice();
+    var seq = steps.slice(), box = [], i;
     if (!isAm && !hasShampoo(seq)) seq.unshift('샴푸');
-    return seq;
+    for (i = 0; i < seq.length; i++) box.push({ t: seq[i], r: hairRank(seq[i]), i: i });
+    box.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    var out = [];
+    for (i = 0; i < box.length; i++) out.push(box[i].t);
+    return out;
   }
 
   /* 바디 — 샤워 뒤에 바르는 흐름 하나 */

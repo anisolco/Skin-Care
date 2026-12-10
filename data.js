@@ -62,7 +62,7 @@ var FLOW = {
       categories: [
         { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'], badge: '무료 3종 포함' },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: '두피·헤어', emoji: '💆', hint: '비듬 · 두피 트러블', options: ['dandruff', 'scalpacne'] },
+        { id: 'scalp', label: '두피·헤어', emoji: '💆', hint: '비듬 · 두피 트러블 · 머릿결', options: ['dandruff', 'scalpacne', 'hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [
@@ -89,6 +89,10 @@ var FLOW = {
         { id: 'cellulite', label: '허벅지·엉덩이가 울퉁불퉁해요 (셀룰라이트)', short: '셀룰라이트', icon: 'pores', group: 'body', hint: '피하지방 결', result: 'cellulite' },
         { id: 'stretchred', label: '튼살이 붉거나 보라색이에요 (초기)', short: '붉은 튼살', icon: 'line', group: 'body', hint: '최근에 생김', result: 'stretch-red' },
         { id: 'stretchwhite', label: '튼살이 흰색·살색으로 오래됐어요', short: '흰 튼살', icon: 'line', group: 'body', hint: '오래된 흉터 조직', result: 'stretch-white' },
+        { id: 'hair-dry', label: '푸석하고 건조한 머릿결이에요', short: '푸석한 머릿결', icon: 'dry', group: 'body', hint: '수분·윤기 부족', result: 'hair-dry' },
+        { id: 'hair-damaged', label: '염색·탈색·열 손상모예요', short: '손상모', icon: 'line', group: 'body', hint: '끊어짐·갈라짐', result: 'hair-damaged' },
+        { id: 'hair-frizzy', label: '부스스하고 엉키는 반곱슬이에요', short: '부스스 반곱슬', icon: 'fuzz', group: 'body', hint: '습기·정전기', result: 'hair-frizzy' },
+        { id: 'hair-flat', label: '힘없이 축 처지는 가는 모발이에요', short: '가늘고 처짐', icon: 'scalp', group: 'body', hint: '볼륨 부족·금방 떡짐', result: 'hair-flat' },
         { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: '장벽·유분 보호, 어떤 성분이 맞을까요?', short: '장벽 성분 고르기', icon: 'shield', group: 'barrier', next: 'q2br' },
@@ -1109,6 +1113,55 @@ var RESULTS = [
     tip: '베개커버를 자주 갈고 감은 뒤 두피까지 바로 말리세요.',
     am: [], pm: ['두피 BHA 토너 (주 2~3회)']
   },
+  /* ---- 머릿결 (2026-12-10 추가) ---- */
+  {
+    id: 'hair-dry', name: '푸석하고 건조한 머릿결', short: '푸석한 머릿결', badge: '수분·윤기', status: 'ok', cat: 'scalp',
+    act: 'hairhydra', acts: ['hairhydra'],
+    shopIds: ['hair-mist', 'argan-oil'],
+    ing: '판테놀 + 아르간 오일 (노워시 미스트·가벼운 오일)',
+    ingNote: '물기 있을 때 수분을 채우고, 마른 끝에만 오일로 윤기를 덮어요',
+    prod: '노워시 수분 미스트 + 가벼운 아르간 오일', prodK: '헤어 케어', dose: '샤워 후 3분 · 머리끝 위주',
+    how: ['타월 드라이 후 머리끝 위주로 미스트 3~4번', '오일은 손바닥에 1~2펌프만 펴서 끝부분에'],
+    bans: ['뿌리까지 오일 바르기 (떡짐)', '뜨거운 드라이 + 오일 반복'],
+    tip: '푸석함은 유분보다 수분이 모자란 경우가 많아, 오일보다 미스트를 먼저 바르세요.',
+    am: [], pm: ['미스트 (타월 드라이 후)', '오일 1펌프 (머리끝만)']
+  },
+  {
+    id: 'hair-damaged', name: '염색·탈색·열 손상모', short: '손상모', badge: '단백질·케라틴', status: 'sensitive', cat: 'scalp',
+    act: 'hairprotein', acts: ['hairprotein'],
+    shopIds: ['unove-treatment', 'jsoop-pack'],
+    ing: '케라틴·단백질·아미노산 트리트먼트',
+    ingNote: '갈라지고 끊어진 모발 표면을 단백질로 채워요',
+    prod: '고영양 단백질 트리트먼트·헤어팩', prodK: '헤어 트리트먼트', dose: '주 2~3회 · 3~5분 두기',
+    how: ['샴푸 후 물기를 짜고 귀 아래부터 트리트먼트', '3~5분 두었다 미온수로 헹구기'],
+    bans: ['두피에 트리트먼트 바르기', '젖은 머리에 고온 드라이'],
+    tip: '이미 갈라진 끝은 붙지 않아요 — 2~3개월마다 끝을 정리하고 그 사이를 단백질로 채우세요.',
+    am: [], pm: ['단백질 트리트먼트 (주 2~3회)']
+  },
+  {
+    id: 'hair-frizzy', name: '부스스하고 엉키는 반곱슬', short: '부스스 반곱슬', badge: '스무딩 코팅', status: 'ok', cat: 'scalp',
+    act: 'hairsmooth', acts: ['hairsmooth'],
+    shopIds: ['miseenscene-serum', 'camellia-oil'],
+    ing: '실리콘 코팅 세럼 + 동백 오일',
+    ingNote: '모발 표면을 코팅해 습기·정전기로 부스스해지는 걸 막아요',
+    prod: '스무딩 헤어 세럼·오일', prodK: '헤어 에센스', dose: '하루 1번 · 젖은 끝에 소량',
+    how: ['타월 드라이 후 세럼 1~2펌프를 끝에만', '정전기 심한 날은 마른 머리에 소량만 덧바르기'],
+    bans: ['뿌리에 세럼 바르기', '빗질 전에 오일 많이 붓기'],
+    tip: '습한 날엔 세럼, 건조한 날엔 오일이 덜 끈적여요 — 한 번에 많이 바르면 오히려 뭉쳐요.',
+    am: ['세럼 소량 (마른 끝)'], pm: ['세럼·오일 (타월 드라이 후)']
+  },
+  {
+    id: 'hair-flat', name: '힘없이 축 처지는 가는 모발', short: '가늘고 처짐', badge: '볼륨·뿌리', status: 'ok', cat: 'scalp',
+    act: 'hairroot', acts: ['hairroot'],
+    shopIds: ['caffeine-shampoo', 'root-essence'],
+    ing: '카페인·바이오틴 샴푸 + 로즈마리 뿌리 에센스',
+    ingNote: '뿌리를 가볍게 세우고 무게로 가라앉는 걸 줄여요',
+    prod: '볼륨 샴푸 + 뿌리 에센스', prodK: '헤어 볼륨 케어', dose: '샴푸 하루 1번 · 에센스는 드라이 전',
+    how: ['샴푸는 두피 중심으로, 린스는 귀 아래에만', '드라이 전 뿌리에 에센스 3~4방울, 아래에서 위로 말리기'],
+    bans: ['뿌리에 무거운 오일·왁스', '머리 감고 젖은 채로 자기'],
+    tip: '가라앉는 건 대개 유분과 무게 때문이에요 — 뿌리를 말리고 가벼운 제품만 쓰세요.',
+    am: [], pm: ['볼륨 샴푸', '뿌리 에센스 (드라이 전)']
+  },
   {
     id: 'kp-rough', name: '오돌토돌 모공각화증 (닭살)', short: '모공각화증', badge: '바디 각질 케어', status: 'ok', cat: 'body',
     act: 'urea', acts: ['urea', 'barrier'],
@@ -2017,6 +2070,10 @@ var HOME = {
   'scalp-oily': ['샴푸 거품은 두피에 3~5분 두기', '린스는 모발 끝에만 바르기', '베개커버를 주 1회 갈기'],
   'scalp-bump': ['뾰루지는 짜거나 긁지 않기', '감은 뒤 두피까지 바로 말리기', '모자·헤드셋은 오늘 쉬기'],
   'scalp-folliculitis': ['린스·오일은 두피에 닿지 않게', '베개커버를 주 2회 갈기', '샴푸 후 두피까지 바로 말리기'],
+  'hair-dry': ['린스는 귀 아래 머리끝에만', '샤워 후 3분 안에 미스트', '드라이는 중온·찬 바람으로 마무리'],
+  'hair-damaged': ['트리트먼트는 두피가 아니라 모발에만', '열 도구는 180도 아래로', '2~3개월마다 갈라진 끝 정리'],
+  'hair-frizzy': ['젖은 머리는 눌러서 물기 빼기', '세럼은 끝에만 소량', '빗은 넓은 살 빗으로 아래부터'],
+  'hair-flat': ['린스·오일은 뿌리에 닿지 않게', '뿌리는 아래에서 위로 말리기', '잘 때 머리 묶지 말고 베개에 올리기'],
   'kp-rough': ['때수건·거친 스크럽 금지', '샤워 후 3분 안에 바디로션', '오돌토돌 손으로 뜯지 않기'],
   'kp-red': ['뜨거운 물·사우나 피하기', '샤워 후 3분 안에 얇게 바르기', '각질제는 이틀에 1번부터'],
   'callus-thick': ['마른 발에 칼·면도날 금지', '미온수 족욕 후 크림 바르기', '크림 위에 면양말 신고 자기'],
@@ -3762,6 +3819,65 @@ var SHOP_LINKS = [
     price: 20300, url: 'https://link.coupang.com/a/jlypFlc24y',
     webOnly: true,
     acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-10 머릿결 전용 8종 (푸석·손상모·반곱슬·가느다란 모발) ---- */
+  {
+    id: 'hair-mist', ing: '판테놀 노워시 수분 미스트',
+    short: '미샤 데미지드 미스트', feel: '타월 드라이 뒤 뿌리는 수분 미스트',
+    product: '미샤 데미지드 헤어 테라피 미스트, 200ml, 1개',
+    price: 5180, url: 'https://link.coupang.com/a/jmCNgZjoS4',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'argan-oil', ing: '아르간 오일 헤어세럼',
+    short: '하라즈 아르간 오일', feel: '끝부분에 1~2펌프 가볍게',
+    product: '하라즈 아르간 오일 헤어 세럼, 100ml, 1개',
+    price: 5900, url: 'https://link.coupang.com/a/jmCN0riyFo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'unove-treatment', ing: '단백질·아미노산 트리트먼트',
+    short: '어노브 딥 데미지 EX', feel: '끊어진 손상모 3~5분 집중 케어',
+    product: '어노브 딥 데미지 트리트먼트 EX 320ml, 1개',
+    price: 17200, url: 'https://link.coupang.com/a/jmCLGaslrg',
+    vs: { 'jsoop-pack': "어노브 딥 데미지 EX는 단백질·아미노산을 진하게 채운 320ml 고농축 트리트먼트라 염색·탈색으로 끊어진 끝에 집중 케어용이고, 제이숲 실크 케라틴 헤어팩은 1L 대용량이라 온 가족이 매일 두껍게 쓸 수 있어요 — 손상이 심한 끝엔 어노브, 매일 넉넉히 바르며 관리하려면 제이숲." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'jsoop-pack', ing: '케라틴 헤어팩(대용량)',
+    short: '제이숲 케라틴 팩', feel: '매일 두껍게 바르는 1L 팩',
+    product: '제이숲 실크 케라틴 헤어팩 트리트먼트 피오니향, 1L, 1개',
+    price: 19920, url: 'https://link.coupang.com/a/jmCMy819I4',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'miseenscene-serum', ing: '실리콘 스무딩 세럼',
+    short: '미쟝센 퍼펙트 세럼', feel: '엉킨 끝을 코팅해 매끈하게',
+    product: '미쟝센 퍼펙트 오리지널 헤어 세럼, 80ml, 1개',
+    price: 8480, url: 'https://link.coupang.com/a/jmCJsZgJTp',
+    vs: { 'camellia-oil': "미쟝센 퍼펙트 오리지널 세럼은 실리콘 계열 코팅 세럼이라 엉킨 끝이 바로 매끈해지지만 뿌리에 겹치면 무거워지고, 제주바담 동백 헤어오일은 식물성 동백 오일이라 손에 남는 느낌이 적고 부스스한 겉면에 가볍게 퍼져요 — 엉킴이 심하면 세럼, 무게 없이 정전기만 잡고 싶으면 동백 오일." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'camellia-oil', ing: '동백 오일',
+    short: '제주바담 동백 오일', feel: '가볍게 퍼지는 식물성 오일',
+    product: '제주바담 동백 헤어오일, 1개, 100ml',
+    price: 9720, url: 'https://link.coupang.com/a/jmCKT55dSK',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'caffeine-shampoo', ing: '카페인 볼륨 샴푸',
+    short: '힐링버드 볼륨 샴푸', feel: '뿌리를 세우는 1L 볼륨 샴푸',
+    product: '힐링버드 카페인 PDRN 루트 볼륨 샴푸, 1개, 1L',
+    price: 17900, url: 'https://link.coupang.com/a/jmCHGUSEGi',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'root-essence', ing: '로즈마리 뿌리 에센스',
+    short: '아로마티카 루트 에센스', feel: '드라이 전 뿌리에 가볍게',
+    product: '아로마티카 로즈마리 루트 인핸서 두피 에센스, 100ml, 1개',
+    price: 11730, url: 'https://link.coupang.com/a/jmCIyQyVl6',
+    acts: [], care: [], kit: []
   }
 ];
 
@@ -3818,7 +3934,7 @@ var FLOW = {
       categories: [
         { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: 'Scalp & Hair', emoji: '💆', hint: 'Flakes · scalp bumps', options: ['dandruff', 'scalpacne'] },
+        { id: 'scalp', label: 'Scalp & Hair', emoji: '💆', hint: 'Flakes · scalp bumps · hair texture', options: ['dandruff', 'scalpacne', 'hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [
@@ -3843,6 +3959,10 @@ var FLOW = {
         { id: 'cellulite', label: 'My thighs and bottom look dimpled (cellulite)', short: 'Cellulite', icon: 'pores', group: 'body', hint: 'Dimpling of the fat layer', result: 'cellulite' },
         { id: 'stretchred', label: 'My stretch marks are red or purple (new)', short: 'Red stretch marks', icon: 'line', group: 'body', hint: 'Recent stretch marks', result: 'stretch-red' },
         { id: 'stretchwhite', label: 'My stretch marks are white or skin-coloured (old)', short: 'White stretch marks', icon: 'line', group: 'body', hint: 'Settled scar tissue', result: 'stretch-white' },
+        { id: 'hair-dry', label: 'My hair is dry and straw-like', short: 'Dry hair', icon: 'dry', group: 'body', hint: 'Lacks moisture and shine', result: 'hair-dry' },
+        { id: 'hair-damaged', label: 'My hair is dyed, bleached or heat-damaged', short: 'Damaged hair', icon: 'line', group: 'body', hint: 'Snaps and splits', result: 'hair-damaged' },
+        { id: 'hair-frizzy', label: 'My hair is frizzy and tangles (semi-curly)', short: 'Frizzy hair', icon: 'fuzz', group: 'body', hint: 'Humidity and static', result: 'hair-frizzy' },
+        { id: 'hair-flat', label: 'My hair is fine and falls flat', short: 'Flat fine hair', icon: 'scalp', group: 'body', hint: 'No volume, goes limp', result: 'hair-flat' },
         { id: 'eyedry', label: 'Dry, gritty eyes (dry eye)', short: 'Dry eye care', icon: 'eye', group: 'eye', next: 'q2ed' },
         { id: 'hydcare', label: 'Which hydrating ingredient fits me?', short: 'Pick a hydrator', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: 'Which barrier or oil ingredient fits me?', short: 'Pick a barrier', icon: 'shield', group: 'barrier', next: 'q2br' },
@@ -4716,6 +4836,55 @@ var RESULTS = [
     alt: 'A face BHA works on the scalp only with a thin cotton pad — a scalp topical is better',
     tip: 'Change pillowcases often and dry the scalp right after washing.',
     am: [], pm: ['Scalp BHA toner (2–3× a week)']
+  },
+  /* ---- hair texture ---- */
+  {
+    id: 'hair-dry', name: 'Dry, straw-like hair', short: 'Dry hair', badge: 'Moisture & shine', status: 'ok', cat: 'scalp',
+    act: 'hairhydra', acts: ['hairhydra'],
+    shopIds: ['hair-mist', 'argan-oil'],
+    ing: 'Panthenol + argan oil (leave-in mist and light oil)',
+    ingNote: 'Adds water while hair is damp, then seals the ends with a little oil',
+    prod: 'A leave-in hydrating mist + a light argan oil', prodK: 'Hair care', dose: '3 minutes after washing · ends first',
+    how: ['Mist the ends 3–4 times after towel drying', 'Spread 1–2 pumps of oil over the ends only'],
+    bans: ['Oil on the roots (weighs hair down)', 'Hot drying plus oil, over and over'],
+    tip: 'Straw texture is usually thirst rather than missing oil — mist before oil.',
+    am: [], pm: ['Mist (after towel drying)', '1 pump of oil (ends only)']
+  },
+  {
+    id: 'hair-damaged', name: 'Dyed, bleached or heat-damaged hair', short: 'Damaged hair', badge: 'Protein & keratin', status: 'sensitive', cat: 'scalp',
+    act: 'hairprotein', acts: ['hairprotein'],
+    shopIds: ['unove-treatment', 'jsoop-pack'],
+    ing: 'Keratin, protein and amino acid treatment',
+    ingNote: 'Fills the surface of split, snapping hair with protein',
+    prod: 'A rich protein treatment or hair mask', prodK: 'Hair treatment', dose: '2–3 times a week · 3–5 minutes',
+    how: ['Squeeze water out after shampooing, then apply from below the ears', 'Leave 3–5 minutes and rinse with lukewarm water'],
+    bans: ['Treatment on the scalp', 'High-heat drying on soaking hair'],
+    tip: 'Split ends cannot be glued back — trim every 2–3 months and refill with protein in between.',
+    am: [], pm: ['Protein treatment (2–3× a week)']
+  },
+  {
+    id: 'hair-frizzy', name: 'Frizzy, tangling semi-curly hair', short: 'Frizzy hair', badge: 'Smoothing coat', status: 'ok', cat: 'scalp',
+    act: 'hairsmooth', acts: ['hairsmooth'],
+    shopIds: ['miseenscene-serum', 'camellia-oil'],
+    ing: 'Silicone smoothing serum + camellia oil',
+    ingNote: 'Coats the surface so humidity and static cannot fluff it up',
+    prod: 'A smoothing serum or oil', prodK: 'Hair essence', dose: 'Once a day · a little on damp ends',
+    how: ['1–2 pumps of serum on the ends after towel drying', 'On static days, add a tiny amount to dry hair'],
+    bans: ['Serum on the roots', 'Pouring oil on before combing'],
+    tip: 'Serum on humid days, oil on dry days — too much at once clumps the hair.',
+    am: ['A little serum (dry ends)'], pm: ['Serum or oil (after towel drying)']
+  },
+  {
+    id: 'hair-flat', name: 'Fine hair that falls flat', short: 'Flat fine hair', badge: 'Volume & roots', status: 'ok', cat: 'scalp',
+    act: 'hairroot', acts: ['hairroot'],
+    shopIds: ['caffeine-shampoo', 'root-essence'],
+    ing: 'Caffeine and biotin shampoo + rosemary root essence',
+    ingNote: 'Lifts the roots and cuts the weight that pulls hair down',
+    prod: 'A volume shampoo + a root essence', prodK: 'Hair volume care', dose: 'Shampoo daily · essence before drying',
+    how: ['Shampoo the scalp, keep conditioner below the ears', '3–4 drops of essence at the roots, then dry from below upwards'],
+    bans: ['Heavy oils or wax at the roots', 'Sleeping with wet hair'],
+    tip: 'Flat hair is usually oil and weight — dry the roots and keep products light.',
+    am: [], pm: ['Volume shampoo', 'Root essence (before drying)']
   },
   {
     id: 'kp-rough', name: 'Chicken skin (keratosis pilaris)', short: 'Keratosis pilaris', badge: 'Body exfoliation', status: 'ok', cat: 'body',
@@ -5614,6 +5783,10 @@ var HOME = {
   'scalp-oily': ['Leave the lather on the scalp 3–5 minutes', 'Put conditioner on the ends only', 'Change the pillowcase once a week'],
   'scalp-bump': ['Do not squeeze or scratch the bump', 'Dry the scalp right after washing', 'Give hats and headsets a day off'],
   'scalp-folliculitis': ['Keep conditioner and oil off the scalp', 'Change the pillowcase twice a week', 'Dry the scalp right after washing'],
+  'hair-dry': ['Conditioner below the ears only', 'Mist within 3 minutes of washing', 'Finish drying on medium or cool'],
+  'hair-damaged': ['Treatment on the hair, never the scalp', 'Heat tools under 180°C', 'Trim split ends every 2–3 months'],
+  'hair-frizzy': ['Press water out, do not rub', 'A small amount of serum on the ends', 'Comb from the ends up with a wide-tooth comb'],
+  'hair-flat': ['Keep conditioner and oil off the roots', 'Dry the roots from below upwards', 'Do not tie hair tightly to sleep'],
   'kp-rough': ['No scrub mitts or coarse scrubs', 'Body lotion within 3 minutes of showering', 'Do not pick the bumps'],
   'kp-red': ['Avoid hot water and saunas', 'A thin layer within 3 minutes of showering', 'Exfoliate every other day to start'],
   'callus-thick': ['No blades or razors on dry feet', 'Soak in warm water, then apply cream', 'Cotton socks over the cream overnight'],
@@ -7204,6 +7377,57 @@ var SHOP_LINKS = [
     short: 'APLB Tranexamic Lotion', feel: 'brightening body care for folds',
     product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
     webOnly: true,
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-10 hair texture picks (dry · damaged · frizzy · flat) ---- */
+  {
+    id: 'hair-mist', ing: 'Panthenol leave-in mist',
+    short: 'Panthenol hair mist', feel: 'a water-light mist on towel-dried hair',
+    product: 'A panthenol leave-in hair mist', q: 'panthenol leave-in hair mist',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'argan-oil', ing: 'Argan hair oil',
+    short: 'Argan hair oil', feel: '1–2 pumps on the ends only',
+    product: 'An argan oil hair serum', q: 'argan oil hair serum',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'unove-treatment', ing: 'Protein and amino acid treatment',
+    short: 'Protein treatment', feel: 'a rich 3–5 minute mask for broken ends',
+    product: 'A protein and amino acid hair treatment', q: 'protein amino acid hair treatment damaged',
+    vs: { 'jsoop-pack': "The protein treatment packs keratin and amino acids into a small concentrated tube for bleached, snapping ends, while the 1 L keratin mask is cheap enough to slather on every wash — reach for the concentrated one on the worst ends, the big tub for daily family use." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'jsoop-pack', ing: 'Keratin hair mask (large)',
+    short: 'Keratin hair mask', feel: 'a 1 L mask you can use every wash',
+    product: 'A keratin hair mask, 1 L', q: 'keratin hair mask 1L',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'miseenscene-serum', ing: 'Silicone smoothing serum',
+    short: 'Smoothing hair serum', feel: 'coats tangled ends smooth',
+    product: 'A silicone smoothing hair serum', q: 'smoothing hair serum frizz',
+    vs: { 'camellia-oil': "The silicone serum coats the cuticle so tangles comb out at once, but it turns heavy if you take it to the roots; camellia oil is a light plant oil that spreads over frizz without a greasy hand feel — serum for real knots, camellia oil for static and a soft finish." },
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'camellia-oil', ing: 'Camellia oil',
+    short: 'Camellia hair oil', feel: 'a light plant oil that spreads easily',
+    product: 'A camellia hair oil', q: 'camellia oil hair',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'caffeine-shampoo', ing: 'Caffeine volume shampoo',
+    short: 'Caffeine shampoo', feel: 'a 1 L shampoo that lifts the roots',
+    product: 'A caffeine root volume shampoo', q: 'caffeine biotin volume shampoo',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'root-essence', ing: 'Rosemary root essence',
+    short: 'Rosemary root essence', feel: 'a light root essence before drying',
+    product: 'A rosemary scalp root essence', q: 'rosemary root scalp essence',
     acts: [], care: [], kit: []
   }
 ];
