@@ -4316,7 +4316,8 @@
   function areaRoutine(area, ids) {
     var amE = areaSteps(ids, 'am'), pmE = areaSteps(ids, 'pm');
     var clashAm = clashActs(amE), clashPm = clashActs(pmE);
-    var lim = area === 'care' ? 4 : 3;
+    /* 두피·헤어는 샴푸·트리트먼트·미스트·오일까지 단계가 많아 4개까지 남깁니다 */ 
+    var lim = (area === 'care' || area === 'scalp') ? 4 : 3;
     var amT = cap(uniqTexts(amE, clashAm), lim);
     var pmT = cap(uniqTexts(pmE, clashPm), lim);
     if (area === 'skin') return { am: faceLine(true, amT), pm: faceLine(false, pmT) };
