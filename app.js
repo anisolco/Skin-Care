@@ -9,8 +9,7 @@
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
-  var PRO_PRICE = '2,900원';               /* 3개월(90일) 이용권 오픈 특가 */
-  var PRO_LIST_PRICE = '19,900원';         /* 정가 — 오픈 특가와 함께 표시 */
+  var PRO_PRICE = '20,000원';              /* 3개월(90일) 이용권 (2026-12-10 정가 판매) */
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
 
   /* ---------------- 언어 (한국어 · English 한 앱) ----------------
@@ -2118,13 +2117,13 @@
         'ISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 안이솔이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
         '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 23가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
       ] },
-      { h: '제2조 이용권 (3개월 · 오픈 특가 ' + PRO_PRICE + ')', p: [
-        'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '(오픈 특가, 정가 ' + PRO_LIST_PRICE + ')이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
+      { h: '제2조 이용권 (3개월 · ' + PRO_PRICE + ')', p: [
+        'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
         '기기를 바꾸거나 브라우저 기록을 지우면 코드를 다시 등록해야 합니다. 이미 사용한 코드는 같은 기기에서 다시 등록되지 않고, 연장은 새 코드로만 됩니다.',
         '이용권 코드는 1인 1매 기준이며 제3자에게 공유하거나 판매할 수 없습니다.'
       ] },
       { h: '제3조 결제와 코드 발급', p: [
-        '구매는 신청서(구글 폼)에서 카카오페이로 ' + PRO_PRICE + '(오픈 특가)를 송금하고 송금자명과 받을 이메일을 적는 순서로 진행됩니다.',
+        '구매는 신청서(구글 폼)에서 카카오페이로 ' + PRO_PRICE + '을 송금하고 송금자명과 받을 이메일을 적는 순서로 진행됩니다.',
         '입금이 확인되면 신청서에 적어 주신 이메일로 이용권 코드를 보내 드립니다.'
       ] },
       { h: '제4조 청약철회 · 환불', p: [
@@ -3908,12 +3907,11 @@
         out.push('<p class="pro-msg err" role="status">' + esc(S.playMsg) + '</p>');
       }
       if (PRO_BUY_URL) {
-        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
+        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
       }
     } else if (PRO_BUY_URL) {
-      out.push('<p class="pro-price"><s>' + esc(UI.proListPrice) + '</s>' +
-        '<b>오픈 특가 ' + esc(UI.proPrice) + '</b><span>3개월(90일)</span></p>');
-      out.push('<a class="btn solid pro-buy-btn" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · 오픈 특가 ' + UI.proPrice + ')</a>');
+      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>3개월(90일)</span></p>');
+      out.push('<a class="btn solid pro-buy-btn" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
     } else {
       out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
         '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +

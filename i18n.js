@@ -15,8 +15,7 @@ var ISG_UI = {
     noShopBadges: ['일반의약품', '약국 샴푸', '진료 필요', '진료 권장', '연고 중단'],
     otcBadge: '일반의약품',
     proTitles: { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' },
-    proPrice: '2,900원',
-    proListPrice: '19,900원',
+    proPrice: '20,000원',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
     part: { face: '얼굴', scalp: '두피', body: '바디' },
