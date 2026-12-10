@@ -1160,7 +1160,35 @@
     S.idx = 0;
     S.stage = 'q1';
     S.saved = [];
+    S.mycKey = '';   /* 같은 고민 조합을 다시 저장할 수 있게 (2026-12-11) */
     render();
+  }
+
+  /* 홈 `고른 고민` 칩 하나 빼기 (2026-12-11)
+     그 고민에 답했던 세부 질문 답변도 함께 버립니다 — 답변을 남겨 두면 같은 고민을
+     다시 골랐을 때 예전 답이 그대로 되살아나 방금 고른 것처럼 동작하지 않습니다. */
+  function dropPick(id) {
+    var i = S.picked.indexOf(id);
+    if (i < 0) return;
+    S.picked.splice(i, 1);
+    var steps = queueFor([id]);
+    for (var k = 0; k < steps.length; k++) delete S.answers[steps[k].step];
+    S.saved = [];
+    S.mycKey = '';
+    if (!S.picked.length) { S.answers = {}; S.idx = 0; }
+    render(true);
+  }
+
+  /* 홈 `모두 비우기` — 고른 고민·답변·진행 상태를 처음으로 되돌리고 홈에 그대로 머뭅니다. */
+  function clearPicks() {
+    S.picked = [];
+    S.answers = {};
+    S.idx = 0;
+    S.saved = [];
+    S.mycKey = '';
+    S.stage = 'q1';
+    S.q1cat = '';
+    render(true);
   }
 
   /* 고른 고민 하나가 도착하는 결과 id */
@@ -2729,6 +2757,23 @@
       (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>';
   }
 
+  /* 홈 상단 `고른 고민` — 칩을 탭해 하나씩 빼고, `모두 비우기`로 한 번에 (2026-12-11).
+     결과를 본 뒤 홈으로 돌아와도 예전 선택이 쌓여 있지 않게 직접 정리할 수 있습니다. */
+  function homePicksHtml() {
+    if (!S.picked.length) return '';
+    var t = UI.chips || { title: '고른 고민', remove: '빼기', clear: '모두 비우기', clearAria: '고른 고민 모두 비우기' };
+    var out = [], i, name;
+    for (i = 0; i < S.picked.length; i++) {
+      name = q1Short(S.picked[i]);
+      out.push('<button type="button" class="pick pick-x" data-act="unpick" data-val="' + esc(S.picked[i]) + '"' +
+        ' aria-label="' + esc(name + ' — ' + t.remove) + '">' + esc(name) +
+        '<span class="pick-xm" aria-hidden="true">×</span></button>');
+    }
+    out.push('<button type="button" class="picks-clear" data-act="unpick-all" aria-label="' + esc(t.clearAria) + '">' +
+      esc(t.clear) + '</button>');
+    return '<div class="picks home-picks"><span class="picks-k">' + esc(t.title) + '</span>' + out.join('') + '</div>';
+  }
+
   function viewQ1Home() {
     var opts = q1Options(), cats = q1Cats(), cards = [];
     var freeN = 0, proN = 0, i;
@@ -2747,11 +2792,7 @@
       out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 볼 수 있어요. 나머지 ' + proN +
         '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
     }
-    if (S.picked.length) {
-      out.push('<div class="picks home-picks"><span class="picks-k">고른 고민</span>' +
-        S.picked.map(function (id) { return '<span class="pick">' + esc(q1Short(id)) + '</span>'; }).join('') +
-        '</div>');
-    }
+    out.push(homePicksHtml());
     for (i = 0; i < cats.length; i++) cards.push(catCardHtml(cats[i]));
     out.push('<p class="cat-lead">먼저 카테고리를 골라 주세요</p>');
     out.push('<div class="catgrid">' + cards.join('') + '</div>');
@@ -4993,6 +5034,14 @@
       restart();
       return;
     }
+    if (act === 'unpick') {
+      dropPick(val);
+      return;
+    }
+    if (act === 'unpick-all') {
+      clearPicks();
+      return;
+    }
     if (act === 'pro-unlock') {
       submitProCode();
       return;
@@ -5227,6 +5276,8 @@
     choose: choose,
     back: back,
     restart: restart,
+    unpick: dropPick,
+    unpickAll: clearPicks,
     progress: progress,
     queue: queue,
     resolved: resolvedList,

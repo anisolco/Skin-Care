@@ -15,6 +15,8 @@ var ISG_UI = {
     noShopBadges: ['일반의약품', '약국 샴푸', '진료 필요', '진료 권장', '연고 중단'],
     otcBadge: '일반의약품',
     proTitles: { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' },
+    /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
+    chips: { title: '고른 고민', remove: '빼기', clear: '모두 비우기', clearAria: '고른 고민 모두 비우기' },
     proPrice: '20,000원',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
@@ -64,6 +66,8 @@ var ISG_UI = {
     noShopBadges: ['See a doctor today', 'Doctor recommended', 'Pharmacy shampoo', 'Stop the treatment'],
     otcBadge: '',
     proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
+    /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
+    chips: { title: 'Picked', remove: 'Remove', clear: 'Clear all', clearAria: 'Clear all picked concerns' },
     /* 2026-12-09 방침 — 영어판은 전면 무료라 이용권·가격 표기가 없습니다. */
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
     part: { face: 'Face', scalp: 'Scalp', hair: 'Hair', body: 'Body' },

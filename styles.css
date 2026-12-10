@@ -205,6 +205,35 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 3px 9px; border-radius: 999px;
 }
 
+/* 고른 고민 칩 — 탭해 하나씩 빼기 · 모두 비우기 (2026-12-11).
+   칩은 버튼이라 브라우저 기본 테두리·글꼴을 걷어 내고 span 칩과 똑같이 보이게 합니다. */
+button.pick {
+  font-family: inherit; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button.pick-x {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px 3px 10px; max-width: 100%;
+  text-align: left;
+}
+button.pick-x:active { opacity: .68; }
+button.pick-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pick-xm {
+  font-size: calc(13px * var(--fs)); line-height: 1;
+  font-weight: 600; opacity: .55;
+}
+button.pick-x:hover .pick-xm,
+button.pick-x:focus-visible .pick-xm { opacity: .95; }
+.picks-clear {
+  font-family: inherit; font-size: calc(11px * var(--fs)); line-height: 1.2;
+  color: var(--muted); background: none; border: 0;
+  padding: 4px 2px; margin-left: 1px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.picks-clear:hover, .picks-clear:focus-visible { color: var(--accent); }
+.picks-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+
 .qh {
   font-family: var(--round);
   font-size: calc(26px * var(--fs));
