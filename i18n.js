@@ -40,7 +40,10 @@ var ISG_UI = {
     },
     shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기',
       naverK: '네이버 스토어', naverMini: '네이버', naverAria: ' 네이버 스토어에서 보기',
-      pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개' },
+      pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개',
+      /* 대표 상품 블록 제목 — `성분명 + 대표 상품` (2026-12-10) */
+      titleMain: '대표 상품', titleWash: '세안제 대표 상품', titleEye: '이 케어 대표 용품',
+      titleFallback: '대표 상품', nameJoin: '·', titleMax: 12 },
     proRequiredSuffix: ' — PRO 이용권 필요',
     /* 의료법·약사법 안전선 — 결과 화면 하단 고지 영역에 한 번만 표시 */
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
@@ -83,7 +86,9 @@ var ISG_UI = {
     },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
       naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
-      pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern' },
+      pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern',
+      titleMain: 'Picks', titleWash: 'Cleanser picks', titleEye: 'Eye care picks',
+      titleFallback: 'Key products', nameJoin: ' · ', titleMax: 26 },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {

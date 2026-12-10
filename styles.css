@@ -5198,9 +5198,10 @@ html[data-theme="dark"] {
   .cat-name { font-size: calc(15.5px * var(--fs)); }
 }
 
-/* ---------------- 증상별 시너지 기본 기초 (2026-12-10) ----------------
-   결과 카드의 `함께 쓰면 시너지 나는 기본 기초` — 왜 함께 쓰면 좋은지 두 줄,
-   그 아래 수분 세럼 · 보습 크림을 역할 이름과 함께 차례로 놓습니다. */
+/* ---------------- 증상별 시너지 기본 기초 (2026-12-10)
+   결과 카드의 `함께 쓰면 시너지 나는 기본 기초` — 왜 함께 쓰면 좋은지 한두 줄,
+   그 아래 수분 세럼 · 보습 크림을 [작은 역할 이름 + 큰 성분명]으로 놓습니다.
+   2026-12-10 사용자 요청: 성분명을 작은 회색 알약이 아니라 크고 굵게. */
 .syn { border-style: dashed; }
 
 .syn-why {
@@ -5225,21 +5226,34 @@ html[data-theme="dark"] {
 
 .syn-g:first-of-type { margin-top: 3px; }
 
-.syn-item { margin-top: 8px; }
+.syn-item { margin-top: 9px; }
 
-.syn-item + .syn-item { margin-top: 10px; }
+.syn-item + .syn-item { margin-top: 11px; }
+
+/* 역할 이름(작게) + 성분명(크고 굵게) — 한 줄에 나란히, 좁으면 알아서 줄바꿈 */
+.syn-cap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  margin: 0 0 5px;
+}
 
 .syn-role {
-  display: inline-block;
-  margin-bottom: 4px;
-  padding: 1px 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: calc(9.5px * var(--fs));
-  line-height: 1.6;
-  letter-spacing: -.01em;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  letter-spacing: .04em;
+  line-height: 1.5;
   color: var(--muted);
+  word-break: keep-all;
+}
+
+.syn-ing {
+  font-size: calc(17px * var(--fs));
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  color: var(--ink);
   word-break: keep-all;
 }
 

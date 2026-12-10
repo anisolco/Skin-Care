@@ -3179,8 +3179,8 @@ var SYNERGY = {
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
-        '살리실산·벤조일퍼옥사이드·아젤라산은 피지와 묵은 각질을 줄이는 대신 피부 수분까지 함께 빼앗아요.',
-        '오일 프리 저분자 히알루론산 세럼으로 수분을 먼저 채우고, 모공을 막지 않는 젤크림으로 얇게 덮으면 따가움·각질 없이 약효만 남아요.'
+        '살리실산·벤조일퍼옥사이드·아젤라산은 피지를 줄이는 대신 수분까지 빼앗아요.',
+        '그래서 수분 세럼으로 먼저 채우고 젤크림으로 얇게 덮어요.'
       ],
       serum: [
         { id: 'ha-serum', role: '수분 세럼 · 저분자 히알루론산' },
@@ -3204,8 +3204,8 @@ var SYNERGY = {
         'ex-salicylic', 'ex-glycolic', 'ex-lactic', 'ex-mandelic', 'ex-pha', 'ex-lha',
         'wr-retinol', 'wr-retinal', 'wr-retinylp'],
       why: [
-        '건조할 때, 또는 레티놀·AHA·BHA·PHA 같은 각질 성분을 쓰는 동안엔 각질층이 얇아져 수분이 먼저 빠져나가고 따갑고 당겨요.',
-        '판테놀·베타글루칸 수분 세럼으로 진정시키고 세라마이드 크림으로 막을 채우면 자극은 줄고 흡수는 도와요.'
+        '건조하거나 레티놀·AHA·BHA를 쓸 땐 각질층이 얇아져 수분이 먼저 빠져요.',
+        '판테놀 세럼으로 진정하고 세라마이드 크림으로 막을 채워요.'
       ],
       serum: [
         { id: 'betaglucan', role: '수분 세럼 · 베타글루칸' },
@@ -3223,8 +3223,8 @@ var SYNERGY = {
         'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
-        '열감·붉은기는 장벽이 예민해진 상태라 아무것도 못 바르게 되기 쉬워요.',
-        '병풀·아줄렌 진정 세럼으로 열을 가라앉히고 무향 저자극 크림으로 수분만 얇게 잠그면 붉은기가 덜 올라와요.'
+        '열감·붉은기는 장벽이 예민해져 아무것도 못 바르게 되기 쉬워요.',
+        '병풀·아줄렌 세럼으로 열을 내리고 무향 크림으로 수분만 잠가요.'
       ],
       serum: [
         { id: 'azulene', role: '수분 세럼 · 아줄렌 진정' },
@@ -3245,8 +3245,8 @@ var SYNERGY = {
         'wr-peptide', 'wr-adenosine', 'wr-bakuchiol', 'wr-vitamine', 'wr-ferulic',
         'ao-q10', 'ao-resveratrol', 'ao-astaxanthin', 'ao-catechin'],
       why: [
-        '나이아신아마이드·비타민C·레티놀은 톤과 탄력에 좋지만 건조함·따가움이 따라올 수 있어요.',
-        '수분 세럼으로 흡수될 바탕을 만들고 가벼운 장벽 크림으로 덮으면 자극 없이 미백·탄력 관리를 이어 갈 수 있어요.'
+        '나이아신아마이드·비타민C·레티놀은 톤은 고르게 하지만 건조하고 따가워요.',
+        '수분 세럼으로 흡수를 돕고 가벼운 장벽 크림으로 덮어 자극을 줄여요.'
       ],
       serum: [
         { id: 'niacinamide', role: '수분 세럼 · 나이아신아마이드' },
@@ -7286,8 +7286,8 @@ var SYNERGY = {
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
-        'Salicylic acid, benzoyl peroxide and azelaic acid cut oil and dead skin — and take the water in your skin with them.',
-        'An oil-free low-molecular HA serum refills that water first, and a non-comedogenic gel cream seals it thinly so the active works without stinging or flaking.'
+        'Salicylic acid, benzoyl peroxide and azelaic acid cut oil — and take water with it.',
+        'A hydrating serum refills it first, then a gel cream seals it in.'
       ],
       serum: [
         { id: 'ha-serum', role: 'Hydrating serum · low-molecular HA' },
@@ -7311,8 +7311,8 @@ var SYNERGY = {
         'ex-salicylic', 'ex-glycolic', 'ex-lactic', 'ex-mandelic', 'ex-pha', 'ex-lha',
         'wr-retinol', 'wr-retinal', 'wr-retinylp'],
       why: [
-        'When skin is dry, or while you use retinol or AHA/BHA/PHA, the outer layer thins — water escapes first and skin stings and feels tight.',
-        'A panthenol/beta-glucan serum calms it first and a ceramide cream rebuilds the barrier, so irritation drops and the active still absorbs.'
+        'Dry skin, or retinol and acids, thins the outer layer so water escapes first.',
+        'A panthenol serum calms it and a ceramide cream rebuilds the barrier.'
       ],
       serum: [
         { id: 'betaglucan', role: 'Hydrating serum · panthenol/beta-glucan' },
@@ -7330,8 +7330,8 @@ var SYNERGY = {
         'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
-        'Heat and redness mean the barrier is already irritated, which makes it hard to put anything on.',
-        'A centella/azulene calming serum brings the heat down and a fragrance-free cream locks in just enough water, so flushing settles.'
+        'Heat and redness mean the barrier is already irritated.',
+        'A centella or azulene serum cools it and a fragrance-free cream locks in water.'
       ],
       serum: [
         { id: 'azulene', role: 'Hydrating serum · azulene calming' },
@@ -7352,8 +7352,8 @@ var SYNERGY = {
         'wr-peptide', 'wr-adenosine', 'wr-bakuchiol', 'wr-vitamine', 'wr-ferulic',
         'ao-q10', 'ao-resveratrol', 'ao-astaxanthin', 'ao-catechin'],
       why: [
-        'Niacinamide, vitamin C and retinol even out tone and firmness but often come with dryness and stinging.',
-        'A hydrating serum preps the skin to absorb them and a light barrier cream seals it, so you can keep brightening and firming without irritation.'
+        'Niacinamide, vitamin C and retinol even out tone but dry and sting.',
+        'A hydrating serum helps them absorb and a light cream seals it in.'
       ],
       serum: [
         { id: 'niacinamide', role: 'Hydrating serum · niacinamide' },

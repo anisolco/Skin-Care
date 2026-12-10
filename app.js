@@ -1561,11 +1561,65 @@
     return out;
   }
 
+  /* ---------------- 대표 상품 블록 제목 (2026-12-10 사용자 요청) --------------
+     `이 성분`처럼 무엇을 말하는지 알 수 없는 제목 대신, 그 카드에 실제로 붙은
+     제품의 성분명을 그대로 씁니다 — `세라마이드·스쿠알란 대표 상품`.
+     성분명은 제품 표기(`ing`)에서 괄호·농도·제형 이름을 덜어 내고 1~2개만 씁니다. */
+
+  /* 성분 표기 끝에 붙는 제형·수식어 — 앞에 띄어쓰기가 있을 때만 덜어 냅니다
+     (`노워시`의 `워시`처럼 단어 안쪽 글자는 건드리지 않음) */
+  var SHOP_FORM_KO = /\s(바디로션|바디워시|트리트먼트|스케일러|풋크림|핸드크림|선크림|수분|보습|진정|세럼|크림|앰플|토너|로션|패드|샴푸|워시|미스트|에센스|오일|젤|밤|패치|클렌저|폼|안대|티슈|가습기|커버|타월|스팟|모공|재생|함유|베이스|바디)$/;
+  var SHOP_FORM_EN = /\s(serums?|creams?|toners?|lotions?|pads?|shampoos?|washes|wash|mists?|essences?|oils?|gels?|balms?|patches|patch|cleansers?|foams?|treatments?|masks?|tissues?|humidifiers?|covers?|towels?|spots?|body|moisturisers?|ampoules?|sunscreen)$/i;
+  var SHOP_ADJ_KO = /^(고함량|순한|저자극|무향)\s+/;
+  var SHOP_ADJ_EN = /^(gentle|mild|light|low-?pH|high-?strength|soothing)\s+/i;
+
+  function shopPlainIng(raw) {
+    var v = String(raw === undefined || raw === null ? '' : raw);
+    v = v.replace(/\([^)]*\)/g, ' ').replace(/[\d.]+\s*%/g, ' ').replace(/SPF\s*\d+\+?/gi, ' ');
+    return v.replace(/\s+/g, ' ').trim();
+  }
+
+  /* 성분 하나만 — `병풀·마데카소사이드`는 앞 성분 `병풀`로, 두 글자처럼 너무 짧으면 그대로 */
+  function shopIngName(raw) {
+    var v = shopPlainIng(raw);
+    var first = v.split(/\s*[·+]\s*/)[0].trim();
+    if (first.replace(/\s/g, '').length >= 3) v = first;
+    for (var k = 0; k < 4; k++) {
+      var m = v.match(SHOP_FORM_KO) || v.match(SHOP_FORM_EN);
+      if (!m || v.length <= m[1].length + 2) break;
+      v = v.slice(0, v.length - m[1].length - 1).trim();
+    }
+    v = v.replace(SHOP_ADJ_KO, '').replace(SHOP_ADJ_EN, '').trim();
+    return v;
+  }
+
+  /* 블록 제목 — 카드에 보이는 제품 성분 1~2개 + `대표 상품` (세안제·눈가는 그 이름으로) */
+  function shopTitle(r, links) {
+    if (r && r.kind === 'wash') return UI.shop.titleWash;
+    if (r && r.kind === 'eye') return UI.shop.titleEye;
+    var names = [], seen = {}, i, n, out;
+    for (i = 0; i < (links || []).length && names.length < 2; i++) {
+      n = shopIngName(links[i].ing);
+      if (!n || seen[n]) continue;
+      seen[n] = true;
+      names.push(n);
+    }
+    if (!names.length) {
+      n = shopIngName(r && r.ing);
+      if (n) names.push(n);
+    }
+    if (!names.length) return UI.shop.titleFallback;
+    out = names.join(UI.shop.nameJoin);
+    if (names.length > 1 && out.length > (UI.shop.titleMax || 12) && names[0].length >= 3) out = names[0];
+    return out + ' ' + UI.shop.titleMain;
+  }
+
   function shopBlock(links, title, diffHtml) {
     if (!links || !links.length) return '';
-    return '<section class="shop" aria-label="' + esc(UI.shop.blockAria) + '">' +
-      '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
-      '<h2 class="shop-h">' + esc(title || '이 성분 대표 상품') + '</h2></div>' +
+    var head = title || UI.shop.titleFallback;
+    return '<section class="shop" aria-label="' + esc(head) + '">' +
+      '<div class="shop-head">' +
+      '<h2 class="shop-h">' + esc(head) + '</h2></div>' +
       links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('') +
       (diffHtml || '') +
       '</section>';
@@ -1640,7 +1694,7 @@
     var pair = shopPair(r);
     if (!pair.length) return '';
     return '<div class="shop" role="group" aria-label="' + esc(UI.shop.cardAria) + '">' +
-      '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
+      '<div class="shop-head">' +
       '<b class="shop-h">' + esc(UI.shop.pickTitle) + '</b></div>' +
       pair.map(shopItemHtml).join('') +
       shopDiffHtml(pair) +
@@ -1696,6 +1750,20 @@
     return '<p class="syn-why">' + out.join('') + '</p>';
   }
 
+  /* 제품 역할 라벨 — `수분 세럼 · 저분자 히알루론산`을 [작은 역할 이름] + [큰 성분명]으로.
+     2026-12-10 사용자 요청: 성분을 작은 회색 알약이 아니라 크고 굵게 보여 줍니다. */
+  function synRoleHtml(role) {
+    if (!role) return '';
+    var v = String(role), cut = v.indexOf('·'), cap = '', ing = v.trim();
+    if (cut > -1) {
+      cap = v.slice(0, cut).trim();
+      ing = v.slice(cut + 1).trim();
+    }
+    return '<p class="syn-cap">' +
+      (cap ? '<span class="syn-role">' + esc(cap) + '</span>' : '') +
+      '<b class="syn-ing">' + esc(ing) + '</b></p>';
+  }
+
   /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 */
   function synergyBlockHtml(groups, takenIds, limit) {
     var taken = {}, rows = [], name, items, i, max = limit || 9;
@@ -1710,14 +1778,13 @@
     for (i = 0; i < rows.length; i++) {
       name = many ? '<p class="syn-g">' + esc(rows[i].g.name || '') + '</p>' : '';
       body += name + synWhyHtml(rows[i].g.why) + rows[i].items.map(function (it) {
-        return '<div class="syn-item">' +
-          (it.role ? '<span class="syn-role">' + esc(it.role) + '</span>' : '') +
+        return '<div class="syn-item">' + synRoleHtml(it.role) +
           '<div class="shop-row">' + shopAnchorShort(it.link) + shopDescHtml(it.link) + '</div>' +
           '</div>';
       }).join('');
     }
     return '<section class="shop syn" aria-label="' + esc(synTitle()) + '">' +
-      '<div class="shop-head"><span class="shop-hk">' + esc(UI.shop.blockK) + '</span>' +
+      '<div class="shop-head">' +
       '<h2 class="shop-h">' + esc(synTitle()) + '</h2></div>' + body + '</section>';
   }
 
@@ -2885,7 +2952,7 @@
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, isEye ? '이 케어 대표 용품' : isIng ? '이 성분 추천 제품' : (anyHomeLink(shops) ? '이 케어 대표 성분·생활템' : ''), shopDiffHtml(shops)));
+    out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops)));
     /* 그 증상·성분과 함께 쓰면 시너지 나는 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
     var synHtml = (r.status === 'alert') ? '' : synergyBlockHtml(synergiesFor(r),
       shops.map(function (l) { return l.id; }));
