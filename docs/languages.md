@@ -74,7 +74,7 @@
 
 | 명령 | 확인 |
 | --- | --- |
-| `python3 miniapps/skin-guide-checks/run_tests.py` | 자료·로직 단위 검사(1,137개) + 공개 웹 data.js의 한국어 부분이 미니앱과 같은지 |
+| `python3 miniapps/skin-guide-checks/run_tests.py` | 자료·로직 단위 검사(1,149개) + 공개 웹 data.js의 한국어 부분이 미니앱과 같은지 |
 | `python3 miniapps/skin-guide-checks/web_check.py` | 공개 웹 한국어 화면(390·320, 라이트·다크) 배치·잠금·순서 |
 | `python3 miniapps/skin-guide-checks/term_check.py` | 90일 이용권 등록·만료·자동 잠금 |
 | `python3 miniapps/skin-guide-checks/lang_check.py` | 언어 선택·저장·주소 파라미터·상품 링크·가격·잠금(한국어 42 / 영어 0)·영어 잠금 잔재 0·콘솔 오류(70개) |

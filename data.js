@@ -44,6 +44,7 @@ var FLOW = {
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
         { id: 'body', label: '두피 · 바디 케어', pro: true },
         { id: 'eye', label: '눈 · 눈가 케어', pro: true },
+        { id: 'eyeskin', label: '눈가 잔주름 · 다크서클', pro: true },
         { id: 'hyd', label: '수분 · 보습 성분', pro: true },
         { id: 'barrier', label: '장벽 · 유분 보호 성분', pro: true },
         { id: 'brite', label: '미백 · 색소침착 관리 성분', pro: true },
@@ -62,7 +63,7 @@ var FLOW = {
          2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
-        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'], badge: '무료 3종 포함' },
+        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash'], badge: '무료 3종 포함' },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -114,6 +115,7 @@ var FLOW = {
         { id: 'scalp-hairloss', label: '머리카락이 많이 빠져요 (탈모 고민)', short: '머리카락 빠짐', icon: 'line', group: 'body', hint: '가르마·정수리', result: 'scalp-hairloss' },
         { id: 'scalp-heat', label: '두피가 뜨겁고 붉어요', short: '두피 열감', icon: 'heat', group: 'body', hint: '열감·붉음', result: 'scalp-heat' },
         { id: 'eyedry', label: '눈이 뻑뻑하고 건조해요 (안구건조)', short: '안구건조 케어', icon: 'eye', group: 'eye', next: 'q2ed' },
+        { id: 'eye-wrinkle', label: '눈가 잔주름·다크서클이 신경 쓰여요', short: '눈가 잔주름·다크서클', icon: 'eye', group: 'eyeskin', hint: '붓기·칙칙함·잔주름', result: 'eye-wrinkle' },
         { id: 'hydcare', label: '수분·보습, 어떤 성분이 맞을까요?', short: '수분 성분 고르기', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: '장벽·유분 보호, 어떤 성분이 맞을까요?', short: '장벽 성분 고르기', icon: 'shield', group: 'barrier', next: 'q2br' },
         { id: 'brightcare', label: '미백·색소침착, 어떤 성분이 맞을까요?', short: '미백 성분 고르기', icon: 'mark', group: 'brite', next: 'q2bri' },
@@ -884,7 +886,7 @@ var RESULTS = [
   },
   {
     id: 'foll-body', name: '모낭염 · 등·가슴', short: '몸 모낭염', badge: '자극 중단', status: 'sensitive', cat: 'acne',
-    act: 'soothing',
+    act: 'niacinamide',
     shopIds: ['body-wash', 'niacinamide', 'body-mist'],
     ing: '약산성 바디 클렌저 + 나이아신아마이드',
     ingNote: '땀·마찰로 자극받은 모낭을 순하게 씻어요',
@@ -996,7 +998,7 @@ var RESULTS = [
   },
   {
     id: 'pore-loose', name: '처진 세로 모공', short: '세로 모공', badge: '탄력·모공', status: 'sensitive', cat: 'pore',
-    act: 'bakuchiol', acts: ['bakuchiol', 'niacinamide'],
+    act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['bakuchiol'],
     ing: '저자극 레티놀 · 바쿠치올',
     ingNote: '모공 벽을 채워 늘어진 모공을 조여요',
@@ -1008,7 +1010,7 @@ var RESULTS = [
   },
   {
     id: 'comedo-black', name: 'T존 블랙헤드', short: '블랙헤드', badge: '각질·피지 케어', status: 'ok', cat: 'comedo',
-    act: 'bha', acts: ['bha', 'niacinamide'],
+    act: 'bha', acts: ['bha'],
     shopIds: ['bha'],
     ing: 'BHA (살리실산 2%)',
     ingNote: '모공 입구의 산화된 피지를 녹여 비워요',
@@ -1057,7 +1059,7 @@ var RESULTS = [
   },
   {
     id: 'pore-hair', name: '모공 속 털 (잔털·속모증)', short: '모공 속 털', badge: '구분이 먼저', status: 'sensitive', cat: 'pore',
-    act: 'pha', acts: ['pha', 'soothing'],
+    act: 'pha', acts: ['pha'],
     shopIds: ['pha-toner', 'bha'],
     ing: 'PHA · 약한 BHA 연화',
     ingNote: '모공 입구 각질을 풀어 털이 덜 도드라지게',
@@ -1350,7 +1352,7 @@ var RESULTS = [
   },
   {
     id: 'underarm-dark', name: '겨드랑이·사타구니 착색', short: '접힌 부위 착색', badge: '바디 색소 케어', status: 'sensitive', cat: 'body',
-    act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
+    act: 'niacinamide', acts: ['niacinamide', 'aha'],
     shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic', 'tranexamic-body'],
     ing: '나이아신아마이드 · 알부틴 · 트라넥사민산 + 저농도 락틱(5%)',
     ingNote: '마찰·제모로 생긴 색소는 한두 톤 옅어질 수 있어요',
@@ -1363,7 +1365,7 @@ var RESULTS = [
   },
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
-    act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
+    act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
     ingNote: '카페인은 붓기를 잠깐 가라앉히고, 레티놀은 오래 써야 결이 조금 나아져요',
@@ -1401,7 +1403,7 @@ var RESULTS = [
   {
     id: 'body-bacne', name: '등·가슴 여드름(등드름)', short: '등드름·가슴드름', badge: '바디 트러블 케어', status: 'sensitive', cat: 'body',
     shopHead: '살리실산(BHA)·징크 대표 상품',
-    act: 'bodybha', acts: ['bodybha', 'barrier'],
+    act: 'bodybha', acts: ['bodybha'],
     shopIds: ['body-wash', 'body-mist'],
     ing: '살리실산(BHA) + 징크·나이아신아마이드',
     ingNote: '피지와 각질을 씻어 내고 땀·마찰을 줄여요',
@@ -1413,7 +1415,7 @@ var RESULTS = [
   },
   {
     id: 'body-elbows', name: '팔꿈치·무릎 색소침착·각질', short: '팔꿈치·무릎', badge: '바디 색소·각질', status: 'sensitive', cat: 'body',
-    act: 'bodyacid', acts: ['bodyacid', 'barrier'],
+    act: 'bodyacid', acts: ['bodyacid'],
     shopIds: ['urea-lotion', 'lactic-body'],
     ing: '우레아 10% + 락틱애씨드(AHA)',
     ingNote: '두꺼운 각질을 불려 풀고 색소를 천천히 옅게 해요',
@@ -1554,6 +1556,22 @@ var RESULTS = [
     why: '눈꺼풀에 쌓인 노폐물과 건조한 실내 공기가 피로를 키워요',
     tip: '무방부제 1회용 인공눈물은 약국·처방 영역이라 쿠팡 링크로 연결하지 않았어요. 충혈·눈곱이 2주 넘게 계속되면 안과 진료를 받으세요.',
     am: [], pm: []
+  },
+  {
+    id: 'eye-wrinkle', name: '눈가 잔주름·다크서클 (아이크림 케어)', short: '눈가 잔주름·다크서클', badge: '눈가 케어 가이드', status: 'ok', cat: 'eye',
+    act: 'retinal',
+    acts: ['retinal'],
+    shopIds: ['eye-caffeine-cream', 'eye-retinal-cream'],
+    shopHead: '카페인 · 레티날 대표 상품',
+    ing: '카페인·나이아신아마이드 + 저함량 레티날',
+    ingNote: '붓기·칙칙함은 카페인, 잔주름은 레티날이 맡아요',
+    alt: '아침은 카페인 아이크림(붓기·톤), 저녁은 레티날 아이크림(잔주름·탄력) — 시간대를 나눠 쓰는 조합이에요.',
+    prod: '카페인 아이크림(아침) + 레티날 아이크림(저녁)', dose: '아침·저녁 따로',
+    how: ['눈가 뼈 라인을 따라 쌀알 크기만큼 톡톡', '레티날 아이크림은 저녁에만, 다음 날 아침 선크림'],
+    bans: ['눈꺼풀·눈 안쪽에 바르기', '레티날 아이크림 낮 사용'],
+    why: '눈가 피부는 0.5mm로 얇아 많은 양이 밀리고 자극이 돼요',
+    tip: '한 달 써도 접힌 주름이 깊어지거나 다크서클이 짙어지면 피부과 상담이 먼저예요.',
+    am: ['아이크림(카페인·눈가 톡톡)'], pm: ['아이크림(레티날·눈가 톡톡)']
   },
 
   /* ---- 2026-12-08 수분 케어 성분 9종 (Q2-HD → 결과) ----
@@ -1789,7 +1807,7 @@ var RESULTS = [
   },
   {
     id: 'bright-arbutin', name: '알파알부틴 잡티 집중', short: '알파알부틴', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'arbutin', act: 'niacinamide',
+    briId: 'arbutin', act: 'arbutin', acts: ['arbutin'],
     shopIds: ['alpha-arbutin'],
     ing: '알파알부틴', ingNote: '티로시나아제 억제 · 잡티 & 기미 집중',
     prod: '코스알엑스 알파 알부틴 2 세럼', dose: '하루 2번 · 잡티에만',
@@ -1800,7 +1818,7 @@ var RESULTS = [
   },
   {
     id: 'bright-tranexamic', name: '트라넥사믹애씨드 기미·자국', short: '트라넥사믹애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'tranexamic', act: 'niacinamide',
+    briId: 'tranexamic', act: 'tranexamic', acts: ['tranexamic'],
     shopIds: ['tranexamic'],
     ing: '트라넥사믹애씨드', ingNote: '염증 신호 차단 · 기미 & 자국 케어',
     prod: '코스드바하 TT 트라넥삼산 10% 앰플', dose: '하루 2번',
@@ -1822,7 +1840,7 @@ var RESULTS = [
   },
   {
     id: 'bright-kojic', name: '코직애씨드 톤 개선', short: '코직애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'kojic', act: 'niacinamide',
+    briId: 'kojic', act: 'kojic', acts: ['kojic'],
     shopIds: ['kojic-acid'],
     ing: '코직애씨드', ingNote: '멜라닌 효소 억제 · 칙칙한 피부톤 개선',
     prod: '메디큐브 코직애씨드 터메릭 세럼', dose: '하루 1~2번',
@@ -1833,7 +1851,7 @@ var RESULTS = [
   },
   {
     id: 'bright-glutathione', name: '글루타티온 톤 케어', short: '글루타티온', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'glutathione', act: 'niacinamide',
+    briId: 'glutathione', act: 'glutathione', acts: ['glutathione'],
     shopIds: ['glutathione'],
     ing: '글루타티온', ingNote: '체내 항산화 물질 · 산화 스트레스 방어',
     prod: '넘버즈인 5번 글루타치온C 앰플', dose: '하루 2번',
@@ -1855,7 +1873,7 @@ var RESULTS = [
   },
   {
     id: 'bright-butylresorcinol', name: '4-부틸레조시놀 색소 집중', short: '4-부틸레조시놀', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
-    briId: 'butylresorcinol', act: 'soothing',
+    briId: 'butylresorcinol', act: 'butylresorcinol', acts: ['butylresorcinol'],
     shopIds: [],
     ing: '4-부틸레조시놀', ingNote: '고효율 효소 억제 · 짙은 기미 & 색소',
     prod: '색소침착 기능성 크림', dose: '국소에 하루 1번',
@@ -1903,7 +1921,7 @@ var RESULTS = [
   },
   {
     id: 'wr-peptide', name: '펩타이드 탄력 케어', short: '펩타이드', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'peptide', act: 'barrier',
+    wrId: 'peptide', act: 'peptide', acts: ['peptide'],
     shopIds: ['peptide'],
     ing: '펩타이드', ingNote: '아미노산 단백질 조각 · 탄력 & 컨디션',
     prod: '코스알엑스 더 6 펩타이드 세럼', dose: '하루 2번 · 3~4방울',
@@ -1914,7 +1932,7 @@ var RESULTS = [
   },
   {
     id: 'wr-adenosine', name: '아데노신 주름 기능성', short: '아데노신', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'adenosine', act: 'barrier',
+    wrId: 'adenosine', act: 'adenosine', acts: ['adenosine'],
     shopIds: ['adenosine'],
     ing: '아데노신', ingNote: '주름 개선 기능성 고시 · 세포 신호 전달',
     prod: 'APLB 아데노신 비타민C 앰플 세럼', dose: '하루 1~2번',
@@ -1936,7 +1954,7 @@ var RESULTS = [
   },
   {
     id: 'wr-vitamine', name: '비타민 E 항산화 보호', short: '비타민 E', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'vitamine', act: 'barrier',
+    wrId: 'vitamine', act: 'vitamine', acts: ['vitamine'],
     shopIds: ['vitamin-e'],
     ing: '비타민 E', ingNote: '지용성 항산화 · 지질 산화 억제 & 보호',
     prod: '텐제로 토코페롤 비타민E 앰플', dose: '하루 1~2번 · 소량',
@@ -2126,7 +2144,7 @@ var RESULTS = [
   /* ---- 2026-12-08 항산화 및 피부 보호 성분 4종 (Q2-AO → 결과, 전체 51~54번) ---- */
   {
     id: 'ao-q10', name: '코엔자임 Q10 노화 방어', short: '코엔자임 Q10', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
-    aoId: 'q10', act: 'barrier',
+    aoId: 'q10', act: 'q10', acts: ['q10'],
     shopIds: ['coq10'],
     ing: '코엔자임 Q10', ingNote: '세포 에너지·항산화 · 노화·탄력 방어',
     prod: 'APLB 코엔자임Q10 레티놀 앰플 세럼', dose: '하루 1~2번',
@@ -2137,7 +2155,7 @@ var RESULTS = [
   },
   {
     id: 'ao-resveratrol', name: '레스베라트롤 산화 방어', short: '레스베라트롤', badge: '항산화·보호 성분', status: 'sensitive', kind: 'ao', cat: 'wrinkle',
-    aoId: 'resveratrol', act: 'barrier',
+    aoId: 'resveratrol', act: 'resveratrol', acts: ['resveratrol'],
     shopIds: ['resveratrol'],
     ing: '레스베라트롤', ingNote: '포도 폴리페놀 · 산화 스트레스 방어',
     prod: '디오디너리 레스베라트롤 3% 세럼', dose: '밤 · 2~3방울',
@@ -2148,7 +2166,7 @@ var RESULTS = [
   },
   {
     id: 'ao-astaxanthin', name: '아스타잔틴 광노화 방어', short: '아스타잔틴', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
-    aoId: 'astaxanthin', act: 'barrier',
+    aoId: 'astaxanthin', act: 'astaxanthin', acts: ['astaxanthin'],
     shopIds: ['astaxanthin'],
     ing: '아스타잔틴', ingNote: '해양 카로티노이드 · 강력 광노화 방어',
     prod: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼', dose: '하루 1~2번',
@@ -2198,7 +2216,7 @@ var RED_FLAGS = {
 };
 
 /* 내 기록 탭의 '오늘 제일 신경 쓰이는 것' 칩 */
-var LOG_STATES = ['blackhead', 'red', 'pus', 'nodule', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'cd-face', 'foll-shave', 'foll-body', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid'];
+var LOG_STATES = ['blackhead', 'red', 'pus', 'nodule', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'cd-face', 'foll-shave', 'foll-body', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid', 'eye-wrinkle'];
 
 function resultById(id) {
   for (var i = 0; i < RESULTS.length; i++) {
@@ -2303,6 +2321,7 @@ var HOME = {
   'wash-body': ['때수건 대신 손으로 씻기', '샤워 후 3분 안에 보습', '린스는 귀 아래 머리끝에만'],
   'eye-mgd': ['온찜질은 40도 안팎으로 15분까지', '찜질 뒤엔 눈꺼풀 테두리만 닦기', '히터 바람이 눈에 닿지 않게 하기'],
   'eye-lid': ['20분마다 먼 곳 보고 깜빡이기', '눈 화장은 저녁에 깨끗이 지우기', '습도 45~50%로 건조함 막기'],
+  'eye-wrinkle': ['아이크림은 눈가 뼈 라인에 쌀알 크기만큼', '레티날 아이크림은 저녁에만, 낮엔 선크림', '한 달 써도 짙어지면 피부과 상담'],
   'heel-crack': ['갈라진 틈 손으로 뜯지 않기', '족욕 후 바셀린 덮고 양말', '맨발로 마른 바닥 다니지 않기'],
   'hyd-ha': ['세안 후 물기 있을 때 바로 바르기', '위에 크림으로 덮어 가두기', '건조한 실내에선 한 번 더'],
   'hyd-glycerin': ['샤워 후 3분 안에 바르기', '얇게 두 번 나눠 바르기', '겨울엔 크림으로 한 번 더'],
@@ -3846,6 +3865,24 @@ var SHOP_LINKS = [
     price: 14690, url: 'https://link.coupang.com/a/jh5Yzp0SiW',
     acts: [], care: [], kit: []
   },
+  {
+    id: 'eye-caffeine-cream', ing: '카페인·나이아신아마이드',
+    short: '라네즈 아이크림', feel: '아침 붓기·톤 크림',
+    desc: '카페인·나이아신아마이드·글루타치온에 저분자 히알루론산을 담았어요. 눈가 붓기와 다크서클 완화를 인체적용시험으로 확인한 크림이에요.',
+    size: 25, su: 'ml',
+    product: '라네즈 워터뱅크 블루히알루로닉 아이크림, 25ml, 1개',
+    price: 24300, url: 'https://link.coupang.com/a/jm6WhgtMJg',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'eye-retinal-cream', ing: '레티날·인삼',
+    short: '조선미녀 레티날 아이크림', feel: '저녁 잔주름·탄력 크림',
+    desc: '레티날과 인삼 추출물을 담은 부드러운 크림이에요. 눈가 잔주름·탄력에 쓰고, 처음엔 주 2~3회 저녁에만 소량부터 발라요.',
+    size: 30, su: 'ml',
+    product: '조선미녀 눈가탄력 레티날 인삼 아이크림, 30ml, 1개',
+    price: 12400, url: 'https://link.coupang.com/a/jm6XKceJhc',
+    acts: [], care: [], kit: []
+  },
 
   /* ---- 2026-12-08 홈케어·모공털 생활템 5종 ----
      home: true → 결과 카드에서 '성분' 대신 '생활템'으로 묶어 보여 줍니다. */
@@ -4605,6 +4642,7 @@ var FLOW = {
         { id: 'pore', label: 'Pores · texture · firmness' },
         { id: 'body', label: 'Scalp & body care' },
         { id: 'eye', label: 'Eyes & eyelids' },
+        { id: 'eyeskin', label: 'Eye lines & eye cream' },
         { id: 'hyd', label: 'Hydration ingredients' },
         { id: 'barrier', label: 'Barrier & oil protection ingredients' },
         { id: 'brite', label: 'Brightening & dark spots ingredients' },
@@ -4622,7 +4660,7 @@ var FLOW = {
          2026-12-10 night — the single `Scalp & Hair` card became `Scalp`
          (flakes and bumps) and `Hair` (four hair-texture concerns). */
       categories: [
-        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'] },
+        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -4672,6 +4710,7 @@ var FLOW = {
         { id: 'scalp-hairloss', label: 'My hair is shedding (thinning concern)', short: 'Hair shedding', icon: 'line', group: 'body', hint: 'Parting and crown', result: 'scalp-hairloss' },
         { id: 'scalp-heat', label: 'My scalp feels hot and looks red', short: 'Hot, red scalp', icon: 'heat', group: 'body', hint: 'Heat and redness', result: 'scalp-heat' },
         { id: 'eyedry', label: 'Dry, gritty eyes (dry eye)', short: 'Dry eye care', icon: 'eye', group: 'eye', next: 'q2ed' },
+        { id: 'eye-wrinkle', label: 'Fine lines and dark circles around my eyes', short: 'Eye lines & circles', icon: 'eye', group: 'eyeskin', hint: 'Puffiness · shadow · fine lines', result: 'eye-wrinkle' },
         { id: 'hydcare', label: 'Which hydrating ingredient fits me?', short: 'Pick a hydrator', icon: 'drop', group: 'hyd', next: 'q2hd' },
         { id: 'barcare', label: 'Which barrier or oil ingredient fits me?', short: 'Pick a barrier', icon: 'shield', group: 'barrier', next: 'q2br' },
         { id: 'brightcare', label: 'Which brightening ingredient fits me?', short: 'Pick a brightener', icon: 'mark', group: 'brite', next: 'q2bri' },
@@ -5034,7 +5073,7 @@ var RESULTS = [
   },
   {
     id: 'red', name: 'Swollen, painful red bump', short: 'Red bump', badge: 'OTC active', status: 'worse',
-    act: 'nsaid',
+    act: 'bpo',
     oint: 'bpo',
     shopIds: [],
     ing: 'Benzoyl peroxide 2.5%',
@@ -5358,7 +5397,7 @@ var RESULTS = [
   },
   {
     id: 'heat-inflamed', name: 'Hot, inflamed spot', short: 'Hot inflamed spot', badge: 'OTC active', status: 'worse', cat: 'heat',
-    act: 'nsaid', prodK: 'OTC pick',
+    act: 'bpo', prodK: 'OTC pick',
     oint: 'bpo',
     shopIds: [],
     ing: 'Benzoyl peroxide 2.5%',
@@ -5399,7 +5438,7 @@ var RESULTS = [
   },
   {
     id: 'pore-loose', name: 'Sagging, elongated pores', short: 'Vertical pores', badge: 'Firmness & pores', status: 'sensitive', cat: 'pore',
-    act: 'bakuchiol', acts: ['bakuchiol', 'niacinamide'],
+    act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['bakuchiol'],
     ing: 'Gentle retinol · bakuchiol',
     ingNote: 'Supports the pore wall to tighten stretched pores',
@@ -5412,7 +5451,7 @@ var RESULTS = [
   },
   {
     id: 'comedo-black', name: 'T-zone blackheads', short: 'Blackheads', badge: 'Buildup & oil care', status: 'ok', cat: 'comedo',
-    act: 'bha', acts: ['bha', 'niacinamide'],
+    act: 'bha', acts: ['bha'],
     shopIds: ['bha'],
     ing: 'BHA (salicylic acid 2%)',
     ingNote: 'Dissolves oxidized oil at the pore opening',
@@ -5465,7 +5504,7 @@ var RESULTS = [
   },
   {
     id: 'pore-hair', name: 'Hair inside pores (peach fuzz)', short: 'Pore hair', badge: 'Identify first', status: 'sensitive', cat: 'pore',
-    act: 'pha', acts: ['pha', 'soothing'],
+    act: 'pha', acts: ['pha'],
     shopIds: ['pha-toner', 'bha'],
     ing: 'PHA · mild BHA softening',
     ingNote: 'Loosens buildup at the pore opening so hair stands out less',
@@ -5760,7 +5799,7 @@ var RESULTS = [
   },
   {
     id: 'underarm-dark', name: 'Underarm & inner-thigh darkening', short: 'Fold darkening', badge: 'Body tone care', status: 'sensitive', cat: 'body',
-    act: 'niacinamide', acts: ['niacinamide', 'aha', 'barrier'],
+    act: 'niacinamide', acts: ['niacinamide', 'aha'],
     shopIds: ['niacinamide', 'alpha-arbutin', 'tranexamic', 'tranexamic-body'],
     ing: 'Niacinamide · arbutin · tranexamic acid + low-strength lactic acid (5%)',
     ingNote: 'Pigment from friction and hair removal can fade a shade or two, slowly',
@@ -5773,7 +5812,7 @@ var RESULTS = [
   },
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
-    act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
+    act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
     ingNote: 'Caffeine settles puffiness for a while; retinol needs months to soften the look',
@@ -5811,7 +5850,7 @@ var RESULTS = [
   {
     id: 'body-bacne', name: 'Back and chest acne (bacne)', short: 'Bacne', badge: 'Body breakout care', status: 'sensitive', cat: 'body',
     shopHead: 'Salicylic acid (BHA) & zinc picks',
-    act: 'bodybha', acts: ['bodybha', 'barrier'],
+    act: 'bodybha', acts: ['bodybha'],
     shopIds: ['body-wash', 'body-mist'],
     ing: 'Salicylic acid (BHA) + zinc · niacinamide',
     ingNote: 'Washes away oil and flakes and cuts sweat and friction',
@@ -5823,7 +5862,7 @@ var RESULTS = [
   },
   {
     id: 'body-elbows', name: 'Dark, rough elbows and knees', short: 'Elbows & knees', badge: 'Body tone and texture', status: 'sensitive', cat: 'body',
-    act: 'bodyacid', acts: ['bodyacid', 'barrier'],
+    act: 'bodyacid', acts: ['bodyacid'],
     shopIds: ['urea-lotion', 'lactic-body'],
     ing: '10% urea + lactic acid (AHA)',
     ingNote: 'Softens thick flakes and slowly fades the colour',
@@ -5964,6 +6003,22 @@ var RESULTS = [
     why: 'Debris on the lids and dry indoor air both add to the fatigue',
     tip: 'Preservative-free single-use artificial tears are a pharmacy or prescription matter, so no link is attached. If redness or discharge lasts more than 2 weeks, see an eye doctor.',
     am: [], pm: []
+  },
+  {
+    id: 'eye-wrinkle', name: 'Fine lines & dark circles (eye cream)', short: 'Eye lines & circles', badge: 'Eye care guide', status: 'ok', cat: 'eye',
+    act: 'retinal',
+    acts: ['retinal'],
+    shopIds: ['eye-caffeine-cream', 'eye-retinal-cream'],
+    shopHead: 'Caffeine · retinal eye cream',
+    ing: 'Caffeine · niacinamide + low-dose retinal',
+    ingNote: 'Caffeine for puffiness and shadow, retinal for fine lines',
+    alt: 'Morning takes the caffeine cream for puffiness and tone; evening takes the retinal cream for fine lines — a pair split by time of day.',
+    prod: 'Caffeine eye cream (morning) + retinal eye cream (evening)', dose: 'One in the morning, one at night',
+    how: ['Tap a grain-of-rice amount along the orbital bone', 'Retinal cream at night only, sunscreen next morning'],
+    bans: ['Putting it on the eyelid or in the eye', 'Using the retinal cream in daytime'],
+    why: 'The skin around the eye is about 0.5 mm thin, so too much product just sits and irritates',
+    tip: 'If lines deepen or circles darken after a month, see a dermatologist — an eye cream is not a treatment.',
+    am: ['Eye cream (caffeine · tap along the bone)'], pm: ['Eye cream (retinal · evening only)']
   },
   /* ---- hydration ingredients (Q2-HD → result) ----
      Same nine ingredients as PART 1 (HYDRATION). Description, skin type, pairings and
@@ -6196,7 +6251,7 @@ var RESULTS = [
   },
   {
     id: 'bright-arbutin', name: 'Alpha-arbutin for spots', short: 'Alpha-arbutin', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'arbutin', act: 'niacinamide',
+    briId: 'arbutin', act: 'arbutin', acts: ['arbutin'],
     shopIds: ['alpha-arbutin'],
     ing: 'Alpha-arbutin', ingNote: 'Tyrosinase inhibitor · targets spots and melasma',
     prod: 'COSRX Alpha-Arbutin 2 Discoloration Care Serum', dose: 'Twice a day · spots only',
@@ -6207,7 +6262,7 @@ var RESULTS = [
   },
   {
     id: 'bright-tranexamic', name: 'Tranexamic acid for melasma and marks', short: 'Tranexamic acid', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'tranexamic', act: 'niacinamide',
+    briId: 'tranexamic', act: 'tranexamic', acts: ['tranexamic'],
     shopIds: ['tranexamic'],
     ing: 'Tranexamic acid', ingNote: 'Blocks inflammatory signals · melasma and marks',
     prod: 'A 5% tranexamic acid serum', dose: 'Twice a day',
@@ -6229,7 +6284,7 @@ var RESULTS = [
   },
   {
     id: 'bright-kojic', name: 'Kojic acid for overall tone', short: 'Kojic acid', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'kojic', act: 'niacinamide',
+    briId: 'kojic', act: 'kojic', acts: ['kojic'],
     shopIds: ['kojic-acid'],
     ing: 'Kojic acid', ingNote: 'Inhibits melanin enzymes · dull tone',
     prod: 'A kojic acid and niacinamide tone serum', dose: 'Once or twice a day',
@@ -6240,7 +6295,7 @@ var RESULTS = [
   },
   {
     id: 'bright-glutathione', name: 'Glutathione tone care', short: 'Glutathione', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
-    briId: 'glutathione', act: 'niacinamide',
+    briId: 'glutathione', act: 'glutathione', acts: ['glutathione'],
     shopIds: ['glutathione'],
     ing: 'Glutathione', ingNote: 'Antioxidant found in the body · oxidative stress defense',
     prod: 'A glutathione and vitamin C ampoule', dose: 'Twice a day',
@@ -6262,7 +6317,7 @@ var RESULTS = [
   },
   {
     id: 'bright-butylresorcinol', name: '4-Butylresorcinol for stubborn pigment', short: '4-Butylresorcinol', badge: 'Brightening ingredient', status: 'sensitive', kind: 'bri', cat: 'mark',
-    briId: 'butylresorcinol', act: 'soothing',
+    briId: 'butylresorcinol', act: 'butylresorcinol', acts: ['butylresorcinol'],
     shopIds: [],
     ing: '4-Butylresorcinol', ingNote: 'High-potency enzyme inhibitor · stubborn pigment',
     prod: 'A pigmentation-care cream with 4-butylresorcinol', dose: 'Once a day · spot only',
@@ -6308,7 +6363,7 @@ var RESULTS = [
   },
   {
     id: 'wr-peptide', name: 'Peptide firmness care', short: 'Peptide', badge: 'Firmness ingredient', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'peptide', act: 'barrier',
+    wrId: 'peptide', act: 'peptide', acts: ['peptide'],
     shopIds: ['peptide'],
     ing: 'Peptide', ingNote: 'Amino acid protein fragments · firmness and condition',
     prod: 'COSRX The 6 Peptide Skin Booster Serum', dose: 'Twice a day · 3–4 drops',
@@ -6319,7 +6374,7 @@ var RESULTS = [
   },
   {
     id: 'wr-adenosine', name: 'Adenosine wrinkle care', short: 'Adenosine', badge: 'Firmness ingredient', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'adenosine', act: 'barrier',
+    wrId: 'adenosine', act: 'adenosine', acts: ['adenosine'],
     shopIds: ['adenosine'],
     ing: 'Adenosine', ingNote: 'Wrinkle-care functional ingredient · cell signaling',
     prod: 'An adenosine and vitamin C ampoule serum', dose: 'Once or twice a day',
@@ -6341,7 +6396,7 @@ var RESULTS = [
   },
   {
     id: 'wr-vitamine', name: 'Vitamin E antioxidant protection', short: 'Vitamin E', badge: 'Firmness ingredient', status: 'ok', kind: 'wr', cat: 'wrinkle',
-    wrId: 'vitamine', act: 'barrier',
+    wrId: 'vitamine', act: 'vitamine', acts: ['vitamine'],
     shopIds: ['vitamin-e'],
     ing: 'Vitamin E', ingNote: 'Oil-soluble antioxidant · limits lipid oxidation',
     prod: 'A tocopherol vitamin E ampoule', dose: 'Once or twice a day · a small amount',
@@ -6534,7 +6589,7 @@ var RESULTS = [
   /* ---- antioxidant ingredients (Q2-AO → result) ---- */
   {
     id: 'ao-q10', name: 'Coenzyme Q10 aging defense', short: 'Coenzyme Q10', badge: 'Antioxidant ingredient', status: 'ok', kind: 'ao', cat: 'wrinkle',
-    aoId: 'q10', act: 'barrier',
+    aoId: 'q10', act: 'q10', acts: ['q10'],
     shopIds: ['coq10'],
     ing: 'Coenzyme Q10', ingNote: 'Cell energy and antioxidant · aging and firmness',
     prod: 'A coenzyme Q10 ampoule serum', dose: 'Once or twice a day',
@@ -6545,7 +6600,7 @@ var RESULTS = [
   },
   {
     id: 'ao-resveratrol', name: 'Resveratrol oxidative defense', short: 'Resveratrol', badge: 'Antioxidant ingredient', status: 'sensitive', kind: 'ao', cat: 'wrinkle',
-    aoId: 'resveratrol', act: 'barrier',
+    aoId: 'resveratrol', act: 'resveratrol', acts: ['resveratrol'],
     shopIds: ['resveratrol'],
     ing: 'Resveratrol', ingNote: 'Grape polyphenol · defends against oxidative stress',
     prod: 'The Ordinary Resveratrol 3% + Ferulic Acid 3%', dose: 'Night · 2–3 drops',
@@ -6556,7 +6611,7 @@ var RESULTS = [
   },
   {
     id: 'ao-astaxanthin', name: 'Astaxanthin photoaging defense', short: 'Astaxanthin', badge: 'Antioxidant ingredient', status: 'ok', kind: 'ao', cat: 'wrinkle',
-    aoId: 'astaxanthin', act: 'barrier',
+    aoId: 'astaxanthin', act: 'astaxanthin', acts: ['astaxanthin'],
     shopIds: ['astaxanthin'],
     ing: 'Astaxanthin', ingNote: 'Marine carotenoid · strong photoaging defense',
     prod: 'An astaxanthin capsule serum', dose: 'Once or twice a day',
@@ -6605,7 +6660,7 @@ var RED_FLAGS = {
 };
 
 /* "What bothers you most today" chips in the My Log tab */
-var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid'];
+var LOG_STATES = ['blackhead', 'red', 'pus', 'mild', 'redness', 'open', 'mark', 'flake-dry', 'dry-watery', 'flush', 'itch-follicle', 'heat-flush', 'pore-oily', 'comedo-black', 'wrinkle-dry', 'pore-hair', 'scalp-dry', 'scalp-oily', 'kp-rough', 'callus-thick', 'eye-mgd', 'eye-lid', 'eye-wrinkle'];
 
 function resultById(id) {
   for (var i = 0; i < RESULTS.length; i++) {
@@ -6702,6 +6757,7 @@ var HOME = {
   'wash-body': ['Wash with your hands instead of a scrub mitt', 'Moisturize within 3 minutes of showering', 'Conditioner on the ends below the ears only'],
   'eye-mgd': ['Warm compress at about 40 °C for up to 15 minutes', 'Afterwards wipe only the lid margin', 'Keep heater air off your eyes'],
   'eye-lid': ['Every 20 minutes look far away and blink', 'Remove eye makeup cleanly at night', 'Keep humidity at 45–50%'],
+  'eye-wrinkle': ['A grain of rice of eye cream along the orbital bone', 'Retinal cream at night only, sunscreen by day', 'See a dermatologist if circles keep deepening'],
   'heel-crack': ['Do not pull the cracks open', 'Petrolatum and socks after soaking', 'Do not walk barefoot on dry floors'],
   'hyd-ha': ['Apply while the skin is still damp', 'Seal it with a cream', 'One more layer in dry indoor air'],
   'hyd-glycerin': ['Apply within 3 minutes of showering', 'Build up two thin layers', 'Add a cream layer in winter'],
@@ -8119,6 +8175,20 @@ var SHOP_LINKS = [
     product: 'Ocusoft Lid Scrub Plus wipes', q: 'Ocusoft Lid Scrub eyelid cleanser',
     acts: [], care: [], kit: []
   },
+  {
+    id: 'eye-caffeine-cream', ing: 'Caffeine · niacinamide',
+    short: 'Laneige Water Bank eye cream', feel: 'morning de-puff and tone',
+    desc: 'Caffeine with niacinamide, glutathione and low-molecular hyaluronic acid in a light cream, tested for under-eye puffiness and dark circles.',
+    product: 'Laneige Water Bank Blue Hyaluronic Eye Cream', q: 'Laneige Water Bank Blue Hyaluronic Eye Cream',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'eye-retinal-cream', ing: 'Retinal · ginseng',
+    short: 'Beauty of Joseon retinal eye cream', feel: 'evening lines and firmness',
+    desc: 'Retinal with ginseng in a soft cream for fine lines around the eyes — evening only, and start two or three nights a week.',
+    product: 'Beauty of Joseon Revive Eye Serum Ginseng + Retinal', q: 'Beauty of Joseon Revive Eye Serum Ginseng Retinal',
+    acts: [], care: [], kit: []
+  },
 
   /* ---- everyday home items ---- */
   {
@@ -9026,7 +9096,7 @@ RESULTS.push.apply(RESULTS, [
     "badge": "Stop the irritation",
     "status": "sensitive",
     "cat": "acne",
-    "act": "soothing",
+    "act": "niacinamide",
     "shopIds": [
       "shopIds",
       "body-wash",

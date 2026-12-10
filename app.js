@@ -1333,6 +1333,29 @@
     return SCAR_NAME_RE.test(String(p.name || '') + ' ' + String(p.ing || ''));
   }
 
+  /* 기초 보습·진정 제품은 그 이름 속 성분을 카드가 말할 때만 이어 줍니다.
+     (2026-12-11 사용자 지적: 우레아·AHA를 추천하는 팔꿈치·무릎 카드에 판테놀(B5) 크림이 떴습니다.
+      전수 점검에서 펩타이드·아데노신·Q10처럼 장벽과 무관한 카드에도 같은 일이 있었습니다.) */
+  var KIT_BASE = [
+    { p: /판테놀|B5|panthenol/i, r: /판테놀|B5|panthenol/i },
+    { p: /세라마이드|ceramide/i, r: /세라마이드|ceramide/i },
+    { p: /오트밀|oat/i, r: /오트밀|oat/i },
+    { p: /병풀|시카|마데카|centella|cica|madecasso/i, r: /병풀|시카|마데카|centella|cica|madecasso/i },
+    { p: /알로에|aloe/i, r: /알로에|aloe/i }
+  ];
+  function kitBaseOk(p, r) {
+    var txt = (r.ing || '') + ' ' + (r.ingNote || '') + ' ' + (r.prod || ''), links = r.shopIds || [];
+    for (var s = 0; s < links.length; s++) {
+      var l = shopById(links[s]);
+      if (l) txt += ' ' + (l.ing || '');
+    }
+    for (var i = 0; i < KIT_BASE.length; i++) {
+      if (!KIT_BASE[i].p.test(String(p.name || ''))) continue;
+      return KIT_BASE[i].r.test(txt);
+    }
+    return true;
+  }
+
   function kitMatchProducts(list) {
     var owned = kitOwned();
     var out = [], seen = {}, i, k;
@@ -1348,7 +1371,13 @@
           if (ra.indexOf('scar') === -1) continue;
           hit = true;
         } else if (p.acts) {
-          for (var a = 0; a < ra.length; a++) if (p.acts.indexOf(ra[a]) > -1) hit = true;
+          var hitAct = '';
+          for (var a = 0; a < ra.length; a++) {
+            if (p.acts.indexOf(ra[a]) === -1) continue;
+            hit = true;
+            if (!hitAct) hitAct = ra[a];
+          }
+          if (hit && (hitAct === 'barrier' || hitAct === 'soothing') && !kitBaseOk(p, r)) hit = false;
         }
         if (!hit) continue;
         if (seen[p.id]) continue;
@@ -2076,6 +2105,8 @@
     { r: 10, re: /세안|클렌징|미온수|미지근한|cleans|cleanser/i },
     /* 연고·국소는 이름에 '크림'이 있어도 국소로 — 토너·세럼보다 뒤 */
     { r: 50, re: /연고|애크논|파티마|아젤리아|아젤라산|멜라토닝|세비타비|패치|살리실산|히드로퀴논|벤조일|ointment|patch|benzoyl|hydroquinone|salicylic|azelaic/i },
+    /* 아이크림은 수분(세럼) 뒤·보습 크림 앞 — 눈가 전용 단계로 따로 (2026-12-11) */
+    { r: 35, re: /아이크림|eye ?cream/i },
     /* '진정 크림 + PHA'처럼 크림이 먼저 나오는 단계는 보습으로 */
     { r: 40, re: /크림|로션|밤$|버터|cream|lotion|balm|butter|moistur/i, not: /토너|패드|필링|toner|pad|exfoli/i },
     { r: 20, re: /토너|패드|필링|각질|BHA|AHA|PHA|LHA|toner|pad|exfoli/i },
@@ -2113,7 +2144,7 @@
   function hasMoisture(steps) {
     for (var i = 0; i < steps.length; i++) {
       if (/크림|로션|밤$|버터|cream|lotion|balm|butter|moistur/i.test(steps[i]) &&
-          !/오일|oil/i.test(steps[i])) return true;
+          !/오일|oil|아이크림|eye ?cream/i.test(steps[i])) return true;
     }
     return false;
   }
@@ -4366,7 +4397,7 @@
     'wrinkle-dry': '🔍', 'wrinkle-lift': '🔍', 'pore-hair': '🔍', 'pore-hair-shave': '🔍',
     'scalp-dry': '🧴', 'scalp-oily': '🧴', 'scalp-bump': '🧴', 'scalp-folliculitis': '🧴',
     'kp-rough': '🧴', 'kp-red': '🧴', 'callus-thick': '🧴', 'heel-crack': '🧴',
-    'eye-mgd': '💧', 'eye-lid': '💧',
+    'eye-mgd': '💧', 'eye-lid': '💧', 'eye-wrinkle': '💧',
     urgent: '🚨'
   };
 
@@ -4674,6 +4705,12 @@
     for (i = 0; i < tags.length; i++) add(tags[i]);
 
     if (area === 'skin') {
+      /* 눈가 잔주름·다크서클 — 아이크림은 눈가 뼈 라인에 쌀알만큼, 레티날은 저녁만 */
+      for (i = 0; i < ids.length; i++) {
+        if (ids[i] !== 'eye-wrinkle') continue;
+        add(mc('eyeCream'));
+        add(mc('nightLine'));
+      }
       /* 약국 연고는 바른 뒤 말리는 시간이 다음 단계를 정합니다 */
       for (i = 0; i < ids.length; i++) {
         var r = resultById(ids[i]);

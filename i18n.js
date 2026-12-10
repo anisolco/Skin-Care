@@ -36,6 +36,7 @@ var ISG_UI = {
       bodyFast: '샤워 뒤 물기는 살짝만 닦고 3분 안에 발라요.',
       layer: '수분 → 세럼 → 보습 크림 순서로 얇은 것부터 올려요.',
       eyeLine: '눈가는 온찜질 5~10분 → 눈꺼풀 닦기 → 인공눈물 순서로 하고, 눈가에는 각질 제거·레티노이드를 바르지 않아요.',
+      eyeCream: '아이크림은 눈가 뼈 라인을 따라 쌀알 크기만큼 톡톡, 레티날 아이크림은 저녁에만 발라요.',
       nightLine: '레티놀·각질 성분은 저녁에만 바르고 다음 날 아침 선크림까지 챙겨요.'
     },
     shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기',
@@ -82,6 +83,7 @@ var ISG_UI = {
       bodyFast: 'Pat the water off lightly after a shower and apply within 3 minutes.',
       layer: 'Go thin to thick: hydrating → serum → moisturiser.',
       eyeLine: 'For the eyes: warm compress 5–10 min → clean the lids → artificial tears. Keep exfoliants and retinoids off the eye area.',
+      eyeCream: 'Tap eye cream along the orbital bone, no more than a grain of rice; retinal eye cream is for the evening only.',
       nightLine: 'Retinol and exfoliating acids go on at night only, with sunscreen the next morning.'
     },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',

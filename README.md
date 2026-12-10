@@ -707,3 +707,37 @@ python3 -m http.server 8080
 - **검사**: `run_tests.py` 1,137 · `lang_check.py` 70 · `part_check.py` 43 · `pair_check.py` 51 ·
   `unit_check.py` 5 · `cat_split_check.py` 390 통과. `pair_check.py`에 헤어 5종 카드(상품 2개·차이 줄 위치) 검사를,
   `run_tests.py`·`spec.js`에 새 결과 5종의 필수 필드·홈케어 3줄·카테고리 9개 검사를 더했습니다.
+
+## 눈가 잔주름·다크서클 + 아이크림 2종 (2026-12-11 새벽)
+
+사용자가 "아이크림은 어디에 넣으면 좋을까?" → 메인이 `피부` 카테고리·아침저녁 순서를 제안하고 "네!"로 승인했습니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 고민 | `eye-wrinkle` — **눈가 잔주름·다크서클이 신경 쓰여요** (`피부` 카테고리, 새 묶음 `eyeskin` `눈가 잔주름 · 다크서클`, PRO) |
+| 추천 성분 | 카페인·나이아신아마이드(붓기·칙칙함) + 저함량 레티날(잔주름) |
+| 대표 상품 ① 아침 | 라네즈 워터뱅크 블루히알루로닉 아이크림 25ml — 24,300원(10ml당 9,720원), 후기 222건 · `jm6WhgtMJg` |
+| 대표 상품 ② 저녁 | 조선미녀 눈가탄력 레티날 인삼 아이크림 30ml — 12,400원(10ml당 4,133원), 후기 825건 · `jm6XKceJhc` |
+| 제목 | `카페인 · 레티날 대표 상품`(`shopHead`) — `COUPANG` 배지 없음 |
+| 사용법 | 눈가 뼈 라인 따라 쌀알 크기만큼 톡톡 / 레티날 아이크림은 저녁에만, 다음 날 아침 선크림 |
+| 금지 | 눈꺼풀·눈 안쪽에 바르기 / 레티날 아이크림 낮 사용 |
+
+- **내 기록 순서**: `STEP_RULES`에 `아이크림`(r 35)을 넣어 **세안 → 수분 세럼 → 아이크림(눈가 톡톡) → 보습 크림 → (아침) 선크림**으로 정렬합니다.
+  `hasMoisture()`는 아이크림을 보습 크림으로 세지 않게 고쳤고(보습 크림이 따로 남도록), 하단 팁에 "아이크림은 눈가 뼈 라인에 쌀알만큼, 레티날은 저녁만"(`mycare.eyeCream`)을 더했습니다.
+- **두 제품의 차이**는 `차이` 줄이 아니라 카드의 `alt` 한 줄로 적었습니다 — 아침(카페인·붓기·톤)과 저녁(레티날·주름·탄력)을 **시간대로 나눠 함께 쓰는 쌍**이라, 2026-12-10 사용자 지시("함께 쓰는 제품에는 `차이` 줄 없음")를 지켰습니다.
+- 영어판은 같은 고민·결과 id, 아마존 검색링크(`tag=anisolskin-20`)만 붙습니다(가격·단가 없음).
+- 자료 규모: 고민 선택지 51(웹·미니앱 공통 47+웹 전용 바디 4) · 결과 136 · 상품 108종.
+
+## `acts` ↔ 추천 성분 전수 점검 (2026-12-11)
+
+사용자가 "다른 것도 이런 것 없는지 확인해줘"라고 해서, 결과 **136종 × 한·영 = 272건**의 `acts`를
+카드의 추천 성분(`ing`·`ingNote`·`prod`)과 대표 상품 성분에 대조했습니다(`work/patches/audit_acts_20261211.py`, 결과 `work/eye_sweep_acts.json`).
+
+- **고친 곳 22건(한·영 합쳐 44행)** — 추천 성분에 없는 계열이 `acts`에 남아 집에 있는 **판테놀(B5)·시카·세라마이드**가 엉뚱한 카드에 떴습니다.
+  `body-elbows`·`body-bacne`·`underarm-dark`·`cellulite`(→ barrier 제거), `pore-loose`·`comedo-black`(→ niacinamide 제거),
+  `pore-hair`(→ soothing 제거), `foll-body`(soothing → niacinamide), `wr-peptide`·`wr-adenosine`·`wr-vitamine`·
+  `ao-q10`·`ao-resveratrol`·`ao-astaxanthin`·`bright-butylresorcinol`(→ barrier/soothing 제거, 성분 계열 이름으로),
+  `bright-arbutin`·`bright-tranexamic`·`bright-kojic`·`bright-glutathione`(→ niacinamide 제거),
+  영어판 `red`·`heat-inflamed`(nsaid → bpo, 본문이 벤조일퍼옥사이드).
+- **코드 쪽 안전장치**: `kitMatchProducts()`가 `barrier`·`soothing` 계열 제품을 이을 때 그 제품 이름 속 성분(판테놀·세라마이드·오트밀·병풀·알로에)을 카드가 실제로 말할 때만 붙입니다(`kitBaseOk`).
+- **남긴 것 6건은 의도된 것**: `healed`·`pie`의 `scar`(아문 뒤 흉터 연고), `wr-retinylp`의 `bakuchiol`(비타민 A 계열), 영어 `wrinkle-lift`의 `barrier`(EGF 보습 크림 — 한국어 카드엔 '보습'이 적혀 있음).
