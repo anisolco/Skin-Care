@@ -410,7 +410,7 @@
 
   /* 화면 위쪽 머리 — 모든 탭이 같은 모양을 씁니다 */
   function mastTop() {
-    return '<div class="mast-top">' + mascot('xs') +
+    return '<div class="mast-top">' + headIcon() +
       '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span>' +
       viewSwitch() + langSwitch() + '</div>';
   }
@@ -827,6 +827,14 @@
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
       '<img src="silver-heart.jpg?v=20261210y" alt="픽셀 캐릭터" decoding="async"></span>';
   }
+
+  /* 헤더 아이콘 — 거울 프레임 바깥 장식을 걷어내고 안쪽 얼굴·상반신만 확대한 크롭.
+     시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 거울 프레임 전체(silver-heart.jpg)를 그대로 씁니다. */
+  function headIcon() {
+    return '<span class="mascot xs">' +
+      '<img src="silver-heart-head.jpg?v=20261210z" alt="픽셀 캐릭터" decoding="async"></span>';
+  }
+
 
   function sparks() {
     return '<span class="spark s1">' + SPARK + '</span><span class="spark s2">' + SPARK + '</span>';
@@ -2205,7 +2213,7 @@
     var out = [];
 
     out.push('<header class="mast small">' +
-      '<div class="mast-top">' + mascot('xs') +
+      '<div class="mast-top">' + headIcon() +
       '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span>' +
       viewSwitch() + '</div>' +
       '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +

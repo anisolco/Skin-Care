@@ -16,6 +16,11 @@
          line-height: 1.7; }
   main { max-width: 680px; margin: 0 auto; padding: 40px 22px 64px; }
   h1 { font-size: 24px; margin: 0 0 4px; }
+  /* 머리 — 앱 헤더와 같은 얼굴 확대 아이콘 (favicon·앱 아이콘은 거울 프레임 전체 그대로) */
+  .head { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 4px; }
+  .head img { width: 30px; height: 30px; flex: none; display: block; object-fit: cover; margin-top: 3px;
+              border: 1px solid var(--line); border-radius: 8px; }
+  .head h1 { margin: 0; }
   h2 { font-size: 16px; margin: 28px 0 6px; }
   h3 { font-size: 14px; margin: 18px 0 4px; }
   p { margin: 6px 0; font-size: 14px; }
@@ -27,7 +32,10 @@
 </head>
 <body>
 <main>
-  <h1>ISOL SKIN GUIDE 개인정보 처리방침</h1>
+  <div class="head">
+    <img src="silver-heart-head.jpg?v=20261210z" alt="픽셀 캐릭터" width="30" height="30" decoding="async">
+    <h1>ISOL SKIN GUIDE 개인정보 처리방침</h1>
+  </div>
   <p class="lead">시행일 2026-12-10 (2026-12-09 개정) · 운영 이솔스 · 대표 박건민 · 문의 <a href="mailto:parkpureun419@gmail.com">parkpureun419@gmail.com</a></p>
 
   <h2>1. 앱 안에서 만드는 기록</h2>
