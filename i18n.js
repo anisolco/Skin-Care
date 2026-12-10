@@ -113,6 +113,12 @@ var ISG_UI = {
 /* 영어 화면 문구 사전 — app.js에 박힌 한국어를 그대로 열쇠로 씁니다.
    한국어로 볼 때는 쓰이지 않습니다. */
 var ISG_EN_DICT = {
+  /* ---- 첫 화면 4대 카테고리 (2026-12-10) ---- */
+  '카테고리': 'Categories',
+  '먼저 카테고리를 골라 주세요': 'Pick a category first',
+  '고른 고민': 'Picked',
+  '무료 3종 포함': 'Includes 3 free',
+
   /* ---- 머리 · 공통 ---- */
   '피부 고민 질문': 'Skin concerns',
   '고민 질문': 'Concerns',
@@ -413,6 +419,8 @@ var ISG_I18N = (function () {
     if ((m = s.match(/^(\d+)월 (\d+)일$/))) return MONTHS[Number(m[1]) - 1] + ' ' + Number(m[2]);
     /* Q1 · 세부 질문 */
     if ((m = s.match(/^(\d+)개 선택 · 다음으로$/))) return m[1] + ' selected · Next';
+    if ((m = s.match(/^(\d+)개 선택$/))) return m[1] + ' picked';
+    if ((m = s.match(/^(\d+)가지 고민$/))) return m[1] + ' concerns';
     if ((m = s.match(/^고민 (\d+) \/ (\d+)$/))) return 'Concern ' + m[1] + ' of ' + m[2];
     if ((m = s.match(/^외 (\d+)개 더 있어요$/))) return 'and ' + m[1] + ' more';
     if ((m = s.match(/^고른 고민 (\d+)가지를 한 번에 정리했어요\.$/))) return 'All ' + m[1] + ' concerns in one plan.';

@@ -34,6 +34,7 @@
     answers: {},     /* stepId -> optionId */
     idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
     stage: 'q1',     /* 'q1' | 'ask' | 'result' */
+    q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 4대 카테고리 첫 화면) */
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
@@ -1085,6 +1086,7 @@
 
   function goNext() {
     var locked = '';
+    S.q1cat = '';   /* 세부 질문에 들어가면 다시 4대 카테고리 첫 화면부터 */
     for (var li = 0; li < S.picked.length; li++) {
       if (concernLocked(S.picked[li])) { locked = S.picked[li]; break; }
     }
@@ -1120,6 +1122,8 @@
   }
 
   function back() {
+    /* 카테고리 안에서는 `← 카테고리`와 같은 뜻 — 4대 카테고리 첫 화면으로 */
+    if (S.stage === 'q1' && S.q1cat) { S.q1cat = ''; render(); return; }
     var q = queue();
     if (S.stage === 'result') {
       if (!q.length) { S.stage = 'q1'; render(); return; }
@@ -1140,6 +1144,7 @@
   }
 
   function restart() {
+    S.q1cat = '';
     S.picked = [];
     S.answers = {};
     S.idx = 0;
@@ -2081,8 +2086,13 @@
     var segs = [];
     for (var i = 0; i < p.total; i++) segs.push('<i class="' + (i < p.index ? 'on' : '') + '"></i>');
     var canBack = S.stage !== 'q1';
+    /* 카테고리 안에서는 뒤로 버튼이 `← 카테고리`가 됩니다 (2026-12-10) */
+    var inCat = S.stage === 'q1' && !!S.q1cat;
     return '<div class="qbar">' +
-      '<button type="button" class="qback"' + (canBack ? ' data-act="back"' : ' disabled') + ' aria-label="뒤로">' + BACKV + '</button>' +
+      '<button type="button" class="qback' + (inCat ? ' qback-cat' : '') + '"' +
+      (inCat ? ' data-act="q1cat-back"' : (canBack ? ' data-act="back"' : ' disabled')) +
+      ' aria-label="' + (inCat ? '카테고리' : '뒤로') + '">' + BACKV +
+      (inCat ? '<span>카테고리</span>' : '') + '</button>' +
       '<div class="prog" role="progressbar" aria-label="진행" aria-valuemin="1" aria-valuemax="' + p.total + '" aria-valuenow="' + p.index + '">' + segs.join('') + '</div>' +
       '<span class="step-n">' + p.index + ' / ' + p.total + '</span>' +
       '</div>';
@@ -2312,8 +2322,101 @@
 
   /* ---------------- 고민 질문 탭 ---------------- */
 
-  function viewQ1() {
-    var opts = q1Options();
+  /* ---------------- 첫 화면 — 4대 카테고리 (2026-12-10) ----------------
+     서른두 고민을 한 목록에 늘어놓지 않고 피부 · 바디 · 두피·헤어 · 관리 네 카드로
+     먼저 나눕니다. 카드를 누르면 그 안의 고민만 보이고 `← 카테고리`로 돌아옵니다.
+     고른 고민(S.picked)은 카테고리를 오가도 그대로 남아, 피부에서 하나 바디에서 하나를
+     골라도 하단 버튼 하나로 함께 이어집니다. 카테고리 정의는 data.js의
+     FLOW.steps.q1.categories (한·영 각각)에 있습니다. */
+
+  function q1Cats() { return FLOW.steps.q1.categories || []; }
+
+  function q1Cat(id) {
+    var cs = q1Cats();
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
+    return null;
+  }
+
+  /* 카테고리에 들어가는 고민 — Q1 차례 그대로 */
+  function catOptions(cat) {
+    var opts = q1Options(), out = [], i;
+    if (!cat) return opts;
+    var groups = cat.groups || [], ids = cat.options || [];
+    for (i = 0; i < opts.length; i++) {
+      var o = opts[i];
+      if (ids.indexOf(o.id) > -1 || (o.group && groups.indexOf(o.group) > -1)) out.push(o);
+    }
+    return out;
+  }
+
+  function catPickedN(cat) {
+    var list = catOptions(cat), n = 0;
+    for (var i = 0; i < list.length; i++) if (S.picked.indexOf(list[i].id) > -1) n++;
+    return n;
+  }
+
+  /* 카테고리 안의 고민이 모두 PRO 잠금이면 카드에 PRO 표시 (한국어 무료 사용자) */
+  function catAllLocked(cat) {
+    if (proOpen()) return false;
+    var list = catOptions(cat);
+    for (var i = 0; i < list.length; i++) if (!concernLocked(list[i].id)) return false;
+    return list.length > 0;
+  }
+
+  function catCardHtml(cat) {
+    var total = catOptions(cat).length, on = catPickedN(cat);
+    var flag = '';
+    if (on) flag = '<span class="cat-sel">' + on + '개 선택</span>';
+    else if (catAllLocked(cat)) flag = '<span class="cat-pro">' + LOCKV + ' PRO</span>';
+    return '<button type="button" class="catcard' + (on ? ' on' : '') + '" data-act="q1cat" data-val="' + esc(cat.id) + '">' +
+      flag +
+      '<span class="cat-emoji" aria-hidden="true">' + esc(cat.emoji || '') + '</span>' +
+      '<span class="cat-name">' + esc(cat.label) + '</span>' +
+      (cat.hint ? '<span class="cat-hint">' + esc(cat.hint) + '</span>' : '') +
+      '<span class="cat-n">' + total + '가지 고민</span>' +
+      (cat.badge ? '<span class="cat-badge">' + esc(cat.badge) + '</span>' : '') +
+      '</button>';
+  }
+
+  /* 고민 목록 — 한 카테고리 안에 묶음이 둘 이상일 때만 묶음 이름을 붙입니다
+     (바디·두피·헤어는 '두피 · 바디 케어' 묶음을 나눈 것이라 이름이 겹칩니다). */
+  function pickRowsHtml(list) {
+    var groups = [], seen = {}, i, o, on, locked;
+    for (i = 0; i < list.length; i++) {
+      var g = list[i].group;
+      if (g && !seen[g]) { seen[g] = 1; groups.push(g); }
+    }
+    var many = groups.length > 1, lastGroup = '', out = [];
+    for (i = 0; i < list.length; i++) {
+      o = list[i];
+      if (many && o.group && o.group !== lastGroup) {
+        lastGroup = o.group;
+        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) +
+          (groupIsPro(o.group) && !proOpen() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
+      }
+      on = S.picked.indexOf(o.id) > -1;
+      locked = concernLocked(o.id);
+      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + (locked ? ' locked' : '') + '"' +
+        ' data-act="' + (locked ? 'pro-concern' : 'toggle') + '" data-val="' + esc(o.id) + '"' +
+        (locked ? ' aria-label="' + esc(o.label) + ' — PRO 이용권 필요"'
+               : ' aria-pressed="' + (on ? 'true' : 'false') + '"') + '>' +
+        thumbOrIco(o) +
+        '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
+        (locked
+          ? '<span class="pro-badge" aria-hidden="true">' + LOCKV + '<span>PRO</span></span>'
+          : '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>') +
+        '</button>');
+    }
+    return '<div class="opts dense picklist">' + out.join('') + '</div>';
+  }
+
+  function q1CtaHtml() {
+    return '<div class="cta"><button type="button" class="cta-btn" data-act="next"' +
+      (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>';
+  }
+
+  function viewQ1Home() {
+    var opts = q1Options(), cats = q1Cats(), cards = [];
     var freeN = 0, proN = 0, i;
     for (i = 0; i < opts.length; i++) {
       if (groupIsPro(opts[i].group)) proN++; else freeN++;
@@ -2330,35 +2433,39 @@
       out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 볼 수 있어요. 나머지 ' + proN +
         '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
     }
-    out.push('<div class="opts dense picklist">');
-    var lastGroup = '';
-    for (i = 0; i < opts.length; i++) {
-      var o = opts[i];
-      if (o.group && o.group !== lastGroup) {
-        lastGroup = o.group;
-        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) +
-          (groupIsPro(o.group) && !proOpen() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
-      }
-      var on = S.picked.indexOf(o.id) > -1;
-      var locked = concernLocked(o.id);
-      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + (locked ? ' locked' : '') + '"' +
-        ' data-act="' + (locked ? 'pro-concern' : 'toggle') + '" data-val="' + esc(o.id) + '"' +
-        (locked ? ' aria-label="' + esc(o.label) + ' — PRO 이용권 필요"'
-               : ' aria-pressed="' + (on ? 'true' : 'false') + '"') + '>' +
-        thumbOrIco(o) +
-        '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
-        (locked
-          ? '<span class="pro-badge" aria-hidden="true">' + LOCKV + '<span>PRO</span></span>'
-          : '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>') +
-        '</button>');
+    if (S.picked.length) {
+      out.push('<div class="picks home-picks"><span class="picks-k">고른 고민</span>' +
+        S.picked.map(function (id) { return '<span class="pick">' + esc(q1Short(id)) + '</span>'; }).join('') +
+        '</div>');
     }
-    out.push('</div>');
+    for (i = 0; i < cats.length; i++) cards.push(catCardHtml(cats[i]));
+    out.push('<p class="cat-lead">먼저 카테고리를 골라 주세요</p>');
+    out.push('<div class="catgrid">' + cards.join('') + '</div>');
     out.push('</div>');
     out.push(introFlagsHtml());
-    out.push('<div class="cta"><button type="button" class="cta-btn" data-act="next"' +
-      (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>');
+    out.push(q1CtaHtml());
     out.push(footNote());
     return '<div class="view has-cta">' + out.join('') + '</div>';
+  }
+
+  function viewQ1Cat(cat) {
+    var out = [];
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push('<h1 class="qh"><span class="qh-emoji" aria-hidden="true">' + esc(cat.emoji || '') + '</span>' +
+      esc(cat.label) + '</h1>');
+    out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
+    out.push(pickRowsHtml(catOptions(cat)));
+    out.push('</div>');
+    out.push(q1CtaHtml());
+    out.push(footNote());
+    return '<div class="view has-cta">' + out.join('') + '</div>';
+  }
+
+  function viewQ1() {
+    var cat = S.q1cat ? q1Cat(S.q1cat) : null;
+    return cat ? viewQ1Cat(cat) : viewQ1Home();
   }
 
   function viewAsk() {
@@ -3405,6 +3512,7 @@
       S.answers = {};
       S.idx = 0;
       S.stage = 'q1';
+      S.q1cat = '';
       S.tab = 'pick';
     }
     syncProBody();
@@ -4418,6 +4526,17 @@
     if (act === 'legal-back') {
       S.legal = '';
       render(true);
+      return;
+    }
+    if (act === 'q1cat') {
+      if (S.stage !== 'q1') restart();
+      S.q1cat = q1Cat(val) ? val : '';
+      render();
+      return;
+    }
+    if (act === 'q1cat-back') {
+      S.q1cat = '';
+      render();
       return;
     }
     if (act === 'toggle') {
