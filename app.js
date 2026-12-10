@@ -34,7 +34,7 @@
     answers: {},     /* stepId -> optionId */
     idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
     stage: 'q1',     /* 'q1' | 'ask' | 'result' */
-    q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 4대 카테고리 첫 화면) */
+    q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 다섯 카테고리 첫 화면) */
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
@@ -1087,7 +1087,7 @@
 
   function goNext() {
     var locked = '';
-    S.q1cat = '';   /* 세부 질문에 들어가면 다시 4대 카테고리 첫 화면부터 */
+    S.q1cat = '';   /* 세부 질문에 들어가면 다시 다섯 카테고리 첫 화면부터 */
     for (var li = 0; li < S.picked.length; li++) {
       if (concernLocked(S.picked[li])) { locked = S.picked[li]; break; }
     }
@@ -1123,7 +1123,7 @@
   }
 
   function back() {
-    /* 카테고리 안에서는 `← 카테고리`와 같은 뜻 — 4대 카테고리 첫 화면으로 */
+    /* 카테고리 안에서는 `← 카테고리`와 같은 뜻 — 다섯 카테고리 첫 화면으로 */
     if (S.stage === 'q1' && S.q1cat) { S.q1cat = ''; render(); return; }
     var q = queue();
     if (S.stage === 'result') {
@@ -1789,11 +1789,12 @@
      부위별 줄로 나눠 보여 줍니다. 한 부위만 골랐을 때는 예전처럼
      아침·저녁 두 줄 그대로입니다. */
 
-  var PART_KEYS = ['face', 'scalp', 'body'];
+  var PART_KEYS = ['face', 'scalp', 'hair', 'body'];
 
   /* 목록에 없는 결과는 cat을 보고, 그것도 아니면 얼굴로 봅니다. */
   var PART_IDS = {
     scalp: ['scalp-dry', 'scalp-oily', 'scalp-bump', 'scalp-folliculitis'],
+    hair: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'],
     body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
       'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body']
   };
@@ -1801,8 +1802,10 @@
   function partOf(r) {
     if (!r) return 'face';
     var i;
+    for (i = 0; i < PART_IDS.hair.length; i++) if (PART_IDS.hair[i] === r.id) return 'hair';
     for (i = 0; i < PART_IDS.scalp.length; i++) if (PART_IDS.scalp[i] === r.id) return 'scalp';
     for (i = 0; i < PART_IDS.body.length; i++) if (PART_IDS.body[i] === r.id) return 'body';
+    if (r.cat === 'hair') return 'hair';
     if (r.cat === 'scalp') return 'scalp';
     if (r.cat === 'body') return 'body';
     return 'face';
@@ -1811,7 +1814,7 @@
   function partLabel(key) {
     var P = UI.part || {};
     if (P[key]) return P[key];
-    return key === 'scalp' ? '두피' : key === 'body' ? '바디' : '얼굴';
+    return key === 'scalp' ? '두피' : key === 'hair' ? '헤어' : key === 'body' ? '바디' : '얼굴';
   }
 
   /* 한 줄 안의 순서 — 세안 → 각질·수분 토너 → 수분 세럼·로션 → 보습 크림
@@ -1905,9 +1908,11 @@
     return 35;
   }
 
-  function scalpLine(isAm, steps) {
+  /* 두피와 헤어를 따로 보여 줄 때 헤어 줄은 샴푸 없이 시작합니다
+     (두피 줄이 이미 샴푸로 시작하므로 같은 샴푸가 두 번 나오지 않게) — noShampoo */
+  function scalpLine(isAm, steps, noShampoo) {
     var seq = steps.slice(), box = [], i;
-    if (!isAm && !hasShampoo(seq)) seq.unshift('샴푸');
+    if (!isAm && !noShampoo && !hasShampoo(seq)) seq.unshift('샴푸');
     for (i = 0; i < seq.length; i++) box.push({ t: seq[i], r: hairRank(seq[i]), i: i });
     box.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
     var out = [];
@@ -1987,7 +1992,7 @@
     }
 
     /* ① 고른 고민의 단계를 부위별로 모읍니다 */
-    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, body: { am: [], pm: [] } };
+    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, hair: { am: [], pm: [] }, body: { am: [], pm: [] } };
     var allAm = [], allPm = [];
     for (i = 0; i < list.length; i++) {
       var r = resultById(list[i].id);
@@ -2014,21 +2019,25 @@
       var amSteps = cap(uniqTexts(b.am, clashAm), 3);
       var pmSteps = cap(uniqTexts(b.pm, clashPm), 3);
       if (!amSteps.length && !pmSteps.length) continue;
+      /* 두피 줄이 함께 있으면 헤어 줄은 샴푸 없이(두피 줄에서 한 번만 감기) */
+      var noWash = key === 'hair' && !!byKey.scalp;
       var item = {
         key: key,
         am: key === 'face' ? faceLine(true, amSteps)
-          : key === 'scalp' ? scalpLine(true, amSteps) : bodyLine(true, amSteps),
+          : key === 'scalp' ? scalpLine(true, amSteps)
+          : key === 'hair' ? scalpLine(true, amSteps) : bodyLine(true, amSteps),
         pm: key === 'face' ? faceLine(false, pmSteps)
-          : key === 'scalp' ? scalpLine(false, pmSteps) : bodyLine(false, pmSteps)
+          : key === 'scalp' ? scalpLine(false, pmSteps)
+          : key === 'hair' ? scalpLine(false, pmSteps, noWash) : bodyLine(false, pmSteps)
       };
       parts.push(item);
       byKey[key] = item;
     }
 
     /* ③ 기록·체크리스트가 쓰는 한 줄 — 아침은 얼굴부터, 저녁은 머리 → 얼굴 → 몸 */
-    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'body'];
+    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'hair', 'body'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) amFlat = amFlat.concat(byKey[order[i]].am);
-    order = ['scalp', 'face', 'body'];
+    order = ['scalp', 'hair', 'face', 'body'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) pmFlat = pmFlat.concat(byKey[order[i]].pm);
     if (!parts.length) {
       amFlat = ROUTINE_BASE.am.slice();
@@ -2314,8 +2323,8 @@
 
   /* ---------------- 고민 질문 탭 ---------------- */
 
-  /* ---------------- 첫 화면 — 4대 카테고리 (2026-12-10) ----------------
-     서른두 고민을 한 목록에 늘어놓지 않고 피부 · 바디 · 두피·헤어 · 관리 네 카드로
+  /* ---------------- 첫 화면 — 다섯 카테고리 (2026-12-10) ----------------
+     서른두 고민을 한 목록에 늘어놓지 않고 피부 · 바디 · 두피 · 헤어 · 관리 다섯 카드로
      먼저 나눕니다. 카드를 누르면 그 안의 고민만 보이고 `← 카테고리`로 돌아옵니다.
      고른 고민(S.picked)은 카테고리를 오가도 그대로 남아, 피부에서 하나 바디에서 하나를
      골라도 하단 버튼 하나로 함께 이어집니다. 카테고리 정의는 data.js의
@@ -4283,15 +4292,15 @@
     S.mycKey = '';
   }
 
-  /* 결과 → 4개 영역. 물어본 4대 카테고리(피부 · 바디 · 두피·헤어 · 관리)와 같은 이름을 씁니다 */
+  /* 결과 → 다섯 영역. 물어본 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리)와 같은 이름을 씁니다 */
   function myAreaOf(id) {
     var r = resultById(id);
     if (!r) return 'skin';
     if (CARE_KINDS[r.kind]) return 'care';
-    /* 머릿결 고민(hair-*)은 두피·헤어 영역으로 — 샴푸 → 헤어 케어 순서에 붙습니다 */
-    if (/^hair-/.test(r.id) || r.cat === 'hair' || r.part === 'scalp') return 'scalp';
+    /* 머릿결 고민(hair-*)은 헤어 영역 — 두피와 따로 세어 케어 순서를 나눕니다 */
+    if (/^hair-/.test(r.id) || r.cat === 'hair') return 'hair';
     var p = partOf(r);
-    return p === 'scalp' ? 'scalp' : p === 'body' ? 'body' : 'skin';
+    return p === 'scalp' ? 'scalp' : p === 'hair' ? 'hair' : p === 'body' ? 'body' : 'skin';
   }
 
   function areaMeta(id) {
@@ -4313,15 +4322,17 @@
 
   /* 영역별 아침·저녁 순서 — 기존 루틴 규칙(세안 → 수분 → 보습 → 연고 → 오일 → 선크림)을
      그대로 쓰고, 관리 영역만 세안·선크림 없이 성분 겹침 순서만 남깁니다. */
-  function areaRoutine(area, ids) {
+  function areaRoutine(area, ids, others) {
     var amE = areaSteps(ids, 'am'), pmE = areaSteps(ids, 'pm');
     var clashAm = clashActs(amE), clashPm = clashActs(pmE);
     /* 두피·헤어는 샴푸·트리트먼트·미스트·오일까지 단계가 많아 4개까지 남깁니다 */ 
-    var lim = (area === 'care' || area === 'scalp') ? 4 : 3;
+    var lim = (area === 'care' || area === 'scalp' || area === 'hair') ? 4 : 3;
     var amT = cap(uniqTexts(amE, clashAm), lim);
     var pmT = cap(uniqTexts(pmE, clashPm), lim);
     if (area === 'skin') return { am: faceLine(true, amT), pm: faceLine(false, pmT) };
     if (area === 'scalp') return { am: amT, pm: scalpLine(false, pmT) };
+    /* 헤어 영역 — 두피 영역이 함께 있으면 샴푸는 두피 줄에서 한 번만 */
+    if (area === 'hair') return { am: amT, pm: scalpLine(false, pmT, (others || []).indexOf('scalp') > -1) };
     if (area === 'body') return { am: amT, pm: bodyLine(false, pmT) };
     return { am: orderSteps(unique(amT)), pm: orderSteps(unique(pmT)) };
   }
@@ -4397,8 +4408,8 @@
     return tips;
   }
 
-  function areaHtml(area, ids, allIds) {
-    var meta = areaMeta(area), rt = areaRoutine(area, ids), tips = areaTips(area, ids, allIds);
+  function areaHtml(area, ids, allIds, live) {
+    var meta = areaMeta(area), rt = areaRoutine(area, ids, live), tips = areaTips(area, ids, allIds);
     var out = [];
     out.push('<section class="co co-' + area + '">');
     out.push('<div class="co-h"><span class="co-e" aria-hidden="true">' + esc(meta.emoji) + '</span>' +
@@ -4452,7 +4463,7 @@
 
   function careOrderHtml() {
     var items = mycLoad(), ids = [], by = {}, live = [], i;
-    var AREAS = ['skin', 'scalp', 'body', 'care'];
+    var AREAS = ['skin', 'scalp', 'hair', 'body', 'care'];
     for (i = 0; i < AREAS.length; i++) by[AREAS[i]] = [];
     for (i = 0; i < items.length; i++) {
       var id = items[i].r[0];
@@ -4465,7 +4476,7 @@
     out.push('<section class="careo" aria-label="' + esc(mc('orderTitle')) + '">');
     out.push('<div class="sect-h"><h2>' + esc(mc('orderTitle')) + '</h2></div>');
     out.push('<p class="sect-sub">' + esc(mc('orderSub').split('{n}').join(String(ids.length))) + '</p>');
-    for (i = 0; i < live.length; i++) out.push(areaHtml(live[i], by[live[i]], ids));
+    for (i = 0; i < live.length; i++) out.push(areaHtml(live[i], by[live[i]], ids, live));
     out.push('</section>');
     return out.join('');
   }

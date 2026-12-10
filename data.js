@@ -54,15 +54,18 @@ var FLOW = {
 
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
-      /* 2026-12-10 첫 화면 — 4대 카테고리(피부 · 바디 · 두피·헤어 · 관리).
+      /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
          카드를 누르면 그 카테고리의 고민 목록이 열리고, `← 카테고리`로 돌아옵니다.
-         groups 는 묶음 단위로 들어가는 카테고리, options 는 묶음 하나를 둘로 나눌 때
-         (두피 · 바디 케어 묶음 → 바디 / 두피·헤어) 고민 id 로 지정합니다.
-         목록에 없는 id 는 그 판에 항목이 없으므로 그냥 건너뜁니다. */
+         groups 는 묶음 단위로 들어가는 카테고리, options 는 묶음 하나를 나눌 때
+         (두피 · 바디 케어 묶음 → 바디 / 두피 / 헤어) 고민 id 로 지정합니다.
+         목록에 없는 id 는 그 판에 항목이 없으므로 그냥 건너뜁니다.
+         2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
+         `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
         { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'], badge: '무료 3종 포함' },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: '두피·헤어', emoji: '💆', hint: '비듬 · 두피 트러블 · 머릿결', options: ['dandruff', 'scalpacne', 'hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
+        { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 각질 · 뾰루지', options: ['dandruff', 'scalpacne'] },
+        { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 반곱슬 · 가는 모발', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [
@@ -3927,14 +3930,17 @@ var FLOW = {
 
         { id: 'wash', label: 'Cleansers' }
       ],
-      /* 2026-12-10 first screen — four big categories (Skin · Body · Scalp & Hair ·
+      /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
          Care & Actives). Tapping a card opens that category's concerns and
          `← category` comes back. groups takes whole groups; options names single
-         concerns when one group is split (Scalp & body care → Body / Scalp & Hair). */
+         concerns when one group is split (Scalp & body care → Body / Scalp / Hair).
+         2026-12-10 night — the single `Scalp & Hair` card became `Scalp`
+         (flakes and bumps) and `Hair` (four hair-texture concerns). */
       categories: [
         { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'wash'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · feet', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite'] },
-        { id: 'scalp', label: 'Scalp & Hair', emoji: '💆', hint: 'Flakes · scalp bumps · hair texture', options: ['dandruff', 'scalpacne', 'hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
+        { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · buildup · bumps', options: ['dandruff', 'scalpacne'] },
+        { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · frizzy · flat', options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
       ],
       options: [

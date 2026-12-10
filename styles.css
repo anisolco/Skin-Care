@@ -5003,7 +5003,7 @@ html[data-theme="dark"] {
   color: var(--muted);
 }
 
-/* ---------------- 2026-12-10 첫 화면 4대 카테고리 ---------------- */
+/* ---------------- 2026-12-10 첫 화면 다섯 카테고리 ---------------- */
 .cat-lead {
   margin: 18px 2px 0;
   font-family: var(--mono);
@@ -5100,6 +5100,40 @@ html[data-theme="dark"] {
 }
 .cat-pro { background: var(--line-strong); color: var(--ink); }
 .cat-pro svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* 다섯 카드 — 마지막 홀수 카드(관리)는 두 칸을 다 쓰는 가로 카드 (2026-12-10 밤)
+   이모지 · 이름/설명 · 고민 수를 한 줄에 놓아, 두 칸 폭에서도 비어 보이지 않게 합니다. */
+.catgrid > .catcard:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 1px;
+  min-height: 0;
+  padding: 13px 15px 14px;
+}
+.catgrid > .catcard:last-child:nth-child(odd) .cat-emoji {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: calc(25px * var(--fs));
+}
+.catgrid > .catcard:last-child:nth-child(odd) .cat-name { grid-column: 2; grid-row: 1; margin-top: 0; }
+.catgrid > .catcard:last-child:nth-child(odd) .cat-hint { grid-column: 2; grid-row: 2; margin-top: 1px; }
+.catgrid > .catcard:last-child:nth-child(odd) .cat-n {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin-top: 0;
+  padding-top: 0;
+  text-align: right;
+}
+.catgrid > .catcard:last-child:nth-child(odd) .cat-badge {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  justify-self: start;
+}
+.catgrid > .catcard:last-child:nth-child(odd) .cat-sel,
+.catgrid > .catcard:last-child:nth-child(odd) .cat-pro { top: 9px; right: 11px; }
 .home-picks { margin-top: 12px; align-items: center; }
 .picks-k {
   font-family: var(--mono);

@@ -18,7 +18,7 @@ var ISG_UI = {
     proPrice: '20,000원',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
-    part: { face: '얼굴', scalp: '두피', body: '바디' },
+    part: { face: '얼굴', scalp: '두피', hair: '헤어', body: '바디' },
     /* 내 기록 탭 — 내 현재 고민 · 4개 영역 맞춤 케어 순서 (2026-12-10) */
     mycare: {
       title: '내 현재 고민',
@@ -29,7 +29,7 @@ var ISG_UI = {
       doneAria: '해결됨으로 지우기',
       toastDone: '해결됨으로 지웠어요',
       orderTitle: '나만의 케어 순서',
-      orderSub: '남은 고민 {n}개로 피부 · 두피 · 바디 · 관리 순서를 다시 맞췄어요.',
+      orderSub: '남은 고민 {n}개로 피부 · 두피 · 헤어 · 바디 · 관리 순서를 다시 맞췄어요.',
       am: '아침',
       pm: '저녁',
       avoid: '이건 피해요',
@@ -62,7 +62,7 @@ var ISG_UI = {
     proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
     /* 2026-12-09 방침 — 영어판은 전면 무료라 이용권·가격 표기가 없습니다. */
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
-    part: { face: 'Face', scalp: 'Scalp', body: 'Body' },
+    part: { face: 'Face', scalp: 'Scalp', hair: 'Hair', body: 'Body' },
     mycare: {
       title: 'My concerns now',
       sub: 'These are the states you picked in the concern questions. Tap Done once it clears up and the care order below is recalculated.',
@@ -72,7 +72,7 @@ var ISG_UI = {
       doneAria: 'Mark as resolved and remove',
       toastDone: 'Removed as resolved',
       orderTitle: 'My care order',
-      orderSub: 'Rebuilt for the remaining {n} concerns — skin, scalp, body and care & actives.',
+      orderSub: 'Rebuilt for the remaining {n} concerns — skin, scalp, hair, body and care & actives.',
       am: 'Morning',
       pm: 'Evening',
       avoid: 'Avoid this',
