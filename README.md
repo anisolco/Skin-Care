@@ -678,3 +678,32 @@ python3 -m http.server 8080
 - **검사**: `run_tests.py` 1,137 · `lang_check.py` 70 · `part_check.py` 43 · `pair_check.py` 44 ·
   `unit_check.py` 5 · `cat_split_check.py` 390 · `web_check.py` 전부 통과. `spec.js`는 바디 11개 목록,
   새 결과 5종의 상품·홈케어, 바디 케어 순서를 확인합니다.
+
+## 헤어 고민 5종 추가 (2026-12-10 밤)
+
+사용자가 헤어 카테고리에 넣을 고민 다섯 개를 카드에서 전부 골라,
+`헤어` 카테고리가 **4 → 9개**가 됐습니다(웹·피클 미니앱 모두, 영어판 포함).
+
+| 고민 id | 이름 (한 / 영) | 추천 성분 | 대표 상품 2종 |
+| --- | --- | --- | --- |
+| `hair-heat` | 고데기·드라이 열 손상 보호 / Heat damage from straighteners and dryers | 아미노산·실리콘 히트 프로텍트 + 판테놀 | 토코보 히트 프루프 헤어 미스트 02 100ml · 미센트01 헤어에센스 200ml |
+| `hair-shine` | 윤기 없이 칙칙한 머릿결 / Dull hair with no shine | 실크 단백질·아르간 광택 오일 | 실크테라피 오리지널 헤어에센스 130ml · 하라즈 아르간 오일 100ml(기존) |
+| `hair-color` | 염색·탈색 물빠짐과 노란기 / Colour fading and brassiness after dyeing | 보색(퍼플) 샴푸 + 컬러 케어 트리트먼트 | 파놀라 노옐로우 보색샴푸 1L · 헤어플러스 컬러본드 보색 트리트먼트 300ml |
+| `hair-tangle` | 심하게 엉키고 빗질에 끊기는 모발 / Hair that tangles badly and snaps when combed | 디탱글링 미스트 + 노워시 트리트먼트 | 미쟝센 퍼펙트 엉킴제로 150ml · 실크테라피 노워시 트리트먼트 200ml |
+| `hair-static` | 겨울철 정전기·잔머리 들뜸 / Winter static and flyaway hair | 잔머리 픽서 스틱 + 안티스태틱 크림 | 실크테라피 프리즈 컨트롤 헤어 크림(150ml×2) · 아임핑키 잔머리 스틱 왁스 20g |
+
+- **새 상품 9종**: 모두 쿠팡 파트너스에서 발급해 `curl -I` 302를 확인했습니다 —
+  `jm5VTEk7l6` 토코보 10,710원 · `jm5Xt1Mace` 미센트01 15,500원 · `jm5Y3iDaQC` 실크테라피 오리지널 18,900원 ·
+  `jm52Z2qebY` 파놀라 16,140원 · `jm54rB7v7R` 헤어플러스 15,100원 · `jm5500eI2e` 미쟝센 7,770원 ·
+  `jm5ZMSFxQW` 실크테라피 노워시 17,520원 · `jm57jCBgui` 아임핑키 12,250원 · `jm51r0CmKy` 실크테라피 크림 38,880원.
+  `downloads/skin_guide_partner_links.json` 97 → **106건**(영어판은 같은 id의 아마존 검색링크).
+- **결과 카드**: 기존 헤어 결과와 같은 스키마에 `cat: 'hair'`를 씁니다 — 부위 판정은 `partOf()`가 `cat`으로도
+  헤어를 알아보고, `myAreaOf()`의 `hair-*` 규칙과 함께 동작합니다.
+- **`차이` 줄**: 열(미스트 ↔ 에센스), 윤기(실크 ↔ 아르간), 엉킴(엉킴제로 ↔ 노워시), 정전기(스틱 ↔ 크림)처럼
+  **둘 중 하나를 고르는 쌍**에만 넣고, 컬러(샴푸 + 트리트먼트)는 단계가 달라 넣지 않았습니다.
+- **내 기록 케어 순서**: `HAIR_RULES`에 노워시(45)·헤어크림(45)·스틱·픽서(60)를 더해
+  **샴푸 → 트리트먼트 → 디탱글링·열보호 미스트 → 헤어크림·오일 → 잔머리 스틱** 순으로 정렬됩니다.
+- 자료 규모: 고민 선택지 50(웹·미니앱 공통 46+웹 전용 바디 4) · 결과 135 · 상품 106종.
+- **검사**: `run_tests.py` 1,137 · `lang_check.py` 70 · `part_check.py` 43 · `pair_check.py` 51 ·
+  `unit_check.py` 5 · `cat_split_check.py` 390 통과. `pair_check.py`에 헤어 5종 카드(상품 2개·차이 줄 위치) 검사를,
+  `run_tests.py`·`spec.js`에 새 결과 5종의 필수 필드·홈케어 3줄·카테고리 9개 검사를 더했습니다.
