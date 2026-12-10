@@ -21,8 +21,11 @@ var ISG_UI = {
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
     part: { face: '얼굴', scalp: '두피', body: '바디' },
     shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기',
+      naverK: '네이버 스토어', naverMini: '네이버', naverAria: ' 네이버 스토어에서 보기',
       pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개' },
     proRequiredSuffix: ' — PRO 이용권 필요',
+    /* 의료법·약사법 안전선 — 결과 화면 하단 고지 영역에 한 번만 표시 */
+    medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
       title: 'ISOL SKIN GUIDE — 피부 고민 가이드',
@@ -43,7 +46,9 @@ var ISG_UI = {
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
     part: { face: 'Face', scalp: 'Scalp', body: 'Body' },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
+      naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
       pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern' },
+    medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
       title: 'ISOL SKIN GUIDE — Skin concern guide',
@@ -94,8 +99,9 @@ var ISG_UI = {
         { h: '5. Cookies and tracking', p: [
           'This site uses no cookies of its own and no visitor analytics. If you follow a product link to Amazon, that seller’s cookie policy applies.'
         ] },
-        { h: '6. Privacy contact', p: [
-          'Anisol · parkpureun419@gmail.com'
+        { h: '6. Privacy contact · Seller information', p: [
+          'Business name Isolseu · Representative Park Geonmin · parkpureun419@gmail.com · +82 10-4059-9485',
+          'Business registration number: to be added once issued.'
         ] },
         { h: '7. Effect of this policy', p: [
           'This policy applies from 2026-12-09. Changes are posted on the site.'
@@ -403,8 +409,8 @@ var ISG_I18N = (function () {
     if ((m = s.match(/^(\d+)개$/))) return m[1];
     if ((m = s.match(/^‘(.+)’ 고민은$/))) return 'The “' + m[1] + '” concern';
     if ((m = s.match(/^(.+) 삭제$/))) return 'Delete ' + m[1];
-    if ((m = s.match(/^시행일 ([\d-]+) · 운영 안이솔 · 문의 (.+)$/))) {
-      return 'Effective ' + m[1] + ' · Operated by Anisol · Contact ' + m[2];
+    if ((m = s.match(/^시행일 ([\d-]+) · 운영 (.+) · 문의 (.+)$/))) {
+      return 'Effective ' + m[1] + ' · Operated by ' + (m[2] === '이솔스' ? 'Isolseu' : m[2]) + ' · Contact ' + m[3];
     }
     return null;
   }

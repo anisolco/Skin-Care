@@ -24,7 +24,7 @@
   var FLOW = null, RESULTS = [], RED_FLAGS = {}, LOG_STATES = [], HOME = {}, HOMECARE_BASE = [],
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
-      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', SHOP_LINKS = [],
+      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [],
       ROUTINE_BASE = { am: [], pm: [] };
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
@@ -239,7 +239,7 @@
     OINTMENTS = d.OINTMENTS; OINT_RULES = d.OINT_RULES; REVIEW_NOTE = d.REVIEW_NOTE; CARE = d.CARE;
     HYDRATION = d.HYDRATION; BARRIER = d.BARRIER; BRIGHT = d.BRIGHT; WRINKLE = d.WRINKLE;
     EXFOL = d.EXFOL; SOOTHE = d.SOOTHE; ANTIOX = d.ANTIOX; BANS = d.BANS; PRODUCTS = d.PRODUCTS;
-    ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE;
+    ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
     SHOP_LINKS = d.SHOP_LINKS; ROUTINE_BASE = d.ROUTINE_BASE;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
@@ -255,7 +255,7 @@
     d.WRINKLE = WRINKLE; d.EXFOL = EXFOL; d.SOOTHE = SOOTHE; d.ANTIOX = ANTIOX; d.BANS = BANS;
     d.CONFLICTS = CONFLICTS; d.MIX_RULES = MIX_RULES; d.HOME = HOME; d.HOMECARE_BASE = HOMECARE_BASE;
     d.PRODUCTS = PRODUCTS; d.CONFLICT_WARN = CONFLICT_WARN; d.ROUTINE_BASE = ROUTINE_BASE;
-    d.SHOP_LINKS = SHOP_LINKS; d.SHOP_NOTE = SHOP_NOTE; d.REVIEW_NOTE = REVIEW_NOTE;
+    d.SHOP_LINKS = SHOP_LINKS; d.SHOP_NOTE = SHOP_NOTE; d.NAVER_NOTE = NAVER_NOTE; d.REVIEW_NOTE = REVIEW_NOTE;
     d.OINT_RULES = OINT_RULES; d.RED_FLAGS = RED_FLAGS;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
   }
@@ -1319,18 +1319,59 @@
     return null;
   }
 
+  /* ---------------- 네이버 쇼핑 커넥트 (2026-12-10) ----------------
+     SHOP_LINKS·성분표 항목의 `naver`(배열)에 발급받은 네이버 링크를 담습니다.
+     한국어 화면에서만 그리고, 쿠팡 버튼 옆에 '네이버 스토어' 버튼을 나란히 둡니다.
+     영어판에는 네이버 링크를 넣지 않으므로 영어 화면에는 나오지 않습니다. */
+  function hasNaver(l) { return LANG !== 'en' && !!(l && l.naver && l.naver.length); }
+
+  /* 쿠팡 버튼 옆에 나란히 붙는 작은 네이버 버튼 (가격 표시) */
+  function naverPill(o) {
+    return '<a class="shop-naver" href="' + esc(o.url) + '" target="_blank" rel="noopener sponsored"' +
+      ' title="' + esc(o.product + (o.store ? ' · ' + o.store : '')) + '"' +
+      ' aria-label="' + esc(o.product + UI.shop.naverAria) + '">' +
+      '<span class="shop-k">' + esc(UI.shop.naverK) + '</span>' +
+      (o.price ? '<b>' + won(o.price) + '</b>' : '') + '</a>';
+  }
+
+  /* 쿠팡 상품이 없는 성분(비사보롤) — 네이버 상품 카드 */
+  function naverCard(o) {
+    return '<a class="shop-naver-card" href="' + esc(o.url) + '" target="_blank" rel="noopener sponsored"' +
+      ' aria-label="' + esc(o.product + UI.shop.naverAria) + '">' +
+      '<span class="shop-top"><span class="shop-k">' + esc(UI.shop.naverK) + '</span>' +
+      (o.store ? '<span class="shop-ing">' + esc(o.store) + '</span>' : '') + '</span>' +
+      '<span class="shop-t">· ' + esc(o.product) + (o.price ? ' <b>(' + won(o.price) + ')</b>' : '') + '</span></a>';
+  }
+
+  function naverCards(list) {
+    if (!hasNaver({ naver: list })) return '';
+    return list.map(naverCard).join('');
+  }
+
   function shopAnchor(l, cls) {
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
-    return '<a class="' + cls + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
+    var co = (l.url || l.q) ? '<a class="' + cls + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
       '<span class="shop-top"><span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
       '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
       '<span class="shop-t">· ' + esc(l.product) + price + '</span>' +
-      '</a>';
+      '</a>' : '';
+    var nv = hasNaver(l) ? (l.naver.length > 1
+      ? '<span class="shop-naver-col">' + l.naver.map(naverPill).join('') + '</span>'
+      : l.naver.map(naverPill).join('')) : '';
+    if (co && nv) return '<div class="shop-pair">' + co + nv + '</div>';
+    if (co) return co;
+    if (nv) return '<div class="shop-pair">' + nv + '</div>';
+    return '';
   }
 
   function shopMini(l) {
-    return '<a class="shop-mini" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
+    var out = '<a class="shop-mini" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc(l.product + UI.shop.ariaSuffix) + '">' + esc(UI.shop.mini) + '</a>';
+    if (hasNaver(l)) {
+      out += '<a class="shop-mini shop-mini-naver" href="' + esc(l.naver[0].url) + '" target="_blank" rel="noopener sponsored"' +
+        ' aria-label="' + esc(l.naver[0].product + UI.shop.naverAria) + '">' + esc(UI.shop.naverMini) + '</a>';
+    }
+    return out;
   }
 
   function shopBlock(links, title, diffHtml) {
@@ -1379,11 +1420,13 @@
   /* 카드 안 — 짧은 이름으로 두 줄 */
   function shopAnchorShort(l) {
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
-    return '<a class="shop-a shop-a-sm" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
+    var co = '<a class="shop-a shop-a-sm" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc((l.short || l.product) + UI.shop.ariaSuffix) + '">' +
       '<span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
       '<span class="shop-t">' + esc(l.short || l.product) + price + '</span>' +
       '</a>';
+    if (!hasNaver(l)) return co;
+    return '<div class="shop-pair shop-pair-sm">' + co + l.naver.map(naverPill).join('') + '</div>';
   }
 
 
@@ -1401,7 +1444,9 @@
 
   /* 공정위 대가성 고지 — 쿠팡 링크가 보이는 화면 하단에 */
   function shopNoteHtml() {
-    return '<p class="shop-note">' + esc(SHOP_NOTE) + '</p>';
+    /* 쿠팡 파트너스 고지 + 네이버 쇼핑 커넥트 고지를 한 블록에 이어 씁니다 */
+    return '<p class="shop-note">' + esc(SHOP_NOTE) +
+      (NAVER_NOTE ? '<br>' + esc(NAVER_NOTE) : '') + '</p>';
   }
 
   /* 매일 홈케어 항목에 붙는 생활템 링크 — 상품명 대신 짧은 tag 로 표시 */
@@ -1941,8 +1986,14 @@
       '</div>';
   }
 
-  function footNote() {
-    return '<p class="foot-note">의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>' +
+  /* 의료법·약사법 — 결과 화면 하단 고지 영역에 딱 한 번만 두는 고정 문구 */
+  function medNotice() {
+    return '<p class="foot-note foot-med">' + esc(UI.medNotice) + '</p>';
+  }
+
+  /* skipMedical=true 이면 의료 문구를 빼고 법적 링크만 — 결과 화면은 medNotice()가 대신합니다 */
+  function footNote(skipMedical) {
+    return (skipMedical ? '' : '<p class="foot-note">의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.</p>') +
       legalLinksHtml();
   }
 
@@ -1981,7 +2032,7 @@
       { h: '제5조 서비스의 성격과 한계', p: [
         '이 서비스는 의학적 진단·처방이 아닌 성분·루틴 참고 가이드입니다. 피부 질환이 의심되거나 증상이 심하면 의료기관(피부과) 진료를 먼저 받으세요.',
         '성분·제품 정보와 가격은 판매처 사정에 따라 달라질 수 있고, 제품 구매 계약은 판매처의 약관을 따릅니다.',
-        '제품 링크에는 쿠팡 파트너스 등 대가성 광고(제휴) 링크가 포함될 수 있으며, 이 경우 운영자가 일정 수수료를 받습니다. 구매 가격은 이용자에게 같습니다.'
+        '제품 링크에는 쿠팡 파트너스·네이버 쇼핑 커넥트 등 대가성 광고(제휴) 링크가 포함될 수 있으며, 이 경우 운영자가 일정 수수료를 받습니다. 구매 가격은 이용자에게 같습니다.'
       ] },
       { h: '제6조 서비스 변경·중단', p: [
         '운영자는 서비스 내용을 바꾸거나 중단할 수 있으며, 중요한 변경은 사이트에 미리 알립니다. 부득이하게 서비스를 중단하는 경우에는 남은 이용 기간에 대해 환불 등 상응하는 조치를 합니다.'
@@ -1996,11 +2047,11 @@
         '브라우저 기록을 지우거나 기기를 바꾸면 함께 사라지며, 운영자가 복구해 드릴 수 없습니다.'
       ] },
       { h: '2. 이용권 구매 때 받는 정보', p: [
-        'PRO 이용권을 신청하실 때 신청서(구글 폼)로 이름(또는 닉네임), 이메일(또는 연락처), 입금자명, 신청일을 받습니다.',
-        '받은 정보는 입금 확인, 이용권 코드 발급, 만료와 이용 안내를 위해서만 씁니다.'
+        'PRO 이용권을 신청하실 때 신청서(구글 폼)로 이름, 이메일(코드를 보내 드릴 주소), 연락처(휴대전화 번호), 입금자명을 받습니다.',
+        '수집·이용 목적은 이용권 발급(입금 확인·코드 발송)과 고객 응대이며, 그 밖의 목적으로는 쓰지 않습니다.'
       ] },
       { h: '3. 보유 기간과 파기', p: [
-        '이용권 만료와 안내가 끝나면 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.'
+        '받은 정보는 이용권 발급과 고객 응대가 끝나는 때(이용권 만료 시점)까지 보관하고, 그 뒤에는 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.'
       ] },
       { h: '4. 제3자 제공과 처리 위탁', p: [
         '받은 정보를 마케팅이나 다른 목적으로 제3자에게 제공하지 않습니다.',
@@ -2010,13 +2061,14 @@
         '언제든지 본인 정보의 열람·정정·삭제·처리 정지를 ' + LEGAL_CONTACT + ' 으로 요청할 수 있고, 확인한 뒤 지체 없이 처리합니다.'
       ] },
       { h: '6. 쿠키와 추적 · 방문 통계', p: [
-        '이 사이트는 쿠키를 쓰지 않습니다. 방문 통계는 쿠키나 개인 식별자 없이 GoatCounter(goatcounter.com)로 페이지 경로와 단계별 이벤트만 익명 집계하며, 이름·이메일·IP 원문처럼 개인을 알아볼 수 있는 정보는 저장하지 않습니다. 제품 링크를 눌러 쿠팡·아마존으로 이동하면 그 판매처의 쿠키 정책이 적용됩니다.'
+        '이 사이트는 쿠키를 쓰지 않습니다. 방문 통계는 쿠키나 개인 식별자 없이 GoatCounter(goatcounter.com)로 페이지 경로와 단계별 이벤트만 익명 집계하며, 이름·이메일·IP 원문처럼 개인을 알아볼 수 있는 정보는 저장하지 않습니다. 제품 링크를 눌러 쿠팡·네이버·아마존으로 이동하면 그 판매처의 쿠키 정책이 적용됩니다.'
       ] },
-      { h: '7. 개인정보 보호책임자', p: [
-        '안이솔 · ' + LEGAL_CONTACT
+      { h: '7. 개인정보 보호책임자 · 판매자 정보', p: [
+        '상호 이솔스 · 대표 박건민 · ' + LEGAL_CONTACT + ' · 010-4059-9485',
+        '사업자등록번호는 발급 확인 후 추가로 기재합니다.'
       ] },
       { h: '8. 방침의 효력', p: [
-        '이 방침은 2026-12-09부터 적용됩니다. 내용이 바뀌면 사이트에 공지합니다.'
+        '이 방침은 2026-12-10부터 적용됩니다. 내용이 바뀌면 사이트에 공지합니다.'
       ] }
     ]
   };
@@ -2040,7 +2092,7 @@
       '<div class="mast-top">' + mascot('xs') +
       '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span></div>' +
       '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +
-      '<p class="mast-p">시행일 2026-12-09 · 운영 안이솔 · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
+      '<p class="mast-p">시행일 2026-12-10 · 운영 이솔스 · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
       '</header>');
 
     out.push('<section class="legal" aria-label="' + esc(meta.h) + '">');
@@ -2414,7 +2466,8 @@
     out.push(homeBaseHtml('', homeShop));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
-    out.push(footNote());
+    out.push(medNotice());
+    out.push(footNote(true));
     if (shops.length || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
@@ -2494,7 +2547,8 @@
 
     out.push(actsHtml(saved, ids));
     out.push('</div>');
-    out.push(footNote());
+    out.push(medNotice());
+    out.push(footNote(true));
     /* 카드에 상품 링크가 하나라도 보이면 공정위 고지를 한 번 붙입니다 */
     for (var ci = 0; ci < list.length; ci++) {
       if (shopPair(resultById(list[ci].id)).length) { cardShop = true; break; }
@@ -2732,6 +2786,7 @@
           '</div>' +
           (h.note ? '<p class="hyd-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
           (l ? '<div class="hyd-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          naverCards(h.naver) +
           '</div>');
       }
       out.push('</article>');
@@ -2771,6 +2826,7 @@
           '</div>' +
           (h.note ? '<p class="bar-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
           (l ? '<div class="bar-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          naverCards(h.naver) +
           '</div>');
       }
       out.push('</article>');
@@ -2810,6 +2866,7 @@
           '</div>' +
           (h.note ? '<p class="bri-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
           (l ? '<div class="bri-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          naverCards(h.naver) +
           '</div>');
       }
       out.push('</article>');
@@ -2851,6 +2908,7 @@
           '</div>' +
           (h.note ? '<p class="ing-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
           (l ? '<div class="ing-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          naverCards(h.naver) +
           '</div>');
       }
       out.push('</article>');
@@ -2946,6 +3004,7 @@
           '<p class="care-key">' + esc(c.key) + '</p>' +
           '<p class="care-note">' + esc(c.note) + '</p>' +
           (l ? shopAnchor(l, 'shop-link') : '') +
+          naverCards(c.naver) +
           '</article>';
       }).join('') +
       '</div></section>');

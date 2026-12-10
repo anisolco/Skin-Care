@@ -2721,7 +2721,11 @@ var BRIGHT = [
     for: '민감성 · 칙칙한 피부',
     desc: '카모마일 등에 존재하는 성분으로 피부 진정·항염 작용이 알려져 있으며 피부톤 개선 기능성 원료로도 활용됩니다.',
     pairs: ['판테놀', '병풀추출물'],
-    note: '완제품은 진정 크림의 전성분에서 찾기'
+    note: '완제품은 진정 크림의 전성분에서 찾기',
+    naver: [
+      { url: 'https://naver.me/FyAr3SS3', product: '에스네이처 아쿠아 스쿠알란 수분 크림 60ml (+60ml+미니거울 증정) 기획', price: 22800, store: '시손느파세' },
+      { url: 'https://naver.me/GcApXSiw', product: '리쥬란 힐러 뉴트리티브 재생 보습 영양크림 50ml', price: 39400, store: '여우비랜드' }
+    ]
   },
   {
     id: 'butylresorcinol', name: '4-부틸레조시놀', en: '4-Butylresorcinol',
@@ -2942,7 +2946,11 @@ var SOOTHE = [
     for: '민감성 · 붉은 피부',
     desc: '카모마일에 들어 있는 진정 성분으로 붉어지고 자극받은 피부를 보호해요. 향료가 아닌 진정 원료예요.',
     pairs: ['알란토인', '판테놀'],
-    note: '완제품은 진정 크림의 전성분에서 찾기'
+    note: '완제품은 진정 크림의 전성분에서 찾기',
+    naver: [
+      { url: 'https://naver.me/FyAr3SS3', product: '에스네이처 아쿠아 스쿠알란 수분 크림 60ml (+60ml+미니거울 증정) 기획', price: 22800, store: '시손느파세' },
+      { url: 'https://naver.me/GcApXSiw', product: '리쥬란 힐러 뉴트리티브 재생 보습 영양크림 50ml', price: 39400, store: '여우비랜드' }
+    ]
   }
 ];
 
@@ -3118,7 +3126,9 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-08 기준이며 변동될 수 있습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다.';
+/* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
+var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
 var SHOP_LINKS = [
   {
@@ -3127,6 +3137,7 @@ var SHOP_LINKS = [
     vs: { 'ceramide': "시카플라스트 B5+는 판테놀 5%로 진정·회복에 초점을 둔 꾸덕한 밤, 일리윤 세라마이드 크림은 세라마이드로 장벽을 매일 채우는 무향 크림이에요(후기 다수 '끈적임 적고 유분감 적당') — 따가운 부위엔 밤, 얼굴·몸 데일리 보습엔 세라마이드.", 'madecassoside': "시카플라스트 B5+는 판테놀 5%·시어버터의 꾸덕한 밤이라 갈라진 각질을 덮어 주지만 바른 뒤 살짝 하얗게 뜨고, 마데카 크림은 병풀 베이스의 부드러운 크림이라 붉은기·번들거리는 날 가볍게 발려요 — 건조·각질엔 밤, 붉은기·지성엔 마데카." },
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
+    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세' }],
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
@@ -3134,6 +3145,7 @@ var SHOP_LINKS = [
     short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
+    naver: [{ url: 'https://naver.me/FtoRPRZa', product: '동국제약 센텔리안24 마데카크림 올뉴 타이트리프팅 50ml 4개+15ml 2개', price: 49100, store: '동국제약 센텔리안24 공식몰' }],
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
@@ -3142,6 +3154,10 @@ var SHOP_LINKS = [
     short: '세라마이드 크림', feel: '매일 바르는 장벽 크림',
     product: '일리윤 세라마이드 아토 집중크림, 230ml, 1개',
     price: 11900, url: 'https://link.coupang.com/a/jfYgMDYXnw',
+    naver: [
+      { url: 'https://naver.me/FP8PlPma', product: '일리윤 세라마이드 아토 인텐시브 바디로션 350ml', price: 15300, store: '아모레퍼시픽몰' },
+      { url: 'https://naver.me/5qLZrZFy', product: '에스트라 아토베리어365 로션 플러스 180ml 2개 + 바디로션 50ml 2개', price: 69000, store: '홍콩픽샵' }
+    ],
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide']
   },
   {
@@ -3166,6 +3182,7 @@ var SHOP_LINKS = [
     short: '레티놀 시카 앰플', feel: '순한 레티놀 대체 앰플',
     product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
     price: 20590, url: 'https://link.coupang.com/a/jfYlN3SnS0',
+    naver: [{ url: 'https://naver.me/G6ReJTzY', product: '이니스프리 레티놀 시카 흔적 앰플 80ml', price: 50920, store: '이니스프리 공식몰' }],
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
   },
   {
@@ -3234,6 +3251,7 @@ var SHOP_LINKS = [
     short: '히알루론 세럼', feel: '물처럼 가벼운 수분 세럼',
     product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
     price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
+    naver: [{ url: 'https://naver.me/5eDos4O3', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (다이브인 크림 20ml)', price: 29900, store: '여우비랜드' }],
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
@@ -3248,6 +3266,7 @@ var SHOP_LINKS = [
     short: '스쿠알란 세럼', feel: '가벼운 유분 세럼',
     product: '에스네이처 아쿠아 스쿠알란 세럼, 70ml, 1개',
     price: 19360, url: 'https://link.coupang.com/a/jgBo8Ak8Mm',
+    naver: [{ url: 'https://naver.me/GsBthNXu', product: '에스네이처 아쿠아 스쿠알란 세럼 50ml', price: 21110, store: '아비트라몰' }],
     acts: [], care: ['squalane'], kit: []
   },
   {
@@ -3303,6 +3322,7 @@ var SHOP_LINKS = [
     short: '독도 선크림', feel: '매일 바르는 자외선 차단',
     product: '라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개',
     price: 13990, url: 'https://link.coupang.com/a/jgBAL95MqG',
+    naver: [{ url: 'https://naver.me/FRoSTJz5', product: '라운드랩 자작나무 수분 선크림 50ml (+50ml+톤업 선세럼 30ml)', price: 25800, store: '시손느파세' }],
     acts: [], care: [], kit: []
   },
   {
@@ -3706,7 +3726,7 @@ var ROUTINE_BASE = {
 };
 
 /* ISG-DATA:KO:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
@@ -6611,7 +6631,8 @@ var CONFLICT_WARN = [
    q: search query · ing: ingredient label · product: product line shown to the reader
    acts: same family as the result card · care/kit/…: ids on the tabs that link here */
 
-var SHOP_NOTE = 'As an Amazon Associate, I earn from qualifying purchases. Product links are for ingredient reference only, not medical advice.';
+var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Product links are for ingredient reference only, not medical advice.';
+var NAVER_NOTE = '';
 
 var SHOP_LINKS = [
   {
@@ -7620,7 +7641,7 @@ LOG_STATES.splice(3, 0, 'nodule');
 LOG_STATES.splice(LOG_STATES.indexOf('itch-follicle') + 1, 0, 'cd-face', 'foll-shave', 'foll-body');
 
 /* ISG-DATA:EN:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
