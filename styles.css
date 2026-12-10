@@ -4412,3 +4412,61 @@ html[lang="en"] .pro-price b { letter-spacing: 0; }
 /* 영어 라벨은 'Where'·'How long'처럼 길어서 안전 정보 라벨 칸을 넓힙니다 (한국어는 24px 그대로) */
 html[lang="en"] .os-k { width: 52px; }
 html[lang="en"] .os-row { font-size: 11.5px; }
+
+/* ---------------- 연고 바르는 순서 · 흡수 시간 (2026-12-10) ---------------- */
+
+.otips {
+  margin: 14px 0 0;
+  padding: 12px 13px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.otips-h {
+  margin: 0 0 4px;
+  font-family: var(--round);
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.otips-sub {
+  margin: 0 0 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.otips-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.otips-i {
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.otips-i:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.otips-n {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--accent);
+}
+
+.otips-t {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}

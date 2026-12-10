@@ -22,7 +22,7 @@
   var ISG = (typeof window !== 'undefined' && window.ISG_DATA) ? window.ISG_DATA : null;
   var UI = ISG_UI.ko;
   var FLOW = null, RESULTS = [], RED_FLAGS = {}, LOG_STATES = [], HOME = {}, HOMECARE_BASE = [],
-      CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], REVIEW_NOTE = '', CARE = [],
+      CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
       BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [],
       ROUTINE_BASE = { am: [], pm: [] };
@@ -236,7 +236,8 @@
     var d = pack.d, f = pack.f;
     FLOW = d.FLOW; RESULTS = d.RESULTS; RED_FLAGS = d.RED_FLAGS; LOG_STATES = d.LOG_STATES;
     HOME = d.HOME; HOMECARE_BASE = d.HOMECARE_BASE; CONFLICTS = d.CONFLICTS; MIX_RULES = d.MIX_RULES;
-    OINTMENTS = d.OINTMENTS; OINT_RULES = d.OINT_RULES; REVIEW_NOTE = d.REVIEW_NOTE; CARE = d.CARE;
+    OINTMENTS = d.OINTMENTS; OINT_RULES = d.OINT_RULES; OINT_TIPS = d.OINT_TIPS || [];
+    REVIEW_NOTE = d.REVIEW_NOTE; CARE = d.CARE;
     HYDRATION = d.HYDRATION; BARRIER = d.BARRIER; BRIGHT = d.BRIGHT; WRINKLE = d.WRINKLE;
     EXFOL = d.EXFOL; SOOTHE = d.SOOTHE; ANTIOX = d.ANTIOX; BANS = d.BANS; PRODUCTS = d.PRODUCTS;
     ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
@@ -256,7 +257,7 @@
     d.CONFLICTS = CONFLICTS; d.MIX_RULES = MIX_RULES; d.HOME = HOME; d.HOMECARE_BASE = HOMECARE_BASE;
     d.PRODUCTS = PRODUCTS; d.CONFLICT_WARN = CONFLICT_WARN; d.ROUTINE_BASE = ROUTINE_BASE;
     d.SHOP_LINKS = SHOP_LINKS; d.SHOP_NOTE = SHOP_NOTE; d.NAVER_NOTE = NAVER_NOTE; d.REVIEW_NOTE = REVIEW_NOTE;
-    d.OINT_RULES = OINT_RULES; d.RED_FLAGS = RED_FLAGS;
+    d.OINT_RULES = OINT_RULES; d.OINT_TIPS = OINT_TIPS; d.RED_FLAGS = RED_FLAGS;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
   }
 
@@ -2365,6 +2366,34 @@
       '</div>';
   }
 
+  /* 연고별 바르는 순서 · 흡수 팁 (2026-12-10) */
+  function ointTipById(id) {
+    if (typeof OINT_TIPS === 'undefined' || !OINT_TIPS.length) return null;
+    for (var i = 0; i < OINT_TIPS.length; i++) if (OINT_TIPS[i].id === id) return OINT_TIPS[i];
+    return null;
+  }
+
+  /* 결과 카드 팁 — 그 고민에 걸린 연고의 바르는 팁을 기존 팁 뒤에 붙입니다. */
+  function tipWithOint(r) {
+    var base = (r && r.tip) ? r.tip : '';
+    var o = (r && r.oint) ? ointTipById(r.oint) : null;
+    var add = (o && o.tip) ? o.tip : '';
+    if (!add || add === base) return base;
+    return base ? base + ' ' + add : add;
+  }
+
+  /* 성분표 — 연고 7종 바르는 순서 · 흡수 시간 */
+  function ointTipsHtml() {
+    if (typeof OINT_TIPS === 'undefined' || !OINT_TIPS.length) return '';
+    return '<section class="otips" aria-label="연고 바르는 순서와 흡수 시간">' +
+      '<h2 class="otips-h">연고 바르는 순서 · 흡수 시간</h2>' +
+      '<p class="otips-sub">바른 뒤 충분히 보송하게 말린 다음 보습제·선크림을 올리세요.</p>' +
+      '<div class="otips-list">' + OINT_TIPS.map(function (t) {
+        return '<article class="otips-i"><b class="otips-n">' + esc(t.name) + '</b>' +
+          '<p class="otips-t">' + esc(t.tip) + '</p></article>';
+      }).join('') + '</div></section>';
+  }
+
   function ointRulesHtml() {
     if (typeof OINT_RULES === 'undefined' || !OINT_RULES.length) return '';
     return '<section class="orules" aria-label="연고 사용 원칙">' +
@@ -2392,6 +2421,7 @@
     var tone = r.tone === 'alert' ? ' alert' : '';
     var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var tipTxt = tipWithOint(r);
     return '<section class="rx' + tone + '" aria-label="' + esc(r.name) + ' 추천">' +
       rxHead(r) +
       '<div class="rx-item">' +
@@ -2406,7 +2436,7 @@
       '<div class="rx-item">' +
       '<div class="rx-k"><i>3</i>사용법</div>' +
       '<ul class="rx-how">' + how + '</ul>' +
-      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      (tipTxt ? '<p class="rx-tip"><b>!</b>' + esc(tipTxt) + '</p>' : '') +
       '</div>' +
       '<div class="rx-item banned">' +
       '<div class="rx-k"><i>4</i>같이 쓰면 안 됨</div>' +
@@ -2476,7 +2506,8 @@
     var r = resultById(item.id);
     if (!r) return '';
     var ban = r.bans.length ? '<p class="mix-ban"><i>✕</i>' + esc(r.bans[0]) + '</p>' : '';
-    var tip = r.tip ? '<p class="mix-tip"><b>!</b>' + esc(r.tip) + '</p>' : '';
+    var tipTxt = tipWithOint(r);
+    var tip = tipTxt ? '<p class="mix-tip"><b>!</b>' + esc(tipTxt) + '</p>' : '';
     return '<article class="mix-i">' +
       '<div class="mix-head"><span class="mix-tag">' + esc(q1Short(item.item)) + '</span>' +
       '<b class="mix-name">' + esc(r.name) + '</b></div>' +
@@ -2977,6 +3008,8 @@
         '</article>');
     }
     out.push('</div>');
+
+    out.push(ointTipsHtml());
 
     out.push(ointRulesHtml());
 

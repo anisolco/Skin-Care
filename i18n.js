@@ -166,6 +166,10 @@ var ISG_EN_DICT = {
   '2주 써도 좋아지지 않거나 심해지면 진료받으세요.': 'If it is not better after two weeks, or gets worse, see a doctor.',
   '연고 사용 원칙': 'How to use ointments',
   '연고, 이렇게만 쓰세요': 'Use ointments only like this',
+  '연고 바르는 순서 · 흡수 시간': 'Application order · drying time',
+  '연고 바르는 순서와 흡수 시간': 'Application order and drying time',
+  '바른 뒤 충분히 보송하게 말린 다음 보습제·선크림을 올리세요.':
+    'Let it dry fully before moisturizer or sunscreen goes on top.',
   '피부 고민별 대표 성분': 'Key ingredients by concern',
   '어떤 성분인가요': 'What it is',
   '추천 피부': 'Best for',

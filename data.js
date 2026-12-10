@@ -2371,6 +2371,41 @@ var OINTMENTS = [
   }
 ];
 
+/* ---------------- 연고 바르는 순서 · 흡수 팁 (2026-12-10) ----------------
+   스팟 연고를 바른 뒤 얼마나 보송하게 말린 다음 보습제·선크림을 올리는지.
+   id는 OINTMENTS와 같고, 노스카나겔은 성분표에 없어 여기서만 다룹니다. */
+
+var OINT_TIPS = [
+  {
+    id: 'acnon', name: '애크논 크림',
+    tip: '아침엔 기초 후 스팟만 얇게 바르고 2~3분 보송하게 말린 뒤, 선크림은 문지르지 말고 톡톡 두드려 얹어 주세요.'
+  },
+  {
+    id: 'acrin', name: '애크린겔',
+    tip: '밤에 하루 1번이 좋아요. 세안 후 물기를 닦고 스팟만 얇게 바른 뒤 3~5분 말린 다음 보습제를 올리세요. 낮에 발랐다면 선크림은 꼭 챙기세요.'
+  },
+  {
+    id: 'patima', name: '파티마겔 2.5%',
+    tip: '밤에만 하루 1번. 세안 후 물기를 빼고 스팟만 아주 얇게 바른 뒤 5~10분 완전히 말린 다음 보습제를 올리세요. 덜 마른 채 자면 베개·옷이 탈색될 수 있어요.'
+  },
+  {
+    id: 'sevita', name: '세비타비겔',
+    tip: '아침·저녁 토너·세럼 다음 단계에 얇게 바르고 1~2분 흡수시킨 뒤 크림·선크림을 올리세요.'
+  },
+  {
+    id: 'azelia', name: '아젤리아 크림',
+    tip: '세안 후 물기가 완전히 마른 피부에 소량만 얇게 바르고 3~5분 흡수시킨 뒤 보습제·선크림을 올리세요. 물기가 남아 있으면 더 따가워요.'
+  },
+  {
+    id: 'melatoning', name: '멜라토닝 크림',
+    tip: '밤에 바르는 게 좋아요. 갈색 자국에만 면봉으로 얇게 바르고 3분 흡수시킨 뒤 보습제를 올리세요. 낮에 바르면 선크림이 필수예요 — 자외선에 닿으면 다시 착색될 수 있어요.'
+  },
+  {
+    id: 'noscarna', name: '노스카나겔',
+    tip: '닫힌 흉터에만 하루 2~3회. 기초 후 1~2분 톡톡 흡수시킨 뒤 선크림을 얹으세요. 열린 상처에는 바르지 마세요.'
+  }
+];
+
 /* ---------------- 연고 사용 원칙 (탭 2 안전 안내) ----------------
    미국피부과학회(AAD) 2024 여드름 진료지침·대한피부과학회 지침의 공통 원칙만 한 줄씩 옮겼습니다.
    항생제·스테로이드는 이 목록에 없는 처방·약국 연고라도 같은 원칙이 적용됩니다. */
@@ -3726,7 +3761,7 @@ var ROUTINE_BASE = {
 };
 
 /* ISG-DATA:KO:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
@@ -5916,6 +5951,34 @@ var OINTMENTS = [
   }
 ];
 
+/* ---------------- how to apply each OTC spot treatment (2026-12-10) ----------------
+   How long to let it dry before moisturizer or sunscreen goes on top.
+   ids follow OINTMENTS; benzoyl peroxide covers both pharmacy BPO products above.
+   Hydroquinone (noscarna's heparinoid has no US counterpart) stays pharmacy-only. */
+
+var OINT_TIPS = [
+  {
+    id: 'bpo', name: 'Benzoyl peroxide',
+    tip: 'Apply a thin layer on spots only. In the morning, let it dry 2–3 min, then pat sunscreen on top instead of rubbing. At night, wait 5–10 min before bed so it does not bleach bedding.'
+  },
+  {
+    id: 'sa2', name: 'Salicylic acid 2%',
+    tip: 'Once at night is enough. After washing and drying, dab a thin layer on spots, let it dry 3–5 min, then moisturize. If you wear it in the daytime, sunscreen is a must.'
+  },
+  {
+    id: 'niacinamide', name: 'Niacinamide 4–5%',
+    tip: 'Apply a thin layer after toner and serum, morning and evening; let it absorb 1–2 min, then follow with cream and sunscreen.'
+  },
+  {
+    id: 'azelaic', name: 'Azelaic acid 10–20%',
+    tip: 'Apply a small amount to fully dry skin after washing; let it absorb 3–5 min, then moisturize and add sunscreen. Damp skin stings more.'
+  },
+  {
+    id: 'hydroquinone', name: 'Hydroquinone 2%',
+    tip: 'Best at night. Dab a thin layer on brown marks with a cotton swab, let it absorb 3 min, then moisturize. In the daytime sunscreen is mandatory — UV brings the pigment back.'
+  }
+];
+
 /* ---------------- OTC active principles (safety note on the Ingredients tab) ----------------
    Only the shared principles from the AAD acne guideline and Korean dermatology guidance, one line each.
    The same principles apply to prescription or pharmacy products not listed here. */
@@ -7641,7 +7704,7 @@ LOG_STATES.splice(3, 0, 'nodule');
 LOG_STATES.splice(LOG_STATES.indexOf('itch-follicle') + 1, 0, 'cd-face', 'foll-shave', 'foll-body');
 
 /* ISG-DATA:EN:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
