@@ -319,14 +319,14 @@ var FLOW = {
       q: '지금 피부에 필요한 주름·탄력 케어는요?',
       sub: '성분 8가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
       options: [
-        { id: 'retinol', label: '잔주름과 피부결을 정석대로 관리하고 싶어요', short: '레티놀', icon: 'line', hint: "비타민A 유도체로 턴오버를 올려 주름·피부결을 개선해요", result: 'wr-retinol' },
-        { id: 'retinal', label: '주름과 광노화를 더 빠르게 잡고 싶어요', short: '레티날', icon: 'spark', hint: "활성형에 가까운 비타민A로 주름·광노화에 더 빠르게 작용해요", result: 'wr-retinal' },
-        { id: 'retinylp', label: '처음이라 자극 적은 비타민 A로 시작하고 싶어요', short: '레티닐팔미테이트', icon: 'ring', hint: "순한 비타민A 계열로 초기 안티에이징에 쓰기 좋아요", result: 'wr-retinylp' },
+        { id: 'retinol', label: '잔주름과 피부결을 정석대로 관리하고 싶어요', short: '레티놀', icon: 'line', hint: "비타민 A 유도체로 턴오버를 올려 주름·피부결을 개선해요", result: 'wr-retinol' },
+        { id: 'retinal', label: '주름과 광노화를 더 빠르게 잡고 싶어요', short: '레티날', icon: 'spark', hint: "활성형에 가까운 비타민 A로 주름·광노화에 더 빠르게 작용해요", result: 'wr-retinal' },
+        { id: 'retinylp', label: '처음이라 자극 적은 비타민 A로 시작하고 싶어요', short: '레티닐팔미테이트', icon: 'ring', hint: "순한 비타민 A 계열로 초기 안티에이징에 쓰기 좋아요", result: 'wr-retinylp' },
         { id: 'peptide', label: '탄력과 피부 컨디션을 함께 끌어올리고 싶어요', short: '펩타이드', icon: 'drop', hint: "아미노산 조각으로 탄력과 피부 컨디션을 채워요", result: 'wr-peptide' },
         { id: 'adenosine', label: '주름 개선 기능성 성분으로 확실하게 가고 싶어요', short: '아데노신', icon: 'shield', hint: "세포에 신호를 보내 주름 개선을 돕는 기능성 성분이에요", result: 'wr-adenosine' },
         { id: 'bakuchiol', label: '레티놀이 따가워서 순한 대안이 필요해요', short: '바쿠치올', icon: 'flake', hint: "자극 적은 식물 유래 레티놀 대안으로 탄력·결을 도와요", result: 'wr-bakuchiol' },
         { id: 'vitamine', label: '건조하고 노화된 피부를 항산화로 지키고 싶어요', short: '비타민 E', icon: 'blush', hint: "지용성 항산화로 지질이 산화되는 걸 막아요", result: 'wr-vitamine' },
-        { id: 'ferulic', label: '광노화와 칙칙한 톤을 항산화로 함께 챙기고 싶어요', short: '페룰릭애씨드', icon: 'mark', hint: "식물성 항산화로 비타민C·E가 오래 일하게 도와요", result: 'wr-ferulic' }
+        { id: 'ferulic', label: '광노화와 칙칙한 톤을 항산화로 함께 챙기고 싶어요', short: '페룰릭애씨드', icon: 'mark', hint: "식물성 항산화로 비타민 C·E가 오래 일하게 도와요", result: 'wr-ferulic' }
       ]
     },
 
