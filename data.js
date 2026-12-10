@@ -7431,7 +7431,7 @@ var ACT_WORDS = [
   { act: 'barrier', re: /panthenol|ceramide|barrier|squalane|B5/i },
   { act: 'soothing', re: /cica|centella|madeca|aloe|oat|soothing|calming/i },
   /* Scar and mark care only — never on active inflammation or open skin */
-  { act: 'scar', re: /scar|heparin|silicone gel|mederma/i },
+  { act: 'scar', re: /scar|noscarna|heparin|silicone gel|mederma/i },
   { act: 'ha', re: /hyaluronic|hydrating|aqua/i },
   { act: 'patch', re: /patch/i }
 ];
