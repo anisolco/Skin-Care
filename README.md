@@ -14,10 +14,10 @@
 | `i18n.js` | 화면 문구 사전(한국어→영어)과 언어별 UI 값 — 아래 '언어' 항목 참고 |
 | `privacy.html` | 스토어 등록용 개인정보 처리방침 (한국어·English) — 이용권 신청 정보·판매자 정보 포함 (2026-12-10) |
 | `en/index.html` | 예전 영어 주소 — `/?lang=en` 으로 보내는 안내 페이지 |
-| `silver-heart.jpg` | 픽셀 캐릭터 (대표 이미지 · 화면 안에서 사용) |
+| `silver-heart.jpg` | 픽셀 캐릭터 (대표 이미지 · 화면 안에서 사용) — 2026-12-10 거울 프레임 그림으로 교체 |
 | `manifest.json` | 홈 화면에 추가할 때 쓰는 앱 정보 |
-| `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `downloads/sg_icon_palette2_linen.png` 기반 |
-| `og-image.png` | 링크 미리보기 카드 (1200×630) |
+| `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `attachments/2026-12-10/1000028133-a0554d3fa8f54fe18ea87fcddcc1d6cc.jpg` 기반 (2026-12-10 교체) |
+| `og-image.png` | 링크 미리보기 카드 (1200×630) — 왼쪽 액자 그림만 2026-12-10 교체, 글자는 그대로 |
 | `robots.txt` | 검색·AI 크롤러 허용 + `Sitemap:` 주소 (2026-12-09) |
 | `sitemap.xml` | 사이트맵 (홈 1개 · `lastmod` 2026-12-09) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |

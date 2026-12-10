@@ -825,7 +825,7 @@
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="silver-heart.jpg?v=20261208m" alt="픽셀 캐릭터" decoding="async"></span>';
+      '<img src="silver-heart.jpg?v=20261210x" alt="픽셀 캐릭터" decoding="async"></span>';
   }
 
   function sparks() {
