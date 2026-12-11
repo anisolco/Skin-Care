@@ -2823,6 +2823,118 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 .shop-a:active,
 .shop-link:active { transform: translateY(1px); }
 
+/* 테무(Temu) 제휴 상품 — 모양은 쿠팡 카드와 같고 테두리 톤만 살짝 달리해 상점이 다름을 알립니다 */
+.shop-a-temu,
+.shop-mini-temu { border-color: var(--honey-line); }
+
+/* ---------------- 쇼핑몰별 가격 비교 (2026-12-11 사용자 요청) ----------------
+   한 상품을 여러 쇼핑몰이 팔 때 한 줄에 쇼핑몰명 · 판매가(용량) · 10ml(10g·1매)당 가격 · 사은품.
+   단가가 싼 순서로 올리고, 맨 앞(최저가) 줄만 테두리·배경을 진하게 합니다. */
+.shop-cmp { margin-top: 7px; }
+.shop-cmp-name { margin: 0 0 3px; }
+.shop-cmp-name .shop-ing { display: inline-block; }
+.shop-cmp-lead {
+  margin: 0 0 3px;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.shop-cmp-lead b { color: var(--accent); font-weight: 700; }
+.shop-cmp .shop-a-row { margin-top: 4px; }
+.shop-cmp .shop-a-row:first-of-type { margin-top: 0; }
+.shop-a-row { padding: 6px 9px 7px; }
+.shop-row-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.shop-mall { color: var(--accent); }
+.shop-size { font-size: calc(9.5px * var(--fs)); color: var(--muted); }
+.shop-price {
+  margin-left: auto;
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.shop-best {
+  font-family: var(--pixel);
+  font-size: calc(9px * var(--fs));
+  letter-spacing: -.01em;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 4px;
+  padding: 0 4px 1px;
+  white-space: nowrap;
+}
+.shop-pname {
+  display: block;
+  margin-top: 1px;
+  font-size: calc(9px * var(--fs));
+  line-height: 1.45;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shop-row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 1px;
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+}
+.shop-row-sub .shop-u { margin: 0; }
+.shop-gift { word-break: keep-all; }
+.shop-gift-y { color: var(--amber); }
+.shop-a-best {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 1px 2px rgba(75, 50, 56, .09);
+}
+.shop-cmp-sm .shop-a-row { padding: 5px 8px 6px; }
+.shop-cmp-sm .shop-a-row .shop-price { font-size: calc(11.5px * var(--fs)); }
+
+/* 테무 할인코드 — 링크 아래 한 줄, 코드는 크게 두고 길게 눌러 복사 */
+.shop-code-box {
+  margin-top: 6px;
+  padding: 6px 9px 7px;
+  border: 1px dashed var(--honey-line);
+  border-radius: 10px;
+  background: var(--accent-wash);
+}
+.shop-code {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: calc(10px * var(--fs));
+  color: var(--muted);
+}
+.shop-code-v {
+  font-family: var(--mono);
+  font-size: calc(13px * var(--fs));
+  letter-spacing: .06em;
+  color: var(--ink);
+  -webkit-user-select: all;
+  user-select: all;
+  word-break: break-all;
+}
+.shop-code-h { font-size: calc(9px * var(--fs)); color: var(--muted); }
+.shop-code-note {
+  margin: 2px 0 0;
+  font-size: calc(9px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
 .shop-top {
   display: flex;
   align-items: baseline;

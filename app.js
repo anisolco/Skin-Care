@@ -620,6 +620,7 @@
     foam: '<circle cx="9" cy="10.2" r="3.3" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10.2" r="3.3"/><circle cx="15.4" cy="8.8" r="1.9"/><circle cx="14.6" cy="15.2" r="2.7" fill="currentColor" fill-opacity=".14"/><circle cx="14.6" cy="15.2" r="2.7"/><circle cx="7.4" cy="16.6" r="1.25"/>',
     foot: '<ellipse cx="12" cy="15" rx="4.5" ry="5.9" fill="currentColor" fill-opacity=".14"/><ellipse cx="12" cy="15" rx="4.5" ry="5.9"/><circle cx="8.5" cy="7.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="11.5" cy="6.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.3" cy="6.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.9" r=".85" fill="currentColor" stroke="none"/>',
     eye: '<path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z" fill="currentColor" fill-opacity=".1"/><path d="M2.9 12.1c2.6-3.7 5.6-5.5 9.1-5.5s6.5 1.8 9.1 5.5c-2.6 3.7-5.6 5.5-9.1 5.5s-6.5-1.8-9.1-5.5z"/><circle cx="12" cy="12.1" r="2.9" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12.1" r="2.9"/><path d="M12 19.9c1.6 1.1 2.4 2 2.4 3"/>',
+    pill: '<rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" transform="rotate(-45 12 12)" fill="currentColor" fill-opacity=".14"/><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" transform="rotate(-45 12 12)"/><path d="M8.6 8.6l6.8 6.8"/>',
     shield: '<path d="M12 3.4 19 6.1v5.1c0 4.2-2.6 7.4-7 9.4-4.4-2-7-5.2-7-9.4V6.1z" fill="currentColor" fill-opacity=".12"/><path d="M12 3.4 19 6.1v5.1c0 4.2-2.6 7.4-7 9.4-4.4-2-7-5.2-7-9.4V6.1z"/><path d="M9.1 12.2l2.1 2.1 3.8-4.1"/>',
   };
 
@@ -1490,9 +1491,16 @@
     return AMAZON_TAG ? url + '&tag=' + encodeURIComponent(AMAZON_TAG) : url;
   }
 
-  /* 고른 언어의 상품 링크 — 한국어는 쿠팡·올리브영, 영어는 아마존 */
+  /* 테무(Temu) 제휴 상품 — 시장별 검색 주소가 아니라 제휴 단축링크 하나를 그대로 쓰고,
+     가격·단가를 적지 않습니다(테무 가격은 쿠폰·지역마다 달라집니다). 버튼 문구만 시장에 맞춥니다. */
+  function isTemu(l) { return !!(l && l.market === 'temu'); }
+  function shopK(l) { return esc(isTemu(l) ? UI.shop.viewOnTemu : UI.shop.viewOn); }
+  function shopAria(l) { return isTemu(l) ? UI.shop.ariaTemu : UI.shop.ariaSuffix; }
+
+  /* 고른 언어의 상품 링크 — 한국어는 쿠팡·올리브영, 영어는 아마존, 테무는 두 언어 모두 같은 링크 */
   function shopHref(l) {
     if (!l) return '';
+    if (isTemu(l)) return l.url || '';
     if (LANG === 'en') return amzUrl(l.q || l.product || '');
     return l.url || '';
   }
@@ -1528,11 +1536,18 @@
     return '';
   }
 
-  /* 가격 ÷ 용량 × 10 (또는 가격 ÷ 매수) — 확인된 값만으로 계산 */
+  /* 가격 ÷ 용량 × 10 (또는 가격 ÷ 매수) — 확인된 값만으로 계산.
+     `unit`은 쇼핑몰이 자기 페이지에 적어 둔 10ml당 가격을 그대로 받아 적은 값입니다
+     (예: 올리브영 비플레인 클렌징폼 — 용량 표기와 계산 기준이 달라 사이트 표기를 그대로 씈니다). */
   function unitPrice(l) {
     if (!l) return '';
     var p = Number(l.price) || 0;
     if (!p) return '';
+    if (Number(l.unit)) {
+      var u = Math.round(Number(l.unit));
+      if (LANG === 'en') return 'KRW ' + numFmt(u) + ' / 10ml';
+      return '10ml당 약 ' + won(u);
+    }
     if (l.size && (l.su === 'ml' || l.su === 'g')) {
       var v = Number(l.size) || 0;
       if (!v) return '';
@@ -1555,6 +1570,122 @@
     var size = sizeLabel(l), unit = unitPrice(l);
     if (size && unit) return size + ' · ' + unit;
     return size || unit || '';
+  }
+
+  /* ---------------- 쇼핑몰별 가격 비교 (2026-12-11 사용자 요청) ----------------
+     같은 성분을 여러 쇼핑몰이 팔면 판매처마다 ① 판매가(용량) ② 10ml(10g·1매)당 가격
+     ③ 사은품 유무를 한 줄씩 보여 주고, 단가가 가장 싼 판매처를 맨 위에 '최저가'로 올립니다.
+     가격·용량·사은품은 각 쇼핑몰 상품 페이지에서 확인한 값만 씈니다 (data.js `oy`·`naver`). */
+
+  /* 이 상품을 파는 판매처 목록 — 쿠팡(대표) · 네이버 · 올리브영 · 테무 */
+  function offersOf(l) {
+    if (!l) return [];
+    var out = [];
+    if (isTemu(l)) {
+      out.push({ market: 'temu', url: l.url, product: l.product, price: l.price,
+        sizeText: l.sizeText, gift: l.gift === undefined ? '' : l.gift });
+      return out;
+    }
+    if (l.url || l.q) {
+      out.push({ market: 'coupang', url: shopHref(l), product: l.product, price: l.price,
+        size: l.size, su: l.su, pk: l.pk, pu: l.pu, unit: l.unit, sizeText: l.sizeText,
+        gift: l.gift === undefined ? '' : l.gift });
+    }
+    (l.naver || []).forEach(function (n) {
+      out.push({ market: 'naver', url: n.url, product: n.product, price: n.price, size: n.size,
+        su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift, store: n.store });
+    });
+    (l.oy || []).forEach(function (n) {
+      out.push({ market: 'oliveyoung', url: n.url, product: n.product, price: n.price, size: n.size,
+        su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift });
+    });
+    return out;
+  }
+
+  /* 정렬·비교용 숫자 — 10ml(10g) 또는 1매당 가격 */
+  function offerUnitNum(o) {
+    if (!o) return Infinity;
+    if (Number(o.unit)) return Number(o.unit);
+    var p = Number(o.price) || 0;
+    if (!p) return Infinity;
+    if (o.size && (o.su === 'ml' || o.su === 'g')) {
+      var v = Number(o.size) || 0;
+      return v ? p / v * 10 : Infinity;
+    }
+    if (o.pk && o.pu) {
+      var c = Number(o.pk) || 0;
+      return c ? p / c : Infinity;
+    }
+    return Infinity;
+  }
+
+  function marketName(m) {
+    var bag = (UI.shop && UI.shop.market) || {};
+    return bag[m] || m;
+  }
+
+  function offerSizeText(o) {
+    return (o && (o.sizeText || sizeLabel(o))) || '';
+  }
+
+  /* 테무 할인코드 — 링크 바로 아래에 코드를 크게 두고, 길게 눌러 복사할 수 있게 합니다
+     (2026-12-11 사용자 요청: 신규 앱 사용자 25,000원 이상 주문 시 최대 30,000원 할인) */
+  function temuCodeHtml(l) {
+    if (!l || !l.code) return '';
+    return '<div class="shop-code-box">' +
+      '<p class="shop-code"><span class="shop-code-k">🎟️ ' + esc(UI.shop.codeK) + '</span>' +
+      '<b class="shop-code-v">' + esc(l.code) + '</b>' +
+      '<span class="shop-code-h">' + esc(UI.shop.codeHint) + '</span></p>' +
+      '<p class="shop-code-note">' + esc(UI.shop.codeNote) + '</p>' +
+      '</div>';
+  }
+
+  /* 판매처 한 줄 — 쇼핑몰명 · 판매가(용량) · 단가 · 사은품 */
+  function shopOfferRow(o, isBest, withName) {
+    if (!o || !o.url) return '';
+    var price = Number(o.price) || 0;
+    var size = offerSizeText(o), unit = unitPrice(o);
+    var gift = (o.gift === undefined) ? UI.shop.giftUnknown
+      : (o.gift ? '🎁 ' + UI.shop.gift + ': ' + o.gift : UI.shop.giftNone);
+    return '<a class="shop-a shop-a-row' + (isBest ? ' shop-a-best' : '') +
+      (o.market === 'temu' ? ' shop-a-temu' : '') + '" href="' + esc(o.url) + '" target="_blank" rel="noopener sponsored"' +
+      ' title="' + esc((o.product || '') + ' · ' + marketName(o.market)) + '"' +
+      ' aria-label="' + esc((o.product || '') + ' ' + marketName(o.market) + UI.shop.ariaIn) + '">' +
+      '<span class="shop-row-top">' +
+      '<span class="shop-k shop-mall">' + esc(marketName(o.market)) + '</span>' +
+      (isBest ? '<span class="shop-best">' + esc(UI.shop.cmpBest) + '</span>' : '') +
+      (price ? '<b class="shop-price">' + won(price) + '</b>' : '') +
+      (size ? '<span class="shop-size">' + esc(size) + '</span>' : '') +
+      '</span>' +
+      (withName && o.product ? '<span class="shop-pname">' + esc(o.product) + '</span>' : '') +
+      '<span class="shop-row-sub">' +
+      (unit ? '<span class="shop-u">' + esc(unit) + '</span>' : '') +
+      '<span class="shop-gift' + (o.gift ? ' shop-gift-y' : '') + '">' + esc(gift) + '</span>' +
+      '</span>' +
+      '</a>';
+  }
+
+  /* 판매처 비교 블록 — 단가가 싼 순서로, 첫 줄은 어느 쇼핑몰이 가장 싼지 */
+  function shopCompareHtml(l, offs, compact) {
+    var sorted = (offs || []).filter(function (o) { return o && o.url; });
+    sorted.sort(function (a, b) { return offerUnitNum(a) - offerUnitNum(b); });
+    if (!sorted.length) return '';
+    var best = sorted[0], bestNum = offerUnitNum(best);
+    /* 성분 표시 — 판매처 행에는 상품명만 있어서, 이 묶음이 어떤 성분의 상품인지 머리에 둡니다 */
+    var head = (!compact && l && l.ing) ? '<p class="shop-cmp-name"><span class="shop-ing">' + esc(l.ing) + '</span></p>' : '';
+    var lead = '';
+    if (!compact) {
+      lead = '<p class="shop-cmp-lead">' + esc(UI.shop.cmpK);
+      if (isFinite(bestNum)) {
+        lead += ' · ' + esc(UI.shop.cmpBest) + ' <b>' + esc(marketName(best.market)) + '</b> ' +
+          esc(unitPrice(best) || won(Number(best.price) || 0));
+      }
+      lead += '</p>';
+    }
+    return '<div class="shop-cmp' + (compact ? ' shop-cmp-sm' : '') + '">' + head + lead +
+      sorted.map(function (o, i) {
+        return shopOfferRow(o, i === 0 && isFinite(offerUnitNum(o)), !compact);
+      }).join('') + '</div>';
   }
 
   function unitHtml(l, cls) {
@@ -1625,13 +1756,19 @@
   }
 
   function shopAnchor(l, cls) {
+    if (!l) return '';
+    /* 테무는 제휴 링크·가격·사은품을 한 줄로 보여 주고 바로 아래에 할인코드 (2026-12-11 사용자 요청) */
+    if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, true) + temuCodeHtml(l);
+    /* 두 곳 이상에서 팔면 쇼핑몰별 가격 비교 행으로 (2026-12-11 사용자 요청) */
+    var offs = offersOf(l);
+    if (offs.length > 1) return shopCompareHtml(l, offs, false);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
-    var co = (l.url || l.q) ? '<a class="' + cls + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
-      '<span class="shop-top"><span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
+    var co = (l.url || l.q) ? '<a class="' + cls + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
+      '<span class="shop-top"><span class="shop-k">' + shopK(l) + '</span>' +
       '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
       '<span class="shop-t">· ' + esc(l.product) + price + '</span>' +
       unitHtml(l, 'span') +
-      '</a>' : '';
+      '</a>' + temuCodeHtml(l) : '';
     var nv = hasNaver(l) ? (l.naver.length > 1
       ? '<span class="shop-naver-col">' + l.naver.map(naverPill).join('') + '</span>'
       : l.naver.map(naverPill).join('')) : '';
@@ -1642,8 +1779,8 @@
   }
 
   function shopMini(l) {
-    var out = '<a class="shop-mini" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
-      ' aria-label="' + esc(l.product + UI.shop.ariaSuffix) + '">' + esc(UI.shop.mini) + '</a>';
+    var out = '<a class="shop-mini' + (isTemu(l) ? ' shop-mini-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
+      ' aria-label="' + esc(l.product + shopAria(l)) + '">' + esc(isTemu(l) ? UI.shop.miniTemu : UI.shop.mini) + '</a>';
     if (hasNaver(l)) {
       out += '<a class="shop-mini shop-mini-naver" href="' + esc(l.naver[0].url) + '" target="_blank" rel="noopener sponsored"' +
         ' aria-label="' + esc(l.naver[0].product + UI.shop.naverAria) + '">' + esc(UI.shop.naverMini) + '</a>';
@@ -1752,13 +1889,18 @@
 
   /* 카드 안 — 짧은 이름 + 용량·10g 단가 */
   function shopAnchorShort(l) {
+    if (!l) return '';
+    if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, false) + temuCodeHtml(l);
+    /* 카드 안에서도 판매처가 두 곳 이상이면 단가 순 비교 행으로 */
+    var offs = offersOf(l);
+    if (offs.length > 1) return shopCompareHtml(l, offs, true);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
-    var co = '<a class="shop-a shop-a-sm" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
-      ' aria-label="' + esc((l.short || l.product) + UI.shop.ariaSuffix) + '">' +
-      '<span class="shop-k">' + esc(UI.shop.viewOn) + '</span>' +
+    var co = '<a class="shop-a shop-a-sm' + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
+      ' aria-label="' + esc((l.short || l.product) + shopAria(l)) + '">' +
+      '<span class="shop-k">' + shopK(l) + '</span>' +
       '<span class="shop-t">' + esc(l.short || l.product) + price + '</span>' +
       unitHtml(l, 'span') +
-      '</a>';
+      '</a>' + temuCodeHtml(l);
     if (!hasNaver(l)) return co;
     /* 네이버 상품이 둘이면 세로로 쌓아 쿠팡 버튼 폭을 지킵니다 */
     var nv = l.naver.length > 1
@@ -3136,12 +3278,15 @@
     var isEx = r.kind === 'ex';
     var isSo = r.kind === 'so';
     var isAo = r.kind === 'ao';
+    var isInner = r.kind === 'inner';
     var isIng = isHyd || isBar || isBri || isWr || isEx || isSo || isAo;
-    out.push('<h1 class="qh">' + (isWash ? '세안제는 이렇게 고르세요'
+    out.push('<h1 class="qh">' + (isInner ? '이너뷰티는 이렇게 챙기세요'
+      : isWash ? '세안제는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
       : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
-    out.push('<p class="qsub">' + (isWash
-      ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
+    out.push('<p class="qsub">' + (isInner
+      ? '먹는 보조 · 식후 복용 · 과다 복용 주의'
+      : isWash ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
       : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
@@ -3158,7 +3303,8 @@
     out.push(synHtml);
     /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
     out.push(warnBadgeHtml([item]));
-    if (!isWash && !isEye) out.push(routineHtml(routine));
+    /* 이너뷰티(먹는 보조)는 바르는 루틴이 없어 아침·저녁 루틴을 그리지 않습니다 */
+    if (!isWash && !isEye && r.kind !== 'inner') out.push(routineHtml(routine));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     out.push(actsHtml(saved, [r.id]));

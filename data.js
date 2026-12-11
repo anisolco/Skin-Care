@@ -53,6 +53,8 @@ var FLOW = {
         { id: 'so', label: '진정 · 민감 피부 성분', pro: true },
         { id: 'ao', label: '항산화 · 보호 성분', pro: true },
 
+        { id: 'inner', label: '이너뷰티 · 피부 영양제', pro: true },
+
         { id: 'wash', label: '세안제 · 클렌징', pro: true }
       ],
       /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
@@ -70,7 +72,9 @@ var FLOW = {
         { id: 'hair', label: '헤어', emoji: '💇', hint: '푸석 · 손상 · 열 · 윤기 · 엉킴',
           options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
                     'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
-        { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
+        { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] },
+        { id: 'inner', label: '이너뷰티', emoji: '💊', hint: '피부 영양제 · 식이',
+          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] }
       ],
       options: [
         { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', thumb: 'red', group: 'acne', next: 'q2a' },
@@ -123,6 +127,11 @@ var FLOW = {
         { id: 'excare', label: '각질·모공, 어떤 성분이 맞을까요?', short: '각질 성분 고르기', icon: 'flake', group: 'ex', next: 'q2ex' },
         { id: 'socare', label: '진정·민감, 어떤 성분이 맞을까요?', short: '진정 성분 고르기', icon: 'blush', group: 'so', next: 'q2so' },
         { id: 'aocare', label: '항산화·보호, 어떤 성분이 맞을까요?', short: '항산화 성분 고르기', icon: 'shield', group: 'ao', next: 'q2ao' },
+        /* 2026-12-11 이너뷰티 4트랙 */
+        { id: 'inneracne', label: '영양제로 여드름·피지를 같이 챙기고 싶어요', short: '여드름 영양제', icon: 'pill', group: 'inner', hint: '아연·오메가3', result: 'inner-acne' },
+        { id: 'innerdry', label: '영양제로 건조·장벽을 채우고 싶어요', short: '건조 영양제', icon: 'pill', group: 'inner', hint: '세라마이드·히알루론산', result: 'inner-dry' },
+        { id: 'innertone', label: '영양제로 기미·칙칙함을 챙기고 싶어요', short: '기미 영양제', icon: 'pill', group: 'inner', hint: '비타민C·E', result: 'inner-tone' },
+        { id: 'innerlift', label: '영양제로 탄력·주름을 챙기고 싶어요', short: '탄력 영양제', icon: 'pill', group: 'inner', hint: '콜라겐·비타민C', result: 'inner-lift' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -1048,7 +1057,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream', 'gua-sha'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: "레티놀이 콜라겐을, 펩타이드가 탄력 기반을 채워요",
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
@@ -1366,7 +1375,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['retinol', 'caffeine-body'],
+    shopIds: ['retinol', 'caffeine-body', 'gua-sha'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
     ingNote: "카페인은 붓기를 잠깐 가라앉히고 레티놀은 오래 써야 결이 나아져요",
     prod: '카페인 바디 크림 또는 레티놀 바디 로션', prodK: '바디 케어', dose: '하루 1~2번 · 마사지 3분',
@@ -2185,6 +2194,53 @@ var RESULTS = [
     bans: ['트러블을 짜고 그 위에 바르기', '녹차 가루를 그대로 얼굴에 쓰기'],
     tip: '카테킨 함량을 표기한 제품이 관리하기 쉬워요.',
     am: ['녹차 세럼', '보습 크림'], pm: ['녹차 세럼', '보습 크림']
+  },
+  /* ---- 2026-12-11 이너뷰티(피부 영양제) 4트랙 ----
+     건강기능식품은 의약품이 아니고 치료가 아닙니다. 복용 시점(식후)·과다 복용 주의를 함께 적고,
+     제휴 링크는 검증된 곳이 없어 붙이지 않았습니다(추후 쿠팡·아이허브 링크를 shopIds로 연결). */
+  {
+    id: 'inner-acne', name: '이너뷰티 — 여드름·피지', short: '여드름 영양제', badge: '이너뷰티 · 여드름', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: '아연 15~30mg · 오메가3 · 판토텐산(B5)',
+    ingNote: '아연이 피지와 염증 반응을, 오메가3가 균형을 도와요',
+    prod: '아연 15~30mg · 오메가3 · 판토텐산', prodK: '영양제', dose: '아연은 식후 1일 1회',
+    how: ['아연은 공복에 먹으면 속이 쓰려요. 꼭 식후에', '비오틴·B12·유청단백질은 피지가 늘 수 있어요'],
+    bans: ['아연을 공복에 고함량으로 먹기', '고함량 비오틴을 습관처럼 먹기'],
+    tip: '영양제는 치료가 아니에요. 8주를 넘겨도 그대로면 피부과 상담이 먼저예요. 아연을 3개월 넘게 고함량으로 먹으면 구리가 부족해질 수 있어요.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-dry', name: '이너뷰티 — 건조·장벽', short: '건조 영양제', badge: '이너뷰티 · 장벽', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: '식물성 세라마이드 · 저분자 히알루론산 · 오메가3',
+    ingNote: '세라마이드는 장벽 재료, 히알루론산은 수분을 붙잡아요',
+    prod: '피토세라마이드 · 저분자 히알루론산 · 오메가3', prodK: '영양제', dose: '세라마이드 1일 1회',
+    how: ['세라마이드는 지용성이라 식후에 먹어요', '히알루론산은 물 한 컵과 함께 드세요'],
+    bans: ['물 없이 마시기', '여러 제품을 한꺼번에 겹쳐 먹기'],
+    tip: '먹는 보습은 바르는 보습을 대신하지 못해요. 당김이 심하면 보습 크림을 먼저 늘리세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-tone', name: '이너뷰티 — 기미·항산화', short: '기미 영양제', badge: '이너뷰티 · 항산화', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: '비타민C 500~1,000mg + 비타민E · 글루타치온',
+    ingNote: '비타민C와 E는 함께 먹을 때 항산화가 더 오래가요',
+    prod: '비타민C + 비타민E · 글루타치온', prodK: '영양제', dose: '식후 1일 1회 · 2~3개월',
+    how: ['비타민C는 속이 쓰리면 식후에 드세요', '비타민E는 지용성이라 식사와 함께'],
+    bans: ['고함량 비타민C를 공복에 먹기', '자외선 차단 없이 영양제만 믿기'],
+    tip: '기미는 자외선 차단이 먼저예요. 영양제는 보조이고 2~3개월은 꾸준히 먹어야 해요. 신장 질환이 있으면 고함량 비타민C는 의사와 상의하세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-lift', name: '이너뷰티 — 탄력·주름', short: '탄력 영양제', badge: '이너뷰티 · 탄력', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: '저분자 콜라겐 펩타이드 2.5~5g + 비타민C',
+    ingNote: '콜라겐 합성에는 비타민C가 함께 필요해요',
+    prod: '저분자 콜라겐 펩타이드 + 비타민C', prodK: '영양제', dose: '1일 2.5~5g · 8~12주',
+    how: ['콜라겐은 시간보다 꾸준함이 중요해요', '비타민C와 같이 먹으면 도움이 돼요'],
+    bans: ['콜라겐만 먹고 자외선 차단 빼기', '3개월 안에 효과 없다고 중단하기'],
+    tip: '먹는 콜라겐은 8~12주 꾸준히 먹을 때 탄력 수치가 조금 나아졌다는 연구가 있어요. 흡연과 자외선은 그 효과를 지워요.',
+    am: [], pm: []
   }
 ];
 
@@ -2377,6 +2433,10 @@ var HOME = {
   'ao-resveratrol': ['서늘한 곳에 보관하기', '개봉 후 3개월 안에 쓰기', '비타민C와 시간 나눠 쓰기'],
   'ao-astaxanthin': ['선크림은 따로 꼭 바르기', '색 진한 제품은 소량만', '아침에 바르고 외출하기'],
   'ao-catechin': ['트러블은 짜지 않기', '카테킨 함량 표기 제품으로', '새 제품은 3일에 하나만'],
+  'inner-acne': ['단 음료·유제품은 줄이기', '베개·수건은 자주 빨기', '8주 넘어도 그대로면 진료'],
+  'inner-dry': ['물을 하루 1.5L 이상 마시기', '난방 습도 45~50%로 두기', '당기면 크림부터 늘리기'],
+  'inner-tone': ['낮 선크림은 절대 빼지 않기', '영양제는 2~3개월 꾸준히', '새 자국은 진료로 확인하기'],
+  'inner-lift': ['금연·자외선 차단이 먼저', '8~12주는 꾸준히 먹기', '단백질은 끼니마다 챙기기'],
 };
 
 /* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
@@ -3682,7 +3742,7 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다.';
 /* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
 var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
@@ -3695,7 +3755,8 @@ var SHOP_LINKS = [
     vs: { 'ceramide': "시카플라스트 밤은 판테놀 5%로 좁은 부위 진정, 세라마이드 크림은 230ml 대용량으로 얼굴·몸 데일리 — 따가운 날 밤, 매일 보습엔 세라마이드.", 'madecassoside': "판테놀 5% 시카플라스트 밤은 갈라진 각질·진정에, 마데카 크림은 붉은기·번들거리는 날 가볍게 — 건조엔 밤, 지성·붉은기엔 마데카." },
     product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
     price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
-    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세', size: 100, su: 'ml'}],
+    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세', size: 100, su: 'ml', gift: '시카밤 3ml'}],
+    oy: [{ url: 'https://oy.run/X98oDAIZHTN4ID', product: '라로슈포제 시카플라스트 밤 B5+ 100ml 기획(+파우치+시카 토너 50ml+히알루 세럼 3ml)', price: 29400, size: 100, su: 'ml', gift: '파우치 · 시카 토너 50ml · 히알루 세럼 3ml'}],
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
@@ -3716,6 +3777,7 @@ var SHOP_LINKS = [
     size: 230, su: 'ml',
     product: '일리윤 세라마이드 아토 집중크림, 230ml, 1개',
     price: 11900, url: 'https://link.coupang.com/a/jfYgMDYXnw',
+    oy: [{ url: 'https://oy.run/GYWPdwHju3BWyq', product: '일리윤 세라마이드 아토 집중크림 150ml', price: 9900, size: 150, su: 'ml', gift: ''}],
     naver: [
       { url: 'https://naver.me/FP8PlPma', product: '일리윤 세라마이드 아토 인텐시브 바디로션 350ml', price: 15300, store: '아모레퍼시픽몰', size: 350, su: 'ml'},
       { url: 'https://naver.me/5qLZrZFy', product: '에스트라 아토베리어365 로션 플러스 180ml 2개 + 바디로션 50ml 2개', price: 69000, store: '홍콩픽샵', size: 460, su: 'ml'}
@@ -3740,6 +3802,7 @@ var SHOP_LINKS = [
     vs: { 'scalp-scaler': "폴라초이스 BHA는 매일 모공 피지를 닦는 토너, 라보에이치 스케일러는 샴푸 전 주 1~2회 각질·냄새용 — 매일엔 토너, 묵은 각질엔 스케일러.", 'lha-pad': "폴라초이스 BHA는 강하게 비우는 2% 액, 아비브 LHA 패드는 매일 닦는 저자극 패드 — 강한 각질·블랙헤드엔 BHA, 매일 순하게엔 패드." },
     product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
     price: 31900, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
+    oy: [{ url: 'https://oy.run/VHLy8OPHLnj1MM', product: '폴라초이스 스킨퍼펙팅 바하 리퀴드 엑스폴리언트 118ml', price: 31200, size: 118, su: 'ml', gift: ''}],
     ex: ['salicylic'],
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
@@ -3791,6 +3854,7 @@ var SHOP_LINKS = [
     pk: 42, pu: '매',
     product: '이지덤 뷰티 스팟패치, 42개입, 1개',
     price: 7190, url: 'https://link.coupang.com/a/jfYsZPuayG',
+    oy: [{ url: 'https://oy.run/Cw1FT2QgGj852F', product: '케어플러스 상처 커버 스팟 패치 102매 어워즈 기획(+24매+흔적 22매)', price: 5900, pk: 148, pu: '매', gift: '기획 세트(+24매 · 흔적 22매 포함)'}],
     acts: ['patch'], care: [], kit: []
   },
   {
@@ -3838,7 +3902,8 @@ var SHOP_LINKS = [
     size: 50, su: 'ml',
     product: '토리든 다이브인 저분자 히알루론산 세럼, 50ml, 1개',
     price: 14490, url: 'https://link.coupang.com/a/jgBlMYs5mK',
-    naver: [{ url: 'https://naver.me/5eDos4O3', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (다이브인 크림 20ml)', price: 29900, store: '여우비랜드', size: 90, su: 'ml'}],
+    naver: [{ url: 'https://naver.me/5eDos4O3', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (다이브인 크림 20ml)', price: 29900, store: '여우비랜드', size: 90, su: 'ml', gift: '다이브인 크림 20ml'}],
+    oy: [{ url: 'https://oy.run/ExwBVbZgLZzj8F', product: '토리든 다이브인 저분자 히알루론산 세럼 50ml 기획(+멀티 패드 10매)', price: 16500, size: 50, su: 'ml', gift: '멀티 패드 10매'}],
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
@@ -3927,7 +3992,8 @@ var SHOP_LINKS = [
     size: 50, su: 'ml',
     product: '라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개',
     price: 13990, url: 'https://link.coupang.com/a/jgBAL95MqG',
-    naver: [{ url: 'https://naver.me/FRoSTJz5', product: '라운드랩 자작나무 수분 선크림 50ml (+50ml+톤업 선세럼 30ml)', price: 25800, store: '시손느파세', size: 100, su: 'ml'}],
+    naver: [{ url: 'https://naver.me/FRoSTJz5', product: '라운드랩 자작나무 수분 선크림 50ml (+50ml+톤업 선세럼 30ml)', price: 25800, store: '시손느파세', size: 100, su: 'ml', gift: '톤업 선세럼 30ml'}],
+    oy: [{ url: 'https://oy.run/tOQT0peT92PvhC', product: '라운드랩 자작나무 수분 선크림 50ml 기획(+크림 20ml)', price: 17500, size: 50, su: 'ml', gift: '자작나무 크림 20ml'}],
     acts: [], care: [], kit: []
   },
   {
@@ -3946,6 +4012,8 @@ var SHOP_LINKS = [
     size: 200, su: 'ml',
     product: '닥터지 약산성 클렌징 젤 폼, 200ml, 1개',
     price: 11330, url: 'https://link.coupang.com/a/jh51TnV1Wu',
+    /* 올리브영은 160ml 기획(+폼 20ml·밀크밤 3ml×3)이고, 사이트가 매기는 10ml당 가격은 766원입니다 */
+    oy: [{ url: 'https://oy.run/iHxQ1M1oSyVFOs', product: '비플레인 녹두 약산성 클렌징폼 160ml 어워즈 기획(+폼 20ml+밀크밤 3ml×3)', price: 24500, sizeText: '160ml 기획', unit: 766, gift: '폼 20ml · 밀크밤 3ml×3'}],
     acts: [], care: [], kit: []
   },
   {
@@ -4722,6 +4790,19 @@ var SHOP_LINKS = [
     product: '에스트라 아토베리어 365 하이드로 수딩크림, 1개, 80ml',
     price: 20340, url: 'https://link.coupang.com/a/jmXB06YFtA',
     acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-11 테무(Temu) 제휴 — 스테인리스 괄사 마사지기 (눈가·얼굴·전신) ----
+     쿠팡·네이버와 달리 상품 주소가 제휴 단축링크 하나뿐이라 `market: 'temu'`로 구분합니다.
+     테무 가격은 쿠폰·지역·앱/웹에 따라 달라져 고정값을 적지 않습니다(가격 표기 없음). */
+  {
+    id: 'gua-sha', ing: '스테인리스 괄사 마사지기', market: 'temu', tool: true,
+    short: '스테인리스 괄사', feel: '눈가·얼굴·바디 마사지 도구',
+    desc: '스테인리스 물고기형 괄사 하나로 눈가·턱선·허벅지를 쓸어 붓기와 결을 정리해요. 크림이나 오일을 바른 뒤 가볍게, 피부가 붉거나 따가우면 그날은 건너뛰세요.',
+    product: 'NILIYA 스테인리스 물고기형 괄사 보드, 1개 (눈가·얼굴·전신)',
+    price: 5414, sizeText: '1개',
+    code: 'rfa068198',
+    url: 'https://temu.to/k/gyofyvykubo',
+    acts: [], care: [], kit: []
   }
 ];
 
@@ -4770,6 +4851,8 @@ var FLOW = {
         { id: 'so', label: 'Soothing & sensitive skin ingredients' },
         { id: 'ao', label: 'Antioxidant & protective ingredients' },
 
+        { id: 'inner', label: 'Inner beauty · supplements', pro: true },
+
         { id: 'wash', label: 'Cleansers' }
       ],
       /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
@@ -4786,7 +4869,9 @@ var FLOW = {
         { id: 'hair', label: 'Hair', emoji: '💇', hint: 'Dry · damaged · heat · shine · static',
           options: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
                     'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
-        { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] }
+        { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] },
+        { id: 'inner', label: 'Inner beauty', emoji: '💊', hint: 'Skin supplements · diet',
+          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] }
       ],
       options: [
         { id: 'up', label: 'A pimple came up', short: 'New pimple', icon: 'dots', group: 'acne', next: 'q2a' },
@@ -4837,6 +4922,11 @@ var FLOW = {
         { id: 'excare', label: 'Which exfoliating ingredient fits me?', short: 'Pick an exfoliant', icon: 'flake', group: 'ex', next: 'q2ex' },
         { id: 'socare', label: 'Which soothing ingredient fits me?', short: 'Pick a soother', icon: 'blush', group: 'so', next: 'q2so' },
         { id: 'aocare', label: 'Which antioxidant fits me?', short: 'Pick an antioxidant', icon: 'shield', group: 'ao', next: 'q2ao' },
+        /* 2026-12-11 inner beauty — four tracks */
+        { id: 'inneracne', label: 'I want to support acne and oil with a supplement', short: 'Acne supplement', icon: 'pill', group: 'inner', hint: 'Zinc · omega-3', result: 'inner-acne' },
+        { id: 'innerdry', label: 'I want to support dryness and the barrier from inside', short: 'Dryness supplement', icon: 'pill', group: 'inner', hint: 'Ceramides · hyaluronic acid', result: 'inner-dry' },
+        { id: 'innertone', label: 'I want to support spots and dull tone from inside', short: 'Brightening supplement', icon: 'pill', group: 'inner', hint: 'Vitamin C · E', result: 'inner-tone' },
+        { id: 'innerlift', label: 'I want to support firmness and lines from inside', short: 'Firmness supplement', icon: 'pill', group: 'inner', hint: 'Collagen · vitamin C', result: 'inner-lift' },
         { id: 'wash', label: 'Which cleanser should I buy?', short: 'Cleanser pick', icon: 'foam', group: 'wash', next: 'q2w' }
       ]
     },
@@ -5611,7 +5701,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: 'Sagging firmness and pore lines', short: 'Sagging firmness', badge: 'Firmness & lines', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream', 'gua-sha'],
     ing: 'Gentle retinol · peptides',
     ingNote: "Retinol builds collagen, peptides support firmness",
     prod: 'A retinol or bakuchiol serum + an EGF cream',
@@ -5932,7 +6022,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['retinol', 'caffeine-body'],
+    shopIds: ['retinol', 'caffeine-body', 'gua-sha'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
     ingNote: "Caffeine settles puffiness briefly; retinol needs months to soften the look",
     prod: 'A caffeine body cream or a retinol body lotion', prodK: 'Body care', dose: 'Once or twice a day · 3-minute massage',
@@ -6749,6 +6839,54 @@ var RESULTS = [
     bans: ['Squeezing a breakout and applying over it', 'Using green tea powder directly on the face'],
     tip: 'A product that states its catechin content is easier to manage.',
     am: ['Green tea serum', 'Moisturizer'], pm: ['Green tea serum', 'Moisturizer']
+  },
+  /* ---- 2026-12-11 inner beauty (skin supplements) — four tracks ----
+     A supplement is not a medicine and this is not treatment. Each card carries the
+     timing (after food) and overuse cautions; no affiliate link is added because none
+     is issued yet — picks can be attached later as shopIds. */
+  {
+    id: 'inner-acne', name: 'Inner beauty — acne & oil', short: 'Acne supplement', badge: 'Inner beauty · acne', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: 'Zinc 15–30 mg · omega-3 · pantothenic acid (B5)',
+    ingNote: 'Zinc helps oil and inflammation, omega-3 balances it',
+    prod: 'Zinc 15–30 mg · omega-3 · pantothenic acid', prodK: 'Supplement', dose: 'Zinc once a day, after food',
+    how: ['Zinc on an empty stomach can upset it — take it after food', 'High-dose biotin, B12 or whey can raise oil'],
+    bans: ['High-dose zinc on an empty stomach', 'Taking high-dose biotin out of habit'],
+    tip: 'A supplement is not treatment. If nothing changes in 8 weeks, see a dermatologist first. Zinc above 30 mg for months can lower copper.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-dry', name: 'Inner beauty — dryness & barrier', short: 'Dryness supplement', badge: 'Inner beauty · barrier', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: 'Phytoceramides · low-molecular hyaluronic acid · omega-3',
+    ingNote: 'Ceramides feed the barrier, hyaluronic acid holds water',
+    prod: 'Phytoceramides · hyaluronic acid · omega-3', prodK: 'Supplement', dose: 'Ceramides once a day',
+    how: ['Ceramides are fat-soluble — take them after food', 'Hyaluronic acid with a full glass of water'],
+    bans: ['Swallowing them without water', 'Stacking several products at once'],
+    tip: 'A supplement does not replace a moisturiser. If tightness is strong, add a cream first.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-tone', name: 'Inner beauty — spots & antioxidants', short: 'Brightening supplement', badge: 'Inner beauty · antioxidants', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: 'Vitamin C 500–1,000 mg + vitamin E · glutathione',
+    ingNote: 'Vitamin C and E last longer as antioxidants together',
+    prod: 'Vitamin C + vitamin E · glutathione', prodK: 'Supplement', dose: 'Once a day after food · 2–3 months',
+    how: ['Take vitamin C after food if it upsets your stomach', 'Vitamin E is fat-soluble — take it with a meal'],
+    bans: ['High-dose vitamin C on an empty stomach', 'Relying on supplements without sunscreen'],
+    tip: 'Sunscreen comes first for pigment. A supplement is support and needs 2–3 months. With kidney disease, ask a doctor about high-dose vitamin C.',
+    am: [], pm: []
+  },
+  {
+    id: 'inner-lift', name: 'Inner beauty — firmness & lines', short: 'Firmness supplement', badge: 'Inner beauty · firmness', status: 'ok', cat: 'inner', kind: 'inner',
+    act: 'inner', acts: [],
+    ing: 'Low-molecular collagen peptides 2.5–5 g + vitamin C',
+    ingNote: 'Collagen synthesis needs vitamin C alongside',
+    prod: 'Low-molecular collagen peptides + vitamin C', prodK: 'Supplement', dose: '2.5–5 g a day · 8–12 weeks',
+    how: ['With collagen, consistency matters more than timing', 'Taking it with vitamin C helps'],
+    bans: ['Collagen alone while skipping sunscreen', 'Stopping after 3 months with no change'],
+    tip: 'Studies show small firmness gains after 8–12 weeks of daily collagen. Smoking and UV erase that effect.',
+    am: [], pm: []
   }
 ];
 /* ---------------- red flags — signs that a doctor comes first ----------------
@@ -6932,6 +7070,10 @@ var HOME = {
   'ao-resveratrol': ['Keep it somewhere cool', 'Use within 3 months of opening', 'Space it out from vitamin C'],
   'ao-astaxanthin': ['Sunscreen separately, always', 'Small amounts of a strongly colored product', 'Apply in the morning before going out'],
   'ao-catechin': ['Do not squeeze breakouts', 'Pick a product that states catechin content', 'One new product every 3 days'],
+  'inner-acne': ['Cut back on sweet drinks and dairy', 'Wash pillows and towels often', 'If nothing changes in 8 weeks, get seen'],
+  'inner-dry': ['Drink at least 1.5 L of water a day', 'Keep indoor humidity at 45–50%', 'Add a cream first when skin feels tight'],
+  'inner-tone': ['Never skip daytime sunscreen', 'Keep the supplement going 2–3 months', 'Have new spots checked'],
+  'inner-lift': ['No smoking, sunscreen first', 'Keep it up for 8–12 weeks', 'Protein with every meal'],
 };
 
 /* Everyday home care for everyone — shown with every result and on the ingredient tab.
@@ -8154,7 +8296,7 @@ var CONFLICT_WARN = [
    q: search query · ing: ingredient label · product: product line shown to the reader
    acts: same family as the result card · care/kit/…: ids on the tabs that link here */
 
-var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Product links are for ingredient reference only, not medical advice.';
+var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Temu links are affiliate links and may earn a commission. Product links are for ingredient reference only, not medical advice.';
 var NAVER_NOTE = '';
 
 var SHOP_LINKS = [
@@ -8955,6 +9097,19 @@ var SHOP_LINKS = [
     short: 'Aestura Hydro Soothing Cream', feel: 'fragrance-free soothing cream',
     desc: 'A fragrance-free soothing cream with ceramides and panthenol — thin enough for red, easily irritated days and light under sunscreen.',
     product: 'Aestura Atobarrier 365 Hydro Soothing Cream', q: 'Aestura Atobarrier 365 Hydro Soothing Cream',
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-11 Temu affiliate pick — stainless steel gua sha (eye, face, body) ----
+     Unlike the Amazon entries this one has a single affiliate short link (`market: 'temu'`),
+     and no price: Temu prices move with coupons and region. */
+  {
+    id: 'gua-sha', ing: 'Stainless steel gua sha', market: 'temu', tool: true,
+    short: 'Stainless gua sha', feel: 'eye, face and body massage tool',
+    desc: 'A fish-shaped stainless steel board for the eye area, jawline and thighs — sweep it gently over cream or oil to ease puffiness and smooth texture. Skip it on days when skin is red or stinging.',
+    product: 'NILIYA Stainless Steel Fish-Shaped Gua Sha Board (eye, face, full body), 1 pc',
+    price: 5414, sizeText: '1 pc',
+    code: 'rfa068198',
+    url: 'https://temu.to/k/gyofyvykubo',
     acts: [], care: [], kit: []
   }
 ];

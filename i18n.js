@@ -45,6 +45,15 @@ var ISG_UI = {
       nightLine: '레티놀·각질 성분은 저녁에만 바르고 다음 날 아침 선크림까지 챙겨요.'
     },
     shop: { viewOn: '쿠팡에서 보기', mini: '쿠팡 보기', blockK: 'COUPANG', blockAria: '쿠팡 대표 상품', homeK: '쿠팡', ariaSuffix: ' 쿠팡에서 보기',
+      /* 테무(Temu) 제휴 상품 — 시장마다 버튼 문구가 다릎니다 (2026-12-11) */
+      viewOnTemu: '테무에서 보기', miniTemu: '테무 보기', ariaTemu: ' 테무에서 보기',
+      /* 쇼핑몰별 가격 비교 행 (2026-12-11 사용자 요청) */
+      market: { coupang: '쿠팡', naver: '네이버 스토어', oliveyoung: '올리브영', temu: '테무' },
+      cmpK: '가격 비교', cmpBest: '최저가', gift: '사은품', giftNone: '사은품 없음',
+      giftUnknown: '사은품 확인 전', ariaIn: '에서 보기',
+      /* 테무 할인코드 (2026-12-11 사용자 요청) */
+      codeK: '테무 할인코드', codeHint: '길게 눌러 복사',
+      codeNote: '신규 앱 사용자 · 25,000원 이상 주문 시 최대 30,000원 할인. Temu 앱에서 상품을 담고 결제할 때 코드를 입력하세요.',
       naverK: '네이버 스토어', naverMini: '네이버', naverAria: ' 네이버 스토어에서 보기',
       pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개',
       /* 대표 상품 블록 제목 — `성분명 + 대표 상품` (2026-12-10) */
@@ -55,8 +64,8 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
-      title: 'ISOL SKIN GUIDE — 51가지 피부 고민, 성분 54종 가이드',
-      description: '여드름·건조·모공·두피·바디까지 51가지 피부 고민을 고르면 약국 연고 16종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
+      title: 'ISOL SKIN GUIDE — 55가지 피부 고민, 성분 54종 가이드',
+      description: '여드름·건조·모공·두피·바디·이너뷰티까지 55가지 피부 고민을 고르면 약국 연고 16종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
       navAria: '주요 메뉴'
@@ -100,6 +109,12 @@ var ISG_UI = {
       nightLine: 'Retinol and exfoliating acids go on at night only, with sunscreen the next morning.'
     },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
+      viewOnTemu: 'View on Temu', miniTemu: 'Temu', ariaTemu: ' on Temu',
+      market: { coupang: 'Coupang', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu' },
+      cmpK: 'Price check', cmpBest: 'Lowest', gift: 'Gift', giftNone: 'No gift',
+      giftUnknown: 'Gift not checked', ariaIn: ' on',
+      codeK: 'Temu discount code', codeHint: 'press and hold to copy',
+      codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',
       naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
       pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern',
       titleMain: 'Picks', titleWash: 'Cleanser picks', titleEye: 'Eye care picks',
@@ -235,6 +250,8 @@ var ISG_EN_DICT = {
     'If even one applies, a visit today comes first. Take out contact lenses and do not rub your eyes; wash the skin and put nothing on it.',
 
   /* ---- 결과 카드 ---- */
+  '이너뷰티는 이렇게 챙기세요': 'How to take inner-beauty supplements',
+  '먹는 보조 · 식후 복용 · 과다 복용 주의': 'Supplements · take with food · do not exceed the dose',
   '이 조합으로 바르세요': 'Use them together like this',
   '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.': 'Ingredients, ointment and home care for how your skin is today.',
   '세안제는 이렇게 고르세요': 'How to choose a cleanser',
