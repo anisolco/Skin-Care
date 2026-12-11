@@ -589,7 +589,7 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
     일본 아다팔렌(2026년 현재 OTC 없음)·캐나다 아다팔렌(처방 유지)도 근거가 없어 제외
 - 피클 미니앱(`8f1e0050`)은 한국어판이라 같은 표 확장 + 한국어 여행 카드를 그대로 동기화했습니다(영어 카드는 웹 전용).
 
-캐시 버전은 `?v=20261211f` (index.html의 styles.css·data.js·i18n.js·app.js 네 곳).
+캐시 버전은 `?v=20261211g` (index.html의 styles.css·data.js·i18n.js·app.js 네 곳).
 검사: `run_tests.py`(연고 16종·원칙 6줄·여행 카드 문구) · `lang_check.py` · `web_check.py` ·
 `shot_travel_tip_20261211.py`(촬영, `work/skin-guide-travel-20261211/shots/`)
 
