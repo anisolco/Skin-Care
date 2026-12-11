@@ -121,7 +121,8 @@ var ISG_UI = {
     },
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
       viewOnTemu: 'View on Temu', miniTemu: 'Temu', ariaTemu: ' on Temu',
-      market: { coupang: 'Coupang', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu' },
+      /* 영어판의 대표 판매처는 아마존입니다 — 비교 행이 'Coupang'으로 보이지 않게 (2026-12-12) */
+      market: { coupang: 'Amazon', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu' },
       cmpK: 'Price check', cmpBest: 'Lowest', gift: 'Gift', giftNone: 'No gift',
       giftUnknown: 'Gift not checked', ariaIn: ' on',
       codeK: 'Temu discount code', codeHint: 'press and hold to copy',
