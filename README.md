@@ -23,6 +23,20 @@
 | `sitemap.xml` | 사이트맵 (홈 1개 · `lastmod` 2026-12-09) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
 
+## 검은망고 등록 배지 (2026-12-11)
+
+- 검은망고가 준 배지 코드(`downloads/1a2628f4f2ecfb82_ANGjdJ-k_ISOL-SKIN-GUIDE-badge.html`)를 **한국어 첫 화면 푸터**에 달았습니다.
+  위치는 빨간 신호(진료) 카드 아래·의료 고지·약관 링크 위이고, 스크롤해 화면 맨 아래에서만 보입니다.
+- 링크: `https://www.mangomarket.ai.kr/service/skin-guide?ref=skin-guide` (`target="_blank" rel="noopener"`).
+  `?ref=skin-guide` 는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다.
+- 모양은 검은망고 코드 그대로(흰 카드 · 32px 로고 · `FEATURED ON` / `검은망고` / `ISOL SKIN GUIDE`)이고,
+  색만 사이트 팔레트에 맞춰 클래스(`.mango-badge`·`.mango-mark`·`.mango-txt`·`.mango-k`·`.mango-n`·`.mango-app`)로 옮겼습니다.
+  다크에서는 카드가 `--surface`, 글자가 `--ink` 로 바뀝니다.
+- 영어 화면(`?lang=en`·`/en/`)에는 넣지 않습니다 — `mangoBadgeHtml()` 이 `LANG === 'en'` 이면 빈 문자열을 돌려줍니다.
+- 검사: 390·320 라이트·다크에서 배지 1개 · 로고 `naturalWidth` 320(로딩 성공) · 가로 넘침 0(`scrollWidth === innerWidth`) · 콘솔 오류 0.
+  `web_check.py`·`lang_check.py`·`part_check.py`·`pair_check.py`·`cat_split_check.py`·`run_tests.py` 모두 통과.
+- 버전: `index.html` 의 `?v=` 를 `20261211g` → `20261211h` 로 올렸습니다(이 패키지에는 `sw.js` 가 없어 서비스 워커 캐시는 해당 없음).
+
 ## 네이버 쇼핑 커넥트 · 법적 고지 (2026-12-10)
 
 - **네이버 버튼**: `data.js` 의 `SHOP_LINKS` 상품이나 성분표(`CARE`·`SOOTHE`…) 항목에 `naver: [{ url, product, price, store }]`

@@ -4532,6 +4532,72 @@ body.is-pro .tab-lock { display: none; }
 
 .legal-dot { color: var(--line-strong); }
 
+/* ================= 검은망고 등록 배지 (2026-12-11) =================
+   검은망고가 준 코드(흰 카드 + FEATURED ON · 검은망고 · ISOL SKIN GUIDE)의 모양은 그대로 두고,
+   색만 이 사이트 팔레트(라이트·다크)에 맞춰 클래스로 옮겼습니다. */
+
+.mango-badge-wrap { display: flex; margin: 18px 0 0; min-width: 0; }
+
+.mango-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 11px 15px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  font-family: var(--pixel);
+}
+
+.mango-badge:active { transform: translateY(1px); }
+
+.mango-mark {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.mango-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+
+.mango-k {
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #2563EB;
+}
+
+.mango-n {
+  font-size: calc(14px * var(--fs));
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -.02em;
+}
+
+.mango-app {
+  margin-left: 2px;
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 700;
+  color: var(--muted);
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 아주 좁은 화면(320px)·글자 크게 — 앱 이름은 줄여서 한 줄을 지킵니다 */
+@media (max-width: 360px) {
+  .mango-badge { gap: 9px; padding: 10px 12px; }
+  .mango-app { max-width: 96px; padding-left: 9px; }
+}
+
 .pro-legal { margin-top: 10px; justify-content: center; }
 
 .legal-view .foot-note { margin-top: 14px; }
