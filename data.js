@@ -3935,6 +3935,18 @@ var CONFLICT_WARN = [
     tag: '고함량 비타민C × AHA·BHA',
     why: '산 성분이 같은 날 겹치면 자극이 커져요.',
     tip: '아침 비타민C, 밤 각질 제거로 나누세요.'
+  },
+  {
+    a: ['hydroquinone'], b: ['bakuchiol'],
+    tag: '멜라토닝 × 레티놀/바쿠치올',
+    why: '히드로퀴논과 레티노이드를 같은 날 겹치면 자극과 색소 반동 위험이 커져요.',
+    tip: '격일로 나누고, 같은 부위엔 하나만 얇게 바르세요.'
+  },
+  {
+    a: ['hydroquinone'], b: ['bpo'],
+    tag: '멜라토닝 × 파티마겔',
+    why: '벤조일퍼옥사이드가 히드로퀴논을 산화시켜 자극이 커질 수 있어요.',
+    tip: '아침 파티마겔 · 밤 멜라토닝처럼 시간을 나누세요.'
   }
 ];
 
@@ -9017,6 +9029,18 @@ var CONFLICT_WARN = [
     tag: 'High-strength vitamin C × AHA or BHA',
     why: 'Acids on the same day push irritation up.',
     tip: 'Vitamin C in the morning, exfoliation at night.'
+  },
+  {
+    a: ['hydroquinone'], b: ['bakuchiol'],
+    tag: 'Hydroquinone × retinol or bakuchiol',
+    why: 'Hydroquinone and a retinoid on the same day raise irritation and rebound pigment risk.',
+    tip: 'Alternate days, and use only one on the same spot.'
+  },
+  {
+    a: ['hydroquinone'], b: ['bpo'],
+    tag: 'Hydroquinone × benzoyl peroxide',
+    why: 'Benzoyl peroxide can oxidize hydroquinone and irritate the skin.',
+    tip: 'Benzoyl peroxide in the morning, hydroquinone at night.'
   }
 ];
 
