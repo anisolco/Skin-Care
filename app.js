@@ -2995,7 +2995,7 @@
     }
     return '<section class="trip" aria-label="Pharmacy souvenir tips for a trip to Korea">' +
       '<h2 class="trip-h"><em aria-hidden="true">✈️</em>Planning a trip to Korea? Pharmacy souvenir tip!</h2>' +
-      '<p class="trip-sub">These need a prescription in the US — or are banned from US OTC shelves — but in Korea you can just pick them up at a pharmacy.</p>' +
+      '<p class="trip-sub">These need a prescription in the US — or are banned from US OTC shelves — but in Korea you can just pick them up at a pharmacy. Yes, really: one for you, one for the friend who keeps asking what to buy in Seoul.</p>' +
       '<div class="trip-list">' +
       '<div class="trip-i"><span class="trip-c">RX IN US</span><span class="trip-x"><b>Mupirocin 2% (Esroban)</b><span>OTC at any Korean pharmacy · 10 days max</span></span></div>' +
       '<div class="trip-i"><span class="trip-c">BANNED</span><span class="trip-x"><b>Hydroquinone 2% (Melatoning)</b><span>US OTC sales ended in 2020 · OTC in Korea</span></span></div>' +
