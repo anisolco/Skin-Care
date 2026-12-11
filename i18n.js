@@ -17,7 +17,8 @@ var ISG_UI = {
     proTitles: { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: '고른 고민', remove: '빼기', clear: '모두 비우기', clearAria: '고른 고민 모두 비우기' },
-    proPrice: '20,000원',
+    proPrice: '12,900원',
+    proTerm: '3개월(90일)',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
     part: { face: '얼굴', scalp: '두피', hair: '헤어', body: '바디' },
@@ -68,7 +69,11 @@ var ISG_UI = {
     proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: 'Picked', remove: 'Remove', clear: 'Clear all', clearAria: 'Clear all picked concerns' },
-    /* 2026-12-09 방침 — 영어판은 전면 무료라 이용권·가격 표기가 없습니다. */
+    /* 2026-12-11 — 영어판도 무료 3개 + 나머지 48개 PRO, 3개월 $9.99 */
+    proPrice: '$9.99',
+    proTerm: '3 months (90 days)',
+    proBuyTitle: 'How to buy',
+    proBuyNote: 'Payment is handled by Google Play in-app purchase, which opens with the Google Play release. If you already have a pass code, enter it above. Questions, or want to buy before then? Email',
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
     part: { face: 'Face', scalp: 'Scalp', hair: 'Hair', body: 'Body' },
     mycare: {
@@ -96,6 +101,7 @@ var ISG_UI = {
       titleMain: 'Picks', titleWash: 'Cleanser picks', titleEye: 'Eye care picks',
       titleFallback: 'Key products', nameJoin: ' · ', titleMax: 26 },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
+    proRequiredSuffix: ' — PRO pass needed',
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
       title: 'ISOL SKIN GUIDE — Skin concern guide',
@@ -104,27 +110,38 @@ var ISG_UI = {
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
       navAria: 'Main menu'
     },
-    /* 영어판 이용약관·개인정보 처리방침 — 2026-12-09부터 영어판은 전면 무료입니다. */
+    /* 영어판 이용약관·개인정보 처리방침 — 2026-12-11부터 영어판도 무료 3개 + PRO 이용권($9.99)입니다. */
     legal: {
       terms: [
         { h: '1. What this service is', p: [
-          'ISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by Anisol, and enquiries go to parkpureun419@gmail.com.',
-          'The English edition is free of charge in full. All 28 concern questions, the ointment and ingredient reference (54 ingredients), My Shelf and My Log (calendar) are open without an account, a code or a payment.'
+          'ISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by Anisol, and enquiries go to parkpureun419@gmail.com.',
+          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 48 concern questions, My Shelf and My Log (calendar).'
         ] },
-        { h: '2. No payment', p: [
-          'Nothing in the English edition is sold, and no card or bank details are asked for.',
-          'The Korean edition is operated under its own terms and may differ from the English edition.'
+        { h: '2. The pass (3 months · US$9.99)', p: [
+          'The PRO pass lasts 3 months (90 days) and costs US$9.99. It opens for 90 days from the moment you register the code, in that one browser.',
+          'If you change device or clear your browser data you have to register the code again. A code you have already used cannot be registered twice on the same device, and an extension needs a new code.',
+          'One code per person. Codes may not be shared with or sold to anyone else.'
         ] },
-        { h: '3. Nature and limits of the service', p: [
+        { h: '3. Payment and code delivery', p: [
+          'Payment is handled by Google Play in-app purchase inside the ISOL SKIN GUIDE app. The same pass can also be arranged by email: write to parkpureun419@gmail.com and we send the payment steps and, once payment is confirmed, the pass code.',
+          'The pass code goes to the email address you give us. Google Play payments and refunds follow Google Play’s own terms.',
+          'The price is shown in your local currency at checkout where Google Play handles the payment; US$9.99 is the reference price.'
+        ] },
+        { h: '4. Withdrawal and refunds', p: [
+          'You can cancel for a full refund at any time before we send the pass code.',
+          'After you register and activate a code, the digital content counts as used and refunds are limited. If the service fails to open or cannot be used normally, we refund pro rata for the remaining period or issue a new code.',
+          'A purchase made through Google Play is refunded through Google Play support. For anything else, email parkpureun419@gmail.com with the email address, the name you paid under and the payment date.'
+        ] },
+        { h: '5. Nature and limits of the service', p: [
           'This is a reference guide to ingredients and routines, not medical diagnosis or prescription. If a skin condition is suspected or symptoms are severe, see a doctor (dermatologist) first.',
           'Ingredient and product information and prices can change with the seller, and any purchase contract follows the seller’s terms.',
           'Product links may include paid or affiliate links such as Amazon Associates, for which the operator receives a small commission. The price you pay is the same.'
         ] },
-        { h: '4. Changes and suspension', p: [
-          'The operator may change or stop the service and will announce important changes on the site in advance.'
+        { h: '6. Changes and suspension', p: [
+          'The operator may change or stop the service and will announce important changes on the site in advance. If the service has to stop, we refund or otherwise compensate the remaining period.'
         ] },
-        { h: '5. Effect and changes of these terms', p: [
-          'These terms apply from 2026-12-09. Changes are posted on the site, and important changes are announced before they take effect.'
+        { h: '7. Effect and changes of these terms', p: [
+          'These terms apply from 2026-12-11. Changes are posted on the site, and important changes are announced before they take effect.'
         ] }
       ],
       privacy: [
@@ -132,18 +149,22 @@ var ISG_UI = {
           'Your concern choices, My Shelf, records and routine checks are never sent to a server; they are stored only in your device’s browser storage (localStorage). The operator cannot see them.',
           'They disappear if you clear your browser data or change device, and the operator cannot restore them.'
         ] },
-        { h: '2. No information collected', p: [
-          'The English edition has no sign-up, code or checkout, so we collect no name, email address or payment information from you.',
-          'If you email us with a question, your address is used only to answer it.'
+        { h: '2. Information collected when you buy a pass', p: [
+          'When you buy a PRO pass by email we collect your name (or nickname), email address, the name you paid under and the request date. We use it only to confirm the payment, issue the pass code and guide you on expiry and use.',
+          'A purchase made through Google Play is processed by Google; we receive only the purchase confirmation and the pass status, not your card details.'
         ] },
-        { h: '3. Your rights', p: [
-          'You can ask to view, correct, delete or stop processing your information at any time at parkpureun419@gmail.com, and we act without delay after checking.'
+        { h: '3. Retention and deletion', p: [
+          'We delete it without delay once the pass has expired and no further guidance is needed. Electronic files are deleted in a way that cannot be recovered.'
         ] },
         { h: '4. Third parties and processors', p: [
-          'We do not provide any information to third parties for marketing or any other purpose.',
+          'We do not provide the information to third parties for marketing or any other purpose.',
+          'Payments made through Google Play are processed by Google LLC (USA) under its own policy. Our email is handled by Google LLC (USA). Overseas transfer: recipient Google LLC · country USA · purpose payment processing and correspondence · method transmission over the information network.',
           'The pages are served by GitHub Pages (GitHub, Inc., USA); the app itself sends no records to it.'
         ] },
-        { h: '5. Cookies and tracking', p: [
+        { h: '5. Your rights', p: [
+          'You can ask to view, correct, delete or stop processing your information at any time at parkpureun419@gmail.com, and we act without delay after checking.'
+        ] },
+        { h: '6. Cookies and tracking', p: [
           'This site uses no cookies of its own and no visitor analytics. If you follow a product link to Amazon, that seller’s cookie policy applies.'
         ] },
         { h: '6. Privacy contact · Seller information', p: [
@@ -377,10 +398,59 @@ var ISG_EN_DICT = {
   '금': 'Fri',
   '토': 'Sat',
 
-  /* 2026-12-09 방침 — 영어판은 전면 무료입니다.
-     이용권·코드·가격·잠금 화면 문구는 영어 사전에서 걷어냈습니다.
-     (한국어 화면은 이 사전을 쓰지 않으므로 그대로입니다.) */
-
+  /* ---- PRO 이용권 · 잠금 화면 (2026-12-11 — 영어판도 유료 전환) ---- */
+  'PRO 이용권': 'PRO pass',
+  'PRO 이용권 안내': 'About the PRO pass',
+  'PRO 이용권으로 열려요': 'Opens with a PRO pass',
+  'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 볼 수 있어요.':
+    'Opens with a PRO pass. For free you can use the three acne and mark concerns.',
+  '이 화면은 PRO 이용권으로 열려요.': 'This screen opens with a PRO pass.',
+  '이 고민은 PRO 이용권으로 열려요.': 'This concern opens with a PRO pass.',
+  '코드를 등록하면 이 기기에서 3개월(90일) 동안 열려 있어요.':
+    'Register a code and it opens on this device for 3 months (90 days).',
+  '이용 기간: 3개월(90일) · 코드 1개': 'Term: 3 months (90 days) · one code',
+  '이용권 코드': 'Pass code',
+  '확인': 'Check',
+  '확인 중': 'Checking',
+  '지금 누른 화면': 'The screen you came from',
+  '심화 피부 고민 질문': 'Advanced skin concerns',
+  '심화 피부·두피·바디 고민 질문': 'Advanced skin, scalp and body concerns',
+  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 세안제까지 48가지 고민을 함께 골라 볼 수 있어요.':
+    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants and cleansers — 48 concerns you can pick together.',
+  '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.':
+    'Add the creams you already own, and each concern result points to what to use first.',
+  '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.':
+    'Log a symptom emoji and what you applied each day and see the pattern on a monthly calendar.',
+  '여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.':
+    'The three acne and mark concerns and the ingredient reference are free. The code is stored only in this browser, so register it again if you change device or after 3 months (90 days).',
+  '고민 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.':
+    'Saving a result to My Log needs a PRO pass. Register a code and your saved records appear in the calendar.',
+  '무료 고민 질문으로 돌아가기': 'Back to the free concerns',
+  '이용권 코드를 입력해 주세요.': 'Enter your pass code.',
+  '코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.':
+    'That code does not match. Check the capitals and the hyphens (-) and try again.',
+  '이미 이 기기에서 사용한 코드예요. 기간이 끝난 뒤에는 새 이용권 코드로 등록해 주세요.':
+    'This code has already been used on this device. Once it ends, register a new pass code.',
+  '새 이용권을 입력해 주세요': 'Enter a new pass',
+  'PRO 이용권 코드를 확인하는 중이에요': 'Checking your PRO code',
+  '내 기록은 PRO 이용권으로 열려요': 'My Log opens with a PRO pass',
+  '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요': 'Your pass has expired · enter a new code',
+  '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.': 'Your 3-month pass has expired. Enter a new pass code.',
+  '코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.': 'We could not check the code. Please try again in a moment.',
+  '판매 페이지 준비 중': 'Sales page coming soon',
+  '코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램': 'If you have a code, enter it above. For pass questions, message',
+  ' DM으로 주세요.': ' on Instagram.',
+  '결제는 Google Play를 통해 처리되며, 환불은 Google Play 고객센터에서 요청할 수 있습니다':
+    'Payment is handled by Google Play; refunds can be requested from Google Play support.',
+  'Google Play로 결제': 'Pay with Google Play',
+  'Google Play 결제 완료 · 이 브라우저에는 저장하지 못했어요':
+    'Google Play payment complete · could not be saved in this browser',
+  'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요':
+    'Your 3-month PRO pass is open · could not be saved in this browser',
+  '결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.':
+    'Payment could not start. Please try again in a moment.',
+  '결제를 취소했어요. 필요할 때 다시 눌러 주세요.': 'Payment cancelled. Tap again whenever you like.',
+  '결제를 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.': 'Payment did not go through. Please try again in a moment.',
 
   /* ---- 내 기록·달력 ---- */
   '이 날의 증상': 'Symptoms that day',
@@ -427,6 +497,7 @@ var ISG_EN_DICT = {
   '같은 날 겹치지 말고 격일로 나눠 쓰세요.': 'Do not use both on the same day; alternate days.',
 
   /* ---- 이용약관 진입 ---- */
+  '으로 열려요.': '.',
   '고른 고민을 한 번에 정리했어요': 'All your concerns in one plan',
   '성분 충돌 경고': 'Ingredient conflict warning',
   '아침·저녁으로 시간을 나눠 바르세요.': 'Split them between morning and evening.',
@@ -474,9 +545,28 @@ var ISG_I18N = (function () {
     if ((m = s.match(/^고른 고민 (\d+)가지를 한 번에 정리했어요\.$/))) return 'All ' + m[1] + ' concerns in one plan.';
     if ((m = s.match(/^(\d{2})\.(\d{2}) 체크$/))) return m[1] + '.' + m[2] + ' checked';
     if ((m = s.match(/^외 (\d+)개 조합 더 주의$/))) return 'and ' + m[1] + ' more pairs to watch';
-    /* 가격 — 상품 가격(원)만 남기고 이용권 가격 규칙은 걷어냈습니다 */
+    /* 가격 — 상품 가격(원)·이용권 구매 문구 */
     if ((m = s.match(/^([\d,]+)원$/))) return '₩' + m[1];
     if ((m = s.match(/^\(([\d,]+)원\)$/))) return '(₩' + m[1] + ')';
+    if ((m = s.match(/^PRO 이용권 구매 \(3개월 · (.+)\)$/))) return 'Buy a PRO pass (3 months · ' + m[1] + ')';
+    /* 이용권·잠금 */
+    if ((m = s.match(/^PRO 3개월 이용권이 열렸어요 · 남은 기간 D-(\d+)$/))) return 'Your 3-month PRO pass is open · D-' + m[1] + ' left';
+    if ((m = s.match(/^Google Play 결제 완료 · PRO 3개월 이용권 D-(\d+)$/))) return 'Google Play payment complete · PRO for ' + m[1] + ' days';
+    if ((m = s.match(/^PRO 이용권으로 열려요 · D-(\d+)$/))) return 'PRO pass · D-' + m[1];
+    if ((m = s.match(/^이용 중 \(남은 기간: D-(\d+)\)$/))) return 'active (D-' + m[1] + ' left)';
+    if ((m = s.match(/^이 브라우저에 저장해 둔 기록이 (\d+)일 있어요\. 코드를 등록하면 그대로 이어서 볼 수 있어요\.$/))) {
+      return 'You have ' + m[1] + ' day(s) of records in this browser. Register a code to pick them up where you left off.';
+    }
+    if ((m = s.match(/^이 브라우저 제품함에 담아 둔 제품이 (\d+)개 있어요\. 코드를 등록하면 그대로 이어서 쓸 수 있어요\.$/))) {
+      return 'You have ' + m[1] + ' product(s) in My Shelf in this browser. Register a code to keep using them.';
+    }
+    /* 잠금 화면 — “고민 이름”이 앞에 붙은 안내 문장 */
+    if ((m = s.match(/^‘(.+)’ 고민은 PRO 이용권으로 열려요\. 무료로는 여드름·흔적 \d+가지 고민을 볼 수 있어요\.$/))) {
+      return 'The “' + m[1] + '” concern opens with a PRO pass. For free you can use the three acne and mark concerns.';
+    }
+    if ((m = s.match(/^여드름·흔적 (\d+)가지는 무료로 볼 수 있어요\. 나머지 (\d+)가지 고민은$/))) {
+      return 'The ' + m[1] + ' acne and mark concerns are free. The other ' + m[2] + ' open with a ';
+    }
     /* 개수 */
     if ((m = s.match(/^보유 (\d+)개$/))) return m[1] + ' owned';
     if ((m = s.match(/^(\d+)개$/))) return m[1];
@@ -497,9 +587,9 @@ var ISG_I18N = (function () {
     return out;
   }
 
-  /* 문장 안에 섞여 사전에 없는 조각 — 특수 치환 (긴 것부터)
-     잠금 안내 문구는 영어판이 전면 무료라 걷어냈습니다. */
+  /* 문장 안에 섞여 사전에 없는 조각 — 특수 치환 (긴 것부터) */
   var SUBS = [
+    [' — PRO 이용권 필요', ' — PRO pass needed'],
     [' 추천', ' — guidance'],
     [' 케어', ' — care'],
     [' · 기록 없음', ' · no record'],

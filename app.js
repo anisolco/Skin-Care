@@ -9,7 +9,7 @@
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
-  var PRO_PRICE = '20,000원';              /* 3개월(90일) 이용권 (2026-12-10 정가 판매) */
+  var PRO_PRICE = '12,900원';              /* 3개월(90일) 이용권 (2026-12-11 가격 변경) */
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
 
   /* ---------------- 언어 (한국어 · English 한 앱) ----------------
@@ -881,12 +881,12 @@
     return '';
   }
 
-  /* ---------------- Q1 잠금 (한국어 무료 3 · PRO 25 / 영어 전면 무료) --------------
+  /* ---------------- Q1 잠금 (무료 3 · PRO 48, 한·영 동일) --------------
 
      FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-     한국어는 여드름·흔적(acne) 3개만 무료, 나머지 25개는 PRO입니다.
-     영어는 2026-12-09 사용자 방침(해외엔 안 팔기 — 영어판 전면 무료, 아마존 제휴만)에 따라
-     잠금 없이 28개 전부 열립니다. 판정은 아래 proOpen() 하나만 봅니다. */
+     두 언어 모두 여드름·흔적(acne) 3개만 무료, 나머지 48개는 PRO입니다.
+     (2026-12-11 사용자 지시 — 영어판도 3개월 $9.99 유료로 전환)
+     판정은 아래 proOpen() 하나만 봅니다. */
 
   function groupIsPro(g) {
     var gs = FLOW.steps.q1.groups || [];
@@ -3743,6 +3743,7 @@
   var PRO_BUY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdKUp-lNpK5C1aID9OyNCUhElJXFdWHbr5l5f0JXuoeOWem3g/viewform';  /* PRO 이용권 신청 폼(구글 폼) — 비워 두면 '준비 중' 안내 */
   var PRO_CONTACT_URL = 'https://instagram.com/minune_living';
   var PRO_CONTACT_NAME = '@minune_living';
+  var PRO_CONTACT_MAIL = 'parkpureun419@gmail.com';   /* 영어권 이용권 문의 */
   var PRO_TERM_DAYS = 90;                 /* 3개월 = 90일 */
   var PRO_TERM_MS = PRO_TERM_DAYS * 24 * 60 * 60 * 1000;
   var PRO_DAY_MS = 24 * 60 * 60 * 1000;
@@ -3801,7 +3802,9 @@
     if (!isFinite(value)) return '';
     var currency = price.currency || 'KRW';
     try {
-      return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(value);
+      /* 결제 통화 그대로 표시 — 한국어 화면은 원, 영어 화면은 달러(센트까지) */
+      return new Intl.NumberFormat(LANG === 'en' ? 'en-US' : 'ko-KR',
+        { style: 'currency', currency: currency }).format(value);
     } catch (e) {
       return (currency === 'KRW') ? value.toLocaleString('ko-KR') + '원' : (String(price.value) + ' ' + currency);
     }
@@ -3991,7 +3994,7 @@
 
   var PRO_FEATURES = [
     { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
-      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 세안제까지 23가지 고민을 함께 골라 볼 수 있어요.' },
+      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 세안제까지 48가지 고민을 함께 골라 볼 수 있어요.' },
     { tab: 'kit', title: '내 제품함',
       body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',
@@ -4001,26 +4004,14 @@
   function isPro() { return !!S.pro; }
 
   /* 이 화면에서 PRO 잠금이 열려 있는지.
-     한국어는 코드·Play 결제로 등록한 이용권(isPro), 영어는 전면 무료라 항상 열려 있습니다.
-     잠금과 관계된 판정은 모두 이 함수를 거치게 해 두 언어가 서로 새지 않게 합니다. */
-  function proOpen() { return LANG === 'en' || isPro(); }
+     한국어·영어 모두 코드 등록이나 Google Play 인앱결제로 산 이용권(isPro) 하나로 판정합니다.
+     잠금과 관계된 판정은 모두 이 함수를 거리게 해 두 언어가 서로 새지 않게 합니다. */
+  function proOpen() { return isPro(); }
 
   /* 언어를 바꿀 때 잠금 상태를 새 방침에 맞춥니다.
-     · 영어로 가면 잠금 화면·이용권 안내를 닫습니다(전면 무료).
-     · 한국어로 돌아오면 영어에서 골라 둔 PRO 고민을 다시 잠그고,
-       그 고민으로 결과를 보고 있었다면 질문 첫 화면으로 돌려 놓습니다.
-       (한국어 화면에서 잠금을 벗어나는 길을 만들지 않기 위해서입니다.) */
+     두 언어의 잠금 규칙이 같아졌으므로, 이용권 없이 골라 둔 PRO 고민이 남아 있으면 걷어 내고
+     질문 첫 화면으로 돌려 놓습니다(잠금을 벗어나는 길을 만들지 않기 위해서입니다). */
   function syncLangLocks() {
-    if (LANG === 'en') {
-      S.lockQuiz = false;
-      S.lockHint = '';
-      S.lockConcern = '';
-      S.lockConcernId = '';
-      S.proNotice = '';
-      S.proMsg = '';
-      S.proMsgType = '';
-      return;
-    }
     var kept = [], dropped = false;
     for (var i = 0; i < S.picked.length; i++) {
       if (concernLocked(S.picked[i])) { dropped = true; continue; }
@@ -4118,7 +4109,6 @@
   /* 기간이 화면을 켜 둔 사이에 끝날 수 있으니 그릴 때마다 확인합니다.
      방금 만료됐으면 true 를 돌려 주어 바깥에서 안내를 띄울 수 있게 합니다. */
   function proCheck() {
-    if (LANG === 'en') return false;   /* 영어는 만료될 이용권이 없습니다 */
     if (!S.pro || !S.proInfo || !proIsExpired(S.proInfo)) return false;
     applyProRecord(S.proInfo);
     return true;
@@ -4126,7 +4116,6 @@
 
   /* 화면 맨 위 배너 — PRO면 남은 기간, 기간이 끝났으면 새 이용권 안내 */
   function proBannerHtml() {
-    if (LANG === 'en') return '';   /* 영어는 이용권 개념이 없습니다 */
     if (S.pro) return proStatusHtml();
     if (S.proNotice) return '<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>';
     return '';
@@ -4134,7 +4123,7 @@
 
   /* 남은 기간 표시 — "PRO 이용 중 (남은 기간: D-90)" */
   function proStatusHtml() {
-    if (LANG === 'en' || !S.pro) return '';
+    if (!S.pro) return '';
     var line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
     return '<p class="pro-status" role="status">' + line + '</p>';
   }
@@ -4379,7 +4368,7 @@
       var playPrice = playPriceText();
       out.push('<p class="pro-price">' +
         (playPrice ? '<b>' + esc(playPrice) + '</b>' : '') +
-        '<span>3개월(90일) · Google Play</span></p>');
+        '<span>' + esc(UI.proTerm) + ' · Google Play</span></p>');
       out.push('<button type="button" class="btn solid pro-buy-btn play-buy" data-act="play-buy"' +
         (S.playBusy ? ' disabled aria-busy="true"' : '') + '>Google Play로 결제' +
         (playPrice ? ' · ' + esc(playPrice) : '') + '</button>');
@@ -4387,11 +4376,17 @@
       if (S.playMsg) {
         out.push('<p class="pro-msg err" role="status">' + esc(S.playMsg) + '</p>');
       }
-      if (PRO_BUY_URL) {
+      if (LANG !== 'en' && PRO_BUY_URL) {
         out.push('<a class="btn solid pro-buy-btn pro-buy-alt" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
       }
+    } else if (LANG === 'en') {
+      /* 영어판은 해외 송금 폼이 없어 Google Play 인앱결제와 코드 등록으로 안내합니다. */
+      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>' + esc(UI.proTerm) + '</span></p>');
+      out.push('<p class="pro-buy-t">' + esc(UI.proBuyTitle) + '</p>' +
+        '<p class="pro-buy-p">' + esc(UI.proBuyNote) + ' ' +
+        '<a class="pro-buy-a" href="mailto:' + esc(PRO_CONTACT_MAIL) + '">' + esc(PRO_CONTACT_MAIL) + '</a>.</p>');
     } else if (PRO_BUY_URL) {
-      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>3개월(90일)</span></p>');
+      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>' + esc(UI.proTerm) + '</span></p>');
       out.push('<a class="btn solid pro-buy-btn" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
     } else {
       out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
