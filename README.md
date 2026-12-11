@@ -43,16 +43,23 @@
 ## 검은망고 등록 배지 (2026-12-11)
 
 - 검은망고가 준 배지 코드(`downloads/1a2628f4f2ecfb82_ANGjdJ-k_ISOL-SKIN-GUIDE-badge.html`)를 **한국어 첫 화면 푸터**에 달았습니다.
-  위치는 빨간 신호(진료) 카드 아래·의료 고지·약관 링크 위이고, 스크롤해 화면 맨 아래에서만 보입니다.
+  위치는 **푸터 맨 아래** — 의료 고지(`.foot-note`)와 `이용약관·환불정책 · 개인정보 처리방침`(`.legal-links`) 줄 **다음**입니다.
+  (처음에는 진료(빨간 신호) 카드 아래·고지 위에 큰 흰 카드로 달았는데, 같은 날 저녁 사용자 요청으로 **훨씬 작은 미니 배지로 줄여 맨 아래로** 내렸습니다.)
 - 링크: `https://www.mangomarket.ai.kr/service/skin-guide?ref=skin-guide` (`target="_blank" rel="noopener"`).
-  `?ref=skin-guide` 는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다.
-- 모양은 검은망고 코드 그대로(흰 카드 · 32px 로고 · `FEATURED ON` / `검은망고` / `ISOL SKIN GUIDE`)이고,
-  색만 사이트 팔레트에 맞춰 클래스(`.mango-badge`·`.mango-mark`·`.mango-txt`·`.mango-k`·`.mango-n`·`.mango-app`)로 옮겼습니다.
-  다크에서는 카드가 `--surface`, 글자가 `--ink` 로 바뀝니다.
+  `?ref=skin-guide` 는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. 로고 이미지도 검은망고 주소(`logo-mark-320.png?v=88`) 그대로.
+- 구성은 검은망고 코드 그대로(로고 · `FEATURED ON` · `검은망고` · `ISOL SKIN GUIDE`)이고, 클래스는
+  `.mango-badge`·`.mango-mark`·`.mango-txt`·`.mango-k`·`.mango-n`·`.mango-app` 입니다.
+- **작게 · 은은하게 (2026-12-11 저녁)**: 로고 32→**18px**, 패딩 `11px 15px`→`6px 10px`, 모서리 13px→알약(999px),
+  배경 투명 + `--line` 1px 테두리, 그림자 없음, 투명도 .82. 글자는 `FEATURED ON` 8.5px(자간 .13em·`--muted`) ·
+  `검은망고` 11px(`--ink`) · `ISOL SKIN GUIDE` 10px(`--muted`, 구분선). 390px에서 배지가 **284×56px → 265×32px** 로 줄었습니다.
+  라이트 3색(빈티지 핑크·크림·세이지)과 다크 모두에서 배경에 잠기고, 다크에서는 검은 로고가 종이에 묻히지 않도록
+  로고 뒤에만 옅은 판(`rgba(255,253,252,.1)`)을 깝니다(테마 선택·기기 다크 둘 다).
+  320px + 글자 '아주 크게'에서는 앱 이름이 말줄임(`ISOL SKIN GUI…`)이 되고 가로 넘침은 없습니다.
 - 영어 화면(`?lang=en`·`/en/`)에는 넣지 않습니다 — `mangoBadgeHtml()` 이 `LANG === 'en'` 이면 빈 문자열을 돌려줍니다.
-- 검사: 390·320 라이트·다크에서 배지 1개 · 로고 `naturalWidth` 320(로딩 성공) · 가로 넘침 0(`scrollWidth === innerWidth`) · 콘솔 오류 0.
-  `web_check.py`·`lang_check.py`·`part_check.py`·`pair_check.py`·`cat_split_check.py`·`run_tests.py` 모두 통과.
-- 버전: `index.html` 의 `?v=` 를 `20261211g` → `20261211h` 로 올렸습니다(이 패키지에는 `sw.js` 가 없어 서비스 워커 캐시는 해당 없음).
+- 검사(2026-12-11 저녁, 미니 배지): `run_tests.py` 1,172 PASS · `web_check.py` 통과(콘솔 오류 0) · `lang_check.py` 73 ·
+  `cat_split_check.py` 395 · `unit_check.py` 5 · `view_check.py`·`term_check.py`·`geo_check.py` 통과.
+  DOM 확인: 390px 테마 4종 모두 배지가 `.legal-links` **아래** 1개, `href`·`target`·`rel`·로고 `src` 그대로, 그림자 `none` · 배경 투명.
+- 버전: `index.html` 의 `?v=` 를 `20261211h` → `20261211i` 로 올렸습니다(`styles.css`·`app.js` 두 곳 — `data.js`·`i18n.js` 는 그대로).
 
 ## 네이버 쇼핑 커넥트 · 법적 고지 (2026-12-10)
 

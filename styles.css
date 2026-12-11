@@ -4533,69 +4533,81 @@ body.is-pro .tab-lock { display: none; }
 .legal-dot { color: var(--line-strong); }
 
 /* ================= 검은망고 등록 배지 (2026-12-11) =================
-   검은망고가 준 코드(흰 카드 + FEATURED ON · 검은망고 · ISOL SKIN GUIDE)의 모양은 그대로 두고,
-   색만 이 사이트 팔레트(라이트·다크)에 맞춰 클래스로 옮겼습니다. */
+   검은망고가 준 코드(로고 + FEATURED ON · 검은망고 · ISOL SKIN GUIDE)의 구성은 그대로 두고,
+   푸터 맨 아래에 놓는 작은 배지로 줄였습니다 — 그림자 없는 은은한 테두리 + 톤 다운한 글자색이라
+   라이트 3색·다크 테마 어디에 놓여도 배경에 잠깁니다. */
 
-.mango-badge-wrap { display: flex; margin: 18px 0 0; min-width: 0; }
+.mango-badge-wrap { display: flex; margin: 13px 0 0; min-width: 0; }
 
 .mango-badge {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 7px;
   max-width: 100%;
   min-width: 0;
-  padding: 11px 15px;
-  border-radius: 13px;
-  background: var(--surface);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: transparent;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
+  opacity: .82;
   text-decoration: none;
   font-family: var(--pixel);
 }
 
-.mango-badge:active { transform: translateY(1px); }
+.mango-badge:active { transform: translateY(1px); opacity: .95; }
 
 .mango-mark {
   display: block;
   flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
 }
 
-.mango-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.mango-txt { display: flex; align-items: baseline; gap: 5px; line-height: 1.2; min-width: 0; }
 
 .mango-k {
-  font-size: calc(9.5px * var(--fs));
+  font-size: calc(8.5px * var(--fs));
   font-weight: 800;
-  letter-spacing: .16em;
-  color: #2563EB;
+  letter-spacing: .13em;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .mango-n {
-  font-size: calc(14px * var(--fs));
+  font-size: calc(11px * var(--fs));
   font-weight: 800;
   color: var(--ink);
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
+  white-space: nowrap;
 }
 
 .mango-app {
-  margin-left: 2px;
-  padding-left: 11px;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 1px;
+  padding-left: 8px;
   border-left: 1px solid var(--line);
-  font-size: calc(11.5px * var(--fs));
-  font-weight: 700;
+  font-size: calc(10px * var(--fs));
+  font-weight: 600;
   color: var(--muted);
-  max-width: 132px;
+  max-width: 118px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* 아주 좁은 화면(320px)·글자 크게 — 앱 이름은 줄여서 한 줄을 지킵니다 */
+/* 다크에서는 검은 로고가 종이에 묻히지 않도록 로고 뒤에만 아주 옅은 판을 깝니다 */
+html[data-theme="dark"] .mango-mark { background: rgba(255, 253, 252, 0.1); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .mango-mark { background: rgba(255, 253, 252, 0.1); }
+}
+
+/* 아주 좁은 화면(320px)·글자 크게 — 앱 이름 글자를 한 단계 줄여 한 줄을 지킵니다 */
 @media (max-width: 360px) {
-  .mango-badge { gap: 9px; padding: 10px 12px; }
-  .mango-app { max-width: 96px; padding-left: 9px; }
+  .mango-badge { gap: 6px; padding: 5px 9px; }
+  .mango-app { max-width: 104px; padding-left: 7px; font-size: calc(9px * var(--fs)); }
 }
 
 .pro-legal { margin-top: 10px; justify-content: center; }

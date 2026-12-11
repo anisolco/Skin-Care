@@ -2445,15 +2445,16 @@
     return '<p class="foot-note foot-med">' + esc(UI.medNotice) + '</p>';
   }
 
-  /* 검은망고 등록 배지 (2026-12-11) — 한국어 첫 화면 푸터에만 달고, 영어 화면에서는 감춥니다.
-     링크의 ?ref=skin-guide 는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. */
+  /* 검은망고 등록 배지 (2026-12-11) — 한국어 첫 화면 푸터 맨 아래(이용약관·개인정보 줄 다음)에만
+     작게 달고, 영어 화면에서는 감춥니다. 링크의 ?ref=skin-guide 와 로고 이미지는
+     검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. */
   function mangoBadgeHtml() {
     if (LANG === 'en') return '';
     return '<div class="mango-badge-wrap">' +
       '<a class="mango-badge" href="https://www.mangomarket.ai.kr/service/skin-guide?ref=skin-guide"' +
       ' target="_blank" rel="noopener">' +
       '<img class="mango-mark" src="https://www.mangomarket.ai.kr/assets/img/bm/logo-mark-320.png?v=88"' +
-      ' alt="" width="32" height="32" loading="lazy" decoding="async">' +
+      ' alt="" width="18" height="18" loading="lazy" decoding="async">' +
       '<span class="mango-txt"><span class="mango-k">FEATURED ON</span>' +
       '<span class="mango-n">검은망고</span></span>' +
       '<span class="mango-app">ISOL SKIN GUIDE</span>' +
@@ -2814,8 +2815,8 @@
     out.push('</div>');
     out.push(introFlagsHtml());
     out.push(q1CtaHtml());
-    out.push(mangoBadgeHtml());
     out.push(footNote());
+    out.push(mangoBadgeHtml());
     return '<div class="view has-cta">' + out.join('') + '</div>';
   }
 
