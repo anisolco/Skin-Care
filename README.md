@@ -31,7 +31,7 @@
 
 - **`index.html`** — `<title>`·`meta[name="description"]`·`og:title`·`og:description`·`twitter:*`에 51가지 고민·성분 54종·연고 16종·무료 3가지를 넣었습니다.
   JSON-LD `SoftwareApplication.description`의 옛 `40가지 고민 질문`을 **51가지**로, `featureList` 둘째 항을 `약국 연고 16종 · 성분표 54종`으로 고쳤습니다.
-  `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했습니다.
+  `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했고, 같은 주소가 한국어·영어를 함께 열므로 `WebSite`·`SoftwareApplication`의 `inLanguage`를 `["ko-KR", "en"]`로 적었습니다.
 - **`i18n.js`** — 화면이 언어에 따라 제목·설명을 바꾸는 `ISG_UI.ko.meta`·`ISG_UI.en.meta`도 같은 문구로 맞췄습니다(영어 제목은 검사 규칙에 맞춰 `ISOL SKIN GUIDE — Skin …`으로 시작).
 - **`en/index.html`** — `/?lang=en`으로 보내는 안내 페이지의 제목·설명·OG·트위터 미리보기도 새 영어 문구로 맞췄습니다(색인은 `noindex`, 원본은 `?lang=en`).
 - **`app.js`** — 이용약관 제1조의 `나머지 23가지` → **48가지**, 연고 주석 7종 → 16·14종, 영어 전면 무료 주석 정정.
@@ -39,7 +39,7 @@
 - **`sitemap.xml`** — `lastmod` 2026-12-09 → **2026-12-11**(홈·영어). `geo_check.py`의 lastmod 기대값도 함께 올렸습니다.
 - **`llms.txt`** — 새 파일. ChatGPT·퍼플렉시티 등 AI 검색이 그대로 인용할 수 있게 서비스 범위·무료/PRO·가격·저장 방식·의학적 한계·주요 주소를 한국어·영어로 적었습니다.
 - 버전: `index.html`의 `?v=` 네 곳 `20261211i` → **`20261211j`**.
-- 검사: `run_tests.py` · `web_check.py` · `lang_check.py` · `geo_check.py` · `part_check.py` · `pair_check.py` · `cat_split_check.py` 통과(결과는 아래 검사 기록 참고).
+- 검사: `run_tests.py` 1,172 · `web_check.py` · `lang_check.py` 73 · `geo_check.py` · `part_check.py` 44 · `pair_check.py` 51 · `cat_split_check.py` 395 · `term_check.py` · `unit_check.py` 5 · `view_check.py` 모두 PASS, 콘솔 오류 0.
 
 ## 바디 고민 4종 피클 미니앱 동기화 (2026-12-11 밤)
 
