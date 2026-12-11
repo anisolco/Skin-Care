@@ -5804,3 +5804,117 @@ html[data-theme="dark"] {
 .rank-why { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: #8a767b; }
 .rank-why b { color: #A8606F; margin-right: 2px; }
 .rank-list-tool .rank-card { background: #fcfaf9; }
+
+/* ---------- 2026-12-12 안전·일관성 개선 ---------- */
+/* 결과 카드 맨 위 RED FLAG — 홍조·열감·가려움처럼 번질 수 있는 결과에만 */
+.rx-flag {
+  margin: 12px 0 0;
+  padding: 10px 12px 11px;
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  background: var(--red-soft);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.rx-flag-k {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--red);
+  color: var(--on-red);
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.rx-flag-t { font-size: calc(12.5px * var(--fs)); line-height: 1.5; color: var(--red); font-weight: 600; }
+
+/* 결과 카드 사용법 위 주의 — 레티놀·히드로퀴논 등 */
+.rx-caution {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border: 1px dashed var(--red-line);
+  border-radius: 12px;
+  background: var(--red-soft);
+  font-size: calc(12px * var(--fs));
+  line-height: 1.5;
+  color: var(--red);
+}
+.rx-caution b { margin-right: 6px; font-family: var(--mono); }
+
+/* 연고표 — 전문의약품(처방) 구획 */
+.ong-rx-h {
+  margin: 16px 0 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  border: 1px solid var(--red-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ong-rx-h b { font-size: calc(13px * var(--fs)); color: var(--red); }
+.ong-rx-h span { font-size: calc(11.5px * var(--fs)); color: var(--muted); line-height: 1.45; }
+.ong.rx { border-color: var(--red-line); background: var(--red-soft); }
+.ong-rx-tag {
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--red);
+  color: var(--on-red);
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* 제품함 — 충돌 검사는 체크한 제품으로 돈다는 안내 */
+.kit-note {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--accent-wash);
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* 루틴 — 선크림 용량·덧바르기 안내 */
+.day-note.sun { color: var(--accent); font-weight: 600; }
+
+/* 내 기록 — 날짜별 수정·삭제 */
+.row.open { flex-wrap: wrap; }
+.row-acts { display: flex; gap: 6px; margin-left: auto; flex: none; }
+.row-b {
+  cursor: pointer;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(10.5px * var(--fs));
+  font-family: inherit;
+}
+.row-b.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.row-b.danger { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.row-memo {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+}
+.row-form { display: flex; align-items: center; gap: 6px; flex-basis: 100%; margin-top: 6px; }
+.row-fl { font-size: calc(10.5px * var(--fs)); color: var(--muted); flex: none; }
+.row-q { font-size: calc(11px * var(--fs)); color: var(--red); font-weight: 600; }
+.row-input {
+  flex: 1; min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: calc(11.5px * var(--fs));
+  background: var(--surface);
+  color: var(--ink);
+}

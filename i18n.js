@@ -75,8 +75,8 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
-      title: 'ISOL SKIN GUIDE — 55가지 피부 고민, 성분 54종 가이드',
-      description: '여드름·건조·모공·두피·바디·이너뷰티까지 55가지 피부 고민을 고르면 약국 연고 16종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
+      title: 'ISOL SKIN GUIDE — 60가지 피부 고민, 성분 54종 가이드',
+      description: '여드름·건조·모공·두피·바디·이너뷰티까지 60가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
       navAria: '주요 메뉴'
@@ -144,8 +144,8 @@ var ISG_UI = {
       start: 'Start 72-hour free trial', later: 'Later' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
-      title: 'ISOL SKIN GUIDE — Skin concern guide: 51 concerns, 54 ingredients',
-      description: 'Pick from 51 skin, body, scalp and hair concerns and get 14 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
+      title: 'ISOL SKIN GUIDE — Skin concern guide: 60 concerns, 54 ingredients',
+      description: 'Pick from 60 skin, body, scalp and hair concerns and get 17 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
       ogLocale: 'en_US',
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
       navAria: 'Main menu'
@@ -155,7 +155,7 @@ var ISG_UI = {
       terms: [
         { h: '1. What this service is', p: [
           'ISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by Anisol, and enquiries go to parkpureun419@gmail.com.',
-          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 48 concern questions, My Shelf and My Log (calendar).'
+          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 57 concern questions, My Shelf and My Log (calendar).'
         ] },
         { h: '2. The pass (3 months · US$9.99)', p: [
           'The PRO pass lasts 3 months (90 days) and costs US$9.99. It opens for 90 days from the moment you register the code, in that one browser.',
@@ -326,7 +326,7 @@ var ISG_EN_DICT = {
   '미지근한 물 세안': 'Lukewarm water cleanse',
   '보습 크림': 'Moisturising cream',
   '세안': 'Cleanse',
-  '선크림 SPF30+': 'Sunscreen SPF30+',
+  '선크림 SPF50+ PA++++': 'Sunscreen SPF50+ PA++++',
   '샴푸': 'Shampoo',
   '샤워': 'Shower',
   '수분 세럼': 'Hydrating serum',
@@ -457,8 +457,8 @@ var ISG_EN_DICT = {
   '지금 누른 화면': 'The screen you came from',
   '심화 피부 고민 질문': 'Advanced skin concerns',
   '심화 피부·두피·바디 고민 질문': 'Advanced skin, scalp and body concerns',
-  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 세안제까지 48가지 고민을 함께 골라 볼 수 있어요.':
-    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants and cleansers — 48 concerns you can pick together.',
+  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스까지 57가지 고민을 함께 골라 볼 수 있어요.':
+    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants, scars and cleansers — 57 concerns you can pick together.',
   '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.':
     'Add the creams you already own, and each concern result points to what to use first.',
   '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.':
@@ -548,7 +548,27 @@ var ISG_EN_DICT = {
   '개인정보 처리방침': 'Privacy Policy',
   '돌아가기': 'Back',
   '모든 기록과 제품함은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않습니다.':
-    'All records and My Shelf are stored only on your device (browser) and are never sent to a server.'
+    'All records and My Shelf are stored only on your device (browser) and are never sent to a server.',
+
+  /* ---- 2026-12-12 안전·일관성 개선 ---- */
+  '전문의약품 · 처방': 'Prescription only',
+  '전문의약품 · 의사 처방 필요': 'Prescription medicine — a doctor is needed',
+  '약국에서 바로 살 수 없어요. 처방 없이 다른 연고와 섞어 쓰지 마세요.':
+    'You cannot buy it over the counter. Do not mix it with other ointments without a prescription.',
+  '체크한 제품끼리 같이 쓰면 안 되는 조합을 자동으로 검사해요. 이름을 입력해 찾는 방식이 아니에요.':
+    'The check runs on the products you tick — it does not search by a name you type.',
+  '선크림은 얼굴에 손가락 두 마디 길이만큼 넉넉히, 2~3시간마다 덧바르세요.':
+    'Use two finger-lengths of sunscreen for the whole face, and reapply every 2–3 hours.',
+  '수정': 'Edit',
+  '삭제': 'Delete',
+  '메모': 'Note',
+  '저장': 'Save',
+  '이 날 기록을 지울까요?': 'Delete this day’s record?',
+  '그날 기록을 지웠어요': 'That day’s record was deleted',
+  '메모를 고쳐 두었어요': 'Your note was updated',
+  '그날 피부·쓴 제품 메모': 'Note on your skin and products that day',
+  ' 기록 고치기': ' edit record',
+  ' 기록 지우기': ' delete record'
 };
 
 var ISG_I18N = (function () {

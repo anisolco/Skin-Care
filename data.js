@@ -39,6 +39,7 @@ var FLOW = {
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
         { id: 'rash', label: '발진 · 모낭 트러블', pro: true },
+        { id: 'scar', label: '흉터 · 자국 케어', pro: true },
         { id: 'care', label: '자극 · 건조 · 민감', pro: true },
         { id: 'itch', label: '가려움 · 열감', pro: true },
         { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
@@ -66,7 +67,7 @@ var FLOW = {
          2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
-        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash'], badge: '무료 3종 포함' },
+        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash'], badge: '무료 3종 포함' },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -105,7 +106,7 @@ var FLOW = {
         { id: 'cellulite', label: '허벅지·엉덩이가 울퉁불퉁해요 (셀룰라이트)', short: '셀룰라이트', icon: 'pores', group: 'body', hint: '피하지방 결', result: 'cellulite' },
         { id: 'stretchred', label: '튼살이 붉거나 보라색이에요 (초기)', short: '붉은 튼살', icon: 'line', group: 'body', hint: '최근에 생김', result: 'stretch-red' },
         { id: 'stretchwhite', label: '튼살이 흰색·살색으로 오래됐어요', short: '흰 튼살', icon: 'line', group: 'body', hint: '오래된 흉터 조직', result: 'stretch-white' },
-        { id: 'body-bacne', label: '등·가슴에 여드름(등드름)이 올라와요', short: '등드름·가슴드름', icon: 'bump', group: 'body', hint: '땀·마찰 뒤 반복', result: 'body-bacne' },
+        { id: 'body-bacne', label: '등·가슴에 여드름(등드름)이 올라와요', short: '등드름·가슴드름', icon: 'bump', group: 'body', hint: '땀·마찰 뒤 반복', next: 'q2bb' },
         { id: 'body-elbows', label: '팔꿈치·무릎이 까맣고 각질이 일어요', short: '팔꿈치·무릎', icon: 'mark', group: 'body', hint: '색소·두꺼운 각질', result: 'body-elbows' },
         { id: 'body-dry', label: '몸이 심하게 건조하고 뱀살·가려움이 있어요', short: '바디 극건조', icon: 'dry', group: 'body', hint: '겨울·샤워 뒤 당김', result: 'body-dry' },
         { id: 'body-odor', label: '땀·체취·겨드랑이 냄새가 신경 쓰여요', short: '땀·체취', icon: 'drop', group: 'body', hint: '데오도란트·데오 세정', result: 'body-odor' },
@@ -141,7 +142,8 @@ var FLOW = {
         { id: 'guasha-face', label: '크림·오일 바른 뒤 괄사로 눈가·얼굴 붓기를 쓸어내리고 싶어요', short: '얼굴 괄사', icon: 'ring', group: 'tools', hint: '붓기·결 정리', result: 'tool-guasha-face' },
         { id: 'guasha-body', label: '허벅지·엉덩이 셀룰라이트 결을 괄사로 부드럽게 밀고 싶어요', short: '바디 괄사', icon: 'line', group: 'tools', hint: '셀룰라이트·붓기', result: 'tool-guasha-body' },
         { id: 'cooling-tool', label: '열감·붓기를 냉찜질 쿨러로 가라앉히고 싶어요', short: '냉찜질 쿨러', icon: 'heat', group: 'tools', hint: '열감·붓기 진정', result: 'tool-cooling' },
-        { id: 'scalp-brush', label: '두피 마사지 브러시로 감을 때 두피를 시원하게 하고 싶어요', short: '두피 브러시', icon: 'shield', group: 'tools', hint: '두피 세정·마사지', result: 'tool-scalp-brush' }
+        { id: 'scalp-brush', label: '두피 마사지 브러시로 감을 때 두피를 시원하게 하고 싶어요', short: '두피 브러시', icon: 'shield', group: 'tools', hint: '두피 세정·마사지', result: 'tool-scalp-brush' },
+        { id: 'scar-raised', label: '자국이 1주 넘게 붉거나 볼록해요', short: '볼록한 흉터', icon: 'line', group: 'scar', hint: '1주 이상 된 흉터', result: 'scar-raised' }
       ]
     },
 
@@ -178,6 +180,16 @@ var FLOW = {
       options: [
         { id: 'open', label: '피·진물이 나는 열린 상처', short: '열린 상처', icon: 'drop', result: 'open' },
         { id: 'closed', label: '상처가 막 닫힌 직후', short: '막 닫힘', icon: 'ring', hint: '딱지가 떨어진 뒤', result: 'healed' }
+      ]
+    },
+
+    /* Q2-BB — 등드름: 곰팡이(말라세지아)인지 염증인지 (2026-12-12) */
+    q2bb: {
+      q: '등드름이 어떤 양상인가요?',
+      sub: '가렵고 같은 크기로 여럿인지, 붉고 아프게 곪는지 봐 주세요.',
+      options: [
+        { id: 'malassezia', label: '가렵고 같은 크기로 여럿 · 땀 뒤 반복', short: '가려운 등드름', icon: 'itch', hint: '말라세지아 의심', result: 'body-bacne-malassezia' },
+        { id: 'inflamed', label: '붉고 아프게 곪는 편', short: '곪는 등드름', icon: 'pus', hint: '세균성 염증', result: 'body-bacne' }
       ]
     },
 
@@ -321,8 +333,8 @@ var FLOW = {
         { id: 'vitaminc', label: '피부톤이 칙칙하고 탄력도 떨어져서 항산화랑 미백을 같이 챙기고 싶어요', short: '비타민C', icon: 'spark', hint: "강한 항산화로 멜라닌 생성을 억제하고 톤을 밝혀요", result: 'bright-vitaminc' },
         { id: 'niacinamide', label: '잡티 미백은 물론 피지 조절과 피부 장벽까지 한 번에 관리하고 싶어요', short: '나이아신아마이드', icon: 'mark', hint: "멜라닌 이동을 막고 피지·장벽까지 함께 챙겨요", result: 'bright-niacinamide' },
         { id: 'arbutin', label: '눈에 띄는 잡티와 기미를 자극 적은 미백 성분으로 집중 관리하고 싶어요', short: '알파알부틴', icon: 'mark', hint: "티로시나아제를 억제해 잡티·기미를 옅게 해요", result: 'bright-arbutin' },
-        { id: 'tranexamic', label: '기미랑 트러블 지나간 뒤 남은 색소침착이 잘 안 옅어져요', short: '트라넥사믹', icon: 'line', hint: "염증 신호를 막아 기미와 붉은 자국을 줄여요", result: 'bright-tranexamic' },
-        { id: 'azelaic', label: '여드름이 올라오면서 붉은 자국과 색소침착이 같이 남아요', short: '아젤라익애씨드', icon: 'bump', hint: "각질을 정상으로 돌리고 염증을 줄여 붉은 자국을 옅게 해요", result: 'bright-azelaic' },
+        { id: 'tranexamic', label: '기미랑 트러블 지나간 뒤 남은 색소침착이 잘 안 옅어져요', short: '트라넥사믹', icon: 'line', hint: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요", result: 'bright-tranexamic' },
+        { id: 'azelaic', label: '여드름이 올라오면서 붉은 자국과 색소침착이 같이 남아요', short: '아젤라익애씨드', icon: 'bump', hint: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요", result: 'bright-azelaic' },
         { id: 'kojic', label: '전반적으로 칙칙한 피부톤과 잡티·색소침착을 맑게 개선하고 싶어요', short: '코직애씨드', icon: 'dry', hint: "멜라닌을 만드는 효소를 억제해 칙칙한 톤을 밝혀요", result: 'bright-kojic' },
         { id: 'glutathione', label: '피부가 쉽게 칙칙해지고 피로해 보여 항산화 톤 케어가 필요해요', short: '글루타티온', icon: 'ring', hint: "체내 항산화 물질로 산화 스트레스에서 피부를 지켜요", result: 'bright-glutathione' },
         { id: 'bisabolol', label: '피부가 민감해서 자극 없는 성분으로 진정과 피부톤 관리를 같이 하고 싶어요', short: '비사보롤', icon: 'blush', hint: "카모마일 유래 진정 성분으로 민감한 피부 톤을 가라앉혀요", result: 'bright-bisabolol' },
@@ -370,9 +382,9 @@ var FLOW = {
         { id: 'centella', label: '붉어지고 예민해진 피부를 대표 진정 원료로 달래고 싶어요', short: '병풀추출물', icon: 'blush', hint: "병풀의 대표 진정 원료로 자극받은 피부 회복을 도와요", result: 'so-centella' },
         { id: 'madecassoside', label: '자극받은 부위를 병풀 핵심 성분으로 진정시키고 싶어요', short: '마데카소사이드', icon: 'ring', hint: "병풀의 핵심 성분으로 자극을 진정하고 피부를 보호해요", result: 'so-madecassoside' },
         { id: 'asiaticoside', label: '무너진 피부 컨디션과 회복을 함께 챙기고 싶어요', short: '아시아티코사이드', icon: 'spark', hint: "병풀의 유효 성분으로 회복과 피부 컨디션을 도와요", result: 'so-asiaticoside' },
-        { id: 'allantoin', label: '건조하고 자극받은 피부를 편안하게 보호하고 싶어요', short: '알란토인', icon: 'shield', hint: "피부를 덮어 보호하고 건조·자극을 완화해요", result: 'so-allantoin' },
+        { id: 'allantoin', label: '건조하고 자극받은 피부를 편안하게 보호하고 싶어요', short: '알란토인', icon: 'shield', hint: "피부를 덮어 보호하고 건조·자극을 진정 케어해요", result: 'so-allantoin' },
         { id: 'greentea', label: '지성인데 민감해서 진정과 피지 관리를 같이 하고 싶어요', short: '녹차추출물', icon: 'drop', hint: "카테킨 폴리페놀로 항산화·진정·피지 조절을 함께 해요", result: 'so-greentea' },
-        { id: 'oatmeal', label: '아주 건조하고 가려운 피부를 귀리 보호막으로 달래고 싶어요', short: '오트밀', icon: 'dry', hint: "귀리 가루가 보호막을 만들어 극건조·가려움을 눅여 줘요", result: 'so-oatmeal' },
+        { id: 'oatmeal', label: '아주 건조하고 가려운 피부를 귀리 보호막으로 달래고 싶어요', short: '오트밀', icon: 'dry', hint: "귀리 가루가 보호막을 만들어 극건조·건조 불편감을 눅여 줘요", result: 'so-oatmeal' },
         { id: 'aloe', label: '열이 오르고 건조한 피부를 시원하게 진정시키고 싶어요', short: '알로에베라', icon: 'heat', hint: "다당류 수분으로 열감과 건조를 시원하게 진정해요", result: 'so-aloe' },
         { id: 'licorice', label: '붉은 톤과 칙칙한 색소를 진정 성분으로 같이 관리하고 싶어요', short: '감초추출물', icon: 'mark', hint: "진정과 멜라닌 억제를 함께 해 붉은 톤을 가라앉혀요", result: 'so-licorice' },
         { id: 'bisabolol', label: '카모마일 진정 성분으로 붉은 피부를 보호하고 싶어요', short: '비사보롤', icon: 'blush', hint: "카모마일 진정 성분으로 붉고 예민한 피부를 보호해요", result: 'so-bisabolol' }
@@ -398,7 +410,8 @@ var FLOW = {
       options: [
         { id: 'bumps', label: '톡톡 올라오며 간지러워요', short: '톡톡 올라옴', icon: 'dots', hint: '가렵고 오돌토돌 = 모낭염 의심', result: 'itch-follicle' },
         { id: 'tight', label: '당기고 건조하며 간지러워요', short: '당기며 가려움', icon: 'dry', hint: '건조·장벽 손상', result: 'itch-dry' },
-        { id: 'contact', label: '새 화장품·마스크 닿은 뒤 간지러워요', short: '접촉 후 가려움', icon: 'alert', hint: '접촉피부염 의심', result: 'itch-contact' }
+        { id: 'contact', label: '새 화장품·마스크 닿은 뒤 간지러워요', short: '접촉 후 가려움', icon: 'alert', hint: '접촉피부염 의심', result: 'itch-contact' },
+        { id: 'heatrash', label: '땀·더위 뒤 가렵고 따가워요', short: '땀띠·열 가려움', icon: 'heat', hint: '땀띠·열 가려움', result: 'itch-heat' }
       ]
     },
 
@@ -564,6 +577,7 @@ var RESULTS = [
   },
   {
     id: 'redness', name: '여드름 + 전체 붉은기', short: '붉은기', badge: '일반의약품', status: 'sensitive',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'azelaic',
     oint: 'azelia',
     shopIds: ['azelaic'],
@@ -582,8 +596,8 @@ var RESULTS = [
     shopIds: ['patch'],
     ing: '하이드로콜로이드 패치',
     ingNote: "진물을 흡수하고 세균·자극을 막아 아물게 해요",
-    prod: '여드름 패치', dose: '12~24시간',
-    how: ['상처에 붙이고 진물 차면 바로 교체', '이 부위엔 여드름 연고 금지!'],
+    prod: '여드름 패치', dose: '진물 샐 때만 교체',
+    how: ['진물 새면 바로 교체 · 기본 2~3일 붙여 두기', '이 부위엔 여드름 연고 금지!'],
     bans: ['열린 상처 + 여드름 연고 전부', '손 + 짜기·딱지 떼기'],
     tip: '열린 상처엔 스테로이드 연고를 바르지 마세요 — 감염을 가려 더 번질 수 있어요.',
     am: ['터진 곳에 패치'], pm: ['패치 교체']
@@ -597,9 +611,21 @@ var RESULTS = [
     ing: '판테놀 · 세라마이드',
     ingNote: "판테놀은 진정을, 세라마이드는 새 장벽을 채워요",
     prod: '판테놀 크림', dose: '하루 2번 · 얇게',
-    how: ['닫힌 부위에 얇게 바르고 덮어 두기', '낮에는 선크림 SPF30+ 꼭'],
+    how: ['닫힌 부위에 얇게 바르고 덮어 두기', '낮에는 선크림 SPF50+ PA++++ 꼭'],
     bans: ['여드름 연고 + 이 부위', '각질 제거 + 바로 다음 날'],
     am: ['판테놀 크림'], pm: ['판테놀 크림']
+  },
+  {
+    id: 'scar-raised', name: '1주 넘은 붉거나 볼록한 흉터', short: '볼록한 흉터', badge: '흉터 케어', status: 'sensitive', cat: 'scar',
+    act: 'scar',
+    shopIds: [],
+    ing: '실리콘 흉터 겔',
+    ingNote: "실리콘 막이 수분을 잡고 흉터가 볼록해지는 걸 막아요",
+    prod: '실리콘 흉터 겔 (겔·시트)', dose: '하루 12시간 이상',
+    how: ['아문 부위에 얇게 덮고 8~12주 유지', '붉기·크기가 커지면 진료 먼저'],
+    bans: ['열린 상처·감염 부위에 붙이기', '계속 긁거나 문지르기'],
+    tip: '1주가 지나도 붉고 볼록하게 솟거나 커지면 비후성 흉터·켈로이드일 수 있어 피부과 진료가 먼저예요. 실리콘 겔은 아문 뒤부터 하루 12시간 이상, 8~12주 붙여 두세요.',
+    am: [], pm: ['흉터에 실리콘 겔 (얇게)']
   },
   {
     id: 'pie', name: '붉은 자국 (PIE)', short: '붉은 자국', badge: '보습 + 차단', status: 'ok',
@@ -608,9 +634,9 @@ var RESULTS = [
     acts: ['soothing', 'scar'],
     shopIds: ['madecassoside', 'panthenol'],
     ing: '진정 보습 (병풀·판테놀)',
-    ingNote: "병풀은 남은 염증을, 판테놀은 자국을 덮어 진해지지 않게 해요",
+    ingNote: "병풀은 남은 붉은기를, 판테놀은 자국을 덮어 진해지지 않게 해요",
     prod: '병풀·판테놀 크림', dose: '하루 2번',
-    how: ['붉은 자국에 보습제를 얇게', '낮에는 선크림 SPF30+ 꼭'],
+    how: ['붉은 자국에 보습제를 얇게', '낮에는 선크림 SPF50+ PA++++ 꼭'],
     bans: ['색소 연고 + 붉은 자국 (효과 없음)', '각질 제거 + 매일'],
     alt: '색소 연고는 지금 효과 없어요 · 선크림이 먼저',
     am: ['보습 크림'], pm: ['병풀 크림']
@@ -622,10 +648,11 @@ var RESULTS = [
     shopIds: ['sun-cream'],
     ing: '히드로퀴논 2% + 선크림',
     ingNote: "히드로퀴논은 색소 생성을, 선크림은 자외선을 막아요",
-    prod: '멜라토닝 크림', dose: '하루 2번 · 자국에만',
-    how: ['낮에는 선크림 SPF30+ 필수', '2개월 써도 그대로면 진료'],
+    prod: '멜라토닝 크림', dose: '밤 1번 · 자국에만',
+    how: ['밤에 자국에만 면봉으로 얇게', '낮엔 선크림 SPF50+, 2~3시간마다 덧바르기'],
     bans: ['멜라토닝 + 각질 제거', '자국 + 선크림 없이 외출'],
-    am: ['멜라토닝'], pm: ['멜라토닝']
+    caution: '연속 2~3개월 넘게 바르지 마세요 — 오크로노시스(갈색 침착)·자극 위험 · 임신·수유 중 금지 · 의사·약사와 상담하세요',
+    am: [], pm: ['멜라토닝 (밤)']
   },
   {
     id: 'dry', name: '살짝 건조·각질', short: '건조·각질', badge: '보습', status: 'sensitive',
@@ -691,7 +718,7 @@ var RESULTS = [
     ing: 'AHA(글리콜산·락틱산)',
     ingNote: "작은 AHA가 표면 각질을 벗겨 결을 매끈하고 밝게 해요",
     prod: 'AHA 토너·세럼', dose: '주 2~3회 · 밤만',
-    how: ['밤에만 얇게 펴 바르기', '다음 날 아침 선크림 SPF30+'],
+    how: ['밤에만 얇게 펴 바르기', '다음 날 아침 선크림 SPF50+ PA++++'],
     bans: ['AHA + 레티놀 같은 날', 'AHA + 낮 사용'],
     am: [], pm: ['AHA 토너 (주 2~3회)']
   },
@@ -741,6 +768,7 @@ var RESULTS = [
   },
   {
     id: 'flush', name: '열감 오르는 홍조', short: '열감 홍조', badge: '홍조 케어', status: 'sensitive', cat: 'sensitive',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'azelaic',
     shopIds: ['azelaic', 'madecassoside'],
     ing: '아젤라산 10~20% + 병풀',
@@ -766,30 +794,34 @@ var RESULTS = [
   /* ---- 가려움 (간질간질) ---- */
   {
     id: 'itch-follicle', name: '간지러운 좁쌀 (모낭염 의심)', short: '가려운 좁쌀', badge: '일반의약품', status: 'sensitive', cat: 'itch',
-    act: 'niacinamide', prodK: '대표 약국 연고',
-    oint: 'sevita',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
+    act: 'niacinamide', prodK: '대표 스킨케어',
     shopIds: ['niacinamide'],
     ing: '니코틴산아미드 4%',
     ingNote: "피지를 줄이고 모낭 주변 붉은기를 진정해요",
-    prod: '세비타비겔', dose: '하루 2번',
+    prod: '나이아신아마이드 4% 세럼', dose: '하루 2번',
     how: ['가려운 부위에만 얇게', '따가우면 하루 1번으로 줄이기'],
     bans: ['토너 패드·밀키 토너', '시트 마스크 + 밀폐'],
     tip: '3일 써도 톡톡 올라오면 모낭염일 수 있어 피부과 상담이 좋아요.',
     am: ['가려운 곳에 세비타비'], pm: []
   },
   {
-    id: 'itch-dry', name: '건조·장벽 손상 간지러움', short: '건조 가려움', badge: '장벽 보습', status: 'sensitive', cat: 'itch',
+    id: 'itch-dry', name: '건조·장벽 손상 간지러움', short: '건조 가려움', badge: '장벽 보습 + 이치논', status: 'sensitive', cat: 'itch',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'barrier',
+    oint: 'ichinon',
     shopIds: ['ceramide', 'panthenol'],
     ing: '세라마이드 + 판테놀',
     ingNote: "세라마이드가 벗겨진 장벽을 채워 가려움을 줄여요",
     prod: '세라마이드 크림', dose: '하루 2~3번',
     how: ['씻고 3분 안에 얇게 덮기', '각질 제거·레티놀은 잠시 쉬기'],
     bans: ['스크럽 + 각질 제거', '향 강한 제품 + 지금'],
-    am: ['세라마이드 크림'], pm: ['세라마이드 크림']
+    alt: '가려움이 심하면 약국에서 더마큐(약한 스테로이드) 3~5일 — 2개 겹쳐 바르지 않기',
+    am: ['세라마이드 크림'], pm: ['세라마이드 크림', '가려운 곳 이치논 (얇게)']
   },
   {
     id: 'itch-contact', name: '접촉 후 간지러움 (의심)', short: '접촉 후 가려움', badge: '중단 + 진정', status: 'worse', cat: 'itch',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'soothing',
     shopIds: ['madecassoside', 'panthenol'],
     ing: '병풀·판테놀 진정 크림',
@@ -803,6 +835,20 @@ var RESULTS = [
 
   /* ---- 접촉성 피부염 (2026-12-09 추가) ----
      여드름과 구별점: 경계가 또렷한 홍반·가려움·따가움, 모낭 중심 고름 아님. */
+  {
+    id: 'itch-heat', name: '땀·열로 가렵고 따가움', short: '땀띠 가려움', badge: '일반의약품', status: 'sensitive', cat: 'itch',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
+    act: 'soothing',
+    oint: 'restamin',
+    shopIds: [],
+    ing: '디펜히드라민 2% + 산화아연 10%',
+    ingNote: "항히스타민이 가려움을, 산화아연이 짓무름을 막아요",
+    prod: '레스타민코와파우더크림', dose: '하루 수회 · 얇게',
+    how: ['땀·열 오른 부위에 얇게', '5~6일 써도 그대로면 진료'],
+    bans: ['얼굴·눈가에 바르기', '스테로이드 연고와 겹쳐 바르기'],
+    tip: '향료가 있어 얼굴엔 쓰지 마세요. 스테로이드 연고를 따로 받았다면 2개를 겹쳐 바르지 말고 하나만 고르세요.',
+    am: ['땀띠 부위에 레스타민 (얇게)'], pm: []
+  },
   {
     id: 'cd-face', name: '접촉성 피부염 · 화장품', short: '접촉성 피부염', badge: '중단 + 진정', status: 'worse', cat: 'itch',
     act: 'soothing',
@@ -955,6 +1001,7 @@ var RESULTS = [
   /* ---- 열감 (달아오름) ---- */
   {
     id: 'heat-sun', name: '야외·운동 후 달아오름', short: '야외 후 열감', badge: '쿨링 + 진정', status: 'sensitive', cat: 'heat',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'soothing',
     shopIds: ['madecassoside'],
     ing: '병풀·마데카소사이드',
@@ -966,6 +1013,7 @@ var RESULTS = [
   },
   {
     id: 'heat-flush', name: '히터·홍조로 화끈거림', short: '화끈거림', badge: '홍조 진정', status: 'sensitive', cat: 'heat',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'soothing',
     shopIds: ['panthenol', 'madecassoside'],
     ing: '판테놀 + 마데카소사이드',
@@ -977,6 +1025,7 @@ var RESULTS = [
   },
   {
     id: 'heat-inflamed', name: '염증 부위가 뜨거움', short: '염증 열감', badge: '일반의약품', status: 'worse', cat: 'heat',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'nsaid', prodK: '대표 약국 연고',
     oint: 'acnon',
     shopIds: [],
@@ -990,6 +1039,7 @@ var RESULTS = [
   },
   {
     id: 'heat-sudden', name: '이유 없이 갑자기 달아오름', short: '이유 없는 열감', badge: '저자극 진정', status: 'sensitive', cat: 'heat',
+    flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'soothing', acts: ['soothing'],
     shopIds: ['panthenol', 'madecassoside'],
     ing: '판테놀 + 마데카소사이드',
@@ -1016,6 +1066,7 @@ var RESULTS = [
   },
   {
     id: 'pore-loose', name: '처진 세로 모공', short: '세로 모공', badge: '탄력·모공', status: 'sensitive', cat: 'pore',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['bakuchiol'],
     ing: '저자극 레티놀 · 바쿠치올',
@@ -1044,7 +1095,7 @@ var RESULTS = [
     act: 'pha', acts: ['pha', 'azelaic'],
     shopIds: ['pha-toner', 'azelaic'],
     ing: 'PHA + 아젤라산',
-    ingNote: "PHA가 묵은 각질을 풀고 아젤라산이 좁쌀 염증을 줄여요",
+    ingNote: "PHA가 묵은 각질을 풀고 아젤라산이 좁쌀 붉은기를 가라앉혀요",
     prod: 'PHA 토너 · 아젤라산 크림', dose: 'PHA 주 2회 · 아젤라는 밤',
     how: ['턱·볼 좁쌀에 부드럽게 펴 바르기', '따가우면 아젤라는 하루 1번부터'],
     bans: ['바늘로 찔러 짜기', 'PHA + AHA 같은 날'],
@@ -1065,12 +1116,13 @@ var RESULTS = [
   },
   {
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
     shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: "레티놀이 콜라겐을, 펩타이드가 탄력 기반을 채워요",
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
-    how: ['볼·팔자 방향으로 위로 펴 바르기', '다음 날 아침 선크림 SPF30+'],
+    how: ['볼·팔자 방향으로 위로 펴 바르기', '다음 날 아침 선크림 SPF50+ PA++++'],
     bans: ['레티놀 + BHA 같은 날', '낮 레티놀 + 야외 활동'],
     tip: '탄력은 하루아침에 안 바뀌어요 — 3개월은 꾸준히.',
     am: ['EGF 크림'], pm: ['레티놀 모공 앰플 (격일)']
@@ -1376,6 +1428,7 @@ var RESULTS = [
     ingNote: "나이아신아마이드·알부틴·트라넥사민산이 색소를 막고 락틱이 각질을 정돈해요",
     prod: '나이아신아마이드 세럼 + 락틱 5% 세럼', prodK: '바디 케어', dose: '하루 1번 · 밤',
     how: ['씻고 완전히 말린 뒤 접힌 부위에 얇게', '락틱은 주 2~3회부터, 따가우면 보습만', '제모는 3~5일 쉬고 자극 적은 방법으로'],
+    caution: '약국 조합 — 세비타비겔 아침·저녁, 따가우면 아젤리아를 바디로션에 소량 섞기 · 최소 6주는 써 보고 재평가 · 아문 뒤에만 · 임신·수유 중이거나 12세 이하엔 쓰지 마세요',
     bans: ['사타구니·접힌 부위에 고농도 산·레티놀', '향 강한 데오도런트·거친 스크럽', '가려운데 보습만 하고 미루기'],
     tip: '접힌 부위에 고농도 산·레티놀은 쓰지 마세요. 가렵고 각질이 겹치면 곰팡이(진균) 감염일 수 있어 피부과 진료가 먼저예요.',
     alt: '진균 감염이 의심되면 미백 제품보다 진료가 먼저예요.',
@@ -1383,6 +1436,7 @@ var RESULTS = [
   },
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
@@ -1395,6 +1449,7 @@ var RESULTS = [
   },
   {
     id: 'stretch-red', name: '붉은 튼살(초기)', short: '붉은 튼살', badge: '흉터 조직 케어', status: 'sensitive', cat: 'body',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
     shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
     ing: '레티노이드 + 센텔라·판테놀',
@@ -1431,6 +1486,18 @@ var RESULTS = [
     am: [], pm: ['등드름 BHA 바디워시 (1~2분)']
   },
   {
+    id: 'body-bacne-malassezia', name: '등드름 · 말라세지아 의심', short: '가려운 등드름', badge: '약국 샴푸', status: 'sensitive', cat: 'body',
+    act: 'soothing',
+    shopIds: [],
+    ing: '케토코나졸 2% (니조랄 2%액)',
+    ingNote: "곰팡이(말라세지아)를 줄여 가렵고 같은 크기 뾰루지를 가라앉혀요",
+    prod: '니조랄 2%액', prodK: '대표 약국 샴푸', dose: '주 2회 · 3~5분',
+    how: ['샴푸처럼 거품 내 몸에 3~5분 두기', '일반 바디워시와 번갈아 주 2회'],
+    bans: ['얼굴·머리카락에 쓰기', '매일 쓰기'],
+    tip: '가렵고 같은 크기 뾰루지가 땀 뒤 반복되면 말라세지아(곰팡이)일 수 있어요. 2~4주 써도 그대로면 피부과 진료를 받으세요.',
+    am: [], pm: ['니조랄 2%액 (주 2회 · 3~5분)']
+  },
+  {
     id: 'body-elbows', name: '팔꿈치·무릎 색소침착·각질', short: '팔꿈치·무릎', badge: '바디 색소·각질', status: 'sensitive', cat: 'body',
     act: 'bodyacid', acts: ['bodyacid'],
     shopIds: ['urea-lotion', 'lactic-body'],
@@ -1440,6 +1507,7 @@ var RESULTS = [
     how: ['샤워 후 3분 안에 팔꿈치·무릎에 두껍게', '일주일에 한 번만 부드럽게 문지르기'],
     bans: ['마른 팔꿈치에 거친 스크럽·칼', '각질을 손으로 뜯거나 긁기'],
     tip: '색소는 각질이 정리되고 보습이 유지돼야 천천히 옅어져요. 얼굴용 미백 제품을 몸에 바르면 따가울 수 있어요.',
+    caution: '약국 조합 — 유리아(우레아)+아젤리아를 섞어 바르고 6주 뒤 재평가 · 아문 뒤에만 · 임신·수유 중이거나 12세 이하엔 쓰지 마세요',
     am: [], pm: ['우레아 바디로션 (팔꿈치·무릎 두껍게)']
   },
   {
@@ -1576,6 +1644,7 @@ var RESULTS = [
   },
   {
     id: 'eye-wrinkle', name: '눈가 잔주름·다크서클 (아이크림 케어)', short: '눈가 잔주름·다크서클', badge: '눈가 케어 가이드', status: 'ok', cat: 'eye',
+    caution: '임신·수유 중엔 쓰지 마세요 · 눈가 민감성 피부는 주 1~2회 소량부터',
     shopHead: '카페인 · 레티날 대표 상품',
     act: 'retinal',
     acts: ['retinal'],
@@ -1837,7 +1906,7 @@ var RESULTS = [
     id: 'bright-tranexamic', name: '트라넥사믹애씨드 기미·자국', short: '트라넥사믹애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
     briId: 'tranexamic', act: 'tranexamic', acts: ['tranexamic'],
     shopIds: ['tranexamic'],
-    ing: '트라넥사믹애씨드', ingNote: "염증 신호를 막아 기미와 붉은 자국을 줄여요",
+    ing: '트라넥사믹애씨드', ingNote: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요",
     prod: '코스드바하 TT 트라넥삼산 10% 앰플', dose: '하루 2번',
     how: ['기미·자국 부위에 얇게 펴기', '붉은기가 있으면 양을 줄이기'],
     bans: ['자극 있는 부위에 겹쳐 바르기', '앰플만 바르고 보습 생략하기'],
@@ -1848,7 +1917,7 @@ var RESULTS = [
     id: 'bright-azelaic', name: '아젤라익애씨드 여드름 자국', short: '아젤라익애씨드', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
     briId: 'azelaic', act: 'azelaic',
     shopIds: ['azelaic'],
-    ing: '아젤라익애씨드', ingNote: "각질을 정상으로 돌리고 염증을 줄여 붉은 자국을 옅게 해요",
+    ing: '아젤라익애씨드', ingNote: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요",
     prod: '함익병 아제라인산 크림', dose: '하루 1~2번',
     how: ['자국 부위에 얇게만 바르기', '처음엔 이틀에 1번부터'],
     bans: ['따가울 때 양을 늘리기', 'AHA·BHA와 같은 날 겹치기'],
@@ -1905,6 +1974,7 @@ var RESULTS = [
      wrId 로 WRINKLE에서 그대로 끌어와 카드와 성분표가 같은 말을 하게 했습니다. */
   {
     id: 'wr-retinol', name: '레티놀 주름·턴오버', short: '레티놀', badge: '주름·탄력 성분', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     wrId: 'retinol', act: 'bakuchiol',
     shopIds: ['retinol'],
     ing: '레티놀', ingNote: "비타민 A 유도체로 턴오버를 올려 주름·피부결을 개선해요",
@@ -1916,6 +1986,7 @@ var RESULTS = [
   },
   {
     id: 'wr-retinal', name: '레티날 빠른 주름 케어', short: '레티날', badge: '주름·탄력 성분', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     wrId: 'retinal', act: 'bakuchiol',
     shopIds: ['retinal'],
     ing: '레티날', ingNote: "활성형에 가까운 비타민 A로 주름·광노화에 더 빠르게 작용해요",
@@ -1927,6 +1998,7 @@ var RESULTS = [
   },
   {
     id: 'wr-retinylp', name: '레티닐팔미테이트 초기 케어', short: '레티닐팔미테이트', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     wrId: 'retinylp', act: 'bakuchiol',
     shopIds: [],
     ing: '레티닐팔미테이트', ingNote: "순한 비타민 A 계열로 초기 안티에이징에 쓰기 좋아요",
@@ -2096,7 +2168,7 @@ var RESULTS = [
     id: 'so-allantoin', name: '알란토인 진정·보호', short: '알란토인', badge: '진정·민감 성분', status: 'ok', kind: 'so', cat: 'sensitive',
     soId: 'allantoin', act: 'soothing',
     shopIds: ['allantoin'],
-    ing: '알란토인', ingNote: "피부를 덮어 보호하고 건조·자극을 완화해요",
+    ing: '알란토인', ingNote: "피부를 덮어 보호하고 건조·자극을 진정 케어해요",
     prod: '엘릭서랩 엑소 베리어 진정 크림', dose: '하루 2번',
     how: ['건조하고 자극받은 부위에 바르기', '벗겨진 곳엔 얇게 여러 번'],
     bans: ['열린 상처에 두껍게 덮기', '향료 있는 제품과 겹쳐 쓰기'],
@@ -2118,7 +2190,7 @@ var RESULTS = [
     id: 'so-oatmeal', name: '오트밀 극건조·가려움', short: '오트밀', badge: '진정·민감 성분', status: 'sensitive', kind: 'so', cat: 'sensitive',
     soId: 'oatmeal', act: 'soothing',
     shopIds: ['oatmeal'],
-    ing: '오트밀', ingNote: "귀리 가루가 보호막을 만들어 극건조·가려움을 눅여 줘요",
+    ing: '오트밀', ingNote: "귀리 가루가 보호막을 만들어 극건조·건조 불편감을 눅여 줘요",
     prod: '아비노 스킨 릴리프 로션', dose: '하루 2~3번',
     how: ['샤워 후 3분 안에 두껍게', '가려운 부위엔 덧발라 주기'],
     bans: ['향료 있는 로션으로 대신하기', '긁은 자리를 문지르기'],
@@ -2161,6 +2233,7 @@ var RESULTS = [
   /* ---- 2026-12-08 항산화 및 피부 보호 성분 4종 (Q2-AO → 결과, 전체 51~54번) ---- */
   {
     id: 'ao-q10', name: '코엔자임 Q10 노화 방어', short: '코엔자임 Q10', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
+    caution: '레티놀이 든 제품이면 임신·수유 중엔 쓰지 마세요 · 민감한 피부는 소량부터',
     aoId: 'q10', act: 'q10', acts: ['q10'],
     shopIds: ['coq10'],
     ing: '코엔자임 Q10', ingNote: "세포 에너지 대사를 돕고 항산화로 노화·탄력 저하를 막아요",
@@ -2378,7 +2451,7 @@ var HOME = {
   red: ['만지지 말고 그대로 두기', '뾰루지엔 생리식염수 팩 5분', '베개커버는 매일 갈기'],
   pus: ['짠 뒤엔 손 씻고 다시 만지지 않기', '베개커버는 매일 갈기', '더 붓거나 열나면 진료'],
   mild: ['토너 패드·밀키 토너·시트팩 피하기', '물기만 살짝 닦고 바로 보습', '새 제품은 3일에 하나만'],
-  redness: ['붉은 부위는 문지르지 않기', '낮에는 선크림 SPF30+', '새 제품은 3일에 하나만'],
+  redness: ['붉은 부위는 문지르지 않기', '낮에는 선크림 SPF50+ PA++++', '새 제품은 3일에 하나만'],
   open: ['손대지 말고 패치만 붙이기', '진물 차면 패치 바로 교체', '사우나·운동은 하루 쉬기'],
   healed: ['딱지는 떼지 말고 기다리기', '그 부위만 자외선 차단 철저히', '보습제는 하루 2번 얇게'],
   pie: ['낮 선크림, 모자·양산 함께', '자국은 손대지 않기', '새 각질 제품은 추가하지 않기'],
@@ -2443,6 +2516,9 @@ var HOME = {
   'stretch-red': ['레티놀은 밤에 주 2~3회 얇게', '센텔라·판테놀 보습을 하루 2~3번', '생긴 뒤 3~6개월 안에 시작하기'],
   'stretch-white': ['샤워 후 크림을 두껍게, 위로 밀어 올리기', '건조하면 바로 덧바르기', '레이저·미세침은 피부과 상담 뒤에'],
   'body-bacne': ['운동 뒤 30분 안에 샤워하기', '땀에 젖은 옷은 바로 갈아입기', '등은 손으로만 씻고 때수건 금지'],
+  'itch-heat': ['찬물 샤워 뒤 땀에 젖은 옷 바로 갈아입기', '땀띠는 바람에 말리고 덮지 않기', '열·붓기가 번지면 오늘 진료'],
+  'scar-raised': ['실리콘 겔은 하루 12시간 이상 붙여 두기', '흉터는 긁거나 문지르지 않기', '붉고 볼록하게 커지면 피부과 진료'],
+  'body-bacne-malassezia': ['운동 뒤 30분 안에 씻고 옷 갈아입기', '약국 샴푸는 주 2회, 일반 바디워시와 번갈아', '4주 써도 그대로면 피부과 진료'],
   'body-elbows': ['샤워 후 3분 안에 로션 바르기', '팔꿈치·무릎은 크림 덮어 두기', '각질은 손으로 뜯지 않기'],
   'body-dry': ['샤워는 미지근한 물로 10분 안에', '물기를 살짝만 닦고 3분 안에 크림', '가려우면 긁지 말고 한 번 더 덧바르기'],
   'body-odor': ['샤워 뒤 겨드랑이까지 잘 말리기', '데오도란트는 마른 피부에 바르기', '같은 옷 이틀 연속 입지 않기'],
@@ -2525,7 +2601,7 @@ var HOME = {
 var HOMECARE_BASE = [
   {
     t: '얼음 대신 생리식염수 냉장 팩',
-    d: '얼음은 모세혈관 자극·홍조 악화 · 약국 생리식염수를 화장솜에 적셔 냉장 5~10분',
+    d: '멸균 약국 생리식염수만 화장솜에 적셔 5~10분 · 개봉 후 당일 폐기 · 마르면 바로 떼기',
     shops: ['cotton-pad']
   },
   {
@@ -2655,7 +2731,7 @@ var MIX_RULES = [
     id: 'pigment',
     test: function (c) { return c.has('scar') && (c.has('up') || c.has('flake') || c.has('torn')); },
     title: '낮엔 선크림이 1순위',
-    body: ['미백·각질 케어는 밤에만, 낮엔 겹치지 마세요.', '자국엔 선크림 SPF30+를 아끼지 않기.'],
+    body: ['미백·각질 케어는 밤에만, 낮엔 겹치지 마세요.', '자국엔 선크림 SPF50+ PA++++를 아끼지 않기.'],
     short: '자국은 밤 케어 + 아침 선크림'
   },
   {
@@ -2788,6 +2864,7 @@ var OINTMENTS = [
   },
   {
     id: 'adapalene',
+    rx: true,
     name: '디페린겔 0.1%',
     ing: '아다팔렌 0.1%',
     when: '반복되는 좁쌀·면포',
@@ -2804,13 +2881,13 @@ var OINTMENTS = [
     name: '멜라토닝 크림',
     ing: '히드로퀴논 2%',
     when: '갈색 자국',
-    use: '하루 2번',
+    use: '밤 1번',
     key: '멜라닌 색소 생성 억제로 자국 완화',
     ban: '각질 제거·필링',
-    cls: '미백제(히드로퀴논) · 스테로이드 아님',
+    cls: '미백제(히드로퀴논) · 스테로이드 아님 · 일반의약품',
     area: '자국에만 · 눈가 X',
-    term: '2개월 써도 그대로면 중단',
-    warn: '장기 사용 시 갈색 침착 · 자외선차단 필수'
+    term: '2개월 써도 그대로면 중단 · 연속 2~3개월 넘기지 않기',
+    warn: '연속 2~3개월 넘는 장기 사용 금지(오크로노시스·자극 위험) · 임신·수유 중 사용 금지 · 의사·약사 상담 · 자외선차단 필수'
   },
   {
     id: 'fucidin',
@@ -2823,7 +2900,7 @@ var OINTMENTS = [
     cls: '국소 항생제 · 일반의약품',
     area: '상처·모낭염 부위 · 눈가 X',
     term: '1주까지만',
-    warn: '길게 쓰면 내성 · 넓게 바르지 않기'
+    warn: '길게 쓰면 내성 · 넓게 바르지 않기 · 여드름 치료 임상 근거 없음'
   },
   {
     id: 'esroban',
@@ -2839,6 +2916,58 @@ var OINTMENTS = [
     warn: '내성 주의 · 같은 성분은 미국에서 처방'
   },
   {
+    id: 'ichinon',
+    name: '이치논크림',
+    ing: '헤파리노이드 3mg/g + 디펜히드라민 10mg/g + 알란토인 2mg/g',
+    when: '건조해서 가려움',
+    use: '하루 1~수회',
+    key: '보습(헤파리노이드)과 항히스타민으로 건조 가려움을 달래요',
+    ban: '아토피 피부염 병력·출혈성 질환·5세 이하·상처·짓무른 곳',
+    cls: '일반의약품 · 스테로이드 없음',
+    area: '건조한 얼굴·몸 국소 · 점막 X',
+    term: '2주 써도 그대로면 중단',
+    warn: '아토피 피부염 병력이 있으면 쓰지 마세요 · 눈·입술·상처엔 X'
+  },
+  {
+    id: 'restamin',
+    name: '레스타민코와파우더크림',
+    ing: '디펜히드라민 2% + 산화아연 10% + 글리시레틴산',
+    when: '땀띠·열 가려움',
+    use: '하루 수회',
+    key: '항히스타민+산화아연으로 땀띠·열 가려움을 가라앉혀요',
+    ban: '눈·점막·상처·얼굴 넓은 부위',
+    cls: '일반의약품 · 스테로이드 없음 · 향료 있음',
+    area: '몸(땀띠·벌레물림) · 얼굴 X',
+    term: '5~6일 써도 그대로면 중단',
+    warn: '향료가 있어 얼굴·민감한 부위엔 쓰지 마세요'
+  },
+  {
+    id: 'demaq',
+    name: '더마큐연고',
+    ing: '히드로코르티손아세테이트 0.5% + 디펜히드라민 + 산화아연',
+    when: '습진·땀띠·붓고 가려움',
+    use: '하루 2~3회',
+    key: '약한 스테로이드 + 항히스타민 복합으로 염증·가려움을 함께',
+    ban: '무좀·수두·화농 부위·얼굴 넓은 부위',
+    cls: '약한 스테로이드(7등급) · 일반의약품',
+    area: '좁은 부위만 · 눈가 X',
+    term: '3~5일, 길어도 2주',
+    warn: '스테로이드 2개 겹쳐 바르지 마세요 · 3~5일 써도 차도 없으면 중단 후 진료 · 임신 중엔 넓게·오래 쓰지 않기'
+  },
+  {
+    id: 'stimorin',
+    name: '스티모린에스크림',
+    ing: '소맥추출수성액 150mg/g',
+    when: '얕게 까진 상처·재생',
+    use: '하루 2회',
+    key: '소맥 유래 성분으로 얕은 미란의 재생을 도와요',
+    ban: '감염·진물 많은 상처·눈',
+    cls: '일반의약품 · 항생제·스테로이드 없음',
+    area: '얕게 깐 부위 · 눈 X',
+    term: '상처 아물 때까지',
+    warn: '오래 쓰면 감작·오염 위험 · 곪거나 열나는 상처엔 진료 먼저'
+  },
+  {
     id: 'bepanthen',
     name: '비판텐연고',
     ing: '덱스판테놀 5%',
@@ -2849,7 +2978,7 @@ var OINTMENTS = [
     cls: '재생·보호제 · 일반의약품',
     area: '얼굴 OK · 눈 접촉 X',
     term: '상처 아물 때까지',
-    warn: '감염성·삼출성 피부엔 X'
+    warn: '감염성·삼출성 피부엔 X · 소량씩 얇게(두껍게 바르면 밀릴 수 있어요)'
   },
   {
     id: 'lacti',
@@ -2921,12 +3050,12 @@ var OINTMENTS = [
     name: '여드름 패치',
     ing: '하이드로콜로이드',
     when: '터진 상처',
-    use: '12~24시간',
+    use: '진물 샐 때만 교체',
     key: '진물 흡수 + 외부 자극·세균 차단',
     ban: '—',
     cls: '의료기기 · 하이드로콜로이드',
     area: '터진 부위 · 눈가 X',
-    term: '12~24시간마다 교체',
+    term: '기본 2~3일 습윤 유지 · 진물 차면 교체',
     warn: '진물 많거나 붓고 열나면 진료'
   }
 ];
@@ -2938,7 +3067,7 @@ var OINTMENTS = [
 var OINT_TIPS = [
   {
     id: 'acnon', name: '애크논 크림',
-    tip: '아침엔 기초 후 스팟만 얇게 바르고 2~3분 보송하게 말린 뒤, 선크림은 문지르지 말고 톡톡 두드려 얹어 주세요.'
+    tip: '아침엔 기초 후 스팟만 얇게 바르고 1~2분 흡수시킨 뒤 보습제를 올리세요. 선크림은 문지르지 말고 톡톡 두드려 얹어요.'
   },
   {
     id: 'acrin', name: '애크린겔',
@@ -2958,7 +3087,11 @@ var OINT_TIPS = [
   },
   {
     id: 'melatoning', name: '멜라토닝 크림',
-    tip: '밤에 바르는 게 좋아요. 갈색 자국에만 면봉으로 얇게 바르고 3분 흡수시킨 뒤 보습제를 올리세요. 낮에 바르면 선크림이 필수예요 — 자외선에 닿으면 다시 착색될 수 있어요.'
+    tip: '밤에만 하루 1번. 갈색 자국에만 면봉으로 얇게 바르고 3분 흡수시킨 뒤 보습제를 올리세요. 낮에는 선크림 SPF50+ PA++++를 충분히 바르고 2~3시간마다 덧바르세요 — 자외선에 닿으면 다시 착색될 수 있어요. 연속 2~3개월을 넘기지 말고, 임신·수유 중에는 쓰지 마세요.'
+  },
+  {
+    id: 'bepanthen', name: '비판텐연고',
+    tip: '소량씩 얇게 펴 바르세요. 두껍게 올리면 밀리고 끈적여 옷·베개에 묻고, 그 아래 자극이 가려질 수 있어요. 넓은 부위는 보습 크림처럼 얇게, 갈라진 부위만 한 번 더 덧바르세요.'
   },
   {
     id: 'noscarna', name: '노스카나겔',
@@ -3280,17 +3413,17 @@ var BRIGHT = [
   },
   {
     id: 'tranexamic', name: '트라넥사믹애씨드', en: 'Tranexamic Acid',
-    role: "염증 신호를 막아 기미와 붉은 자국을 줄여요",
+    role: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요",
     for: '기미 · 잡티 · 색소침착 피부',
-    desc: '피부 색소 생성과 관련된 염증 신호 경로에 작용해 기미와 염증 후 색소침착 관리에 활용됩니다.',
+    desc: '피부 색소 생성과 관련된 경로에 작용해 기미와 색소침착 부위의 톤 케어에 활용됩니다.',
     pairs: ['나이아신아마이드', '알파알부틴'],
     shop: 'tranexamic'
   },
   {
     id: 'azelaic', name: '아젤라익애씨드', en: 'Azelaic Acid',
-    role: "각질을 정상으로 돌리고 염증을 줄여 붉은 자국을 옅게 해요",
+    role: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요",
     for: '여드름 · 홍조 · 색소침착 피부',
-    desc: '각질 형성 정상화를 돕고 항염 및 티로시나아제 억제 작용을 해 여드름과 붉은 자국, 염증 후 색소침착 관리에 활용됩니다.',
+    desc: '각질 정돈과 티로시나아제 억제 작용으로 여드름성 피부의 붉은 자국·색소침착 부위 톤 케어에 활용됩니다.',
     pairs: ['나이아신아마이드', '판테놀'],
     note: '처음엔 이틀에 1번, 소량부터',
     shop: 'azelaic'
@@ -3316,7 +3449,7 @@ var BRIGHT = [
     id: 'bisabolol', name: '알파비사보롤', en: 'Bisabolol',
     role: "카모마일 유래 진정 성분으로 민감한 피부 톤을 가라앉혀요",
     for: '민감성 · 칙칙한 피부',
-    desc: '카모마일 등에 존재하는 성분으로 피부 진정·항염 작용이 알려져 있으며 피부톤 개선 기능성 원료로도 활용됩니다.',
+    desc: '카모마일 등에 존재하는 성분으로 피부 진정 작용이 알려져 있으며 피부톤 개선 기능성 원료로도 활용됩니다.',
     pairs: ['판테놀', '병풀추출물'],
     note: '완제품은 진정 크림의 전성분에서 찾기',
     naver: [
@@ -3497,7 +3630,7 @@ var SOOTHE = [
   },
   {
     id: 'allantoin', name: '알란토인', en: 'Allantoin',
-    role: "피부를 덮어 보호하고 건조·자극을 완화해요",
+    role: "피부를 덮어 보호하고 건조·자극을 진정 케어해요",
     for: '민감성 · 건성',
     desc: '피부를 보호하고 진정시키는 성분으로 건조하고 자극받은 피부를 편안하게 해요. 진정 크림·연고에 널리 쓰여요.',
     pairs: ['판테놀', '베타글루칸'],
@@ -3513,9 +3646,9 @@ var SOOTHE = [
   },
   {
     id: 'oatmeal', name: '오트밀', en: 'Colloidal Oatmeal',
-    role: "귀리 가루가 보호막을 만들어 극건조·가려움을 눅여 줘요",
+    role: "귀리 가루가 보호막을 만들어 극건조·건조 불편감을 눅여 줘요",
     for: '극건성 · 민감성',
-    desc: '미세하게 간 귀리가 피부에 보호막을 만들어 극건조와 가려움을 완화해요. 아토피·민감 피부 로션의 대표 성분이에요.',
+    desc: '미세하게 간 귀리가 피부에 보호막을 만들어 극건조와 건조로 인한 불편감을 편안하게 해요. 민감·건조 피부 보습 로션의 대표 성분이에요.',
     pairs: ['세라마이드', '판테놀'],
     note: '향료 없는 콜로이달 오트밀 제품으로',
     shop: 'oatmeal'
@@ -3929,7 +4062,7 @@ var SHOP_LINKS = [
     brief: '함익병 아젤라산 크림',
     desc: '아젤라산 크림. 붉은기와 좁쌀 여드름을 함께 겨냥하며 바르면 살짝 따끔할 수 있어 소량부터, 자국엔 저녁에 얇게.',
     size: 20, su: 'g',
-    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 잡는 치료 크림, 마데카 크림은 진정 보습 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
+    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 케어하는 크림, 마데카 크림은 진정 보습 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
     product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
     price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
     acts: ['azelaic'], care: [], kit: []
@@ -5266,7 +5399,7 @@ var SHOP_LINKS = [
 
 /* 고민 질문 기록이 없는 날의 기본 루틴 */
 var ROUTINE_BASE = {
-  am: ['미지근한 물 세안', '보습 크림', '선크림 SPF30+'],
+  am: ['미지근한 물 세안', '보습 크림', '선크림 SPF50+ PA++++'],
   pm: ['세안', '보습 크림']
 };
 
@@ -5546,7 +5679,7 @@ var FLOW = {
         { id: 'niacinamide', label: 'Spots plus oil control and barrier in one step', short: 'Niacinamide', icon: 'mark', hint: "Blocks melanin transfer and handles oil and barrier too", result: 'bright-niacinamide' },
         { id: 'arbutin', label: 'Visible spots and melasma — I want a gentle brightener', short: 'Alpha-arbutin', icon: 'mark', hint: "Inhibits tyrosinase to fade spots and melasma", result: 'bright-arbutin' },
         { id: 'tranexamic', label: 'Melasma and the marks left after breakouts will not fade', short: 'Tranexamic acid', icon: 'line', hint: "Blocks inflammatory signals behind melasma and dark marks", result: 'bright-tranexamic' },
-        { id: 'azelaic', label: 'Breakouts bring red marks and dark spots together', short: 'Azelaic acid', icon: 'bump', hint: "Normalises shedding and eases the inflammation in acne red marks", result: 'bright-azelaic' },
+        { id: 'azelaic', label: 'Breakouts bring red marks and dark spots together', short: 'Azelaic acid', icon: 'bump', hint: "Evens shedding and cares for the tone of acne red marks", result: 'bright-azelaic' },
         { id: 'kojic', label: 'Overall dull tone, spots and patches', short: 'Kojic acid', icon: 'dry', hint: "Inhibits the melanin enzyme to lift dull tone", result: 'bright-kojic' },
         { id: 'glutathione', label: 'My skin turns dull and tired-looking easily', short: 'Glutathione', icon: 'ring', hint: "A body antioxidant that defends against oxidative stress", result: 'bright-glutathione' },
         { id: 'bisabolol', label: 'Sensitive skin — I want calming and tone care without sting', short: 'Bisabolol', icon: 'blush', hint: "Chamomile-derived calming for sensitive, uneven tone", result: 'bright-bisabolol' },
@@ -5592,9 +5725,9 @@ var FLOW = {
         { id: 'centella', label: 'I want the classic calming ingredient for red, angry skin', short: 'Centella', icon: 'blush', hint: "The classic cica soother, helping recovery and the barrier", result: 'so-centella' },
         { id: 'madecassoside', label: 'I want the key cica compound for irritated spots', short: 'Madecassoside', icon: 'ring', hint: "The key cica compound that calms irritation and protects", result: 'so-madecassoside' },
         { id: 'asiaticoside', label: 'I want to support recovery and overall skin condition', short: 'Asiaticoside', icon: 'spark', hint: "An active cica component for recovery and skin condition", result: 'so-asiaticoside' },
-        { id: 'allantoin', label: 'I want dry, irritated skin to feel comfortable and protected', short: 'Allantoin', icon: 'shield', hint: "Covers and protects, easing dryness and irritation", result: 'so-allantoin' },
+        { id: 'allantoin', label: 'I want dry, irritated skin to feel comfortable and protected', short: 'Allantoin', icon: 'shield', hint: "Covers and protects, soothing dryness and irritation", result: 'so-allantoin' },
         { id: 'greentea', label: 'Oily but sensitive — I want calming and oil control together', short: 'Green tea', icon: 'drop', hint: "Catechin polyphenols that calm, defend and cut oil", result: 'so-greentea' },
-        { id: 'oatmeal', label: 'Very dry and itchy — I want an oat-based shield', short: 'Colloidal oatmeal', icon: 'dry', hint: "Ground oat that forms a film over very dry, itchy skin", result: 'so-oatmeal' },
+        { id: 'oatmeal', label: 'Very dry and itchy — I want an oat-based shield', short: 'Colloidal oatmeal', icon: 'dry', hint: "Ground oat that forms a film over very dry, uncomfortable skin", result: 'so-oatmeal' },
         { id: 'aloe', label: 'Hot and dry — I want cooling, watery relief', short: 'Aloe vera', icon: 'heat', hint: "Polysaccharide water that cools heat and dryness", result: 'so-aloe' },
         { id: 'licorice', label: 'I want red tone and dull pigment calmed at once', short: 'Licorice root', icon: 'mark', hint: "Calms and limits melanin, easing a red tone", result: 'so-licorice' },
         { id: 'bisabolol', label: 'I want chamomile-based protection for red skin', short: 'Bisabolol', icon: 'blush', hint: "Chamomile calming that protects red, irritated skin", result: 'so-bisabolol' }
@@ -5789,11 +5922,12 @@ var RESULTS = [
   },
   {
     id: 'redness', name: 'Breakouts with overall redness', short: 'Redness', badge: 'OTC active', status: 'sensitive',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'azelaic',
     oint: 'azelaic',
     shopIds: ['azelaic'],
     ing: 'Azelaic acid 10–20%',
-    ingNote: "Azelaic acid evens out shedding and eases inflammation and redness",
+    ingNote: "Azelaic acid evens out shedding and eases redness",
     prod: 'The Ordinary Azelaic Acid 10% or Paula\'s Choice 10% Azelaic',
     dose: 'Twice a day',
     how: ['A thin layer over the red and broken-out areas', 'It can sting at first, so start once a day'],
@@ -5809,8 +5943,8 @@ var RESULTS = [
     ing: 'Hydrocolloid patch',
     ingNote: "The patch absorbs fluid and keeps bacteria and rubbing out while it heals",
     prod: 'Mighty Patch Original (COSRX or Hero)',
-    dose: '12–24 hours',
-    how: ['Stick it on and replace as soon as it fills with fluid', 'No acne treatment on this spot'],
+    dose: 'Change only when it leaks',
+    how: ['Leave it on 2–3 days unless fluid leaks', 'No acne treatment on this spot'],
     bans: ['Any acne treatment on an open wound', 'Hands: squeezing or picking the scab'],
     tip: 'Do not put a steroid cream on an open wound — it can hide an infection and let it spread.',
     am: ['Patch on the popped spot'], pm: ['Change the patch']
@@ -5825,7 +5959,7 @@ var RESULTS = [
     ingNote: "Panthenol calms the spot, ceramides rebuild the new barrier",
     prod: 'La Roche-Posay Cicaplast Baume B5+ or CeraVe Moisturizing Cream',
     dose: 'Twice a day · thin',
-    how: ['A thin layer over the closed spot, then cover it', 'Sunscreen SPF 30+ during the day'],
+    how: ['A thin layer over the closed spot, then cover it', 'Sunscreen SPF 50+ PA++++ during the day'],
     bans: ['Acne treatment on this spot', 'Exfoliation the very next day'],
     am: ['Panthenol cream'], pm: ['Panthenol cream']
   },
@@ -5836,10 +5970,10 @@ var RESULTS = [
     acts: ['soothing', 'scar'],
     shopIds: ['madecassoside', 'panthenol'],
     ing: 'Soothing moisture (cica · panthenol)',
-    ingNote: "Cica calms the inflammation left behind; panthenol seals the mark so it darkens less",
+    ingNote: "Cica calms the redness left behind; panthenol seals the mark so it darkens less",
     prod: 'Centella (cica) cream with panthenol',
     dose: 'Twice a day',
-    how: ['A thin layer of moisturizer over the red marks', 'Sunscreen SPF 30+ during the day'],
+    how: ['A thin layer of moisturizer over the red marks', 'Sunscreen SPF 50+ PA++++ during the day'],
     bans: ['Fading cream on red marks (it does not work here)', 'Daily exfoliation'],
     alt: 'Fading creams do nothing for red marks — sunscreen comes first',
     am: ['Moisturizer'], pm: ['Cica cream']
@@ -5852,10 +5986,11 @@ var RESULTS = [
     ing: 'Hydroquinone 2% + sunscreen',
     ingNote: "Hydroquinone blocks new pigment; sunscreen stops UV from darkening the mark",
     prod: 'Ambi Fade Cream (2% hydroquinone)',
-    dose: 'Twice a day · on the marks only',
-    how: ['Sunscreen SPF 30+ is mandatory during the day', 'If it has not changed in 2 months, see a doctor'],
+    dose: 'Nightly · on the marks only',
+    how: ['At night, a thin dab on the marks only', 'By day use SPF 50+ PA++++ generously and reapply every 2–3 hours'],
     bans: ['Hydroquinone + exfoliation', 'Going out with no sunscreen'],
-    am: ['Hydroquinone on the marks'], pm: ['Hydroquinone on the marks']
+    caution: 'Do not use for more than 2–3 months in a row (ochronosis and irritation risk) · not while pregnant or breastfeeding · ask a doctor or pharmacist',
+    am: [], pm: ['Hydroquinone on the marks (night)']
   },
   {
     id: 'dry', name: 'A little dry and flaky', short: 'Dry & flaky', badge: 'Moisture', status: 'sensitive',
@@ -5927,7 +6062,7 @@ var RESULTS = [
     ingNote: "A small AHA lifts surface buildup for smoother, brighter skin",
     prod: 'The Ordinary Glycolic Acid 7% Toner',
     dose: '2–3 times a week · night only',
-    how: ['Sweep a thin layer at night only', 'Sunscreen SPF 30+ the next morning'],
+    how: ['Sweep a thin layer at night only', 'Sunscreen SPF 50+ PA++++ the next morning'],
     bans: ['AHA + retinol on the same day', 'AHA during the day'],
     am: [], pm: ['AHA toner (2–3× a week)']
   },
@@ -5981,6 +6116,7 @@ var RESULTS = [
   },
   {
     id: 'flush', name: 'Flushing with heat', short: 'Heat flushing', badge: 'Flush care', status: 'sensitive', cat: 'sensitive',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'azelaic',
     shopIds: ['azelaic', 'madecassoside'],
     ing: 'Azelaic acid 10–20% + centella',
@@ -6008,6 +6144,7 @@ var RESULTS = [
   /* ---- itching ---- */
   {
     id: 'itch-follicle', name: 'Itchy little bumps (possible folliculitis)', short: 'Itchy bumps', badge: 'OTC active', status: 'sensitive', cat: 'itch',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'niacinamide', prodK: 'OTC pick',
     oint: 'niacinamide',
     shopIds: ['niacinamide'],
@@ -6022,6 +6159,7 @@ var RESULTS = [
   },
   {
     id: 'itch-dry', name: 'Dry, barrier-damaged itching', short: 'Dry itch', badge: 'Barrier moisture', status: 'sensitive', cat: 'itch',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'barrier',
     shopIds: ['ceramide', 'panthenol'],
     ing: 'Ceramides + panthenol',
@@ -6030,10 +6168,12 @@ var RESULTS = [
     dose: '2–3 times a day',
     how: ['Seal a thin layer on within 3 minutes of washing', 'Pause exfoliation and retinol for now'],
     bans: ['Scrub or exfoliation', 'Strongly fragranced products right now'],
-    am: ['Ceramide cream'], pm: ['Ceramide cream']
+    alt: 'If the itch is severe: OTC hydrocortisone 1% for 3–5 days — never two steroids at once',
+    am: ['Ceramide cream'], pm: ['Ceramide cream', 'HC 1% on the itchy spot (thin)']
   },
   {
     id: 'itch-contact', name: 'Itching after contact (suspected)', short: 'Itch after contact', badge: 'Reduce first', status: 'worse', cat: 'itch',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'soothing',
     shopIds: ['madecassoside', 'panthenol'],
     ing: 'Cica and panthenol calming cream',
@@ -6049,6 +6189,7 @@ var RESULTS = [
   /* ---- heat ---- */
   {
     id: 'heat-sun', name: 'Flushed after sun or exercise', short: 'Heat after outdoors', badge: 'Cooling + calming', status: 'sensitive', cat: 'heat',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'soothing',
     shopIds: ['madecassoside'],
     ing: 'Centella · madecassoside',
@@ -6061,6 +6202,7 @@ var RESULTS = [
   },
   {
     id: 'heat-flush', name: 'Burning from heating or flushing', short: 'Burning flush', badge: 'Flush calming', status: 'sensitive', cat: 'heat',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'soothing',
     shopIds: ['panthenol', 'madecassoside'],
     ing: 'Panthenol + madecassoside',
@@ -6073,6 +6215,7 @@ var RESULTS = [
   },
   {
     id: 'heat-inflamed', name: 'Hot, inflamed spot', short: 'Hot inflamed spot', badge: 'OTC active', status: 'worse', cat: 'heat',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'bpo', prodK: 'OTC pick',
     oint: 'bpo',
     shopIds: [],
@@ -6087,6 +6230,7 @@ var RESULTS = [
   },
   {
     id: 'heat-sudden', name: 'Sudden heat with no clear cause', short: 'Sudden heat', badge: 'Gentle calming', status: 'sensitive', cat: 'heat',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
     act: 'soothing', acts: ['soothing'],
     shopIds: ['panthenol', 'madecassoside'],
     ing: 'Panthenol + madecassoside',
@@ -6114,6 +6258,7 @@ var RESULTS = [
   },
   {
     id: 'pore-loose', name: 'Sagging, elongated pores', short: 'Vertical pores', badge: 'Firmness & pores', status: 'sensitive', cat: 'pore',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['bakuchiol'],
     ing: 'Gentle retinol · bakuchiol',
@@ -6144,7 +6289,7 @@ var RESULTS = [
     act: 'pha', acts: ['pha', 'azelaic'],
     shopIds: ['pha-toner', 'azelaic'],
     ing: 'PHA + azelaic acid',
-    ingNote: "PHA loosens old buildup, azelaic acid eases the congested inflammation",
+    ingNote: "PHA loosens old buildup, azelaic acid eases the congested look",
     prod: 'A PHA toner + The Ordinary Azelaic Acid 10%',
     dose: 'PHA twice a week · azelaic at night',
     how: ['Press gently over chin and cheek congestion', 'If it stings, start azelaic once a day'],
@@ -6167,13 +6312,14 @@ var RESULTS = [
   },
   {
     id: 'wrinkle-lift', name: 'Sagging firmness and pore lines', short: 'Sagging firmness', badge: 'Firmness & lines', status: 'ok', cat: 'wrinkle',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
     shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: 'Gentle retinol · peptides',
     ingNote: "Retinol builds collagen, peptides support firmness",
     prod: 'A retinol or bakuchiol serum + an EGF cream',
     dose: 'Once at night · every other night to start',
-    how: ['Sweep upward along the cheeks and smile lines', 'Sunscreen SPF 30+ the next morning'],
+    how: ['Sweep upward along the cheeks and smile lines', 'Sunscreen SPF 50+ PA++++ the next morning'],
     bans: ['Retinol + BHA on the same day', 'Daytime retinol before going outside'],
     tip: 'Firmness does not change overnight — give it 3 months.',
     am: ['EGF cream'], pm: ['Retinol serum (every other night)']
@@ -6488,6 +6634,7 @@ var RESULTS = [
   },
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
@@ -6500,6 +6647,7 @@ var RESULTS = [
   },
   {
     id: 'stretch-red', name: 'Red stretch marks (new)', short: 'Red stretch marks', badge: 'Scar tissue care', status: 'sensitive', cat: 'body',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
     shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
     ing: 'Retinoid + centella · panthenol',
@@ -6681,6 +6829,7 @@ var RESULTS = [
   },
   {
     id: 'eye-wrinkle', name: 'Fine lines & dark circles (eye cream)', short: 'Eye lines & circles', badge: 'Eye care guide', status: 'ok', cat: 'eye',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive eye area: small amounts 1–2 nights a week',
     shopHead: 'Caffeine · retinal eye cream',
     act: 'retinal',
     acts: ['retinal'],
@@ -6939,7 +7088,7 @@ var RESULTS = [
     id: 'bright-tranexamic', name: 'Tranexamic acid for melasma and marks', short: 'Tranexamic acid', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
     briId: 'tranexamic', act: 'tranexamic', acts: ['tranexamic'],
     shopIds: ['tranexamic'],
-    ing: 'Tranexamic acid', ingNote: "Blocks inflammatory signals behind melasma and dark marks",
+    ing: 'Tranexamic acid', ingNote: "Supports the pigment pathway so melasma and dark marks look more even",
     prod: 'A 5% tranexamic acid serum', dose: 'Twice a day',
     how: ['Spread thin over melasma and marks', 'Use less if there is redness'],
     bans: ['Layering it over irritated skin', 'Ampoule with no moisturizer after'],
@@ -6950,7 +7099,7 @@ var RESULTS = [
     id: 'bright-azelaic', name: 'Azelaic acid for acne marks', short: 'Azelaic acid', badge: 'Brightening ingredient', status: 'sensitive', kind: 'bri', cat: 'mark',
     briId: 'azelaic', act: 'azelaic',
     shopIds: ['azelaic'],
-    ing: 'Azelaic acid', ingNote: "Normalises shedding and eases the inflammation in acne red marks",
+    ing: 'Azelaic acid', ingNote: "Evens shedding and cares for the tone of acne red marks",
     prod: 'The Ordinary Azelaic Acid 10% or Paula\'s Choice 10%', dose: 'Once or twice a day',
     how: ['A thin layer on the marks only', 'Start every other day'],
     bans: ['Increasing the amount when it stings', 'Layering with AHA or BHA on the same day'],
@@ -7005,6 +7154,7 @@ var RESULTS = [
      Same eight as PART 4 (WRINKLE). */
   {
     id: 'wr-retinol', name: 'Retinol for lines and turnover', short: 'Retinol', badge: 'Firmness ingredient', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     wrId: 'retinol', act: 'bakuchiol',
     shopIds: ['retinol'],
     ing: 'Retinol', ingNote: "A vitamin A derivative that speeds turnover, softening lines and texture",
@@ -7016,6 +7166,7 @@ var RESULTS = [
   },
   {
     id: 'wr-retinal', name: 'Retinal for faster line care', short: 'Retinal', badge: 'Firmness ingredient', status: 'sensitive', kind: 'wr', cat: 'wrinkle',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     wrId: 'retinal', act: 'bakuchiol',
     shopIds: ['retinal'],
     ing: 'Retinal', ingNote: "One step from active vitamin A, acting faster on lines and sun damage",
@@ -7027,6 +7178,7 @@ var RESULTS = [
   },
   {
     id: 'wr-retinylp', name: 'Retinyl palmitate starter care', short: 'Retinyl palmitate', badge: 'Firmness ingredient', status: 'ok', kind: 'wr', cat: 'wrinkle',
+    caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     wrId: 'retinylp', act: 'bakuchiol',
     shopIds: [],
     ing: 'Retinyl palmitate', ingNote: "A mild vitamin A ester for early anti-aging",
@@ -7198,7 +7350,7 @@ var RESULTS = [
     id: 'so-allantoin', name: 'Allantoin calming and protection', short: 'Allantoin', badge: 'Soothing ingredient', status: 'ok', kind: 'so', cat: 'sensitive',
     soId: 'allantoin', act: 'soothing',
     shopIds: ['allantoin'],
-    ing: 'Allantoin', ingNote: "Covers and protects, easing dryness and irritation",
+    ing: 'Allantoin', ingNote: "Covers and protects, soothing dryness and irritation",
     prod: 'A barrier calming cream with allantoin', dose: 'Twice a day',
     how: ['Apply over dry, irritated areas', 'Thin layers, several times, on flaky spots'],
     bans: ['A thick layer over an open wound', 'Pairing with fragranced products'],
@@ -7220,7 +7372,7 @@ var RESULTS = [
     id: 'so-oatmeal', name: 'Oatmeal for very dry, itchy skin', short: 'Colloidal oatmeal', badge: 'Soothing ingredient', status: 'sensitive', kind: 'so', cat: 'sensitive',
     soId: 'oatmeal', act: 'soothing',
     shopIds: ['oatmeal'],
-    ing: 'Colloidal oatmeal', ingNote: "Ground oat that forms a film over very dry, itchy skin",
+    ing: 'Colloidal oatmeal', ingNote: "Ground oat that forms a film over very dry, uncomfortable skin",
     prod: 'Aveeno Skin Relief Moisturizing Lotion', dose: '2–3 times a day',
     how: ['A thick layer within 3 minutes of showering', 'Add more on itchy areas'],
     bans: ['Substituting a fragranced lotion', 'Rubbing scratched areas'],
@@ -7264,6 +7416,7 @@ var RESULTS = [
   /* ---- antioxidant ingredients (Q2-AO → result) ---- */
   {
     id: 'ao-q10', name: 'Coenzyme Q10 aging defense', short: 'Coenzyme Q10', badge: 'Antioxidant ingredient', status: 'ok', kind: 'ao', cat: 'wrinkle',
+    caution: 'If the product contains retinol, do not use it while pregnant or breastfeeding · sensitive skin: small amounts first',
     aoId: 'q10', act: 'q10', acts: ['q10'],
     shopIds: ['coq10'],
     ing: 'Coenzyme Q10', ingNote: "Supports cell energy and fights the oxidative stress that ages skin",
@@ -7473,7 +7626,7 @@ var HOME = {
   red: ['Leave it alone', 'A cool saline compress for 5 minutes on the bump', 'Change the pillowcase daily'],
   pus: ['Wash your hands afterwards and do not touch it again', 'Change the pillowcase daily', 'If it swells or you feel feverish, get seen'],
   mild: ['Skip toner pads, milky toners and sheet masks', 'Pat off water only, then moisturize right away', 'One new product every 3 days'],
-  redness: ['Do not rub the red areas', 'Sunscreen SPF 30+ during the day', 'One new product every 3 days'],
+  redness: ['Do not rub the red areas', 'Sunscreen SPF 50+ PA++++ during the day', 'One new product every 3 days'],
   open: ['Do not touch it — just keep a patch on', 'Change the patch as soon as it fills', 'Skip the sauna and workouts for a day'],
   healed: ['Do not pick the scab — let it come off', 'Keep that spot out of the sun', 'A thin layer of moisturizer twice a day'],
   pie: ['Sunscreen and a hat during the day', 'Leave the marks alone', 'Do not add another exfoliating product'],
@@ -7742,7 +7895,7 @@ var MIX_RULES = [
     id: 'pigment',
     test: function (c) { return c.has('scar') && (c.has('up') || c.has('flake') || c.has('torn')); },
     title: 'Sunscreen is first priority in the day',
-    body: ['Brightening and exfoliation at night only, nothing overlapping in the day.', 'Do not skimp on SPF 30+ over the marks.'],
+    body: ['Brightening and exfoliation at night only, nothing overlapping in the day.', 'Do not skimp on SPF 50+ PA++++ over the marks.'],
     short: 'Night care for marks + morning sunscreen'
   },
   {
@@ -7871,13 +8024,52 @@ var OINTMENTS = [
     name: 'Hydroquinone — Rx only in the US',
     ing: 'Hydroquinone 2% (4% by prescription)',
     when: 'Brown or dark marks',
-    use: 'Twice a day · marks only',
+    use: 'Nightly · marks only',
     key: 'Suppresses melanin to fade marks — but US OTC sales ended in Sept 2020',
     ban: 'Exfoliation · peels',
     cls: 'Prescription only in the US · not sold OTC',
     area: 'Marks only · not near eyes',
-    term: 'Up to 2 months at a time',
-    warn: 'FDA pulled OTC hydroquinone in 2020 — ask a doctor. OTC alternatives: azelaic acid 10%, tranexamic acid or vitamin C serums'
+    term: 'Up to 2 months at a time · never more than 2–3 months in a row',
+    warn: 'Do not use longer than 2–3 months in a row (ochronosis and irritation risk) · not while pregnant or breastfeeding · ask a doctor or pharmacist · sunscreen is mandatory · FDA pulled OTC hydroquinone in 2020, so OTC alternatives are azelaic acid 10%, tranexamic acid or vitamin C serums'
+  },
+  {
+    id: 'calamine',
+    name: 'Calamine lotion (with zinc oxide)',
+    ing: 'Calamine 8% + zinc oxide 8%',
+    when: 'Heat rash, sweat itch, insect bites',
+    use: 'A few times a day',
+    key: 'Zinc oxide soothes and dries the weepy itch of heat rash',
+    ban: 'Broken skin · near eyes · wide areas on the face',
+    cls: 'OTC · no steroid',
+    area: 'Body (heat rash, bites) · not the face',
+    term: 'Stop if it is unchanged after 5–6 days',
+    warn: 'Shake well and apply thin — a thick layer cakes and dries the skin'
+  },
+  {
+    id: 'nizoral',
+    name: 'Nizoral A-D (ketoconazole 1%)',
+    ing: 'Ketoconazole 1%',
+    when: 'Itchy, uniform back bumps after sweating',
+    use: 'Twice a week · 3–5 min',
+    key: 'Reduces Malassezia yeast, the cause of itchy uniform back bumps',
+    ban: 'Face or hair · daily use',
+    cls: 'OTC medicated wash · not a steroid',
+    area: 'Back and chest · keep off the face',
+    term: '2–4 weeks, then see a doctor',
+    warn: 'Rinse well · if the skin stings or peels, use it once a week'
+  },
+  {
+    id: 'siliconegel',
+    name: 'Silicone scar gel (Dermatix, ScarAway)',
+    ing: 'Silicone gel or sheet',
+    when: 'Closed scars over a week old',
+    use: '12+ hours a day · 8–12 weeks',
+    key: 'A silicone film holds water in and flattens raised scars',
+    ban: 'Open or infected wounds',
+    cls: 'OTC scar care · no steroid',
+    area: 'Closed scar only · not on broken skin',
+    term: '8–12 weeks · reassess after',
+    warn: 'If a scar keeps spreading, thickens or hurts, see a dermatologist first'
   },
   {
     id: 'neosporin',
@@ -7890,7 +8082,7 @@ var OINTMENTS = [
     cls: 'Topical antibiotic · OTC',
     area: 'Small cuts · not near eyes',
     term: '7 days max',
-    warn: 'Neomycin is the most common cause of contact allergy — pick Polysporin if your skin is sensitive'
+    warn: 'Neomycin is the most common cause of contact allergy — pick Polysporin if your skin is sensitive · no clinical evidence it treats acne'
   },
   {
     id: 'aquaphor',
@@ -7903,7 +8095,7 @@ var OINTMENTS = [
     cls: 'Skin protectant · OTC',
     area: 'Face and body · not inside open wounds',
     term: 'Until healed',
-    warn: 'Deep cuts, animal bites and severe burns need medical care'
+    warn: 'Deep cuts, animal bites and severe burns need medical care · small amounts in a thin layer (a thick layer slides and can trap irritation)'
   },
   {
     id: 'hydrocortisone1',
@@ -7975,12 +8167,12 @@ var OINTMENTS = [
     name: 'Hydrocolloid patch',
     ing: 'Hydrocolloid dressing',
     when: 'Popped or weeping spot',
-    use: '12–24 hours',
+    use: 'Change only when it leaks',
     key: 'Absorbs fluid and blocks outside bacteria and friction',
     ban: '—',
     cls: 'Medical device · hydrocolloid',
     area: 'The popped spot · not near eyes',
-    term: 'Replace every 12–24 hours',
+    term: '2–3 days of moist healing · replace when it leaks',
     warn: 'Heavy oozing, swelling or fever means get seen'
   }
 ];
@@ -8009,7 +8201,11 @@ var OINT_TIPS = [
   },
   {
     id: 'hydroquinone', name: 'Hydroquinone 2–4%',
-    tip: 'Prescription only in the US since 2020. If a doctor prescribes it, use it at night: dab a thin layer on brown marks, let it absorb 3 min, then moisturize. Sunscreen is mandatory — UV brings the pigment back. Ask your pharmacist about OTC azelaic acid 10% or tranexamic acid instead.'
+    tip: 'Prescription only in the US since 2020. If a doctor prescribes it, use it at night: dab a thin layer on brown marks, let it absorb 3 min, then moisturize. Do not use it for more than 2–3 months in a row, and not while pregnant or breastfeeding. Sunscreen SPF 50+ PA++++, reapplied every 2–3 hours, is mandatory — UV brings the pigment back. Ask your pharmacist about OTC azelaic acid 10% or tranexamic acid instead.'
+  },
+  {
+    id: 'aquaphor', name: 'Aquaphor Healing Ointment',
+    tip: 'Use a small amount in a thin layer. A thick layer slides around, marks clothes and pillows, and can hide irritation underneath. Spread it thin over wide areas like a moisturizer, and add one more thin layer only on cracked spots.'
   }
 ];
 
@@ -8319,17 +8515,17 @@ var BRIGHT = [
   },
   {
     id: 'tranexamic', name: 'Tranexamic acid', en: 'Tranexamic Acid',
-    role: "Blocks inflammatory signals behind melasma and dark marks",
+    role: "Supports the pigment pathway so melasma and dark marks look more even",
     for: 'Melasma · spots · dark patches',
-    desc: 'It acts on inflammatory signaling linked to pigment production, used for melasma and post-inflammatory dark spots.',
+    desc: 'It acts on the pigment-production pathway, used for tone care on melasma and dark spots.',
     pairs: ['Niacinamide', 'Alpha-arbutin'],
     shop: 'tranexamic'
   },
   {
     id: 'azelaic', name: 'Azelaic acid', en: 'Azelaic Acid',
-    role: "Normalises shedding and eases the inflammation in acne red marks",
+    role: "Evens shedding and cares for the tone of acne red marks",
     for: 'Acne · redness · dark spots',
-    desc: 'It helps normalize keratinization and has anti-inflammatory and tyrosinase-inhibiting action, used for acne, red marks and dark spots.',
+    desc: 'It helps even out shedding and inhibits tyrosinase, used for tone care on red marks and dark spots in acne-prone skin.',
     pairs: ['Niacinamide', 'Panthenol'],
     note: 'Start every other day with a small amount',
     shop: 'azelaic'
@@ -8355,7 +8551,7 @@ var BRIGHT = [
     id: 'bisabolol', name: 'Alpha-bisabolol', en: 'Bisabolol',
     role: "Chamomile-derived calming for sensitive, uneven tone",
     for: 'Sensitive · dull skin',
-    desc: 'Found in chamomile and known for calming and anti-inflammatory action. It is also used as a tone-care ingredient.',
+    desc: 'Found in chamomile and known for its calming action. It is also used as a tone-care ingredient.',
     pairs: ['Panthenol', 'Centella'],
     note: 'Look for it in the ingredient list of a calming cream'
   },
@@ -8474,7 +8670,7 @@ var EXFOL = [
     id: 'mandelic', name: 'Mandelic acid', en: 'Mandelic Acid',
     role: "A large AHA that exfoliates slowly and mildly",
     for: 'Texture · dullness',
-    desc: 'A larger-molecule AHA that penetrates slowly, so it treats buildup and texture gently.',
+    desc: 'A larger-molecule AHA that penetrates slowly, so it smooths buildup and texture gently.',
     pairs: ['Panthenol', 'Hyaluronic acid'],
     note: 'Start once a week',
     shop: 'mandelic'
@@ -8525,7 +8721,7 @@ var SOOTHE = [
   },
   {
     id: 'allantoin', name: 'Allantoin', en: 'Allantoin',
-    role: "Covers and protects, easing dryness and irritation",
+    role: "Covers and protects, soothing dryness and irritation",
     for: 'Sensitive · dry',
     desc: 'It protects and calms the skin, making dry and irritated skin more comfortable. It is common in calming creams and ointments.',
     pairs: ['Panthenol', 'Beta-glucan'],
@@ -8541,9 +8737,9 @@ var SOOTHE = [
   },
   {
     id: 'oatmeal', name: 'Colloidal oatmeal', en: 'Colloidal Oatmeal',
-    role: "Ground oat that forms a film over very dry, itchy skin",
+    role: "Ground oat that forms a film over very dry, uncomfortable skin",
     for: 'Very dry · sensitive',
-    desc: 'Finely milled oats form a protective film that eases extreme dryness and itch. It is the classic ingredient in eczema and sensitive skin lotions.',
+    desc: 'Finely milled oats form a protective film that makes extreme dryness and the discomfort it brings feel more comfortable. It is the classic ingredient in sensitive, dry-skin lotions.',
     pairs: ['Ceramide', 'Panthenol'],
     note: 'Choose a fragrance-free colloidal oatmeal product',
     shop: 'oatmeal'
@@ -9710,7 +9906,7 @@ var SHOP_LINKS = [
 
 /* Default routine for days with no saved concern */
 var ROUTINE_BASE = {
-  am: ['Lukewarm water rinse', 'Moisturizer', 'Sunscreen SPF 30+'],
+  am: ['Lukewarm water rinse', 'Moisturizer', 'Sunscreen SPF 50+ PA++++'],
   pm: ['Cleanse', 'Moisturizer']
 };
 
@@ -10226,6 +10422,113 @@ MIX_RULES.splice(_mixAt, 0, EN_FOLL_RULE);
 /* 기록 상태 칩은 한국어판과 같은 순서로 — 결절은 세 번째, 접촉성·모낭염은 itch-follicle 뒤에. */
 LOG_STATES.splice(3, 0, 'nodule');
 LOG_STATES.splice(LOG_STATES.indexOf('itch-follicle') + 1, 0, 'cd-face', 'foll-shave', 'foll-body');
+
+
+/* ---------------- 2026-12-12 안전·일관성 개선 — 한국어판에 더한 갈래의 영어 ----------------
+   흉터·자국 케어 묶음, 땀띠 가려움, 볼록한 흉터, 등드름 말라세지아 갈래를 한국어판과 같은 자리에 넣습니다. */
+
+FLOW.steps.q1.groups.splice((function () {
+  for (var i = 0; i < FLOW.steps.q1.groups.length; i++) if (FLOW.steps.q1.groups[i].id === 'rash') return i + 1;
+  return 0;
+})(), 0, { id: 'scar', label: 'Scars & marks care', pro: true });
+
+FLOW.steps.q1.options.push({ id: 'scar-raised', label: 'A mark still red or raised after more than a week', short: 'Raised scar', icon: 'line', group: 'scar', hint: 'Scar after a week', result: 'scar-raised' });
+
+(function () {
+  var cats = FLOW.steps.q1.categories, i, k;
+  for (i = 0; i < cats.length; i++) {
+    if (cats[i].id !== 'skin' || !cats[i].groups) continue;
+    for (k = 0; k < cats[i].groups.length; k++) {
+      if (cats[i].groups[k] === 'rash') { cats[i].groups.splice(k + 1, 0, 'scar'); break; }
+    }
+  }
+})();
+
+FLOW.steps.q2h.options.push({ id: 'heatrash', label: 'Itchy and stinging after sweat or heat', short: 'Heat-rash itch', icon: 'heat', hint: 'Heat rash itch', result: 'itch-heat' });
+
+(function () {
+  var o = FLOW.steps.q1.options, i;
+  for (i = 0; i < o.length; i++) {
+    if (o[i].id !== 'body-bacne') continue;
+    o[i].next = 'q2bb';
+    delete o[i].result;
+  }
+})();
+
+FLOW.steps.q2bb = {
+  q: 'What does the bacne look like?',
+  sub: 'Itchy and all the same size, or red and sore with pus?',
+  options: [
+    { id: 'malassezia', label: 'Itchy, all the same size, back after sweating', short: 'Itchy bacne', icon: 'itch', hint: 'Possible Malassezia', result: 'body-bacne-malassezia' },
+    { id: 'inflamed', label: 'Red, sore and filled with pus', short: 'Pus-filled bacne', icon: 'pus', hint: 'Bacterial inflammation', result: 'body-bacne' }
+  ]
+};
+
+RESULTS.push(
+  {
+    id: 'itch-heat', name: 'Itchy, stinging from sweat and heat', short: 'Heat-rash itch', badge: 'OTC active', status: 'sensitive', cat: 'itch',
+    flag: 'Spreading redness, swelling, blisters or a fever of 38°C (100.4°F): apply nothing and get seen today.',
+    act: 'soothing',
+    oint: 'calamine',
+    shopIds: [],
+    ing: 'Calamine + zinc oxide',
+    ingNote: "Zinc oxide dries the weepy itch; calamine cools it",
+    prod: 'Calamine lotion', dose: 'A few times a day · thin',
+    how: ['A thin layer on the hot, itchy area', 'If it is unchanged after 5–6 days, get seen'],
+    bans: ['Face or near the eyes', 'Layering with a steroid ointment'],
+    tip: 'Keep it off the face. If a doctor gave you a steroid cream, do not layer the two — use one only.',
+    am: ['Calamine on the heat rash (thin)'], pm: []
+  },
+  {
+    id: 'scar-raised', name: 'Red or raised scar older than a week', short: 'Raised scar', badge: 'Scar care', status: 'sensitive', cat: 'scar',
+    act: 'scar',
+    shopIds: [],
+    ing: 'Silicone scar gel',
+    ingNote: "A silicone film holds water in and stops a scar from rising",
+    prod: 'Silicone scar gel or sheet', dose: '12+ hours a day',
+    how: ['Cover the closed scar thinly for 8–12 weeks', 'If it reddens or grows, get seen first'],
+    bans: ['Open or infected wounds', 'Picking or rubbing it'],
+    tip: 'If a scar is still red, raised or spreading after a week it may be hypertrophic or a keloid — a dermatologist comes first. Start silicone once the skin is closed and keep it on 12+ hours a day for 8–12 weeks.',
+    am: [], pm: ['Silicone gel on the scar (thin)']
+  },
+  {
+    id: 'body-bacne-malassezia', name: 'Bacne · possible Malassezia', short: 'Itchy bacne', badge: 'OTC wash', status: 'sensitive', cat: 'body',
+    act: 'soothing',
+    shopIds: [],
+    ing: 'Ketoconazole 1% (Nizoral A-D)',
+    ingNote: "Cuts the Malassezia yeast behind itchy, uniform back bumps",
+    prod: 'Nizoral A-D wash', prodK: 'OTC wash', dose: 'Twice a week · 3–5 min',
+    how: ['Lather on the back and chest, leave 3–5 min', 'Alternate with your normal body wash, twice a week'],
+    bans: ['Face or hair', 'Every day'],
+    tip: 'Itchy, same-sized bumps that return after sweating can be Malassezia (a yeast). If it is unchanged after 2–4 weeks, see a dermatologist.',
+    am: [], pm: ['Nizoral A-D wash (twice a week · 3–5 min)']
+  }
+);
+
+(function () {
+  var add = {
+    'underarm-dark': 'Pharmacy approach — niacinamide twice a day; if it stings, mix a small amount of azelaic acid cream into body lotion · give it at least 6 weeks before judging · closed skin only · not in pregnancy, breastfeeding or under 12',
+    'body-elbows': 'Pharmacy approach — urea cream + a small amount of azelaic acid cream, reassess after 6 weeks · closed skin only · not in pregnancy, breastfeeding or under 12'
+  };
+  for (var i = 0; i < RESULTS.length; i++) if (add[RESULTS[i].id]) RESULTS[i].caution = add[RESULTS[i].id];
+})();
+
+EN_HOME_EXTRA['scar-raised'] = [
+  'Keep it covered with silicone 12+ hours a day',
+  'Do not pick or rub the scar',
+  'Red, raised and growing means a dermatologist first'
+];
+EN_HOME_EXTRA['itch-heat'] = [
+  'Shower cool and change out of damp clothes',
+  'Keep the rash dry and uncovered',
+  'A fever or spreading redness means going in today'
+];
+EN_HOME_EXTRA['body-bacne-malassezia'] = [
+  'Change out of sweaty clothes within 30 minutes',
+  'Use the medicated wash twice a week, not daily',
+  'If it is unchanged after 4 weeks, see a dermatologist'
+];
+Object.keys(EN_HOME_EXTRA).forEach(function (id) { HOME[id] = EN_HOME_EXTRA[id]; });
 
 /* ISG-DATA:EN:END */
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },

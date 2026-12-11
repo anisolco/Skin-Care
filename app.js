@@ -38,6 +38,8 @@
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
+    logEdit: '',     /* 내 기록 — 메모를 고치는 날짜 ('' = 없음) */
+    logDel: '',      /* 내 기록 — 지우기 확인 중인 날짜 ('' = 없음) */
     kitDraft: '',    /* 제품함 직접 추가 입력 초안 */
     hyd: '',         /* 펼친 보습 성분 id ('' = 모두 접힘) */
     bar: '',         /* 펼친 장벽 성분 id ('' = 모두 접힘) */
@@ -2552,7 +2554,7 @@
     var out = [], i;
     for (i = 0; i < seq.length; i++) if (!/^(선크림|sunscreen)/i.test(seq[i])) out.push(seq[i]);
     if (isAm) {
-      if (!hasSunscreen(out)) out.push('선크림 SPF30+');
+      if (!hasSunscreen(out)) out.push('선크림 SPF50+ PA++++');
       out.unshift('미지근한 물 세안');
     } else {
       out.unshift('세안');
@@ -2845,7 +2847,7 @@
     terms: [
       { h: '제1조 서비스 내용', p: [
         'ISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 안이솔이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
-        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 48가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
+        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 57가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
       ] },
       { h: '제2조 이용권 (3개월 · ' + PRO_PRICE + ')', p: [
         'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
@@ -3036,6 +3038,7 @@
       '<h2 class="days-h">아침 · 저녁 루틴</h2>' +
       row('am', '아침', routine.am) +
       row('pm', '저녁', routine.pm) +
+      (hasSunscreen(routine.am) ? '<p class="day-note sun">선크림은 얼굴에 손가락 두 마디 길이만큼 넉넉히, 2~3시간마다 덧바르세요.</p>' : '') +
       (routine.note && showNote !== false ? '<p class="day-note">' + esc(routine.note) + '</p>' : '') +
       '</section>';
   }
@@ -3332,7 +3335,7 @@
     return base ? base + ' ' + add : add;
   }
 
-  /* 성분표 — 약국 연고 16종(한국어)·14종(영어) 바르는 순서 · 흡수 시간 */
+  /* 성분표 — 약국 연고 20종(한국어, 전문의약품 1 포함)·17종(영어) 바르는 순서 · 흡수 시간 */
   function ointTipsHtml() {
     if (typeof OINT_TIPS === 'undefined' || !OINT_TIPS.length) return '';
     return '<section class="otips" aria-label="연고 바르는 순서와 흡수 시간">' +
@@ -3473,6 +3476,7 @@
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
     out.push(kitBadgeHtml([item]));
+    out.push(safetyTopHtml(r));
     out.push(resultHtml(r));
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
@@ -3514,6 +3518,24 @@
       '</article>';
   }
 
+  /* 결과 카드 맨 위 안전 안내 — 2026-12-12 안전·일관성 개선.
+     flag  : 홍조·열감·가려움처럼 번질 수 있는 결과의 RED FLAG (한 줄, 카드 최상단)
+     caution: 레티놀·히드로퀴논처럼 임신·수유·장기 사용 주의가 있는 결과의 경고
+     성분표 안에만 있던 주의를 결과 화면에서도 바로 보이게 합니다. */
+  function safetyTopHtml(r) {
+    if (!r) return '';
+    var out = '';
+    if (r.flag) {
+      out += '<section class="rx-flag" role="alert">' +
+        '<b class="rx-flag-k">RED FLAG</b>' +
+        '<span class="rx-flag-t">' + esc(r.flag) + '</span></section>';
+    }
+    if (r.caution) {
+      out += '<p class="rx-caution"><b>!</b>' + esc(r.caution) + '</p>';
+    }
+    return out;
+  }
+
   function viewResultMix(list) {
     var ctx = ruleCtx(list);
     var strat = strategyFor(ctx);
@@ -3534,6 +3556,17 @@
     out.push('<p class="qsub">고른 고민 ' + list.length + '가지를 한 번에 정리했어요.</p>');
     out.push(answerChips('q1'));
     out.push(kitBadgeHtml(list));
+    /* 고른 고민 중 위험 신호·주의가 있는 카드가 있으면 맨 위에 한 번 모아 보여 줍니다 */
+    var mixFlags = [];
+    for (var fi = 0; fi < list.length; fi++) {
+      var fr = resultById(list[fi].id);
+      if (fr && fr.flag) mixFlags.push(fr.flag);
+    }
+    if (mixFlags.length) {
+      out.push('<section class="rx-flag" role="alert">' +
+        '<b class="rx-flag-k">RED FLAG</b>' +
+        '<span class="rx-flag-t">' + esc(mixFlags[0]) + '</span></section>');
+    }
     out.push('<section class="strat" aria-label="핵심 복합 전략">' +
       '<div class="strat-k">핵심 복합 전략</div>' +
       '<h2 class="strat-t">' + esc(strat.primary.title) + '</h2>' +
@@ -3988,6 +4021,27 @@
     });
   }
 
+  /* 연고 카드 한 장 — 일반의약품과 전문의약품을 나눠 그릴 때 같이 씁니다.
+     2026-12-12 안전·일관성 개선 — 디페린겔(아다팔렌 0.1%)은 한국에서 전문의약품이라
+     일반의약품 목록과 섞지 않고 처방 구획에 따로 두고 배지를 붙입니다. */
+  function ongCard(o) {
+    return '<article class="ong' + (o.id === 'patch' ? ' soft' : '') + (o.rx ? ' rx' : '') + '">' +
+      '<div class="ong-top"><h2 class="ong-name">' + esc(o.name) + '</h2>' +
+      (o.rx ? '<span class="ong-rx-tag">전문의약품 · 처방</span>' : '') +
+      '<span class="ong-use">' + esc(o.use) + '</span></div>' +
+      '<p class="ong-ing">' + esc(o.ing) + '</p>' +
+      (o.cls ? '<span class="ong-cls">' + esc(o.cls) + '</span>' : '') +
+      '<div class="ong-grid">' +
+      '<div><span class="ong-k">언제</span><span class="ong-v">' + esc(o.when) + '</span></div>' +
+      '<div><span class="ong-k">역할</span><span class="ong-v">' + esc(o.key) + '</span></div>' +
+      (o.area ? '<div><span class="ong-k">바를 곳</span><span class="ong-v">' + esc(o.area) + '</span></div>' : '') +
+      (o.term ? '<div><span class="ong-k">사용 기간</span><span class="ong-v">' + esc(o.term) + '</span></div>' : '') +
+      '</div>' +
+      (o.warn ? '<p class="ong-warn"><b>!</b>' + esc(o.warn) + '</p>' : '') +
+      (o.ban !== '—' ? '<p class="ong-ban"><i>✕</i>' + esc(o.ban) + '</p>' : '') +
+      '</article>';
+  }
+
   function viewTable() {
     var out = [];
     out.push('<header class="mast small">' +
@@ -3998,24 +4052,20 @@
 
     out.push(proBannerHtml());
 
+    /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
+    var otcList = [], rxList = [], oi;
+    for (oi = 0; oi < OINTMENTS.length; oi++) (OINTMENTS[oi].rx ? rxList : otcList).push(OINTMENTS[oi]);
     out.push('<div class="ong-list">');
-    for (var i = 0; i < OINTMENTS.length; i++) {
-      var o = OINTMENTS[i];
-      out.push('<article class="ong' + (o.id === 'patch' ? ' soft' : '') + '">' +
-        '<div class="ong-top"><h2 class="ong-name">' + esc(o.name) + '</h2><span class="ong-use">' + esc(o.use) + '</span></div>' +
-        '<p class="ong-ing">' + esc(o.ing) + '</p>' +
-        (o.cls ? '<span class="ong-cls">' + esc(o.cls) + '</span>' : '') +
-        '<div class="ong-grid">' +
-        '<div><span class="ong-k">언제</span><span class="ong-v">' + esc(o.when) + '</span></div>' +
-        '<div><span class="ong-k">역할</span><span class="ong-v">' + esc(o.key) + '</span></div>' +
-        (o.area ? '<div><span class="ong-k">바를 곳</span><span class="ong-v">' + esc(o.area) + '</span></div>' : '') +
-        (o.term ? '<div><span class="ong-k">사용 기간</span><span class="ong-v">' + esc(o.term) + '</span></div>' : '') +
-        '</div>' +
-        (o.warn ? '<p class="ong-warn"><b>!</b>' + esc(o.warn) + '</p>' : '') +
-        (o.ban !== '—' ? '<p class="ong-ban"><i>✕</i>' + esc(o.ban) + '</p>' : '') +
-        '</article>');
-    }
+    for (oi = 0; oi < otcList.length; oi++) out.push(ongCard(otcList[oi]));
     out.push('</div>');
+    if (rxList.length) {
+      out.push('<div class="ong-rx-h" role="note">' +
+        '<b>전문의약품 · 의사 처방 필요</b>' +
+        '<span>약국에서 바로 살 수 없어요. 처방 없이 다른 연고와 섞어 쓰지 마세요.</span></div>');
+      out.push('<div class="ong-list rx">');
+      for (oi = 0; oi < rxList.length; oi++) out.push(ongCard(rxList[oi]));
+      out.push('</div>');
+    }
 
     out.push(ointTipsHtml());
 
@@ -4117,6 +4167,9 @@
 
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
       '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
+
+    /* 충돌 검사는 직접 입력한 이름이 아니라 '체크한 제품'으로만 돌아간다는 안내 — 2026-12-12 */
+    out.push('<p class="kit-note">체크한 제품끼리 같이 쓰면 안 되는 조합을 자동으로 검사해요. 이름을 입력해 찾는 방식이 아니에요.</p>');
 
     /* 보유 제품끼리 벌써 충돌하는 조합이 있으면 여기서도 경고 — 이 탭만 제품함 성분까지 봅니다 */
     out.push(warnBadgeHtml([], true));
@@ -4439,7 +4492,7 @@
 
   var PRO_FEATURES = [
     { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
-      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 세안제까지 48가지 고민을 함께 골라 볼 수 있어요.' },
+      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스까지 57가지 고민을 함께 골라 볼 수 있어요.' },
     { tab: 'kit', title: '내 제품함',
       body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',
@@ -5065,6 +5118,47 @@
     return out.join('');
   }
 
+  /* 내 기록 — 날짜 하루의 기록 찾기 (날짜별 키 → 전체 기록 순서) */
+  function logRecordAt(date) {
+    var raw = safeGet(LOG_PREFIX + 'd' + date);
+    if (raw) {
+      try { var r0 = normRecord(JSON.parse(raw)); if (r0) return r0; } catch (e) { /* skip */ }
+    }
+    var logs = allLogs();
+    for (var i = 0; i < logs.length; i++) if (logs[i].date === date) return logs[i];
+    return null;
+  }
+
+  /* 날짜 기록의 메모만 고칩니다 — 기록이 없던 날이면 메모만 있는 기록을 만듭니다 */
+  function logSetMemo(date, text) {
+    if (!date) return false;
+    var rec = logRecordAt(date) || {
+      id: 'd' + date, date: date, state: '', states: [], ointments: [],
+      status: 'ok', symptoms: [], products: [], memo: '', src: 'daily', savedAt: ''
+    };
+    rec.memo = String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 120);
+    rec.savedAt = new Date().toISOString();
+    return safeSet(LOG_PREFIX + 'd' + date, JSON.stringify(rec));
+  }
+
+  /* 그날 기록 지우기 — 같은 날짜의 기록 키와 루틴 체크를 함께 지웁니다.
+     다른 날짜 기록은 건드리지 않습니다 (2026-12-12 사용자 요청). */
+  function logDelete(date) {
+    if (!date) return false;
+    var keys = allKeys(LOG_PREFIX), i;
+    for (i = 0; i < keys.length; i++) {
+      if (keys[i] === LOG_PREFIX + 'd' + date) { safeRemove(keys[i]); continue; }
+      var raw = safeGet(keys[i]);
+      if (!raw) continue;
+      var rec = null;
+      try { rec = normRecord(JSON.parse(raw)); } catch (e) { rec = null; }
+      if (rec && rec.date === date) safeRemove(keys[i]);
+    }
+    var rt = allKeys(RT_PREFIX + date + '_'), k;
+    for (k = 0; k < rt.length; k++) safeRemove(rt[k]);
+    return true;
+  }
+
   function recentHtml(logs) {
     var logMap = logsMap(logs);
     var dates = [], ri;
@@ -5082,13 +5176,30 @@
         if (ids.length > 1) label += ' 외 ' + (ids.length - 1);
         var extra = r && r.ointments && r.ointments.length ? '연고 ' + r.ointments.length : '';
         var sum = rtSummary(d);
-        return '<div class="row">' +
+        var isEdit = S.logEdit === d, isDel = S.logDel === d;
+        var memo = (r && r.memo) ? String(r.memo) : '';
+        var acts = '<div class="row-acts">' +
+          (isEdit
+            ? '<div class="row-form"><label class="row-fl" for="logMemo">메모</label>' +
+              '<input id="logMemo" class="row-input" type="text" maxlength="120" value="' + esc(memo) + '" placeholder="그날 피부·쓴 제품 메모">' +
+              '<button type="button" class="row-b solid" data-act="log-memo" data-val="' + esc(d) + '">저장</button>' +
+              '<button type="button" class="row-b" data-act="log-edit-cancel">취소</button></div>'
+            : '<button type="button" class="row-b" data-act="log-edit" data-val="' + esc(d) + '" aria-label="' + esc(fmtShort(d) + ' 기록 고치기') + '">수정</button>') +
+          (isDel
+            ? '<div class="row-form"><span class="row-q">이 날 기록을 지울까요?</span>' +
+              '<button type="button" class="row-b danger" data-act="log-del-ok" data-val="' + esc(d) + '">삭제</button>' +
+              '<button type="button" class="row-b" data-act="log-del-cancel">취소</button></div>'
+            : '<button type="button" class="row-b" data-act="log-del" data-val="' + esc(d) + '" aria-label="' + esc(fmtShort(d) + ' 기록 지우기') + '">삭제</button>') +
+          '</div>';
+        return '<div class="row' + ((isEdit || isDel) ? ' open' : '') + '">' +
           '<div class="row-main">' +
           '<span class="row-d">' + fmtShort(d) + '<i>' + weekdayShort(d) + '</i></span>' +
           '<span class="row-s">' + (st ? '<em class="row-e">' + symOf(ids[0]) + '</em>' : '') + esc(label) + '</span>' +
           (extra ? '<span class="row-x">' + esc(extra) + '</span>' : '') +
           '</div>' +
           (sum.text ? '<div class="row-r"><span class="row-rk">루틴</span>' + esc(sum.text) + '</div>' : '') +
+          (memo && !isEdit ? '<p class="row-memo">' + esc(memo) + '</p>' : '') +
+          acts +
           '</div>';
       }).join('') +
       '</div></section>';
@@ -5622,6 +5733,45 @@
       mycDrop(val);
       render(true);
       showToast(mc('toastDone'));
+      return;
+    }
+    /* 내 기록 — 날짜별 기록 수정·삭제 (2026-12-12 사용자 요청) */
+    if (act === 'log-edit') {
+      S.logEdit = (S.logEdit === val) ? '' : val;
+      S.logDel = '';
+      render(true);
+      return;
+    }
+    if (act === 'log-edit-cancel') {
+      S.logEdit = '';
+      render(true);
+      return;
+    }
+    if (act === 'log-memo') {
+      var mbox = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('logMemo') : null;
+      logSetMemo(val, mbox ? mbox.value : '');
+      S.logEdit = '';
+      render(true);
+      showToast('메모를 고쳐 두었어요');
+      return;
+    }
+    if (act === 'log-del') {
+      S.logDel = (S.logDel === val) ? '' : val;
+      S.logEdit = '';
+      render(true);
+      return;
+    }
+    if (act === 'log-del-cancel') {
+      S.logDel = '';
+      render(true);
+      return;
+    }
+    if (act === 'log-del-ok') {
+      logDelete(val);
+      S.logDel = '';
+      S.logEdit = '';
+      render(true);
+      showToast('그날 기록을 지웠어요');
       return;
     }
     if (act === 'go-pick') {
