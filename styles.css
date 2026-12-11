@@ -197,6 +197,31 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .step-n { flex: none; font-family: var(--mono); font-size: calc(11.5px * var(--fs)); color: var(--muted); letter-spacing: .02em; }
 
+/* `맨 앞으로` — 질문·카테고리·결과 화면 상단 오른쪽 (2026-12-11) */
+.qhome {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 30px; padding: 0 9px 0 8px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font-family: inherit; font-size: calc(11px * var(--fs)); line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease;
+}
+.qhome svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.qhome:active { background: var(--accent-soft); }
+.qhome:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 머리 로고·이름도 첫 화면으로 (2026-12-11) */
+.wmbtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wmbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
 .picks { display: flex; flex-wrap: wrap; gap: 5px; margin: 14px 2px 0; }
 
 .pick {
@@ -1306,6 +1331,21 @@ button.pick-x:focus-visible .pick-xm { opacity: .95; }
 }
 
 .cta-btn:active { transform: scale(.99); }
+
+/* 하단 바 왼쪽 `선택 초기화` — 고른 고민을 한 번에 비우기 (2026-12-11) */
+.cta.two { gap: 8px; align-items: stretch; }
+.cta.two .cta-btn { width: auto; flex: 1 1 auto; min-width: 0; }
+.cta-reset {
+  flex: none; pointer-events: auto;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: 16px;
+  background: var(--surface); color: var(--ink);
+  font-family: var(--pixel); font-size: calc(13px * var(--fs));
+  line-height: 1; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(168, 96, 111, .10);
+}
+.cta-reset:active { transform: translateY(1px); background: var(--accent-soft); }
+.cta-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .cta-btn:disabled {
   background: var(--surface);

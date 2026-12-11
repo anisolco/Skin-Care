@@ -238,7 +238,7 @@ var FLOW = {
       sub: '열이 오르는지, 장벽이 상한 건지 봐 주세요.',
       options: [
         { id: 'flush', label: '열감이 오르고 홍조가 쉽게 생김', short: '열감 홍조', icon: 'heat', result: 'flush' },
-        { id: 'barrier', label: '장벽이 무너져 따갑고 붉음', short: '장벽 손상', icon: 'ring', hint: '따갑고 붉음', result: 'barrier' }
+        { id: 'barrier', label: '물·순한 크림만 닿아도 따갑고 화끈거림 (장벽 약화)', short: '장벽 손상', icon: 'ring', result: 'barrier' }
       ]
     },
 
@@ -4926,7 +4926,7 @@ var FLOW = {
       sub: 'Does it flush with heat, or is the barrier damaged?',
       options: [
         { id: 'flush', label: 'Flushes easily with heat', short: 'Heat flushing', icon: 'heat', result: 'flush' },
-        { id: 'barrier', label: 'Barrier is damaged — stings and red', short: 'Damaged barrier', icon: 'ring', hint: 'Stings and red', result: 'barrier' }
+        { id: 'barrier', label: 'Stinging and hot even with water or a gentle cream (weakened barrier)', short: 'Damaged barrier', icon: 'ring', result: 'barrier' }
       ]
     },
 

@@ -411,8 +411,12 @@
 
   /* 화면 위쪽 머리 — 모든 탭이 같은 모양을 씁니다 */
   function mastTop() {
-    return '<div class="mast-top">' + headIcon() +
-      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">피부 고민 질문</span>' +
+    /* 로고·이름을 눌러도 첫 화면으로 — 안쪽 화면에서 되돌아오기 쉽게 (2026-12-11) */
+    var t = UI.tools || { homeAria: '첫 화면으로' };
+    return '<div class="mast-top">' +
+      '<button type="button" class="wmbtn" data-act="go-start" aria-label="' + esc(t.homeAria) + '">' +
+      headIcon() + '<span class="wm">ISOL SKIN GUIDE</span></button>' +
+      '<span class="mast-sub">피부 고민 질문</span>' +
       viewSwitch() + langSwitch() + '</div>';
   }
 
@@ -818,6 +822,8 @@
 
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg>';
   var BACKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>';
+  /* `맨 앞으로` — 첫 화면(5대 카테고리)으로 (2026-12-11) */
+  var HOMEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path d="M9.7 20.4v-5.6h4.6v5.6"/></svg>';
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
   var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
 
@@ -1078,6 +1084,11 @@
       if (S.picked.length) { btn.removeAttribute('disabled'); btn.disabled = false; }
       else { btn.setAttribute('disabled', ''); btn.disabled = true; }
     }
+    /* 하단 `선택 초기화`는 고른 고민이 생길 때만 — 전체를 다시 그리지 않고 제자리에서 붙였다 뗍니다 */
+    var ctaEl = document.querySelector('.cta');
+    if (ctaEl && (S.picked.length > 0) !== !!ctaEl.querySelector('.cta-reset')) {
+      ctaEl.outerHTML = trHtml(q1CtaHtml());
+    }
     var p = progress();
     var prog = document.querySelector('.qbar .prog');
     /* 단계 수가 그대로면 진행 막대는 건드리지 않습니다(화면 흔들림 최소화) */
@@ -1176,6 +1187,28 @@
     S.saved = [];
     S.mycKey = '';
     if (!S.picked.length) { S.answers = {}; S.idx = 0; }
+    render(true);
+  }
+
+  /* `맨 앞으로` — 지금 화면에서 첫 화면(5대 카테고리)으로 돌아갑니다 (2026-12-11).
+     고른 고민(S.picked)과 답변은 그대로 두어, 홈에서 이어서 고르거나 `선택 초기화`로 지울 수
+     있습니다 — `선택 초기화`는 고른 것을 비우는 버튼, `처음부터 다시 하기`는 전부 지우는 버튼. */
+  function goStart() {
+    S.stage = 'q1';
+    S.q1cat = '';
+    S.idx = 0;
+    render();
+  }
+
+  /* 고민 선택 화면 하단 `선택 초기화` — 지금 보던 카테고리 화면 그대로 선택만 비웁니다
+     (2026-12-11). 홈의 `모두 비우기`와 달리 화면을 옮기지 않습니다. */
+  function clearPicksHere() {
+    S.picked = [];
+    S.answers = {};
+    S.idx = 0;
+    S.saved = [];
+    S.mycKey = '';
+    S.stage = 'q1';
     render(true);
   }
 
@@ -2430,6 +2463,11 @@
     var canBack = S.stage !== 'q1';
     /* 카테고리 안에서는 뒤로 버튼이 `← 카테고리`가 됩니다 (2026-12-10) */
     var inCat = S.stage === 'q1' && !!S.q1cat;
+    /* 첫 화면에서는 숨기고, 카테고리·질문·결과 화면에서는 `맨 앞으로` (2026-12-11) */
+    var t = UI.tools || { home: '맨 앞으로', homeAria: '첫 화면으로' };
+    var homeBtn = (S.stage === 'q1' && !S.q1cat) ? '' :
+      '<button type="button" class="qhome" data-act="go-start" aria-label="' + esc(t.homeAria) + '">' +
+      HOMEV + '<span>' + esc(t.home) + '</span></button>';
     return '<div class="qbar">' +
       '<button type="button" class="qback' + (inCat ? ' qback-cat' : '') + '"' +
       (inCat ? ' data-act="q1cat-back"' : (canBack ? ' data-act="back"' : ' disabled')) +
@@ -2437,6 +2475,7 @@
       (inCat ? '<span>카테고리</span>' : '') + '</button>' +
       '<div class="prog" role="progressbar" aria-label="진행" aria-valuemin="1" aria-valuemax="' + p.total + '" aria-valuenow="' + p.index + '">' + segs.join('') + '</div>' +
       '<span class="step-n">' + p.index + ' / ' + p.total + '</span>' +
+      homeBtn +
       '</div>';
   }
 
@@ -2768,9 +2807,16 @@
     return '<div class="opts dense picklist">' + out.join('') + '</div>';
   }
 
+  /* 하단 고정 바 — 고른 고민이 있으면 `선택 초기화`를 왼쪽에 붙입니다 (2026-12-11).
+     누르면 S.picked 가 비고 체크·개수 표시가 바로 0개로 돌아갑니다. */
   function q1CtaHtml() {
-    return '<div class="cta"><button type="button" class="cta-btn" data-act="next"' +
-      (S.picked.length ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>';
+    var t = UI.tools || { reset: '선택 초기화', resetAria: '고른 고민 모두 초기화' };
+    var on = S.picked.length > 0;
+    return '<div class="cta' + (on ? ' two' : '') + '">' +
+      (on ? '<button type="button" class="cta-reset" data-act="pick-reset" aria-label="' + esc(t.resetAria) + '">' +
+        esc(t.reset) + '</button>' : '') +
+      '<button type="button" class="cta-btn" data-act="next"' +
+      (on ? '' : ' disabled') + '>' + S.picked.length + '개 선택 · 다음으로</button></div>';
   }
 
   /* 홈 상단 `고른 고민` — 칩을 탭해 하나씩 빼고, `모두 비우기`로 한 번에 (2026-12-11).
@@ -5059,6 +5105,10 @@
       render();
       return;
     }
+    if (act === 'go-start') {
+      goStart();
+      return;
+    }
     if (act === 'toggle') {
       if (S.stage !== 'q1') { restart(); }
       togglePick(val);
@@ -5090,6 +5140,10 @@
     }
     if (act === 'unpick-all') {
       clearPicks();
+      return;
+    }
+    if (act === 'pick-reset') {
+      clearPicksHere();
       return;
     }
     if (act === 'pro-unlock') {

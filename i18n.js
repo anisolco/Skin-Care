@@ -17,6 +17,8 @@ var ISG_UI = {
     proTitles: { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: '고른 고민', remove: '빼기', clear: '모두 비우기', clearAria: '고른 고민 모두 비우기' },
+    /* 고민 선택 화면 도구 — 선택 초기화 · 맨 앞으로 (2026-12-11) */
+    tools: { reset: '선택 초기화', resetAria: '고른 고민 모두 초기화', home: '맨 앞으로', homeAria: '첫 화면으로' },
     proPrice: '12,900원',
     proTerm: '3개월(90일)',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
@@ -69,6 +71,8 @@ var ISG_UI = {
     proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: 'Picked', remove: 'Remove', clear: 'Clear all', clearAria: 'Clear all picked concerns' },
+    /* 고민 선택 화면 도구 — 선택 초기화 · 맨 앞으로 (2026-12-11) */
+    tools: { reset: 'Reset', resetAria: 'Reset all picked concerns', home: 'Home', homeAria: 'Back to the first screen' },
     /* 2026-12-11 — 영어판도 무료 3개 + 나머지 48개 PRO, 3개월 $9.99 */
     proPrice: '$9.99',
     proTerm: '3 months (90 days)',
