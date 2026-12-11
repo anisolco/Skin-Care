@@ -2949,8 +2949,23 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
    한 상품을 여러 쇼핑몰이 팔 때 한 줄에 쇼핑몰명 · 판매가(용량) · 10ml(10g·1매)당 가격 · 사은품.
    단가가 싼 순서로 올리고, 맨 앞(최저가) 줄만 테두리·배경을 진하게 합니다. */
 .shop-cmp { margin-top: 7px; }
-.shop-cmp-name { margin: 0 0 3px; }
+.shop-cmp-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 0 0 3px;
+}
 .shop-cmp-name .shop-ing { display: inline-block; }
+/* 묶음 위 제품 이름 — 판매처 행만으로는 무슨 제품인지 알 수 없어 한 줄 넣습니다 (2026-12-12) */
+.shop-cmp-prod {
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
 .shop-cmp-lead {
   margin: 0 0 3px;
   font-size: calc(10.5px * var(--fs));
@@ -3028,6 +3043,8 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 }
 .shop-cmp-sm .shop-a-row { padding: 5px 8px 6px; }
 .shop-cmp-sm .shop-a-row .shop-price { font-size: calc(11.5px * var(--fs)); }
+.shop-cmp-sm .shop-cmp-name { margin: 0 0 4px; }
+.shop-cmp-sm .shop-cmp-prod { font-size: calc(11px * var(--fs)); }
 
 /* 테무 할인코드 — 링크 아래 한 줄, 코드는 크게 두고 길게 눌러 복사 */
 .shop-code-box {

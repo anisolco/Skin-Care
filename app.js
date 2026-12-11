@@ -1768,13 +1768,18 @@
   }
 
   /* 판매처 비교 블록 — 단가가 싼 순서로, 첫 줄은 어느 쇼핑몰이 가장 싼지 */
-  function shopCompareHtml(l, offs, compact) {
+  function shopCompareHtml(l, offs, compact, hideName) {
     var sorted = (offs || []).filter(function (o) { return o && o.url; });
     sorted.sort(function (a, b) { return offerUnitNum(a) - offerUnitNum(b); });
     if (!sorted.length) return '';
     var best = sorted[0], bestNum = offerUnitNum(best);
-    /* 성분 표시 — 판매처 행에는 상품명만 있어서, 이 묶음이 어떤 성분의 상품인지 머리에 둡니다 */
-    var head = (!compact && l && l.ing) ? '<p class="shop-cmp-name"><span class="shop-ing">' + esc(l.ing) + '</span></p>' : '';
+    /* 묶음 머리 — 판매처 행에는 쇼핑몰·가격만 있어 어떤 제품인지 알 수 없으므로
+       `brief`(브랜드 + 핵심 제품명)를 위에 한 줄 적습니다 (2026-12-12 사용자 요청).
+       판매처마다 용량·기획 구성이 달라도 공통으로 알아볼 수 있는 짧은 이름만 씁니다.
+       큰 블록(!compact)에서는 그 옆에 성분 이름(`ing`)도 함께 붙입니다. */
+    var pname = (!hideName && l && (l.brief || l.short)) ? '<b class="shop-cmp-prod">' + esc(l.brief || l.short) + '</b>' : '';
+    var ingTag = (!compact && l && l.ing) ? '<span class="shop-ing">' + esc(l.ing) + '</span>' : '';
+    var head = (pname || ingTag) ? '<p class="shop-cmp-name">' + pname + ingTag + '</p>' : '';
     var lead = '';
     if (!compact) {
       lead = '<p class="shop-cmp-lead">' + esc(UI.shop.cmpK);
@@ -1997,11 +2002,11 @@
   }
 
   function rankCard(l, i, withRank) {
-    var anchor = shopAnchorShort(l);
+    var anchor = shopAnchorShort(l, true);   /* 카드 제목이 이미 제품 이름 — 비교 묶음 머리의 이름 줄은 빼기 */
     if (!anchor) return '';
     return '<div class="rank-card">' +
       '<div class="rank-head">' + (withRank ? rankChip(i) : '') +
-      '<span class="rank-name">' + esc(l.short || l.product || l.ing || '') + '</span></div>' +
+      '<span class="rank-name">' + esc(l.brief || l.short || l.product || l.ing || '') + '</span></div>' +
       anchor + goodHtml(l) + '</div>';
   }
 
@@ -2064,12 +2069,12 @@
   }
 
   /* 카드 안 — 짧은 이름 + 용량·10g 단가 */
-  function shopAnchorShort(l) {
+  function shopAnchorShort(l, hideName) {
     if (!l) return '';
     if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, false) + temuCodeHtml(l);
     /* 카드 안에서도 판매처가 두 곳 이상이면 단가 순 비교 행으로 */
     var offs = offersOf(l);
-    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, true);
+    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, true, hideName);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
     var co = '<a class="shop-a shop-a-sm' + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc((l.short || l.product) + shopAria(l)) + '">' +
