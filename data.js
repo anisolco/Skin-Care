@@ -5905,7 +5905,7 @@ var RESULTS = [
     dose: 'Once at night · spot only',
     how: ['A thin dab only on the raised red spot', 'Do not spread it over the whole face'],
     bans: ['Open wound + benzoyl peroxide', 'Around eyes and mouth'],
-    am: ['Benzoyl peroxide dab on the bump'], pm: []
+    am: [], pm: ['Benzoyl peroxide dab on the bump (night)']
   },
   {
     id: 'pus', name: 'Pus-filled whitehead', short: 'Pus', badge: 'OTC active', status: 'worse',
@@ -6241,7 +6241,7 @@ var RESULTS = [
     how: ['A thin layer only on the hot spot', 'Do not spread it over the whole face'],
     bans: ['Benzoyl peroxide over the whole face', 'Around eyes and mouth'],
     tip: 'If the swelling grows and you feel feverish, do not squeeze it at home — get seen.',
-    am: ['Benzoyl peroxide dab on the hot spot'], pm: []
+    am: [], pm: ['Benzoyl peroxide dab on the hot spot (night)']
   },
   {
     id: 'heat-sudden', name: 'Sudden heat with no clear cause', short: 'Sudden heat', badge: 'Gentle calming', status: 'sensitive', cat: 'heat',
