@@ -5332,6 +5332,7 @@
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
     trackView();
     S.freeState = freeState();
+    syncProBody();   /* 체험 시작·종료 때도 탭의 자물쇠 표시를 함께 맞춥니다 */
     S.prompt = trialAskDue();
     var miss = [];
     app.innerHTML = freeBar() + trHtml(viewHtml() + (S.panel ? viewPanel() : '') + (S.prompt ? viewTrialAsk() : ''), miss);
