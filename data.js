@@ -608,10 +608,12 @@ var RESULTS = [
     /* 딱지가 떨어진 뒤(아문 뒤)라야 흉터 연고(scar)가 붙습니다 */
     acts: ['barrier', 'scar'],
     shopIds: ['panthenol', 'ceramide'],
-    ing: '판테놀 · 세라마이드',
-    ingNote: "판테놀은 진정을, 세라마이드는 새 장벽을 채워요",
-    prod: '판테놀 크림', dose: '하루 2번 · 얇게',
+    ing: '판테놀 · 세라마이드 + 스티모린',
+    ingNote: "판테놀은 진정을, 세라마이드는 새 장벽을, 스티모린은 재생을 도와요",
+    prod: '판테놀 크림 + 스티모린에스크림', dose: '하루 2번 · 얇게',
     how: ['닫힌 부위에 얇게 바르고 덮어 두기', '낮에는 선크림 SPF50+ PA++++ 꼭'],
+    oint: 'stimorin',
+    alt: '더 깊거나 오래된 상처엔 이지에프새살연고(EGF·냉장 보관) · 리쥬비넥스크림(PDRN)을 약사와 상의',
     bans: ['여드름 연고 + 이 부위', '각질 제거 + 바로 다음 날'],
     am: ['판테놀 크림'], pm: ['판테놀 크림']
   },
@@ -5957,6 +5959,7 @@ var RESULTS = [
     shopIds: ['panthenol', 'ceramide'],
     ing: 'Panthenol · ceramides',
     ingNote: "Panthenol calms the spot, ceramides rebuild the new barrier",
+    alt: 'For a deeper or older wound, ask a pharmacist about an EGF or PDRN repair ointment',
     prod: 'La Roche-Posay Cicaplast Baume B5+ or CeraVe Moisturizing Cream',
     dose: 'Twice a day · thin',
     how: ['A thin layer over the closed spot, then cover it', 'Sunscreen SPF 50+ PA++++ during the day'],

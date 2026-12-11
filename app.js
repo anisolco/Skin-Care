@@ -3062,12 +3062,19 @@
 
   /* 카테고리에 들어가는 고민 — Q1 차례 그대로 */
   function catOptions(cat) {
-    var opts = q1Options(), out = [], i;
+    var opts = q1Options(), out = [], i, k;
     if (!cat) return opts;
     var groups = cat.groups || [], ids = cat.options || [];
-    for (i = 0; i < opts.length; i++) {
-      var o = opts[i];
-      if (ids.indexOf(o.id) > -1 || (o.group && groups.indexOf(o.group) > -1)) out.push(o);
+    /* 2026-12-12 — 묶음 순서(categories.groups)대로 늘어놓습니다.
+       Q1 options 순서는 예전 그대로 두고(검사·기존 순서 보존) 화면만 묶음 차례를 따릅니다. */
+    if (ids.length) {
+      for (i = 0; i < ids.length; i++) {
+        for (k = 0; k < opts.length; k++) if (opts[k].id === ids[i]) { out.push(opts[k]); break; }
+      }
+      return out;
+    }
+    for (i = 0; i < groups.length; i++) {
+      for (k = 0; k < opts.length; k++) if (opts[k].group === groups[i] && out.indexOf(opts[k]) === -1) out.push(opts[k]);
     }
     return out;
   }
