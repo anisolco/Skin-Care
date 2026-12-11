@@ -2646,6 +2646,19 @@ var OINTMENTS = [
     warn: '초기 따가움·붉어짐'
   },
   {
+    id: 'adapalene',
+    name: '디페린겔 0.1%',
+    ing: '아다팔렌 0.1%',
+    when: '반복되는 좁쌀·면포',
+    use: '밤 1번',
+    key: '모공 각질화를 정상으로 되돌려 새 면포를 막아요',
+    ban: '산 성분·벤조일퍼옥사이드 같은 날',
+    cls: '레티노이드 · 전문의약품(처방)',
+    area: '얼굴 전체 얇게 · 눈·입가 X',
+    term: '8~12주 쓰고 평가',
+    warn: '임신 중 금기 · 미국은 OTC, 한국은 처방'
+  },
+  {
     id: 'melatoning',
     name: '멜라토닝 크림',
     ing: '히드로퀴논 2%',
@@ -2655,8 +2668,112 @@ var OINTMENTS = [
     ban: '각질 제거·필링',
     cls: '미백제(히드로퀴논) · 스테로이드 아님',
     area: '자국에만 · 눈가 X',
-    term: '2개월까지만',
-    warn: '장기 사용 시 갈색 침착 · 자극'
+    term: '2개월 써도 그대로면 중단',
+    warn: '장기 사용 시 갈색 침착 · 자외선차단 필수'
+  },
+  {
+    id: 'fucidin',
+    name: '후시딘연고',
+    ing: '퓨시드산나트륨 2%',
+    when: '상처·모낭염 2차 감염',
+    use: '하루 1~2번',
+    key: '포도상구균·연쇄구균을 억제해 상처 감염을 막아요',
+    ban: '눈꺼풀 안쪽·안과용',
+    cls: '국소 항생제 · 일반의약품',
+    area: '상처·모낭염 부위 · 눈가 X',
+    term: '1주까지만',
+    warn: '길게 쓰면 내성 · 넓게 바르지 않기'
+  },
+  {
+    id: 'esroban',
+    name: '에스로반연고',
+    ing: '무피로신 2%',
+    when: '진물·화상 2차 감염',
+    use: '하루 2~3번',
+    key: 'MRSA까지 넓게 잡는 국소 항생 연고',
+    ban: '장기 도포·넓은 부위',
+    cls: '국소 항생제 · 일반의약품',
+    area: '상처 부위 · 눈가 X',
+    term: '10일까지',
+    warn: '내성 주의 · 같은 성분은 미국에서 처방'
+  },
+  {
+    id: 'bepanthen',
+    name: '비판텐연고',
+    ing: '덱스판테놀 5%',
+    when: '자극·건조·화상 재생',
+    use: '하루 1~수번',
+    key: '항생제·스테로이드 없이 재생을 도와요',
+    ban: '감염·진물 심한 상처',
+    cls: '재생·보호제 · 일반의약품',
+    area: '얼굴 OK · 눈 접촉 X',
+    term: '상처 아물 때까지',
+    warn: '감염성·삼출성 피부엔 X'
+  },
+  {
+    id: 'lacti',
+    name: '락티케어에취씨로션 1%',
+    ing: '히드로코르티손 1%',
+    when: '습진·가려움·벌레물림',
+    use: '하루 1~3번',
+    key: '약한 스테로이드로 붉은기·가려움을 진정',
+    ban: '무좀·농가진·헤르페스 부위',
+    cls: '약한 스테로이드(7단계) · 일반의약품',
+    area: '얼굴은 1~2주만 · 넓게 X',
+    term: '7일 이내',
+    warn: '오래 쓰면 피부 얇아짐 · 감염 부위 X'
+  },
+  {
+    id: 'lamisil',
+    name: '라미실크림 1%',
+    ing: '테르비나핀 1%',
+    when: '무좀·완선',
+    use: '하루 1~2번',
+    key: '진균 세포막을 깨 살균 — 기간이 가장 짧아요',
+    ban: '얼굴·두피·손발톱',
+    cls: '항진균제 · 일반의약품',
+    area: '발·사타구니 · 눈가 X',
+    term: '1~4주(부위별)',
+    warn: '좋아져도 기간 채우기 · 재발 잦음'
+  },
+  {
+    id: 'canesten',
+    name: '카네스텐크림',
+    ing: '클로트리마졸 1%',
+    when: '무좀·칸디다',
+    use: '하루 2~3번',
+    key: '곰팡이 세포막을 막아 증식을 억제',
+    ban: '눈·점막',
+    cls: '항진균제 · 일반의약품',
+    area: '발·사타구니',
+    term: '3~4주',
+    warn: '임부·2세 이하 상의 · 콘돔 효율 저하'
+  },
+  {
+    id: 'acyclovir',
+    name: '아시클로버크림 5%',
+    ing: '아시클로버 5%',
+    when: '구순포진(입술 물집)',
+    use: '4시간마다 하루 5번',
+    key: '바이러스 증식 억제 — 따끔할 때 바로',
+    ban: '눈·입안 점막',
+    cls: '항바이러스제 · 일반의약품',
+    area: '입술 물집에만',
+    term: '5일(필요 시 5일 더)',
+    warn: '면봉·장갑 사용 · 늦게 바르면 효과↓'
+  },
+  {
+    id: 'urea',
+    name: '유리아크림',
+    ing: '우레아 20%',
+    when: '각질·모공각화증·발바닥',
+    use: '하루 1~수번',
+    key: '묵은 각질을 녹여 매끈하게',
+    ban: '얼굴 직접·상처·점막',
+    cls: '각질용해제(우레아) · 일반의약품',
+    area: '팔꿈치·발뒤꿈치 · 얼굴 X',
+    term: '2~4주',
+    warn: '얼굴엔 희석 · 스테로이드와 함께 쓰면 흡수↑'
   },
   {
     id: 'patch',
@@ -2716,11 +2833,13 @@ var OINT_RULES = [
   { k: '항생제', v: '단독으로 오래 바르면 내성 위험 — 벤조일퍼옥사이드와 함께 쓰고 기간은 처방대로 짧게' },
   { k: '스테로이드', v: '진물·고름·무좀 등 감염 부위와 열린 상처엔 바르지 않기 — 병을 가려 키울 수 있어요' },
   { k: '얼굴·눈가', v: '약한 등급만 1~2주 단기 — 피부 위축·모세혈관 확장, 눈가에 오래 쓰면 안과 상담' },
+  { k: '리도멕스', v: '프레드니솔론 0.3%는 2021년부터 전문의약품 — 약국에서 처방 없이 살 수 없어요' },
+  { k: '나라별', v: '같은 성분도 나라마다 처방 여부가 달라요 — 여행지에서도 성분표와 약사 안내를 먼저 확인' },
   { k: '사용 기간', v: '2주 써도 그대로거나 심해지면 진료 — 같은 연고를 몇 달씩 이어 바르지 않기' }
 ];
 
 /* 근거·검토일 — 연고·성분표 하단 고지 */
-var REVIEW_NOTE = '참고 기준: 미국피부과학회(AAD)·대한피부과학회 가이드라인 등 · 최종 검토일: 2026-12-08';
+var REVIEW_NOTE = '참고 기준: 미국피부과학회(AAD)·대한피부과학회 가이드라인, 식약처 의약품안전나라 허가정보, 미국 FDA 라벨 등 · 최종 검토일: 2026-12-11';
 
 /* ---------------- 피부 고민별 대표 성분 (탭 2 아래) ---------------- */
 
@@ -7076,16 +7195,107 @@ var OINTMENTS = [
   },
   {
     id: 'hydroquinone',
-    name: 'Hydroquinone 2%',
-    ing: 'Hydroquinone 2%',
+    name: 'Hydroquinone — Rx only in the US',
+    ing: 'Hydroquinone 2% (4% by prescription)',
     when: 'Brown or dark marks',
     use: 'Twice a day · marks only',
-    key: 'Suppresses melanin production to fade marks',
+    key: 'Suppresses melanin to fade marks — but US OTC sales ended in Sept 2020',
     ban: 'Exfoliation · peels',
-    cls: 'Skin-lightening agent · not a steroid',
+    cls: 'Prescription only in the US · not sold OTC',
     area: 'Marks only · not near eyes',
     term: 'Up to 2 months at a time',
-    warn: 'Long-term use can cause rebound darkening · sunscreen mandatory'
+    warn: 'FDA pulled OTC hydroquinone in 2020 — ask a doctor. OTC alternatives: azelaic acid 10%, tranexamic acid or vitamin C serums'
+  },
+  {
+    id: 'neosporin',
+    name: 'Neosporin / Polysporin',
+    ing: 'Bacitracin + neomycin + polymyxin B (Polysporin: no neomycin)',
+    when: 'Cuts and scrapes',
+    use: '1–3 times a day',
+    key: 'Antibiotic ointment that helps prevent infection in minor wounds',
+    ban: 'Neomycin allergy · use longer than 7 days',
+    cls: 'Topical antibiotic · OTC',
+    area: 'Small cuts · not near eyes',
+    term: '7 days max',
+    warn: 'Neomycin is the most common cause of contact allergy — pick Polysporin if your skin is sensitive'
+  },
+  {
+    id: 'aquaphor',
+    name: 'Aquaphor Healing Ointment',
+    ing: 'Petrolatum 41%',
+    when: 'Dry, cracked or healing skin',
+    use: 'As needed',
+    key: 'Seals in moisture and shields the skin — a protectant, not an antibiotic',
+    ban: 'Deep, infected or oozing wounds',
+    cls: 'Skin protectant · OTC',
+    area: 'Face and body · not inside open wounds',
+    term: 'Until healed',
+    warn: 'Deep cuts, animal bites and severe burns need medical care'
+  },
+  {
+    id: 'hydrocortisone1',
+    name: 'Hydrocortisone 1% (Cortizone-10)',
+    ing: 'Hydrocortisone 1%',
+    when: 'Eczema, itch, bug bites',
+    use: '1–4 times a day',
+    key: 'The mildest steroid strength — calms redness and itch',
+    ban: 'Fungal, impetigo or cold sore areas',
+    cls: 'Mild steroid (lowest potency) · OTC',
+    area: 'Face 1–2 weeks only · thin layer',
+    term: '7 days max',
+    warn: 'The 2.5% strength is prescription · long use thins the skin'
+  },
+  {
+    id: 'lamisilat',
+    name: 'Lamisil AT (Terbinafine 1%)',
+    ing: 'Terbinafine 1%',
+    when: "Athlete's foot · ringworm",
+    use: 'Twice a day',
+    key: 'Kills the fungus — the shortest treatment course on the shelf',
+    ban: 'Nails · scalp · face',
+    cls: 'Antifungal · OTC',
+    area: 'Feet and groin · not near eyes',
+    term: '1–2 weeks',
+    warn: 'Finish the full course even if it looks better · reinfection is common'
+  },
+  {
+    id: 'lotrimin',
+    name: 'Lotrimin AF (Clotrimazole 1%)',
+    ing: 'Clotrimazole 1%',
+    when: "Athlete's foot · jock itch",
+    use: 'Twice a day',
+    key: 'Stops fungal growth with a longer, gentler course',
+    ban: 'Eyes · mucous membranes',
+    cls: 'Antifungal · OTC',
+    area: 'Feet and groin · not near eyes',
+    term: '2–4 weeks',
+    warn: 'Keep going after it looks better — stopping early brings it back'
+  },
+  {
+    id: 'abreva',
+    name: 'Abreva (Docosanol 10%)',
+    ing: 'Docosanol 10%',
+    when: 'Cold sore',
+    use: '5 times a day',
+    key: 'The only FDA-approved OTC cold sore treatment',
+    ban: 'Eyes · inside the mouth',
+    cls: 'Antiviral · OTC',
+    area: 'On the cold sore only',
+    term: 'Up to 10 days',
+    warn: 'Start at the first tingle — it works best before the blister forms'
+  },
+  {
+    id: 'ureacream',
+    name: 'Eucerin Roughness Relief / Urea Cream',
+    ing: 'Urea 10–20% (+ ceramides)',
+    when: 'Rough skin · KP · heels',
+    use: 'Once or twice a day',
+    key: 'Dissolves thick keratin — 20% is the strongest you can buy OTC',
+    ban: 'Face · broken or cracked-open skin',
+    cls: 'Keratolytic (sold as a cosmetic in the US)',
+    area: 'Arms, legs, heels · not the face',
+    term: '2–4 weeks',
+    warn: 'Stings on cuts · wear sunscreen if it also contains AHA'
   },
   {
     id: 'patch',
@@ -7125,8 +7335,8 @@ var OINT_TIPS = [
     tip: 'Apply a small amount to fully dry skin after washing; let it absorb 3–5 min, then moisturize and add sunscreen. Damp skin stings more.'
   },
   {
-    id: 'hydroquinone', name: 'Hydroquinone 2%',
-    tip: 'Best at night. Dab a thin layer on brown marks with a cotton swab, let it absorb 3 min, then moisturize. In the daytime sunscreen is mandatory — UV brings the pigment back.'
+    id: 'hydroquinone', name: 'Hydroquinone 2–4%',
+    tip: 'Prescription only in the US since 2020. If a doctor prescribes it, use it at night: dab a thin layer on brown marks, let it absorb 3 min, then moisturize. Sunscreen is mandatory — UV brings the pigment back. Ask your pharmacist about OTC azelaic acid 10% or tranexamic acid instead.'
   }
 ];
 
@@ -7138,11 +7348,12 @@ var OINT_RULES = [
   { k: 'Antibiotics', v: 'Long-term use alone risks resistance — pair with benzoyl peroxide and keep the course short as prescribed' },
   { k: 'Steroids', v: 'Do not apply to infected areas (oozing, pus, fungal) or open wounds — they can hide and worsen an infection' },
   { k: 'Face and eyes', v: 'Only mild potencies, short term (1–2 weeks) — skin thinning and broken capillaries; long use near eyes needs an eye doctor' },
+  { k: 'Rx by country', v: 'The same ingredient can be OTC in one country and prescription-only in another — check the Drug Facts label where you buy it' },
   { k: 'Duration', v: 'If it is unchanged or worse after 2 weeks, get seen — do not keep using the same product for months' }
 ];
 
 /* Evidence and review date — the note under the treatments and ingredient reference */
-var REVIEW_NOTE = 'References: American Academy of Dermatology (AAD) acne guidelines and Korean Dermatological Association guidance · last reviewed 2026-12-08';
+var REVIEW_NOTE = 'References: American Academy of Dermatology (AAD) acne guidelines, Korean Dermatological Association guidance, Korea MFDS product approvals and US FDA labels · last reviewed 2026-12-11';
 
 /* ---------------- key ingredients by concern (Ingredients tab, lower section) ---------------- */
 

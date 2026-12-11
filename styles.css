@@ -5307,3 +5307,110 @@ html[data-theme="dark"] {
 }
 
 .syn .shop-desc { margin-top: 5px; }
+
+/* ---------------- 여행지 약국 쇼핑 팁 (2026-12-11) ----------------
+   티켓처럼 보이는 카드 — 점선 테두리, 허니 배경, 국가/등급 태그는 모노. */
+
+.trip {
+  margin: 14px 0 0;
+  padding: 13px 13px 12px;
+  border: 1px dashed var(--honey-line);
+  border-radius: 14px;
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+.trip-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-family: var(--round);
+  font-size: calc(14.5px * var(--fs));
+  font-weight: 400;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.trip-h em {
+  font-style: normal;
+  font-size: calc(15px * var(--fs));
+  line-height: 1;
+}
+
+.trip-sub {
+  margin: 0 0 10px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.trip-list {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-i {
+  display: grid;
+  grid-template-columns: calc(72px * var(--fs)) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding-top: 8px;
+  border-top: 1px dashed var(--honey-line);
+}
+
+.trip-i:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.trip-c {
+  padding-top: 1px;
+  font-family: var(--mono);
+  font-size: calc(9px * var(--fs));
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  color: var(--amber);
+  word-break: keep-all;
+}
+
+.trip-x {
+  font-size: calc(12px * var(--fs));
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.trip-x b {
+  display: block;
+  font-weight: 600;
+}
+
+.trip-x span {
+  display: block;
+  margin-top: 1px;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.trip-back {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--honey-line);
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.trip-back b { font-weight: 600; color: var(--accent); }
+
+.trip-foot {
+  margin: 8px 0 0;
+  font-size: calc(10px * var(--fs));
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}

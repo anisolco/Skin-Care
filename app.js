@@ -2972,6 +2972,42 @@
     return '<p class="review-note">' + esc(REVIEW_NOTE) + '</p>';
   }
 
+  /* ---------------- 여행지 약국 쇼핑 팁 (2026-12-11) ----------------
+     한국어판: 한국에선 처방인데 현지 약국에서 살 수 있는 성분.
+     영어판: 미국에선 처방·판매 금지인데 한국 약국에서 바로 사는 성분.
+     근거 — FDA 2016-07-08 Differin Gel 0.1% OTC 승인, 영국 BNFC Lyclear(법적 구분 P),
+     호주 약국 처방 없이 판매, 식약처 허가정보(오메크린·신신퍼메트린 전문의약품),
+     히드로퀴논 OTC 퇴출(2020-09-23), 시클로피록스 8% 미국 처방. */
+
+  function tripTipHtml() {
+    if (LANG === 'ko') {
+      return '<section class="trip" aria-label="해외 여행 약국 쇼핑 팁">' +
+        '<h2 class="trip-h"><em aria-hidden="true">✈️</em>해외 여행 가면 약국에서 살 수 있어요</h2>' +
+        '<p class="trip-sub">한국에선 처방전이 필요한데, 현지 약국에서 처방 없이 살 수 있는 것들이에요. 여행 기념 쇼핑 리스트처럼 봐 주세요.</p>' +
+        '<div class="trip-list">' +
+        '<div class="trip-i"><span class="trip-c">🇺🇸 미국</span><span class="trip-x"><b>아다팔렌 0.1% (디페린겔)</b><span>CVS·월그린·타깃에서 Differin Gel로 · 2016년 FDA가 OTC로 승인</span></span></div>' +
+        '<div class="trip-i"><span class="trip-c">🇬🇧 영국</span><span class="trip-x"><b>퍼메트린 5% (오메크린)</b><span>Lyclear Dermal Cream · 약국 P등급이라 약사에게 물어보고 처방전 없이</span></span></div>' +
+        '<div class="trip-i"><span class="trip-c">🇦🇺 호주</span><span class="trip-x"><b>퍼메트린 5% (오메크린)</b><span>Lyclear · 약국에서 처방 없이 살 수 있어요(옴 치료)</span></span></div>' +
+        '</div>' +
+        '<p class="trip-back">반대도 있어요 — 한국 약국에선 그냥 사는 <b>히드로퀴논 2%(멜라토닝)</b>·<b>무피로신(에스로반)</b>·<b>시클로피록스 8% 네일라카(풀케어)</b>는 미국에선 처방이에요.</p>' +
+        '<p class="trip-foot">현지 규정은 나라마다 달라요. 전문의약품 해외직구·구매대행은 국내에서 불법이고 부작용 피해 구제도 못 받아요. 여행지에서도 약사에게 먼저 물어보고 소량만, 처음엔 좁은 부위에 테스트하세요.</p>' +
+        '</section>';
+    }
+    return '<section class="trip" aria-label="Pharmacy souvenir tips for a trip to Korea">' +
+      '<h2 class="trip-h"><em aria-hidden="true">✈️</em>Planning a trip to Korea? Pharmacy souvenir tip!</h2>' +
+      '<p class="trip-sub">These need a prescription in the US — or are banned from US OTC shelves — but in Korea you can just pick them up at a pharmacy.</p>' +
+      '<div class="trip-list">' +
+      '<div class="trip-i"><span class="trip-c">RX IN US</span><span class="trip-x"><b>Mupirocin 2% (Esroban)</b><span>OTC at any Korean pharmacy · 10 days max</span></span></div>' +
+      '<div class="trip-i"><span class="trip-c">BANNED</span><span class="trip-x"><b>Hydroquinone 2% (Melatoning)</b><span>US OTC sales ended in 2020 · OTC in Korea</span></span></div>' +
+      '<div class="trip-i"><span class="trip-c">OTC</span><span class="trip-x"><b>Dexpanthenol 5% (Bepanthen)</b><span>No steroid, no antibiotic — the gentle healing ointment</span></span></div>' +
+      '<div class="trip-i"><span class="trip-c">OTC</span><span class="trip-x"><b>Noscarna gel</b><span>Heparin + allantoin scar gel for raised or acne scars</span></span></div>' +
+      '<div class="trip-i"><span class="trip-c">RX IN US</span><span class="trip-x"><b>Ciclopirox 8% nail lacquer (Fullcare)</b><span>OTC in Korea for fungal nails · 6–12 months</span></span></div>' +
+      '</div>' +
+      '<p class="trip-back">Going the other way — <b>adapalene 0.1%</b> (Differin) is OTC here in the US but needs a prescription in Korea.</p>' +
+      '<p class="trip-foot">Rules travel with the country, not the ingredient: ask the pharmacist, buy a small amount, and read the label. Ordering prescription drugs from overseas into Korea is illegal — treat this as a shopping tip for your trip, not a way to import.</p>' +
+      '</section>';
+  }
+
   function resultHtml(r) {
     if (r.kind === 'wash') return washResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
@@ -3594,6 +3630,8 @@
     out.push(ointTipsHtml());
 
     out.push(ointRulesHtml());
+
+    out.push(tripTipHtml());
 
     out.push(hydrationHtml());
 
