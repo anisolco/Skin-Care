@@ -129,6 +129,124 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .view { display: flex; flex-direction: column; }
 
+
+/* ---------------- 72시간 무료 체험 배너 (2026-12-11 사용자 지시) ---------------- */
+.freebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px 10px 9px 12px;
+  border: 1.5px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-wash);
+  box-shadow: var(--shadow);
+}
+.freebar-t {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.freebar-b { font-weight: 800; }
+.freebar-dot { color: var(--muted); }
+.freebar-left { font-weight: 700; color: var(--accent); }
+.freebar-btn {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1.5px solid var(--edge);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 calc(10.5px * var(--fs)) / 1.2 var(--round);
+  cursor: pointer;
+}
+.freebar.ended { border-color: var(--line-strong); background: var(--surface); }
+.freebar.ended .freebar-b { color: var(--muted); font-weight: 700; }
+.freebar-x {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 15px/1 var(--round);
+  cursor: pointer;
+}
+
+
+/* 2분 맛보기 뒤 72시간 시작 확인 시트 (2026-12-11 사용자 지시) */
+.trial-ask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(75, 50, 56, .42);
+}
+.trial-ask-sheet {
+  width: 100%;
+  max-width: 520px;
+  padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -8px 30px rgba(75, 50, 56, .18);
+  text-align: center;
+}
+.trial-ask-gift { font-size: 26px; line-height: 1; }
+.trial-ask-t {
+  margin: 8px 0 6px;
+  font: 800 calc(16px * var(--fs)) / 1.35 var(--round);
+  color: var(--ink);
+  word-break: keep-all;
+}
+.trial-ask-n {
+  margin: 0 0 14px;
+  font: 400 11px / 1.5 var(--round);
+  color: var(--muted);
+  word-break: keep-all;
+}
+.trial-ask-go {
+  display: block;
+  width: 100%;
+  padding: 13px 12px;
+  border: 1.5px solid var(--edge);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 800 calc(14px * var(--fs)) / 1.2 var(--round);
+  cursor: pointer;
+}
+.trial-ask-later {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 calc(12.5px * var(--fs)) / 1.2 var(--round);
+  cursor: pointer;
+}
+/* 잠금 화면 안의 72시간 무료 시작 버튼 */
+.trial-cta { width: 100%; margin-top: 10px; }
+.trial-cta-n {
+  margin: 6px 0 0;
+  font: 400 11px / 1.5 var(--round);
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
 /* ---------------- header ---------------- */
 
 .mast { padding: 4px 2px 16px; }
@@ -2891,6 +3009,17 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 }
 .shop-row-sub .shop-u { margin: 0; }
 .shop-gift { word-break: keep-all; }
+
+/* 올리브영 재고·옵션 안내 */
+.shop-stock {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(196, 128, 92, .14);
+  color: #9A5A38;
+  font-weight: 700;
+  word-break: keep-all;
+}
 .shop-gift-y { color: var(--amber); }
 .shop-a-best {
   border-color: var(--accent);

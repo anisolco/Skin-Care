@@ -60,6 +60,14 @@ var ISG_UI = {
       titleMain: '대표 상품', titleWash: '세안제 대표 상품', titleEye: '이 케어 대표 용품',
       titleFallback: '대표 상품', nameJoin: '·', titleMax: 12 },
     proRequiredSuffix: ' — PRO 이용권 필요',
+    /* 72시간 무료 체험 배너 (2026-12-11 사용자 지시) — 체험 중에는 머리 위에 남은 시간을 보여 줍니다 */
+    free: { preview: '전체 기능 2분 맛보기 중', previewLeft: '남은 시간 {m}분 {s}초',
+      badge: '72시간 무료 체험 중', left: '남은 시간 {h}시간 {m}분', cta: '이용권 코드 등록',
+      start: '72시간 무료 시작하기', offer: '72시간 무료 체험 · 모든 고민 열기',
+      ended: '무료 체험 종료 · PRO 이용권 {price}으로 전체 열기', endedCta: 'PRO 이용권 보기', close: '배너 닫기' },
+    trialAsk: { title: '지금부터 72시간 무료 사용을 시작하시겠습니까?',
+      note: '72시간 무료 사용 이후에는 유료로 전환됩니다.',
+      start: '72시간 무료 시작하기', later: '나중에' },
     /* 의료법·약사법 안전선 — 결과 화면 하단 고지 영역에 한 번만 표시 */
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
@@ -121,6 +129,13 @@ var ISG_UI = {
       titleFallback: 'Key products', nameJoin: ' · ', titleMax: 26 },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
     proRequiredSuffix: ' — PRO pass needed',
+    free: { preview: '2-minute full preview', previewLeft: '{m}m {s}s left',
+      badge: '72-hour free trial', left: '{h}h {m}m left', cta: 'Register a pass code',
+      start: 'Start 72-hour free trial', offer: '72-hour free trial · unlock everything',
+      ended: 'Free trial ended · Unlock everything with a PRO pass ({price})', endedCta: 'See the PRO pass', close: 'Dismiss banner' },
+    trialAsk: { title: 'Start your 72-hour free trial now?',
+      note: 'Paid PRO access ($9.99 / 90 days) is required after the 72-hour trial.',
+      start: 'Start 72-hour free trial', later: 'Later' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
       title: 'ISOL SKIN GUIDE — Skin concern guide: 51 concerns, 54 ingredients',

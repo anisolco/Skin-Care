@@ -59,6 +59,10 @@
     lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
     lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
     lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
+    proPage: false,  /* 무료 체험 중에도 열 수 있는 PRO 이용권 안내(코드 등록·구매) 화면 */
+    prompt: false,   /* 2분 맘보기 뒤 72시간 시작 확인 시트 */
+    promptOff: false,/* 이번 화면에서 확인 시트를 닫았는지 */
+    freeState: '',   /* 배너 상태('preview' | 'trial' | 'idle' | 'ended' | 'pro') — 바뀔 때만 다시 그림 */
     legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
     panel: false,    /* 맞춤 보기(글자 크기·컬러 테마) 시트를 연 상태 */
     mycKey: '',      /* 방금 담은 내 고민 조합 (같은 조합은 다시 저장하지 않음) */
@@ -848,6 +852,103 @@
     return '<span class="spark s1">' + SPARK + '</span><span class="spark s2">' + SPARK + '</span>';
   }
 
+  /* ---------------- 무료 체험 배너 · 2분 확인 (2026-12-11 사용자 지시) ----------------
+     · 처음 2분: `🎁 전체 기능 2분 맘보기 중 · 남은 시간 M분 SS초`
+     · 72시간 체험 중: `🎁 72시간 무료 체험 중 · 남은 시간 XX시간 XX분` + 이용권 코드 등록 버튼
+     · 시작 전/닫은 뒤: `🎁 72시간 무료 체험` + `72시간 무료 시작하기` 버튼
+     · 체험 끝: `무료 체험 종료 · PRO 이용권(12,900원 / $9.99)` + 이용권 보기
+     2분이 지나면 확인 시트(`viewTrialAsk`)를 한 번 띄웁니다. */
+  function freeHidden() {
+    try { return sessionStorage.getItem(FREE_HIDE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function trialAskDismissed() {
+    try { localStorage.setItem(PROMPT_KEY, '1'); } catch (e) { /* 저장 안 돼도 이번 화면만 닫습니다 */ }
+  }
+
+  /* 남은 시간 문구 — 체험은 시간·분, 맘보기는 분·초 */
+  function trialLeftText(left) {
+    var f = UI.free || {};
+    var hh = Math.floor(left / 3600000);
+    var mm = Math.floor((left % 3600000) / 60000);
+    return String(f.left || '남은 시간 {h}시간 {m}분')
+      .replace('{h}', hh).replace('{m}', (mm < 10 ? '0' + mm : String(mm)));
+  }
+
+  function previewLeftText(left) {
+    var f = UI.free || {};
+    var mm = Math.floor(left / 60000);
+    var ss = Math.floor((left % 60000) / 1000);
+    return String(f.previewLeft || '남은 시간 {m}분 {s}초')
+      .replace('{m}', mm).replace('{s}', (ss < 10 ? '0' + ss : String(ss)));
+  }
+
+  function freeBar() {
+    var f = UI.free || {};
+    if (isPro()) return '';
+    if (previewOpen()) {
+      return '<div class="freebar" role="status" aria-live="polite">' +
+        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.preview || '') + '</b>' +
+        '<span class="freebar-dot" aria-hidden="true">·</span>' +
+        '<span class="freebar-left" id="freeLeft" data-free-kind="preview">' + esc(previewLeftText(previewLeft())) + '</span></p>' +
+        '<button type="button" class="freebar-btn" data-act="trial-start">' + esc(f.start || '') + '</button>' +
+        '</div>';
+    }
+    if (trialOpen()) {
+      return '<div class="freebar" role="status" aria-live="polite">' +
+        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.badge || '') + '</b>' +
+        '<span class="freebar-dot" aria-hidden="true">·</span>' +
+        '<span class="freebar-left" id="freeLeft" data-free-kind="trial">' + esc(trialLeftText(trialLeft())) + '</span></p>' +
+        '<button type="button" class="freebar-btn" data-act="pro-page">' + esc(f.cta || '') + '</button>' +
+        '</div>';
+    }
+    if (trialOfferable()) {
+      return '<div class="freebar" role="status">' +
+        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.offer || '') + '</b></p>' +
+        '<button type="button" class="freebar-btn" data-act="trial-start">' + esc(f.start || '') + '</button>' +
+        '</div>';
+    }
+    if (freeHidden()) return '';
+    return '<div class="freebar ended" role="status">' +
+      '<p class="freebar-t"><span class="freebar-b">' +
+      esc(String(f.ended || '').replace('{price}', UI.proPrice)) + '</span></p>' +
+      '<button type="button" class="freebar-btn" data-act="pro-page">' + esc(f.endedCta || '') + '</button>' +
+      '<button type="button" class="freebar-x" data-act="free-hide" aria-label="' + esc(f.close || '닫기') + '">×</button>' +
+      '</div>';
+  }
+
+  /* 2분 확인 시트 — 시작하면 72시간, `나중에`면 무료 3종만 */
+  function viewTrialAsk() {
+    var t = UI.trialAsk || {};
+    return '<div class="trial-ask" role="dialog" aria-modal="true" aria-labelledby="trialAskT">' +
+      '<div class="trial-ask-sheet">' +
+      '<span class="trial-ask-gift" aria-hidden="true">🎁</span>' +
+      '<h2 class="trial-ask-t" id="trialAskT">' + esc(t.title || '') + '</h2>' +
+      '<p class="trial-ask-n">' + esc(t.note || '') + '</p>' +
+      '<button type="button" class="trial-ask-go" data-act="trial-start">' + esc(t.start || '') + '</button>' +
+      '<button type="button" class="trial-ask-later" data-act="trial-later">' + esc(t.later || '') + '</button>' +
+      '</div></div>';
+  }
+
+  /* 30초마다 남은 시간만 다시 셈 — 상태가 바뀌면(2분 종료·체험 종료) 화면을 다시 그립니다. */
+  function tickFreeBar() {
+    if (typeof document === 'undefined' || !document.getElementById) return;
+    var state = freeState();
+    if (state !== S.freeState) { S.freeState = state; render(true); return; }
+    var el = document.getElementById('freeLeft');
+    if (!el) return;
+    if (state === 'preview') el.textContent = previewLeftText(previewLeft());
+    else if (state === 'trial') el.textContent = trialLeftText(trialLeft());
+  }
+
+  function freeState() {
+    if (isPro()) return 'pro';
+    if (previewOpen()) return 'preview';
+    if (trialOpen()) return 'trial';
+    if (trialEnded()) return 'ended';
+    return 'idle';
+  }
+
   function mast() {
     return '<header class="mast mini">' +
       mastTop() +
@@ -1597,7 +1698,7 @@
     });
     (l.oy || []).forEach(function (n) {
       out.push({ market: 'oliveyoung', url: n.url, product: n.product, price: n.price, size: n.size,
-        su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift });
+        su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift, note: n.note });
     });
     return out;
   }
@@ -1661,6 +1762,7 @@
       '<span class="shop-row-sub">' +
       (unit ? '<span class="shop-u">' + esc(unit) + '</span>' : '') +
       '<span class="shop-gift' + (o.gift ? ' shop-gift-y' : '') + '">' + esc(gift) + '</span>' +
+      (o.note ? '<span class="shop-stock">' + esc(o.note) + '</span>' : '') +
       '</span>' +
       '</a>';
   }
@@ -3994,6 +4096,22 @@
   var PRO_TERM_DAYS = 90;                 /* 3개월 = 90일 */
   var PRO_TERM_MS = PRO_TERM_DAYS * 24 * 60 * 60 * 1000;
   var PRO_DAY_MS = 24 * 60 * 60 * 1000;
+
+  /* ---------------- 무료 체험 (2026-12-11 사용자 지시) ----------------
+     흐름: 처음 열면 2분 동안 전체를 그냥 보여 주고(firstSeenAt만 기록) → 2분이 지나면
+     `지금부터 72시간 무료 사용을 시작하시겠습니까?` 확인을 띄웁니다. 시작을 누른 순간을
+     trialStartedAt으로 저장해 그때부터 72시간 전체 무료, 72시간이 지나면 배포 없이
+     그대로 유료 잠금으로 돌아갑니다. 시작하지 않고 닫으면 기존 무료 3종만 열리고,
+     잠금 화면·배너에서 언제든 다시 시작할 수 있습니다. 이용권을 등록한 사람은 계속 PRO.
+     시각은 기기 시계를 쓰므로 기기 시계를 되돌리면 다시 열리지만, 서버 없이 도는 정적
+     사이트라 이 점은 감수합니다. */
+  var FIRST_KEY = 'isg_first_seen_at';      /* 처음 연 시각(ms) — 1회만 기록 */
+  var TRIAL_KEY = 'isg_trial_started_at';   /* 무료 체험을 시작한 시각(ms) — 시작 버튼을 누를 때 1회 */
+  var PROMPT_KEY = 'sg_trial_prompt';       /* 2분 뒤 확인을 `나중에`로 닫았는지(브라우저 단위) */
+  var PREVIEW_MS = 2 * 60 * 1000;           /* 처음 2분 맘보기 */
+  var TRIAL_MS = 72 * 60 * 60 * 1000;       /* 72시간 */
+  var FREE_HIDE_KEY = 'sg_free_hide';       /* 체험 종료 배너 접기(탭 단위) */
+
   var PRO_MSG_EXPIRED = '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.';
   var PRO_MSG_EXPIRED_SHORT = '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요';
 
@@ -4126,6 +4244,7 @@
     S.proMsg = '';
     S.proMsgType = '';
     S.lockHint = '';
+    S.proPage = false;
     var pending = S.lockConcernId;
     S.lockConcern = '';
     S.lockConcernId = '';
@@ -4250,10 +4369,60 @@
 
   function isPro() { return !!S.pro; }
 
+  /* 처음 연 시각 — 없으면 지금을 1회 기록하고, 있으면 그대로 씁니다. */
+  function firstSeen() {
+    var v = Number(safeGet(FIRST_KEY));
+    if (v > 0 && isFinite(v)) return v;
+    var t = nowMs();
+    safeSet(FIRST_KEY, String(t));
+    return t;
+  }
+
+  /* 처음 2분 맘보기 — 아직 체험을 시작하지 않은 사람만 */
+  function previewLeft() { return firstSeen() + PREVIEW_MS - nowMs(); }
+  function previewOpen() { return !isPro() && !trialStarted() && previewLeft() > 0; }
+
+  /* 체험 시작 시각 — 시작 버튼을 누를 때만 기록합니다(0이면 아직 시작 안 함). */
+  function trialStarted() {
+    var v = Number(safeGet(TRIAL_KEY));
+    return (v > 0 && isFinite(v)) ? v : 0;
+  }
+
+  /* 체험 남은 시간(ms) — 시작하지 않았거나 끝났으면 0 이하 */
+  function trialLeft() { return trialStarted() ? trialStarted() + TRIAL_MS - nowMs() : 0; }
+
+  /* 무료 체험 중인가 — 이용권 등록자는 isPro()로 이미 열려 있어 체험과 무관합니다. */
+  function trialOpen() { return !isPro() && trialStarted() > 0 && trialLeft() > 0; }
+
+  /* 체험 기간이 끝난 상태(이용권 미등록) */
+  function trialEnded() { return !isPro() && trialStarted() > 0 && trialLeft() <= 0; }
+
+  /* 아직 체험을 시작할 수 있는 상태 — 맘보기 뒤 닫혔거나, 맘보기 중에도 */
+  function trialOfferable() { return !isPro() && !trialStarted(); }
+
+  function startTrial() {
+    if (trialStarted() || isPro()) return;
+    safeSet(TRIAL_KEY, String(nowMs()));
+    S.prompt = false;
+    render();
+  }
+
+  /* 2분 확인을 `나중에`로 닫았는지 */
+  function promptDismissed() {
+    try { return localStorage.getItem(PROMPT_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  /* 2분이 지난 뒤 확인 팝업을 띄울 차례인가 */
+  function trialAskDue() {
+    if (typeof S === 'undefined') return false;
+    return !isPro() && !trialStarted() && previewLeft() <= 0 && !promptDismissed() && !S.promptOff;
+  }
+
   /* 이 화면에서 PRO 잠금이 열려 있는지.
-     한국어·영어 모두 코드 등록이나 Google Play 인앱결제로 산 이용권(isPro) 하나로 판정합니다.
+     한국어·영어 모두 코드 등록이나 Google Play 인앱결제로 산 이용권(isPro) 하나로 판정하고,
+     이용권이 없어도 처음 2분 맘보기나 시작한 72시간 무료 체험(trialOpen)이면 엽니다.
      잠금과 관계된 판정은 모두 이 함수를 거리게 해 두 언어가 서로 새지 않게 합니다. */
-  function proOpen() { return isPro(); }
+  function proOpen() { return isPro() || previewOpen() || trialOpen(); }
 
   /* 언어를 바꿀 때 잠금 상태를 새 방침에 맞춥니다.
      두 언어의 잠금 규칙이 같아졌으므로, 이용권 없이 골라 둔 PRO 고민이 남아 있으면 걷어 내고
@@ -4556,12 +4725,16 @@
   function viewLock(tab) {
     var title = (UI.proTitles && UI.proTitles[tab]) || 'PRO 이용권';
     var isQuiz = tab === 'quiz';
+    var isPlans = tab === 'pro';   /* 무료 체험 중에 열리는 이용권 안내 — 잠금이 아니라 미리 등록 */
     var out = [];
 
     out.push('<header class="mast small">' +
       mastTop() +
       '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
-      '<p class="mast-p">' + (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.') + '</p>' +
+      '<p class="mast-p">' + (isPlans
+        ? (trialOpen() ? '무료 체험 중에도 이용권 코드를 미리 등록해 둘 수 있어요.'
+          : (trialOfferable() ? '72시간 무료로 먼저 써 보고 결정해도 돼요.' : '이 화면은 PRO 이용권으로 열려요.'))
+        : (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.')) + '</p>' +
       '</header>');
 
     if (S.proNotice) {
@@ -4575,6 +4748,9 @@
       out.push('<p class="lock-hint">' +
         (S.lockConcern ? '‘' + esc(S.lockConcern) + '’ 고민은 ' : '') +
         'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 볼 수 있어요.</p>');
+    }
+    if (isPlans && trialOpen()) {
+      out.push('<p class="lock-hint">지금은 72시간 무료 체험이라 코드 없이도 모든 고민·기능이 열려 있어요. 체험이 끝난 뒤에도 이어서 쓰려면 코드를 등록해 두세요.</p>');
     }
 
     /* 이미 이 브라우저에 쌓아 둔 기록·제품이 있으면 이어서 볼 수 있다고 알려 줍니다 */
@@ -4590,8 +4766,14 @@
     out.push('<section class="lock" aria-label="PRO 이용권 안내">');
     out.push('<span class="lock-badge">' + LOCKV + '</span>');
     out.push('<span class="lock-k">PRO ACCESS</span>');
-    out.push('<h2 class="lock-h">' + (S.proNotice ? '새 이용권을 입력해 주세요' : 'PRO 이용권으로 열려요') + '</h2>');
+    out.push('<h2 class="lock-h">' + (S.proNotice ? '새 이용권을 입력해 주세요' : (isPlans && trialOpen() ? '이용권 코드 미리 등록' : 'PRO 이용권으로 열려요')) + '</h2>');
     out.push('<p class="lock-p">코드를 등록하면 이 기기에서 3개월(90일) 동안 열려 있어요.</p>');
+    /* 2026-12-11 — 아직 체험을 시작하지 않았다면 잠금 화면에서도 바로 72시간 시작 */
+    if (trialOfferable()) {
+      out.push('<button type="button" class="btn solid trial-cta" data-act="trial-start">🎁 ' +
+        esc((UI.free || {}).start || '') + '</button>');
+      out.push('<p class="trial-cta-n">' + esc((UI.trialAsk || {}).note || '') + '</p>');
+    }
     out.push(proBenefitsHtml(tab));
 
     out.push('<div class="pro-code">' +
@@ -4643,7 +4825,7 @@
     }
     out.push('</div>');
 
-    out.push('<button type="button" class="pro-back" data-act="go-free">무료 고민 질문으로 돌아가기</button>');
+    out.push('<button type="button" class="pro-back" data-act="go-free">' + (isPlans ? '돌아가기' : '무료 고민 질문으로 돌아가기') + '</button>');
     out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.</p>');
     out.push(legalLinksHtml('pro-legal'));
     out.push('</section>');
@@ -5128,6 +5310,7 @@
 
   function viewHtml() {
     if (S.legal) return viewLegal(S.legal);
+    if (S.proPage) return viewLock('pro');
     if (S.tab === 'table') return viewTable();
     if (S.lockQuiz && !proOpen()) return viewLock('quiz');
     if (S.tab === 'kit') return proOpen() ? viewKit() : viewLock('kit');
@@ -5148,8 +5331,10 @@
     var y = 0;
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
     trackView();
+    S.freeState = freeState();
+    S.prompt = trialAskDue();
     var miss = [];
-    app.innerHTML = trHtml(viewHtml() + (S.panel ? viewPanel() : ''), miss);
+    app.innerHTML = freeBar() + trHtml(viewHtml() + (S.panel ? viewPanel() : '') + (S.prompt ? viewTrialAsk() : ''), miss);
     for (var mi = 0; mi < miss.length; mi++) TR_MISSING[miss[mi]] = true;
     syncNav();
     if (justExpired) showToast(PRO_MSG_EXPIRED_SHORT);
@@ -5187,6 +5372,7 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
+    S.proPage = false;
     S.lockConcern = '';
     S.lockConcernId = '';
     S.lockQuiz = false;
@@ -5221,6 +5407,31 @@
       return;
     }
     if (act === 'panel-keep') return;
+    if (act === 'pro-page') {
+      /* 무료 체험 배너 — 체험 중에도 코드 등록·구매 안내를 열 수 있게 */
+      S.legal = '';
+      S.lockQuiz = false;
+      S.lockHint = '';
+      S.proPage = true;
+      render();
+      return;
+    }
+    if (act === 'free-hide') {
+      try { sessionStorage.setItem(FREE_HIDE_KEY, '1'); } catch (e) { /* 저장 안 돼도 이번 화면만 감춥니다 */ }
+      render(true);
+      return;
+    }
+    if (act === 'trial-start') {
+      startTrial();
+      return;
+    }
+    if (act === 'trial-later') {
+      S.prompt = false;
+      S.promptOff = true;
+      trialAskDismissed();
+      render(true);
+      return;
+    }
     if (act === 'fs') {
       setViewFont(val);
       return;
@@ -5307,6 +5518,7 @@
     }
     if (act === 'go-free') {
       S.lockHint = '';
+      S.proPage = false;
       goTab('pick');
       return;
     }
@@ -5453,6 +5665,7 @@
     }
     useLang(pickLang());
     applyChrome();
+    firstSeen();   /* 처음 연 시각을 1회 기록 — 이때부터 2분 맘보기 */
     VIEW_FONT = readPref(FONT_KEY, FONT_LEVELS) || 'md';
     VIEW_THEME = readPref(THEME_KEY, THEME_LEVELS);
     applyView();
@@ -5496,10 +5709,17 @@
         window.setInterval(function () {
           if (S.pro && proCheck()) render(true);
         }, 30000);
+        /* 무료 체험 남은 시간 — 30초마다 다시 세고, 상태가 바뀌면 다시 그림 */
+        window.setInterval(tickFreeBar, 30000);
+        /* 2분 맘보기가 끝나는 순간 72시간 시작 확인을 띄웁니다 */
+        if (!trialStarted() && !isPro() && previewLeft() > 0) {
+          window.setTimeout(function () { if (!trialStarted() && !isPro()) render(true); }, previewLeft() + 80);
+        }
       }
       if (typeof document !== 'undefined' && document.addEventListener) {
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden && S.pro && proCheck()) render(true);
+          if (!document.hidden && !S.pro) tickFreeBar();
         });
       }
     }
@@ -5518,6 +5738,20 @@
       hasData: function (lang) { return !!(ISG && ISG[lang]); }
     },
     render: render,
+    trial: {
+      firstKey: FIRST_KEY,
+      key: TRIAL_KEY,
+      previewMs: PREVIEW_MS,
+      trialMs: TRIAL_MS,
+      firstSeen: firstSeen,
+      startedAt: trialStarted,
+      leftMs: trialLeft,
+      previewOpen: previewOpen,
+      open: trialOpen,
+      ended: trialEnded,
+      offerable: trialOfferable,
+      start: startTrial
+    },
     goTab: goTab,
     viewHtml: viewHtml,
     toggle: togglePick,

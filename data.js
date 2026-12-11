@@ -55,7 +55,8 @@ var FLOW = {
 
         { id: 'inner', label: '이너뷰티 · 피부 영양제', pro: true },
 
-        { id: 'wash', label: '세안제 · 클렌징', pro: true }
+        { id: 'wash', label: '세안제 · 클렌징', pro: true },
+        { id: 'tools', label: '뷰티 디바이스 · 도구', pro: true }
       ],
       /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
          카드를 누르면 그 카테고리의 고민 목록이 열리고, `← 카테고리`로 돌아옵니다.
@@ -74,7 +75,11 @@ var FLOW = {
                     'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
         { id: 'care', label: '관리', emoji: '✨', hint: '성분 · 눈가 · 루틴', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] },
         { id: 'inner', label: '이너뷰티', emoji: '💊', hint: '피부 영양제 · 식이',
-          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] }
+          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] },
+        /* 2026-12-11 사용자 확정 — 바르는 성분과 분리한 도구·기기 카테고리.
+           테무 괄사는 성분 대표 상품에서 빼고 이 카드 안에만 둡니다. */
+        { id: 'tools', label: '뷰티 디바이스 · 도구', emoji: '🛠️', hint: '괄사 · 쿨러 · 두피 브러시',
+          options: ['guasha-face', 'guasha-body', 'cooling-tool', 'scalp-brush'] }
       ],
       options: [
         { id: 'up', label: '여드름이 올라와요', short: '여드름 올라옴', icon: 'dots', thumb: 'red', group: 'acne', next: 'q2a' },
@@ -132,7 +137,11 @@ var FLOW = {
         { id: 'innerdry', label: '영양제로 건조·장벽을 채우고 싶어요', short: '건조 영양제', icon: 'pill', group: 'inner', hint: '세라마이드·히알루론산', result: 'inner-dry' },
         { id: 'innertone', label: '영양제로 기미·칙칙함을 챙기고 싶어요', short: '기미 영양제', icon: 'pill', group: 'inner', hint: '비타민C·E', result: 'inner-tone' },
         { id: 'innerlift', label: '영양제로 탄력·주름을 챙기고 싶어요', short: '탄력 영양제', icon: 'pill', group: 'inner', hint: '콜라겐·비타민C', result: 'inner-lift' },
-        { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' }
+        { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' },
+        { id: 'guasha-face', label: '크림·오일 바른 뒤 괄사로 눈가·얼굴 붓기를 쓸어내리고 싶어요', short: '얼굴 괄사', icon: 'ring', group: 'tools', hint: '붓기·결 정리', result: 'tool-guasha-face' },
+        { id: 'guasha-body', label: '허벅지·엉덩이 셀룰라이트 결을 괄사로 부드럽게 밀고 싶어요', short: '바디 괄사', icon: 'line', group: 'tools', hint: '셀룰라이트·붓기', result: 'tool-guasha-body' },
+        { id: 'cooling-tool', label: '열감·붓기를 냉찜질 쿨러로 가라앉히고 싶어요', short: '냉찜질 쿨러', icon: 'heat', group: 'tools', hint: '열감·붓기 진정', result: 'tool-cooling' },
+        { id: 'scalp-brush', label: '두피 마사지 브러시로 감을 때 두피를 시원하게 하고 싶어요', short: '두피 브러시', icon: 'shield', group: 'tools', hint: '두피 세정·마사지', result: 'tool-scalp-brush' }
       ]
     },
 
@@ -1057,7 +1066,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream', 'gua-sha'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: "레티놀이 콜라겐을, 펩타이드가 탄력 기반을 채워요",
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
@@ -1375,7 +1384,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: '셀룰라이트(울퉁불퉁한 결)', short: '셀룰라이트', badge: '바디 결 케어', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['retinol', 'caffeine-body', 'gua-sha'],
+    shopIds: ['retinol', 'caffeine-body'],
     ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
     ingNote: "카페인은 붓기를 잠깐 가라앉히고 레티놀은 오래 써야 결이 나아져요",
     prod: '카페인 바디 크림 또는 레티놀 바디 로션', prodK: '바디 케어', dose: '하루 1~2번 · 마사지 3분',
@@ -2241,7 +2250,68 @@ var RESULTS = [
     bans: ['콜라겐만 먹고 자외선 차단 빼기', '3개월 안에 효과 없다고 중단하기'],
     tip: '먹는 콜라겐은 8~12주 꾸준히 먹을 때 탄력 수치가 조금 나아졌다는 연구가 있어요. 흡연과 자외선은 그 효과를 지워요.',
     am: [], pm: []
-  }
+  },
+
+  {
+    id: 'tool-guasha-face', name: '얼굴·눈가 괄사 붓기 마사지', short: '얼굴 괄사',
+    badge: '디바이스 케어', status: 'ok', cat: 'tool', kind: 'tool',
+    act: 'massage', acts: ['massage'],
+    shopIds: ['gua-sha'],
+    ing: '스테인리스 괄사 + 크림·오일',
+    ingNote: '크림·오일로 마찰을 줄이고 림프 방향으로 가볍게 쓸어요',
+    prod: '스테인리스 괄사 보드 + 수분 크림',
+    prodK: '뷰티 도구',
+    dose: '하루 1회 · 3~5분',
+    how: ['크림·오일 바른 뒤 턱선에서 귀밑으로 쓸기', '눈가는 뼈 라인 바깥으로만 짧게'],
+    bans: ['여드름·상처·장벽 약한 부위는 피하기', '세게 누르거나 왕복 문지르지 않기'],
+    tip: '괄사는 성분이 아니라 도구예요. 붓기는 잠시 가라앉는 정도이고, 한쪽만 붓거나 통증·발진이 있으면 진료를 먼저 받으세요.',
+    am: [], pm: ['괄사 마사지 3분 (크림 뒤)']
+  },
+  {
+    id: 'tool-guasha-body', name: '바디 괄사 셀룰라이트 마사지', short: '바디 괄사',
+    badge: '디바이스 케어', status: 'ok', cat: 'body', kind: 'tool',
+    act: 'massage', acts: ['massage'],
+    shopIds: ['gua-sha', 'caffeine-body'],
+    ing: '괄사 + 카페인 바디 크림',
+    ingNote: '카페인 크림이 붓기를 잠깐 가라앉히고 괄사가 결을 밀어요',
+    prod: '스테인리스 괄사 + 카페인 바디 크림',
+    prodK: '바디 케어',
+    dose: '하루 1회 · 3분',
+    how: ['샤워 뒤 크림 바르고 허벅지를 위로 쓸기', '엉덩이·옆구리는 바깥에서 안쪽으로'],
+    bans: ['멍이 들 정도로 세게 밀지 않기', '정맥류·피부염 부위에는 쓰지 않기'],
+    tip: '셀룰라이트는 괄사로 완전히 없어지지 않아요. 운동·식사와 함께할 때 결이 조금 나아지는 정도예요. 통증이 오래가면 진료를 받으세요.',
+    am: [], pm: ['바디 괄사 3분 + 카페인 크림']
+  },
+  {
+    id: 'tool-cooling', name: '냉찜질 진정 쿨러 (열감·붓기)', short: '냉찜질 쿨러',
+    badge: '디바이스 케어', status: 'sensitive', cat: 'tool', kind: 'tool',
+    act: 'cooling', acts: ['cooling'],
+    shopIds: [],
+    ing: '젤 쿨러 냉찜질 5~10분',
+    ingNote: '차가운 젤이 열감과 일시적인 붓기를 가라앉혀요',
+    prod: '냉장 보관 젤 쿨러',
+    prodK: '뷰티 도구',
+    dose: '하루 1~2회 · 5~10분',
+    how: ['냉장고에 둔 젤 쿨러를 천에 싸서 대기', '한 자리에 10분을 넘기지 않기'],
+    bans: ['얼음을 피부에 직접 대지 않기', '열 오른 피부에 바로 차갑게 하지 않기'],
+    tip: '냉찜질은 열감·붓기를 잠시 가라앉히는 방법이에요. 부기가 2주 넘게 가라앉지 않거나 통증이 있으면 진료를 먼저 받으세요. 링크는 아직 연결하지 않았어요.',
+    am: ['수분 세럼', '보습 크림'], pm: ['수분 세럼', '보습 크림']
+  },
+  {
+    id: 'tool-scalp-brush', name: '두피 마사지 브러시 (감을 때)', short: '두피 브러시',
+    badge: '디바이스 케어', status: 'ok', cat: 'scalp', kind: 'tool',
+    act: 'scalpmassage', acts: ['scalpmassage'],
+    shopIds: [],
+    ing: '실리콘 두피 브러시 사용법',
+    ingNote: '손끝보다 고르게 누르되 젖은 머리에 세게 문지르지 않아요',
+    prod: '실리콘 두피 마사지 브러시',
+    prodK: '뷰티 도구',
+    dose: '샴푸할 때 1분',
+    how: ['샴푸 거품 낸 뒤 원을 그리듯 가볍게 누르기', '젖은 머리는 엉키므로 세게 문지르지 않기'],
+    bans: ['두피 상처·뾰루지 위에 대지 않기', '브러시를 물기 있는 채로 두지 않기'],
+    tip: '두피 마사지 브러시는 세정·마사지 도구예요. 비듬·뾰루지·탈모가 함께 있으면 두피 고민을 먼저 골라 보세요. 링크는 아직 연결하지 않았어요.',
+    am: [], pm: []
+  },
 ];
 
 /* ---------------- 레드 플래그 — 병원 진료가 먼저인 신호 ----------------
@@ -2437,6 +2507,10 @@ var HOME = {
   'inner-dry': ['물을 하루 1.5L 이상 마시기', '난방 습도 45~50%로 두기', '당기면 크림부터 늘리기'],
   'inner-tone': ['낮 선크림은 절대 빼지 않기', '영양제는 2~3개월 꾸준히', '새 자국은 진료로 확인하기'],
   'inner-lift': ['금연·자외선 차단이 먼저', '8~12주는 꾸준히 먹기', '단백질은 끼니마다 챙기기'],
+  'tool-guasha-face': ['크림·오일 바른 뒤에만 괄사', '눈가는 짧게 한 방향으로', '여드름·상처 부위는 건너뛰기'],
+  'tool-guasha-body': ['샤워 뒤 크림 바르고 3분', '멍이 들면 3일 쉬기', '운동·식사와 함께하기'],
+  'tool-cooling': ['젤 쿨러는 냉장 보관하기', '얼음은 천에 싸서 대기', '한 자리에 10분 넘기지 않기'],
+  'tool-scalp-brush': ['샴푸할 때 1분만 가볍게', '브러시는 씻어 말려 보관', '두피 상처엔 쓰지 않기'],
 };
 
 /* 매일 지키는 공통 홈케어 — 고민별 수칙과 같이 모든 결과 화면과 성분표 탭에 보입니다.
@@ -3766,6 +3840,8 @@ var SHOP_LINKS = [
     size: 80, su: 'ml',
     product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
     price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
+    oy: [{url: 'https://oy.run/myGnDsOnGlI6qr', product: '센텔리안24 마데카 크림 타임 리버스 50ml 기획(+15ml 2개+마스크팩 3매)', price: 20900, size: 80, su: 'ml', gift: '15ml×2 + 더마 마스크팩 3매'}],
+
     naver: [{ url: 'https://naver.me/FtoRPRZa', product: '동국제약 센텔리안24 마데카크림 올뉴 타이트리프팅 50ml 4개+15ml 2개', price: 49100, store: '동국제약 센텔리안24 공식몰', size: 230, su: 'ml'}],
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
@@ -3792,6 +3868,8 @@ var SHOP_LINKS = [
     vs: { 'alpha-arbutin': "나이아신 세럼은 피지·넓은 톤, 알파알부틴 세럼은 접힌 부위 국소 착색 — 넓게 톤 정리엔 나이아신, 점처럼 진한 자국엔 알부틴." },
     product: '디오디너리 나이아신아마이드 10% + 징크 1% 에센스, 60ml, 1개',
     price: 14250, url: 'https://link.coupang.com/a/jfYigg0MEK',
+    oy: [{url: 'https://oy.run/sLYneLhSU0og4o', product: '디오디너리 나이아신아마이드 10% + 징크 1% 60ml', price: 15700, size: 60, su: 'ml', gift: ''}],
+
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
   },
   {
@@ -3813,6 +3891,8 @@ var SHOP_LINKS = [
     size: 30, su: 'ml',
     product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
     price: 20590, url: 'https://link.coupang.com/a/jfYlN3SnS0',
+    oy: [{url: 'https://oy.run/s0VZaMS82ham0n', product: '이니스프리 레티놀 시카 모공 흔적 앰플 30ml 더블 기획(1+1)', price: 25900, size: 60, su: 'ml', gift: '1+1 (30ml 2개)'}],
+
     naver: [{ url: 'https://naver.me/G6ReJTzY', product: '이니스프리 레티놀 시카 흔적 앰플 80ml', price: 50920, store: '이니스프리 공식몰', size: 80, su: 'ml'}],
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
   },
@@ -3844,6 +3924,8 @@ var SHOP_LINKS = [
     size: 500, su: 'ml',
     product: '아로마티카 수딩 알로에 베라 젤, 500ml, 1개',
     price: 10700, url: 'https://link.coupang.com/a/jfYrkVzoo8',
+    oy: [{url: 'https://oy.run/ew60Ynxh7n7raj', product: '아로마티카 수딩 알로에 베라 젤 500ml', price: 19000, size: 500, su: 'ml', gift: ''}],
+
     so: ['aloe'],
     acts: [], care: ['aloe'], kit: ['aloe']
   },
@@ -3942,6 +4024,8 @@ var SHOP_LINKS = [
     size: 20, su: 'ml',
     product: '코스알엑스 어드밴스드 더 비타민C 23 세럼, 20ml, 1개',
     price: 17130, url: 'https://link.coupang.com/a/jgBsv4xhls',
+    oy: [{url: 'https://oy.run/aov1bZKkKS54ZU', product: '코스알엑스 어드밴스드 더 비타민C 23 세럼 20g', price: 22500, size: 20, su: 'g', gift: ''}],
+
     acts: ['vitaminc'], care: [], kit: ['vitc']
   },
   {
@@ -3952,6 +4036,8 @@ var SHOP_LINKS = [
     vs: { 'lactic': "글리콜릭 7% 토너는 결·광채가 빠르지만 건조해지기 쉽고, 락틱 5% 세럼은 히알루론산을 더해 촉촉 — 기름진 두꺼운 각질엔 글리콜릭, 건조·민감엔 락틱." },
     product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
     price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
+    oy: [{url: 'https://oy.run/32O15RqIPlPehM', product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너 100ml', price: 11300, size: 100, su: 'ml', gift: ''}],
+
     ex: ['glycolic'],
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
   },
@@ -3973,6 +4059,8 @@ var SHOP_LINKS = [
     pk: 70, pu: '매',
     product: '아비브 그린 LHA 모공 패드 클리어 터치, 70매입, 230ml, 1개',
     price: 14680, url: 'https://link.coupang.com/a/jgBxmqs8OW',
+    oy: [{url: 'https://oy.run/b1TdpDwo0i8ZnA', product: '아비브 패드 골라담기 — LHA 옵션(70매)', price: 15120, pk: 70, pu: '매', gift: '', note: '골라담기 상품 — LHA 옵션을 직접 골라야 해요'}],
+
     ex: ['lha'],
     acts: [], care: ['lha'], kit: []
   },
@@ -4023,6 +4111,8 @@ var SHOP_LINKS = [
     size: 473, su: 'ml',
     product: '세타필 젠틀 스킨 클렌저, 473ml, 1개',
     price: 9490, url: 'https://link.coupang.com/a/jh5SMKWkjQ',
+    oy: [{url: 'https://oy.run/ZqqwDI1g59M6zj', product: '세타필 젠틀 스킨 클렌저 473ml', price: 19500, size: 473, su: 'ml', gift: ''}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4033,6 +4123,8 @@ var SHOP_LINKS = [
     vs: { 'body-mist': "세타필 SA는 샤워할 때 등 전체를 씻어 내는 BHA 워시, 낫포유는 샤워 뒤 손이 안 닿는 등에 뿌리는 BHA 미스트 — 등 전체가 고르게 올라오면 워시, 가운데 몇 개만 반복되면 미스트." },
     product: '세타필 등드름 각질제거 SA 바디워시, 473ml, 1개',
     price: 17760, url: 'https://link.coupang.com/a/jh5Ts34poW',
+    oy: [{url: 'https://oy.run/agW8q0GwAHyeWb', product: '세타필 각질제거 SA 워시 473ml (+29ml 증정)', price: 18500, size: 473, su: 'ml', gift: '29ml 증정'}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4164,6 +4256,8 @@ var SHOP_LINKS = [
     size: 500, su: 'ml',
     product: '라운드랩 독도 토너, 500ml, 1개',
     price: 12300, url: 'https://link.coupang.com/a/jjcv8IFoXc',
+    oy: [{url: 'https://oy.run/KgNRi0t13p7TBH', product: '라운드랩 1025 독도 토너 500ml 어워즈 한정기획(+토너 200ml+드롭세럼 20ml)', price: 28900, size: 700, su: 'ml', gift: '토너 200ml + 드롭세럼 20ml'}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4173,6 +4267,8 @@ var SHOP_LINKS = [
     size: 100, su: 'ml',
     product: '닥터지 더모이스처 배리어디 인텐스 크림, 100ml, 1개',
     price: 13130, url: 'https://link.coupang.com/a/jjcw2Q4zmu',
+    oy: [{url: 'https://oy.run/G1XeQsy56Q6kFD', product: '닥터지 더모이스처 배리어 D 인텐스 크림 100ml 기획 3종', price: 22800, size: 100, su: 'ml', gift: '기획 3종', note: '일시품절 · 재입고 시 구매 가능'}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4246,6 +4342,8 @@ var SHOP_LINKS = [
     size: 50, su: 'ml',
     product: '코스알엑스 더 알파 알부틴 2 디스컬러레이션 케어 세럼, 50ml, 1개',
     price: 15170, url: 'https://link.coupang.com/a/jjt0yfPpvM',
+    oy: [{url: 'https://oy.run/Jh0coXvkPw0zH4', product: '코스알엑스 더 알파-알부틴 세럼 50ml (+펩타이드 세럼 30ml)', price: 19500, size: 50, su: 'ml', gift: '펩타이드 세럼 30ml'}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4264,6 +4362,8 @@ var SHOP_LINKS = [
     size: 30, su: 'ml',
     product: '넘버즈인 5번 글루타치온C 흔적 앰플, 30ml, 1개',
     price: 17600, url: 'https://link.coupang.com/a/jjt2eEq5YG',
+    oy: [{url: 'https://oy.run/Id3SI0clBbyd0n', product: '넘버즈인 5번 글루타치온C 흔적 앰플 30ml 기획(+패드 6매)', price: 18500, size: 30, su: 'ml', gift: '패드 6매'}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4273,6 +4373,8 @@ var SHOP_LINKS = [
     size: 30, su: 'ml',
     product: '디오디너리 레티놀 0.3% 에멀전, 1개, 30ml',
     price: 17500, url: 'https://link.coupang.com/a/jjwOsrPdsq',
+    oy: [{url: 'https://oy.run/vMZvf8ULyY3STv', product: '디오디너리 레티놀 0.3% 에멀전 30ml', price: 15000, size: 30, su: 'ml', gift: ''}],
+
     acts: [], care: [], kit: [],
     wr: ['retinol']
   },
@@ -4303,6 +4405,8 @@ var SHOP_LINKS = [
     size: 150, su: 'ml',
     product: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼, 150ml, 1개',
     price: 14370, url: 'https://link.coupang.com/a/jjvP3ACE1s',
+    oy: [{url: 'https://oy.run/r4GWW9t1oCzY57', product: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼 150ml 기획(+30ml)', price: 23000, size: 180, su: 'ml', gift: '30ml 추가'}],
+
     acts: [], care: [], kit: [],
     wr: ['peptide']
   },
@@ -4363,6 +4467,8 @@ var SHOP_LINKS = [
     size: 80, su: 'ml',
     product: '이니스프리 그린티 씨드 히알루론산 세럼, 80ml, 1개',
     price: 18950, url: 'https://link.coupang.com/a/jjvVCXVeJE',
+    oy: [{url: 'https://oy.run/dLgxlyd2O8ZKLT', product: '이니스프리 그린티 씨드 히알루론산 수분 세럼 80ml 기획(+25ml)', price: 23200, size: 105, su: 'ml', gift: '25ml 추가'}],
+
     acts: [], care: [], kit: [],
     so: ['greentea']
   },
@@ -4780,6 +4886,8 @@ var SHOP_LINKS = [
     size: 50, su: 'ml',
     product: '마몽드 카밍 샷 아줄렌 흔적 수분앰플, 50ml, 1개',
     price: 16500, url: 'https://link.coupang.com/a/jmXylenw0y',
+    oy: [{url: 'https://oy.run/MMJtFYCDsWYvV9', product: '마몽드 카밍 샷 아줄렌 흔적 수분앰플 50ml 기획', price: 24000, size: 50, su: 'ml', gift: ''}],
+
     acts: [], care: [], kit: []
   },
   {
@@ -4789,6 +4897,8 @@ var SHOP_LINKS = [
     size: 80, su: 'ml',
     product: '에스트라 아토베리어 365 하이드로 수딩크림, 1개, 80ml',
     price: 20340, url: 'https://link.coupang.com/a/jmXB06YFtA',
+    oy: [{url: 'https://oy.run/UTHyWmdfpdBgHe', product: '에스트라 아토베리어365 하이드로 수딩크림 80ml 기획(+10ml+클렌징폼 30g)', price: 29700, size: 90, su: 'ml', gift: '수딩크림 10ml + 클렌징폼 30g'}],
+
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-11 테무(Temu) 제휴 — 스테인리스 괄사 마사지기 (눈가·얼굴·전신) ----
@@ -4853,7 +4963,8 @@ var FLOW = {
 
         { id: 'inner', label: 'Inner beauty · supplements', pro: true },
 
-        { id: 'wash', label: 'Cleansers' }
+        { id: 'wash', label: 'Cleansers' },
+        { id: 'tools', label: 'Beauty devices & tools', pro: true }
       ],
       /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
          Care & Actives). Tapping a card opens that category's concerns and
@@ -4871,7 +4982,11 @@ var FLOW = {
                     'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'] },
         { id: 'care', label: 'Care & Actives', emoji: '✨', hint: 'Ingredients · eyes · routine', groups: ['eye', 'hyd', 'barrier', 'brite', 'wr', 'ex', 'so', 'ao'] },
         { id: 'inner', label: 'Inner beauty', emoji: '💊', hint: 'Skin supplements · diet',
-          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] }
+          options: ['inneracne', 'innerdry', 'innertone', 'innerlift'] },
+        /* 2026-12-11 — devices and tools, separate from topical ingredients.
+           The Temu gua sha lives only in this card. */
+        { id: 'tools', label: 'Beauty Devices & Tools', emoji: '🛠️', hint: 'Gua sha · cooler · scalp brush',
+          options: ['guasha-face', 'guasha-body', 'cooling-tool', 'scalp-brush'] }
       ],
       options: [
         { id: 'up', label: 'A pimple came up', short: 'New pimple', icon: 'dots', group: 'acne', next: 'q2a' },
@@ -4927,7 +5042,11 @@ var FLOW = {
         { id: 'innerdry', label: 'I want to support dryness and the barrier from inside', short: 'Dryness supplement', icon: 'pill', group: 'inner', hint: 'Ceramides · hyaluronic acid', result: 'inner-dry' },
         { id: 'innertone', label: 'I want to support spots and dull tone from inside', short: 'Brightening supplement', icon: 'pill', group: 'inner', hint: 'Vitamin C · E', result: 'inner-tone' },
         { id: 'innerlift', label: 'I want to support firmness and lines from inside', short: 'Firmness supplement', icon: 'pill', group: 'inner', hint: 'Collagen · vitamin C', result: 'inner-lift' },
-        { id: 'wash', label: 'Which cleanser should I buy?', short: 'Cleanser pick', icon: 'foam', group: 'wash', next: 'q2w' }
+        { id: 'wash', label: 'Which cleanser should I buy?', short: 'Cleanser pick', icon: 'foam', group: 'wash', next: 'q2w' },
+        { id: 'guasha-face', label: 'I want to sweep away eye and face puffiness with a gua sha after cream', short: 'Face gua sha', icon: 'ring', group: 'tools', hint: 'Puffiness and texture', result: 'tool-guasha-face' },
+        { id: 'guasha-body', label: 'I want to smooth thigh and hip cellulite with a body gua sha', short: 'Body gua sha', icon: 'line', group: 'tools', hint: 'Cellulite and puffiness', result: 'tool-guasha-body' },
+        { id: 'cooling-tool', label: 'I want to calm heat and puffiness with a cooling gel pack', short: 'Cooling pack', icon: 'heat', group: 'tools', hint: 'Heat and puffiness', result: 'tool-cooling' },
+        { id: 'scalp-brush', label: 'I want a scalp brush to massage my scalp while washing', short: 'Scalp brush', icon: 'shield', group: 'tools', hint: 'Scalp wash and massage', result: 'tool-scalp-brush' }
       ]
     },
 
@@ -5701,7 +5820,7 @@ var RESULTS = [
   {
     id: 'wrinkle-lift', name: 'Sagging firmness and pore lines', short: 'Sagging firmness', badge: 'Firmness & lines', status: 'ok', cat: 'wrinkle',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream', 'gua-sha'],
+    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
     ing: 'Gentle retinol · peptides',
     ingNote: "Retinol builds collagen, peptides support firmness",
     prod: 'A retinol or bakuchiol serum + an EGF cream',
@@ -6022,7 +6141,7 @@ var RESULTS = [
   {
     id: 'cellulite', name: 'Cellulite (dimpled skin)', short: 'Cellulite', badge: 'Body texture care', status: 'ok', cat: 'body',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['retinol', 'caffeine-body', 'gua-sha'],
+    shopIds: ['retinol', 'caffeine-body'],
     ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
     ingNote: "Caffeine settles puffiness briefly; retinol needs months to soften the look",
     prod: 'A caffeine body cream or a retinol body lotion', prodK: 'Body care', dose: 'Once or twice a day · 3-minute massage',
@@ -6887,7 +7006,68 @@ var RESULTS = [
     bans: ['Collagen alone while skipping sunscreen', 'Stopping after 3 months with no change'],
     tip: 'Studies show small firmness gains after 8–12 weeks of daily collagen. Smoking and UV erase that effect.',
     am: [], pm: []
-  }
+  },
+
+  {
+    id: 'tool-guasha-face', name: 'Face and eye gua sha for puffiness', short: 'Face gua sha',
+    badge: 'Device care', status: 'ok', cat: 'tool', kind: 'tool',
+    act: 'massage', acts: ['massage'],
+    shopIds: ['gua-sha'],
+    ing: 'Stainless gua sha + cream or oil',
+    ingNote: 'Cream first; sweep lightly to the ear',
+    prod: 'Stainless gua sha + moisturiser',
+    prodK: 'Beauty tool',
+    dose: 'Once a day · 3-5 min',
+    how: ['Sweep jaw to ear after cream', 'Eye area: short outward strokes'],
+    bans: ['Skip acne or broken skin', 'Light pressure only, one way'],
+    tip: 'A gua sha is a tool, not an ingredient. It eases puffiness for a while; if one side swells or it hurts, see a doctor first.',
+    am: [], pm: ['Gua sha 3 min after cream']
+  },
+  {
+    id: 'tool-guasha-body', name: 'Body gua sha for cellulite', short: 'Body gua sha',
+    badge: 'Device care', status: 'ok', cat: 'body', kind: 'tool',
+    act: 'massage', acts: ['massage'],
+    shopIds: ['gua-sha', 'caffeine-body'],
+    ing: 'Gua sha + caffeine body cream',
+    ingNote: 'Caffeine cream, then gua sha strokes',
+    prod: 'Stainless gua sha + caffeine cream',
+    prodK: 'Body care',
+    dose: 'Once a day · 3 min',
+    how: ['After shower, sweep thigh upward', 'Hips: short outward strokes'],
+    bans: ['No pressure that bruises', 'Skip varicose veins or eczema'],
+    tip: 'Gua sha will not remove cellulite completely. With exercise and food it can smooth texture a little. See a doctor if pain lasts.',
+    am: [], pm: ['Body gua sha 3 min + caffeine cream']
+  },
+  {
+    id: 'tool-cooling', name: 'Cooling gel pack for heat and puffiness', short: 'Cooling pack',
+    badge: 'Device care', status: 'sensitive', cat: 'tool', kind: 'tool',
+    act: 'cooling', acts: ['cooling'],
+    shopIds: [],
+    ing: 'Cooling gel pack 5-10 min',
+    ingNote: 'Cold gel calms heat and puffiness',
+    prod: 'Fridge-chilled gel pack',
+    prodK: 'Beauty tool',
+    dose: 'Once or twice a day · 5-10 min',
+    how: ['Wrap a chilled gel pack in cloth', 'One spot for under 10 minutes'],
+    bans: ['No ice directly on skin', 'No cold right after sun heat'],
+    tip: 'Cooling calms heat and puffiness only for a while. If swelling lasts over two weeks or hurts, see a doctor first. No shopping link yet.',
+    am: ['Hydrating serum', 'Moisturiser'], pm: ['Hydrating serum', 'Moisturiser']
+  },
+  {
+    id: 'tool-scalp-brush', name: 'Scalp massage brush for washing', short: 'Scalp brush',
+    badge: 'Device care', status: 'ok', cat: 'scalp', kind: 'tool',
+    act: 'scalpmassage', acts: ['scalpmassage'],
+    shopIds: [],
+    ing: 'Silicone scalp brush technique',
+    ingNote: 'Press evenly; no scrubbing wet hair',
+    prod: 'Silicone scalp massage brush',
+    prodK: 'Beauty tool',
+    dose: 'One minute at shampoo',
+    how: ['Circles on lathered scalp', 'Wet hair tangles - do not scrub'],
+    bans: ['Skip cuts or scalp bumps', 'Never store the brush wet'],
+    tip: 'A scalp brush is a washing and massage tool. If you also have flakes, bumps or hair loss, pick a scalp concern first. No shopping link yet.',
+    am: [], pm: []
+  },
 ];
 /* ---------------- red flags — signs that a doctor comes first ----------------
    Shown at the very top of the first screen. If even one applies, a visit comes before home care. */
@@ -7074,6 +7254,10 @@ var HOME = {
   'inner-dry': ['Drink at least 1.5 L of water a day', 'Keep indoor humidity at 45–50%', 'Add a cream first when skin feels tight'],
   'inner-tone': ['Never skip daytime sunscreen', 'Keep the supplement going 2–3 months', 'Have new spots checked'],
   'inner-lift': ['No smoking, sunscreen first', 'Keep it up for 8–12 weeks', 'Protein with every meal'],
+  'tool-guasha-face': ['Use only over cream or oil', 'Eyes: short, one direction', 'Skip acne or broken skin'],
+  'tool-guasha-body': ['Shower first, then 3 minutes', 'Pause 3 days if bruised', 'Pair with exercise and food'],
+  'tool-cooling': ['Keep the gel pack chilled', 'Wrap ice in a cloth', 'Never longer than 10 min'],
+  'tool-scalp-brush': ['One gentle minute at shampoo', 'Rinse and dry the brush', 'Skip sore or broken scalp'],
 };
 
 /* Everyday home care for everyone — shown with every result and on the ingredient tab.
