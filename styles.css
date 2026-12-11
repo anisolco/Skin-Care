@@ -5773,3 +5773,17 @@ html[data-theme="dark"] {
   color: var(--muted);
   word-break: keep-all;
 }
+
+/* ---- 2026-12-12 이너뷰티·도구 순위 카드 (사용자 요청) ---- */
+.rank-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.rank-card { border: 1px solid #eedfe2; border-radius: 14px; padding: 12px 12px 10px; background: #fffdfc; }
+.rank-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rank-name { font-weight: 700; font-size: 14px; color: #4a3a3d; }
+.rank-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .2px; }
+.rank-chip.rank-1 { background: #A8606F; color: #fff; }
+.rank-chip.rank-2 { background: #f3dde1; color: #8d4c5a; }
+.rank-chip.rank-3 { background: #f7ecef; color: #9a7079; }
+.shop-good { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #6c5a5e; }
+.rank-why { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: #8a767b; }
+.rank-why b { color: #A8606F; margin-right: 2px; }
+.rank-list-tool .rank-card { background: #fcfaf9; }

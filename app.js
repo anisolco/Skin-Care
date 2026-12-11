@@ -1786,7 +1786,8 @@
     }
     return '<div class="shop-cmp' + (compact ? ' shop-cmp-sm' : '') + '">' + head + lead +
       sorted.map(function (o, i) {
-        return shopOfferRow(o, i === 0 && isFinite(offerUnitNum(o)), !compact);
+        /* 판매처가 하나뿐이면 '최저가'를 붙이지 않습니다 (2026-12-12) */
+        return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)), !compact);
       }).join('') + '</div>';
   }
 
@@ -1863,7 +1864,8 @@
     if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, true) + temuCodeHtml(l);
     /* 두 곳 이상에서 팔면 쇼핑몰별 가격 비교 행으로 (2026-12-11 사용자 요청) */
     var offs = offersOf(l);
-    if (offs.length > 1) return shopCompareHtml(l, offs, false);
+    /* 올리브영에만 있는 상품은 쿠팡 버튼 대신 판매처 행으로 (2026-12-12) */
+    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, false);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
     var co = (l.url || l.q) ? '<a class="' + cls + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
       '<span class="shop-top"><span class="shop-k">' + shopK(l) + '</span>' +
@@ -1945,13 +1947,50 @@
     return out + ' ' + UI.shop.titleMain;
   }
 
-  function shopBlock(links, title, diffHtml) {
+  /* ---------------- 2026-12-12 이너뷰티·도구 순위 카드 (사용자 요청) ----------------
+     `shopIds`에 적은 순서가 곧 순위입니다 — 이너뷰티는 특징·함량 부합도 → 복용 편의 → 가성비,
+     도구는 용도 적합도 → 쓰기 편한지 → 값 순으로 골랐습니다. 건기식은 치료가 아니므로
+     장점 한 줄과 순위 기준만 적고 효능·치료 표현은 쓰지 않습니다. */
+  function rankChip(i) {
+    var n = ['1', '2', '3'][i];
+    if (!n) return '';
+    return '<span class="rank-chip rank-' + n + '">' + esc('적합도 ' + n + '위') + '</span>';
+  }
+
+  function goodHtml(l) {
+    return (l && l.good) ? '<p class="shop-good">' + esc(l.good) + '</p>' : '';
+  }
+
+  function rankCard(l, i, withRank) {
+    var anchor = shopAnchorShort(l);
+    if (!anchor) return '';
+    return '<div class="rank-card">' +
+      '<div class="rank-head">' + (withRank ? rankChip(i) : '') +
+      '<span class="rank-name">' + esc(l.short || l.product || l.ing || '') + '</span></div>' +
+      anchor + goodHtml(l) + '</div>';
+  }
+
+  function rankBlock(r, links) {
+    if (!links || !links.length) return '';
+    var withRank = !!(r && r.kind === 'inner');
+    var out = '<div class="rank-list' + (withRank ? '' : ' rank-list-tool') + '">' +
+      links.map(function (l, i) { return rankCard(l, i, withRank); }).join('') + '</div>';
+    if (withRank && r.rankWhy) {
+      out += '<p class="rank-why"><b>' + esc('순위 기준') + '</b>' + esc(' ' + r.rankWhy) + '</p>';
+    }
+    return out;
+  }
+
+  function shopBlock(links, title, diffHtml, r) {
     if (!links || !links.length) return '';
     var head = title || UI.shop.titleFallback;
+    var body = (r && (r.kind === 'inner' || r.kind === 'tool'))
+      ? rankBlock(r, links)
+      : links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('');
     return '<section class="shop" aria-label="' + esc(head) + '">' +
       '<div class="shop-head">' +
       '<h2 class="shop-h">' + esc(head) + '</h2></div>' +
-      links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('') +
+      body +
       (diffHtml || '') +
       '</section>';
   }
@@ -1995,7 +2034,7 @@
     if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, false) + temuCodeHtml(l);
     /* 카드 안에서도 판매처가 두 곳 이상이면 단가 순 비교 행으로 */
     var offs = offersOf(l);
-    if (offs.length > 1) return shopCompareHtml(l, offs, true);
+    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, true);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
     var co = '<a class="shop-a shop-a-sm' + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc((l.short || l.product) + shopAria(l)) + '">' +
@@ -3398,7 +3437,7 @@
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
-    out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops)));
+    out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r));
     /* 그 증상·성분과 함께 쓰면 시너지 나는 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
     var synHtml = (r.status === 'alert') ? '' : synergyBlockHtml(synergiesFor(r),
       shops.map(function (l) { return l.id; }));

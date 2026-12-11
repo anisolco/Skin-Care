@@ -2210,6 +2210,8 @@ var RESULTS = [
   {
     id: 'inner-acne', name: '이너뷰티 — 여드름·피지', short: '여드름 영양제', badge: '이너뷰티 · 여드름', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
+    shopIds: ['zinc-bio', 'b5-jarrow'],
+    rankWhy: '아연·B5 함량이 15~30mg·500mg 범위에 맞는지 → 1일 1정으로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '아연 15~30mg · 오메가3 · 판토텐산(B5)',
     ingNote: '아연이 피지와 염증 반응을, 오메가3가 균형을 도와요',
     prod: '아연 15~30mg · 오메가3 · 판토텐산', prodK: '영양제', dose: '아연은 식후 1일 1회',
@@ -2221,6 +2223,8 @@ var RESULTS = [
   {
     id: 'inner-dry', name: '이너뷰티 — 건조·장벽', short: '건조 영양제', badge: '이너뷰티 · 장벽', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
+    shopIds: ['ceramide-phyto', 'ha-nutricost'],
+    rankWhy: '세라마이드·히알루론산을 실제로 담았는지 → 1일 1정인지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '식물성 세라마이드 · 저분자 히알루론산 · 오메가3',
     ingNote: '세라마이드는 장벽 재료, 히알루론산은 수분을 붙잡아요',
     prod: '피토세라마이드 · 저분자 히알루론산 · 오메가3', prodK: '영양제', dose: '세라마이드 1일 1회',
@@ -2232,6 +2236,8 @@ var RESULTS = [
   {
     id: 'inner-tone', name: '이너뷰티 — 기미·항산화', short: '기미 영양제', badge: '이너뷰티 · 항산화', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
+    shopIds: ['vitc-koryo', 'gluta-lipo', 'vitc-sola-oy'],
+    rankWhy: '비타민C 500~1,000mg·글루타치온 함량 → 1일 1회로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '비타민C 500~1,000mg + 비타민E · 글루타치온',
     ingNote: '비타민C와 E는 함께 먹을 때 항산화가 더 오래가요',
     prod: '비타민C + 비타민E · 글루타치온', prodK: '영양제', dose: '식후 1일 1회 · 2~3개월',
@@ -2243,6 +2249,8 @@ var RESULTS = [
   {
     id: 'inner-lift', name: '이너뷰티 — 탄력·주름', short: '탄력 영양제', badge: '이너뷰티 · 탄력', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
+    shopIds: ['collagen-everfit-oy', 'vitc-koryo'],
+    rankWhy: '저분자 콜라겐 2.5~5g과 비타민C 배합 → 1일 1포로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '저분자 콜라겐 펩타이드 2.5~5g + 비타민C',
     ingNote: '콜라겐 합성에는 비타민C가 함께 필요해요',
     prod: '저분자 콜라겐 펩타이드 + 비타민C', prodK: '영양제', dose: '1일 2.5~5g · 8~12주',
@@ -2256,7 +2264,7 @@ var RESULTS = [
     id: 'tool-guasha-face', name: '얼굴·눈가 괄사 붓기 마사지', short: '얼굴 괄사',
     badge: '디바이스 케어', status: 'ok', cat: 'tool', kind: 'tool',
     act: 'massage', acts: ['massage'],
-    shopIds: ['gua-sha'],
+    shopIds: ['gua-sha', 'gua-sha-face', 'gua-sha-face-oy'],
     ing: '스테인리스 괄사 + 크림·오일',
     ingNote: '크림·오일로 마찰을 줄이고 림프 방향으로 가볍게 쓸어요',
     prod: '스테인리스 괄사 보드 + 수분 크림',
@@ -2271,7 +2279,7 @@ var RESULTS = [
     id: 'tool-guasha-body', name: '바디 괄사 셀룰라이트 마사지', short: '바디 괄사',
     badge: '디바이스 케어', status: 'ok', cat: 'body', kind: 'tool',
     act: 'massage', acts: ['massage'],
-    shopIds: ['gua-sha', 'caffeine-body'],
+    shopIds: ['gua-sha', 'gua-sha-body', 'gua-sha-body-oy', 'caffeine-body'],
     ing: '괄사 + 카페인 바디 크림',
     ingNote: '카페인 크림이 붓기를 잠깐 가라앉히고 괄사가 결을 밀어요',
     prod: '스테인리스 괄사 + 카페인 바디 크림',
@@ -2286,7 +2294,7 @@ var RESULTS = [
     id: 'tool-cooling', name: '냉찜질 진정 쿨러 (열감·붓기)', short: '냉찜질 쿨러',
     badge: '디바이스 케어', status: 'sensitive', cat: 'tool', kind: 'tool',
     act: 'cooling', acts: ['cooling'],
-    shopIds: [],
+    shopIds: ['cooling-roller'],
     ing: '젤 쿨러 냉찜질 5~10분',
     ingNote: '차가운 젤이 열감과 일시적인 붓기를 가라앉혀요',
     prod: '냉장 보관 젤 쿨러',
@@ -2294,14 +2302,14 @@ var RESULTS = [
     dose: '하루 1~2회 · 5~10분',
     how: ['냉장고에 둔 젤 쿨러를 천에 싸서 대기', '한 자리에 10분을 넘기지 않기'],
     bans: ['얼음을 피부에 직접 대지 않기', '열 오른 피부에 바로 차갑게 하지 않기'],
-    tip: '냉찜질은 열감·붓기를 잠시 가라앉히는 방법이에요. 부기가 2주 넘게 가라앉지 않거나 통증이 있으면 진료를 먼저 받으세요. 링크는 아직 연결하지 않았어요.',
+    tip: '냉찜질은 열감·붓기를 잠시 가라앉히는 방법이에요. 부기가 2주 넘게 가라앉지 않거나 통증이 있으면 진료를 먼저 받으세요. 대표 상품 링크를 아래에 붙였어요.',
     am: ['수분 세럼', '보습 크림'], pm: ['수분 세럼', '보습 크림']
   },
   {
     id: 'tool-scalp-brush', name: '두피 마사지 브러시 (감을 때)', short: '두피 브러시',
     badge: '디바이스 케어', status: 'ok', cat: 'scalp', kind: 'tool',
     act: 'scalpmassage', acts: ['scalpmassage'],
-    shopIds: [],
+    shopIds: ['scalp-brush-shop'],
     ing: '실리콘 두피 브러시 사용법',
     ingNote: '손끝보다 고르게 누르되 젖은 머리에 세게 문지르지 않아요',
     prod: '실리콘 두피 마사지 브러시',
@@ -2309,7 +2317,7 @@ var RESULTS = [
     dose: '샴푸할 때 1분',
     how: ['샴푸 거품 낸 뒤 원을 그리듯 가볍게 누르기', '젖은 머리는 엉키므로 세게 문지르지 않기'],
     bans: ['두피 상처·뾰루지 위에 대지 않기', '브러시를 물기 있는 채로 두지 않기'],
-    tip: '두피 마사지 브러시는 세정·마사지 도구예요. 비듬·뾰루지·탈모가 함께 있으면 두피 고민을 먼저 골라 보세요. 링크는 아직 연결하지 않았어요.',
+    tip: '두피 마사지 브러시는 세정·마사지 도구예요. 비듬·뾰루지·탈모가 함께 있으면 두피 고민을 먼저 골라 보세요. 대표 상품 링크를 아래에 붙였어요.',
     am: [], pm: []
   },
 ];
@@ -3816,7 +3824,7 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다.';
 /* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
 var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
@@ -4913,7 +4921,152 @@ var SHOP_LINKS = [
     code: 'rfa068198',
     url: 'https://temu.to/k/gyofyvykubo',
     acts: [], care: [], kit: []
-  }
+  },
+  /* ---- 2026-12-12 이너뷰티(먹는 영양제) 대표 상품 — 쿠팡 파트너스 · 올리브영 큐레이터 실발급 ----
+     가격·구성은 2026-12-12 발급 화면에서 확인한 값입니다. 건강기능식품은 치료가 아니며
+     식후 복용·과다 복용 주의 문구는 결과 카드에 그대로 둡니다. */
+  {
+    id: 'zinc-bio', ing: '아연 15mg', inner: true,
+    short: '아연 15mg 100캡슐', feel: '단일 아연 · 1일 1캡슐',
+    good: '아연 15mg 한 알 · 1일 1캡슐 · 100일분',
+    desc: '아연만 담은 단일 제품이에요. 상한(35mg)까지 여유가 있어 아연을 처음 시작할 때 부담이 적고, 1일 1캡슐이라 다른 영양제와 겹치기 쉬워요.',
+    product: 'Solaray Bio Zinc 15mg 베지캡슐, 100정, 1개',
+    price: 13320, pk: 100, pu: '캡슐',
+    url: 'https://link.coupang.com/a/joO735cC6K',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'b5-jarrow', ing: '판토텐산(B5) 500mg', inner: true,
+    short: '판토텐산 500mg 100정', feel: 'B5 단일 · 1일 1정',
+    good: '판토텐산(B5) 500mg 단일 · 1일 1정 · 100일분',
+    desc: '비타민B5(판토텐산)만 담은 단일 제품이에요. 피지·장벽 관리용으로 B5만 따로 챙기고 싶을 때, 다른 B군과 함량이 겹치지 않게 먹기 좋아요.',
+    product: '재로우 판토텐산 B5 500mg 캡슐, 100정, 1개',
+    price: 19160, pk: 100, pu: '정',
+    url: 'https://link.coupang.com/a/joO9x3iCHc',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'gluta-lipo', ing: '리포좀 글루타치온 600mg', inner: true,
+    short: '글루타치온 600mg 60정', feel: '리포좀 · 1일 1정',
+    good: '리포좀 글루타치온 600mg · 1일 1정 · 60일분',
+    desc: '리포좀 형태로 감싼 글루타치온 600mg을 한 정에 담았어요. 2개월 치라 꾸준히 먹어 보기 좋고, 비타민C와 함께 먹는 조합으로 많이 씁니다.',
+    product: '글루타치온 정 리포좀 600mg x 60정, 1개',
+    price: 21900, pk: 60, pu: '정',
+    url: 'https://link.coupang.com/a/joPqHXRkpE',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'vitc-koryo', ing: '비타민C 1,000mg', inner: true,
+    short: '비타민C 1000 40병', feel: '한 병에 1,000mg · 40일분',
+    good: '비타민C 1,000mg 한 병 · 40일분 · 물 없이 마시는 액상',
+    desc: '100ml 한 병에 비타민C 1,000mg이 든 액상형이에요. 정으로 삼키기 어려울 때 물 없이 마실 수 있고, 40병이라 하루 한 병씩 40일 분이에요.',
+    product: '고려은단 비타민C 1000 플러스, 100ml, 40개',
+    price: 18400, pk: 40, pu: '병',
+    url: 'https://link.coupang.com/a/joOOKvk6s8',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'vitc-sola-oy', ing: '비타민C 젤리 스틱', inner: true,
+    short: '비타민C 젤리스틱 10포', feel: '젤리 · 10포(10일분)',
+    good: '젤리 스틱 10포 · 물 없이 한 포 · 10일분',
+    desc: '올리브영에서만 파는 고려은단 젤리 스틱이에요. 10포라 여행·출장에 챙기기 좋고, 가볍게 비타민C를 시작할 때 부담이 적어요.',
+    product: '고려은단 최고심 비타민C 쏠라C 젤리스틱 10포 (10일분)',
+    price: 9900, pk: 10, pu: '포',
+    oy: [{ url: 'https://oy.run/jUO0UjC3e58SUn', product: '고려은단 최고심 비타민C 쏠라C 젤리스틱 10포 (10일분)', price: 9900, pk: 10, pu: '포', gift: '' }],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ceramide-phyto', ing: '피토세라마이드 350mg', inner: true,
+    short: '피토세라마이드 30정', feel: '식물성 세라마이드 · 1일 1정',
+    good: '식물성(피토)세라마이드 350mg · 1일 1정 · 30일분',
+    desc: '밀·쌀에서 뽑은 식물성 세라마이드를 350mg 담았어요. 먹는 보습은 바르는 보습을 대신하지 못하니, 크림을 먼저 늘린 뒤 보조로 쓰는 쪽이 좋아요.',
+    product: '스포츠리서치 피토세라마이드 스킨 하이드레이션 350mg 소프트젤, 30정, 1개',
+    price: 30060, pk: 30, pu: '정',
+    url: 'https://link.coupang.com/a/joPbibeGt2',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ha-nutricost', ing: '히알루론산 100mg', inner: true,
+    short: '히알루론산 100mg 120정', feel: '저분자 · 1일 1정',
+    good: '히알루론산 100mg · 1일 1정 · 120일분',
+    desc: '히알루론산 100mg을 한 정에 담아 4개월 치로 구성했어요. 물을 충분히 마시는 것과 함께 챙길 때 의미가 있고, 1일 1정이라 먹는 순서를 만들기 쉬워요.',
+    product: '뉴트리코스트 히알루론산 100mg 캡슐, 120정, 1개',
+    price: 17940, pk: 120, pu: '정',
+    url: 'https://link.coupang.com/a/joPcQYarlY',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'collagen-everfit-oy', ing: '저분자 콜라겐 + 비타민C', inner: true,
+    short: '에버핏 콜라겐 60포 2통', feel: '저분자 콜라겐+비오틴+C · 120일분',
+    good: '저분자 콜라겐에 비오틴·비타민C까지 한 포 · 120일분',
+    desc: '저분자 콜라겐에 비오틴과 비타민C를 함께 담은 스틱형이에요. 콜라겐 합성에는 비타민C가 필요해서 따로 챙길 품목이 줄고, 60포 2통이면 4개월분이에요.',
+    product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)',
+    price: 31900, pk: 120, pu: '포',
+    oy: [{ url: 'https://oy.run/vs5plSt6aTyUti', product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)', price: 31900, pk: 120, pu: '포', gift: '' }],
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-12 뷰티 디바이스·도구 — 쿠팡 파트너스 · 올리브영 큐레이터 실발급 ---- */
+  {
+    id: 'gua-sha-face', ing: '얼굴 괄사', tool: true,
+    short: '얼굴 괄사', feel: '턱선·볼 라인용 작은 괄사',
+    good: '작은 곡선 날 · 얼굴 라인 3~5분 · 1개',
+    desc: '턱선과 볼 라인에 맞춘 작은 괄사예요. 크림·오일을 바른 뒤 귀밑 방향으로만 짧게 쓸고, 여드름·상처 부위는 피하세요.',
+    product: '브링백 얼굴 괄사 마사지기 림프 브이라인 리프팅, 1개, 로즈골드',
+    price: 5210, pk: 1, pu: '개',
+    url: 'https://link.coupang.com/a/joO3gMqU7E',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'gua-sha-face-oy', ing: '얼굴 괄사 (모양 선택)', tool: true,
+    short: '필리밀리 괄사', feel: '눈가·볼 모양 골라 담기',
+    good: '눈가·볼 모양을 골라 담는 괄사 · 1개',
+    desc: '올리브영에서 눈가·볼·턱선 모양 중 하나를 골라 담는 괄사예요. 부위별로 모양이 달라 손이 가는 곳에 맞춰 고를 수 있어요.',
+    product: '필리밀리 괄사 골라담기 택1',
+    price: 7200, pk: 1, pu: '개',
+    oy: [{ url: 'https://oy.run/LMnYCybdGK2Mpg', product: '필리밀리 괄사 골라담기 택1', price: 7200, pk: 1, pu: '개', gift: '' }],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'gua-sha-body', ing: '바디 괄사', tool: true,
+    short: '바디 괄사 2개', feel: '전신·허벅지용 큰 괄사',
+    good: '전신용 큰 날 · 2개 세트 · 1개당 2,745원',
+    desc: '허벅지·팔처럼 넓은 부위를 쓸기 좋은 큰 괄사 2개 세트예요. 오일을 바르고 림프 방향으로만 부드럽게, 멍이 잘 드는 편이면 약하게 하세요.',
+    product: '리빙빈 전신 경락 바디 페이스 괄사, 2개, 크림화이트',
+    price: 5490, pk: 2, pu: '개',
+    url: 'https://link.coupang.com/a/joO36nK41A',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'gua-sha-body-oy', ing: '바디 괄사 (손 모양)', tool: true,
+    short: 'SNPE 도깨비손', feel: '손 모양 지압 괄사',
+    good: '손 모양 돌기로 지압까지 · 림프 마사지',
+    desc: '손 모양 돌기가 달린 지압형 괄사예요. 넓게 쓸어내리는 괄사와 달리 눌러 주는 느낌이 있어 승모근·종아리에 쓰기 좋아요.',
+    product: 'SNPE 도깨비손 림프 지압 괄사 마사지기',
+    price: 55800, pk: 1, pu: '개',
+    oy: [{ url: 'https://oy.run/lgdsyJgC78OIbS', product: 'SNPE 도깨비손 림프 지압 괄사 마사지기', price: 55800, pk: 1, pu: '개', gift: '' }],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cooling-roller', ing: '아이스 롤러', tool: true,
+    short: '아이스 페이스롤러', feel: '스테인리스 냉찜질 롤러',
+    good: '스테인리스 헤드 · 냉동실 보관 뒤 5~10분',
+    desc: '스테인리스 헤드를 냉동실에 두고 쓰는 아이스 롤러예요. 얼굴 전체를 굴려 열감을 잠시 가라앉히고, 한 자리에 오래 대지 마세요.',
+    product: '이티앤코 304 스테인리스 아이스 페이스롤러, 블랙, 1개',
+    price: 7900, pk: 1, pu: '개',
+    url: 'https://link.coupang.com/a/joO5Bdj2n6',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-brush-shop', ing: '두피 브러시', tool: true,
+    short: '두피 샴푸 브러쉬', feel: '실리콘 돌기 · 샴푸 마사지',
+    good: '말랑한 실리콘 돌기 · 샴푸할 때 1분 · 1개',
+    desc: '샴푸 거품 위에서 두피를 원을 그리듯 눌러 주는 실리콘 브러시예요. 손톱보다 고르게 세정되고, 두피 상처·뾰루지가 있으면 쓰지 마세요.',
+    product: '닥터포헤어 두피모공 각질 딥클렌징 스칼프 엑스폴리에이티 샴푸 브러쉬, 1개',
+    price: 10900, pk: 1, pu: '개',
+    url: 'https://link.coupang.com/a/joO1pksjoi',
+    oy: [{ url: 'https://oy.run/2FwRb8FsWErNAB', product: '닥터포헤어 스칼프 엑스폴리에이터 샴푸 브러쉬', price: 11300, pk: 1, pu: '개', gift: '' }],
+    acts: [], care: [], kit: []
+  },
 ];
 
 /* 고민 질문 기록이 없는 날의 기본 루틴 */
