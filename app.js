@@ -23,7 +23,7 @@
   var FLOW = null, RESULTS = [], RED_FLAGS = {}, LOG_STATES = [], HOME = {}, HOMECARE_BASE = [],
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
-      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [],
+      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [], COSMETIC_PICKS = [],
       ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] };
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
@@ -249,7 +249,7 @@
     HYDRATION = d.HYDRATION; BARRIER = d.BARRIER; BRIGHT = d.BRIGHT; WRINKLE = d.WRINKLE;
     EXFOL = d.EXFOL; SOOTHE = d.SOOTHE; ANTIOX = d.ANTIOX; BANS = d.BANS; PRODUCTS = d.PRODUCTS;
     ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
-    SHOP_LINKS = d.SHOP_LINKS; ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY;
+    SHOP_LINKS = d.SHOP_LINKS; COSMETIC_PICKS = d.COSMETIC_PICKS || []; ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
     refreshExposed();
@@ -2847,7 +2847,7 @@
     terms: [
       { h: '제1조 서비스 내용', p: [
         'ISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 안이솔이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
-        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 57가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
+        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 58가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
       ] },
       { h: '제2조 이용권 (3개월 · ' + PRO_PRICE + ')', p: [
         'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
@@ -3406,6 +3406,7 @@
 
   function resultHtml(r) {
     if (r.kind === 'wash') return washResultHtml(r);
+    if (r.kind === 'cosmetics') return cosmeticsResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
     if (r.kind === 'hyd') return hydResultHtml(r);
     if (r.kind === 'bar') return barrierResultHtml(r);
@@ -3461,6 +3462,7 @@
     out.push(barHtml());
     out.push(doneCard());
     var isWash = r.kind === 'wash';
+    var isCos = r.kind === 'cosmetics';
     var isEye = r.kind === 'eye';
     var isHyd = r.kind === 'hyd';
     var isBar = r.kind === 'bar';
@@ -3472,11 +3474,13 @@
     var isInner = r.kind === 'inner';
     var isIng = isHyd || isBar || isBri || isWr || isEx || isSo || isAo;
     out.push('<h1 class="qh">' + (isInner ? '이너뷰티는 이렇게 챙기세요'
+      : isCos ? '화장품은 이렇게 고르세요'
       : isWash ? '세안제는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
       : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isInner
       ? '먹는 보조 · 식후 복용 · 과다 복용 주의'
+      : isCos ? '릴스에서 고른 제품 · 바르는 법 · 피할 것을 한 장에 정리했어요.'
       : isWash ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
       : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
@@ -3496,14 +3500,14 @@
     /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
     out.push(warnBadgeHtml([item]));
     /* 이너뷰티(먹는 보조)는 바르는 루틴이 없어 아침·저녁 루틴을 그리지 않습니다 */
-    if (!isWash && !isEye && r.kind !== 'inner') out.push(routineHtml(routine));
+    if (!isWash && !isEye && !isCos && r.kind !== 'inner') out.push(routineHtml(routine));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     out.push(actsHtml(saved, [r.id]));
     out.push('</div>');
     out.push(medNotice());
     out.push(footNote(true));
-    if (shops.length || synHtml || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
+    if (shops.length || synHtml || isCos || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -3799,6 +3803,47 @@
       '<ul class="rx-how">' + how + '</ul>' +
       (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
       '</div>' +
+      '</section>';
+  }
+
+  /* 🧴 추천 화장품 결과 카드 (2026-12-12) — 릴스에서 고른 완성 제품 목록.
+     성분-제품 검사(SHOP_LINKS) 밖에 있는 COSMETIC_PICKS를 씁니다. */
+  function cosmeticById(id) {
+    if (typeof COSMETIC_PICKS === 'undefined' || !COSMETIC_PICKS) return null;
+    for (var i = 0; i < COSMETIC_PICKS.length; i++) if (COSMETIC_PICKS[i].id === id) return COSMETIC_PICKS[i];
+    return null;
+  }
+
+  function cosmeticsResultHtml(r) {
+    var ids = r.picks || [], picks = [], i;
+    for (i = 0; i < ids.length; i++) { var p = cosmeticById(ids[i]); if (p) picks.push(p); }
+    var bans = (r.bans || []).map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var how = (r.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var rows = picks.map(function (p) { return shopAnchor(p, 'shop-a'); }).join('');
+    var cautions = picks.filter(function (p) { return !!(p && p.note); }).map(function (p) {
+      return '<p class="shop-diff"><b>' + esc(p.head) + '</b>' + esc(' ' + p.note) + '</p>';
+    }).join('');
+    return '<section class="rx cosmetic-rx" aria-label="' + esc(r.name) + ' 추천">' +
+      rxHead(r) +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 제품</div>' +
+      '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
+      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>바르는 법</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>3</i>피할 것</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      (r.why ? '<p class="rx-alt">' + esc(r.why) + '</p>' : '') +
+      '</div>' +
+      '<section class="shop" aria-label="' + esc(r.shopHead || UI.shop.titleFallback) + '">' +
+      '<div class="shop-head"><h2 class="shop-h">' + esc(r.shopHead || UI.shop.titleFallback) + '</h2></div>' +
+      rows + cautions +
+      '</section>' +
       '</section>';
   }
 
@@ -4499,7 +4544,7 @@
 
   var PRO_FEATURES = [
     { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
-      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스까지 57가지 고민을 함께 골라 볼 수 있어요.' },
+      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스, 추천 화장품까지 58가지 고민을 함께 골라 볼 수 있어요.' },
     { tab: 'kit', title: '내 제품함',
       body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
     { tab: 'log', title: '내 기록',

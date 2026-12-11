@@ -75,8 +75,8 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
-      title: 'ISOL SKIN GUIDE — 60가지 피부 고민, 성분 54종 가이드',
-      description: '여드름·건조·모공·두피·바디·이너뷰티까지 60가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
+      title: 'ISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
+      description: '여드름·건조·모공·두피·바디·이너뷰티까지 61가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
       navAria: '주요 메뉴'
@@ -144,7 +144,7 @@ var ISG_UI = {
       start: 'Start 72-hour free trial', later: 'Later' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
-      title: 'ISOL SKIN GUIDE — Skin concern guide: 60 concerns, 54 ingredients',
+      title: 'ISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',
       description: 'Pick from 60 skin, body, scalp and hair concerns and get 17 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
       ogLocale: 'en_US',
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
@@ -276,6 +276,10 @@ var ISG_EN_DICT = {
   '이 조합으로 바르세요': 'Use them together like this',
   '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.': 'Ingredients, ointment and home care for how your skin is today.',
   '세안제는 이렇게 고르세요': 'How to choose a cleanser',
+  '화장품은 이렇게 고르세요': 'How to choose these products',
+  '릴스에서 고른 제품 · 바르는 법 · 피할 것을 한 장에 정리했어요.': 'The products we picked, how to apply them and what to avoid.',
+  '추천 제품': 'Our pick',
+  '바르는 법': 'How to apply',
   '눈가는 이렇게 케어하세요': 'How to care for your eyes',
   '이 성분을 이렇게 쓰세요': 'How to use this ingredient',
   '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.': 'Texture, ingredients, what to avoid and cleansing tips for your skin today.',
@@ -457,7 +461,7 @@ var ISG_EN_DICT = {
   '지금 누른 화면': 'The screen you came from',
   '심화 피부 고민 질문': 'Advanced skin concerns',
   '심화 피부·두피·바디 고민 질문': 'Advanced skin, scalp and body concerns',
-  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스까지 57가지 고민을 함께 골라 볼 수 있어요.':
+  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스, 추천 화장품까지 58가지 고민을 함께 골라 볼 수 있어요.':
     'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants, scars and cleansers — 57 concerns you can pick together.',
   '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.':
     'Add the creams you already own, and each concern result points to what to use first.',
@@ -601,7 +605,7 @@ var ISG_I18N = (function () {
     /* Q1 · 세부 질문 */
     if ((m = s.match(/^(\d+)개 선택 · 다음으로$/))) return m[1] + ' selected · Next';
     if ((m = s.match(/^(\d+)개 선택$/))) return m[1] + ' picked';
-    if ((m = s.match(/^(\d+)가지 고민$/))) return m[1] + ' concerns';
+    if ((m = s.match(/^(\d+)가지 고민$/))) return m[1] + (m[1] === '1' ? ' concern' : ' concerns');
     if ((m = s.match(/^고민 (\d+) \/ (\d+)$/))) return 'Concern ' + m[1] + ' of ' + m[2];
     if ((m = s.match(/^외 (\d+)개 더 있어요$/))) return 'and ' + m[1] + ' more';
     if ((m = s.match(/^고른 고민 (\d+)가지를 한 번에 정리했어요\.$/))) return 'All ' + m[1] + ' concerns in one plan.';

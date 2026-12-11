@@ -1552,7 +1552,7 @@ var RESULTS = [
   {
     id: 'wash-oily', name: '여드름 · 지성 · T존 피지 세안제', short: '세안제 · 지성', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-oily',
-    shopIds: ['cleanser-acne'],
+    shopIds: ['cleanser-beplain'],
     ing: '약산성~중성 젤·약산성 폼',
     ingNote: "약산성 아미노산계 세정은 피지를 덜 벗겨 당김을 줄여요",
     prod: '살리실산(BHA) 소량 · 판테놀 · 녹차·병풀', dose: '하루 2회 · 30초',
@@ -1578,7 +1578,7 @@ var RESULTS = [
   {
     id: 'wash-sensitive', name: '민감 · 붉어짐 · 열감 세안제', short: '세안제 · 민감', badge: '세안제 가이드', status: 'sensitive', kind: 'wash', cat: 'heat',
     act: 'cleanser-sensitive',
-    shopIds: ['cleanser-acne'],
+    shopIds: ['cleanser-estra'],
     ing: '무향 · 무색소 약산성 젤',
     ingNote: "무향 약산성 젤은 자극 없이 씻고 노워시 워터도 괜찮아요",
     prod: '판테놀 · 마데카소사이드 · 알란토인', dose: '하루 1회',
@@ -1591,9 +1591,9 @@ var RESULTS = [
   {
     id: 'wash-blackhead', name: '블랙헤드 · 모공 · 선크림 세정', short: '세안제 · 모공', badge: '세안제 가이드', status: 'ok', kind: 'wash', cat: 'pore',
     act: 'cleanser-pore',
-    shopIds: ['cleansing-oil', 'cleanser-acne'],
-    ing: '클렌징 오일 + 약산성 2차 폼',
-    ingNote: "클렌징 오일이 선크림·메이크업을 녹이고 폼이 마무리해요",
+    shopIds: ['cleansing-oil', 'micellar', 'cleanser-acne'],
+    ing: '1차 세안 + 약산성 2차 폼',
+    ingNote: "오일이 선크림을 녹이고, 미셀라 워터나 약산성 폼으로 한 번 더 씻어요",
     prod: '호호바·해바라기씨 오일 · PHA·LHA', dose: '밤 1회',
     how: ['마른 손에 오일 2~3펌프, 30초 유화', '2차 세안은 10초면 충분해요'],
     bans: ['미네랄오일 고함량 오일', '코팩 · 물리적 스크럽'],
@@ -1692,7 +1692,7 @@ var RESULTS = [
     hydId: 'panthenol', act: 'barrier',
     shopIds: ['panthenol'],
     ing: '판테놀', ingNote: "피부 속에서 비타민 B5로 바뀌어 진정과 보습을 도와요",
-    prod: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림', dose: '하루 2번 얇게',
+    prod: '에스트라 에이시카365 리페어 크림', dose: '하루 2번 얇게',
     how: ['따갑고 붉은 부위에 얇게 펴 바르기', '흡수되면 한 번 더 덧바르기'],
     bans: ['향료 들어간 제품과 같이 쓰기', '따가운데 각질 제거까지 겹치기'],
     tip: '향료 들어간 제품은 피하고, 따가우면 미온수로 씻어내세요.',
@@ -2138,7 +2138,7 @@ var RESULTS = [
     soId: 'centella', act: 'soothing',
     shopIds: ['madecassoside'],
     ing: '병풀추출물', ingNote: "병풀의 대표 진정 원료로 자극받은 피부 회복을 도와요",
-    prod: '센텔리안24 타임리버스 제로 마데카 크림', dose: '하루 2번',
+    prod: '닥터지 레드 블레미쉬 클리어 수딩 크림', dose: '하루 2번',
     how: ['붉은 부위에 얇게 펴 바르기', '따가우면 냉장 보관해 바르기'],
     bans: ['향료 강한 제품과 같이 쓰기', '진정만 믿고 각질 제거하기'],
     tip: '붉은기가 3일 넘게 번지면 진료를 먼저 받으세요.',
@@ -2149,7 +2149,7 @@ var RESULTS = [
     soId: 'madecassoside', act: 'soothing',
     shopIds: ['madecassoside'],
     ing: '마데카소사이드', ingNote: "병풀의 핵심 성분으로 자극을 진정하고 피부를 보호해요",
-    prod: '센텔리안24 타임리버스 제로 마데카 크림', dose: '하루 2번',
+    prod: '닥터지 레드 블레미쉬 클리어 수딩 크림', dose: '하루 2번',
     how: ['자극받은 부위에 먼저 바르기', '그 위에 보습 크림으로 덮기'],
     bans: ['새 제품을 같은 주에 둘 쓰기', '따가운데 문질러 바르기'],
     tip: '시카 제품은 전성분에 마데카소사이드가 있는지 보세요.',
@@ -3970,36 +3970,31 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-10 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-12 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다.';
 /* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
 var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
 var SHOP_LINKS = [
   {
     id: 'panthenol', ing: '판테놀',
-    short: '시카플라스트 B5+ 밤', feel: '진한 장벽 밤 · 건조·진정',
-    brief: '라로슈포제 시카플라스트 밤 B5+',
-    desc: '판테놀 5%·시어버터의 꾸덕한 밤. 갈라진 각질과 붉은기를 덮어 주지만 살짝 하얗게 떠 지성엔 얇게.',
-    size: 40, su: 'ml',
-    vs: { 'ceramide': "시카플라스트 밤은 판테놀 5%로 좁은 부위 진정, 세라마이드 크림은 230ml 대용량으로 얼굴·몸 데일리 — 따가운 날 밤, 매일 보습엔 세라마이드.", 'madecassoside': "판테놀 5% 시카플라스트 밤은 갈라진 각질·진정에, 마데카 크림은 붉은기·번들거리는 날 가볍게 — 건조엔 밤, 지성·붉은기엔 마데카." },
-    product: '라로슈포제 뉴 시카플라스트 밤 B5+ 크림, 40ml, 1개',
-    price: 22090, url: 'https://link.coupang.com/a/jfXX9jVbOu',
-    naver: [{ url: 'https://naver.me/xqblIKcy', product: '라로슈포제 시카플라스트 밤 B5+ 100ml (시카밤 3ml 추가)', price: 29800, store: '시손느파세', size: 100, su: 'ml', gift: '시카밤 3ml'}],
-    oy: [{ url: 'https://oy.run/X98oDAIZHTN4ID', product: '라로슈포제 시카플라스트 밤 B5+ 100ml 기획(+파우치+시카 토너 50ml+히알루 세럼 3ml)', price: 29400, size: 100, su: 'ml', gift: '파우치 · 시카 토너 50ml · 히알루 세럼 3ml'}],
+    short: '에이시카365 크림', feel: '무향 약산성 재생 크림',
+    brief: '에스트라 에이시카365 리페어 크림',
+    desc: '판테놀에 마데카소사이드·아시아티코사이드, 나이아신아마이드·PHA까지. 무향·무알코올 pH4.5 약산성이라 지성·여드름 피부도 가볍게 바르는 재생 크림.',
+    size: 60, su: 'ml',
+    vs: { 'ceramide': "에이시카365는 판테놀·마데카소사이드로 진정과 장벽 재생을 함께 챙기고, 세라마이드 크림은 230ml 대용량으로 얼굴·몸 매일 — 재생엔 에이시카365, 매일 보습엔 세라마이드.", 'madecassoside': "에이시카365는 판테놀에 병풀 성분까지 더해 장벽 재생을 같이 보지만, 닥터지 수딩크림은 젤처럼 더 가볍게 진정만 — 재생까지 필요하면 에이시카365, 산뜻한 진정엔 닥터지." },
+    product: '에스트라 에이시카365 리페어 크림 pH4.5, 60ml, 1개',
+    price: 18610, url: 'https://link.coupang.com/a/jo4NVJ5GYC',
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
     id: 'madecassoside', ing: '병풀·마데카소사이드',
     head: '병풀',
-    short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
-    brief: '센텔리안24 마데카 크림',
-    desc: '병풀 유래 마데카식애씨드·아시아티코사이드에 판테놀·알란토인. 산뜻한 크림이지만 시트러스·라벤더 향이 있어 향에 예민하면 주의.',
-    size: 80, su: 'ml',
-    product: '센텔리안24 타임리버스 제로 마데카 크림, 80ml, 1개',
-    price: 11800, url: 'https://link.coupang.com/a/jfYfcLMgGi',
-    oy: [{url: 'https://oy.run/myGnDsOnGlI6qr', product: '센텔리안24 마데카 크림 타임 리버스 50ml 기획(+15ml 2개+마스크팩 3매)', price: 20900, size: 80, su: 'ml', gift: '15ml×2 + 더마 마스크팩 3매'}],
-
-    naver: [{ url: 'https://naver.me/FtoRPRZa', product: '동국제약 센텔리안24 마데카크림 올뉴 타이트리프팅 50ml 4개+15ml 2개', price: 49100, store: '동국제약 센텔리안24 공식몰', size: 230, su: 'ml'}],
+    short: '닥터지 수딩크림', feel: '젤처럼 가벼운 병풀 진정 크림',
+    brief: '닥터지 레드 블레미쉬 클리어 수딩 크림',
+    desc: '병풀 5종(병풀추출물·마데카소사이드·아시아티코사이드 등)에 판테놀·나이아신아마이드. 젤처럼 가볍게 흡수돼 지성·여드름 피부 진정에 맞는 수딩 크림.',
+    size: 100, su: 'ml',
+    product: '닥터지 레드 블레미쉬 클리어 수딩 크림 70ml + 30ml, 1개',
+    price: 20900, url: 'https://link.coupang.com/a/jo4UF5qevQ',
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
@@ -4076,7 +4071,7 @@ var SHOP_LINKS = [
     brief: '함익병 아젤라산 크림',
     desc: '아젤라산 크림. 붉은기와 좁쌀 여드름을 함께 겨냥하며 바르면 살짝 따끔할 수 있어 소량부터, 자국엔 저녁에 얇게.',
     size: 20, su: 'g',
-    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 케어하는 크림, 마데카 크림은 진정 보습 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 마데카." },
+    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 케어하는 크림, 닥터지 수딩크림은 가벼운 병풀 진정 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 닥터지." },
     product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
     price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
     acts: ['azelaic'], care: [], kit: []
@@ -4242,6 +4237,36 @@ var SHOP_LINKS = [
 
     ex: ['lha'],
     acts: [], care: ['lha'], kit: []
+  },
+  {
+    id: 'cleanser-beplain', ing: '여드름·지성 약산성 폼', head: '약산성 폼',
+    short: '비플레인 녹두 폼', feel: '촉촉하게 씻는 약산성 폼',
+    brief: '비플레인 녹두 약산성 클렌징폼',
+    desc: '녹두 추출물을 넣은 약산성 폼. 거품이 부드럽고 씻은 뒤 당김이 적어 지성·민감 피부의 2차 세안에 맞아요. 30초 안에 헹구세요.',
+    size: 200, su: 'ml',
+    product: '비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트',
+    price: 15440, url: 'https://link.coupang.com/a/jo5xXdc2qi',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleanser-estra', ing: '민감·붉은기 진정 약산성 폼', head: '젠틀 포밍',
+    short: '에스트라 아토베리어365 폼', feel: '무향 순한 약산성 폼',
+    brief: '에스트라 아토베리어365 젠틀 포밍클렌저',
+    desc: '향료를 넣지 않은 약산성 포밍 클렌저. 붉어지고 예민한 날 거품을 얹어 20초만 씻어 내기 좋은 순한 세안제예요.',
+    size: 150, su: 'ml',
+    product: '에스트라 아토베리어365 젠틀 포밍클렌저, 150ml, 1개',
+    price: 12400, url: 'https://link.coupang.com/a/jo5wy6S9pQ',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'micellar', ing: '미셀라 클렌징 워터', head: '미셀라 워터',
+    short: '바이오더마 센시비오 H2O', feel: '닦아 내는 1차 세안',
+    brief: '바이오더마 센시비오 H2O',
+    desc: '선크림과 노폐물을 닦아 내는 1차 세안용 워터. 클렌징 오일이 부담스러운 날 마른 손에 화장솜으로 30초만 닦아 내세요.',
+    size: 500, su: 'ml',
+    product: '바이오더마 센시비오 H2O, 500ml, 1개',
+    price: 13580, url: 'https://link.coupang.com/a/jo5tAFjoaG',
+    acts: [], care: [], kit: []
   },
   {
     id: 'cleansing-oil', ing: '블랙헤드 클렌징 오일',
@@ -5417,8 +5442,310 @@ var ROUTINE_BASE = {
   pm: ['세안', '보습 크림']
 };
 
+/* ---------------- 2026-12-12 🧴 추천 화장품 (릴스 @hee.__ni) ----------------
+   성분이 아니라 완성된 제품을 고르는 묶음입니다. 다른 고민은 '성분 → 대표 상품' 구조라
+   제품만 있는 목록을 SHOP_LINKS에 넣으면 pair_check(모든 결과의 상품은 그 결과의 추천
+   성분 제품)가 깨집니다. 세안제를 독립 묶음으로 둔 것과 같은 이유로, 홈 카테고리 하나와
+   전용 배열 COSMETIC_PICKS로 둡니다. 링크는 모두 쿠팡 파트너스 단축 링크(2026-12-12 발급). */
+
+FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 추천 화장품', pro: true });
+
+FLOW.steps.q1.categories.push({ id: 'cosmetic', label: '추천 화장품', emoji: '🧴', hint: '파데프리 · 톤업 선크림', options: ['cosmetic-pick'] });
+
+FLOW.steps.q1.options.push({ id: 'cosmetic-pick', label: '파데프리·톤업 선크림 뭐 살까요?', short: '파데프리·톤업 선크림', icon: 'shield', group: 'cosmetic', hint: '진균성·세균성·둘 다 · 세안제', next: 'q2cp' });
+
+FLOW.steps.q2cp = {
+  q: '지금 트러블에 맞는 화장품을 골라 볼까요?',
+  sub: '진균성(곰팡이)과 세균성(모낭염)은 고르는 제품이 달라서, 두 갈래와 세안제 목록을 한 번에 열어 두었어요.',
+  options: [
+    { id: 'toneup-fungal', label: '가렵고 같은 크기로 여럿 나요 (진균성 의심)', short: '선크림 · 진균성', icon: 'itch', hint: '말라세지아 의심', result: 'cos-fungal' },
+    { id: 'toneup-bacterial', label: '붉고 아프게 곪아요 (세균성)', short: '선크림 · 세균성', icon: 'pus', hint: '모낭염·세균성', result: 'cos-bacterial' },
+    { id: 'toneup-both', label: '둘 다 해당되는 것 같아요', short: '선크림 · 둘 다', icon: 'spark', hint: '6종이 겹쳐요', result: 'cos-both' },
+    { id: 'cleanser-list', label: '세안제 10종을 모아서 보고 싶어요', short: '세안제 10종', icon: 'foam', hint: '1차 2 · 2차 7', result: 'cos-cleanser' }
+  ]
+};
+
+RESULTS.push(
+  {
+    id: 'cos-fungal', name: '모낭염 · 곰팡이(진균성) 파데프리 선크림', short: '선크림 · 진균성', badge: '🧴 추천 화장품', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover', 'nume-collagen', 'ckd-greenpropolis', 'cosnori-toneup'],
+    shopHead: '진균성 트러블에 고른 파데프리·톤업 선크림 9종',
+    ing: '가볍게 마무리되는 파데프리 선크림',
+    ingNote: "땀·습기와 무거운 오일이 악화 요인이라 가볍게 밀착되는 제품부터 골랐어요",
+    prod: '파데프리·톤업 선크림 9종', dose: '하루 2~3번 얇게',
+    how: ['선크림은 하루 2~3번, 얇게 덧바르기', '땀 흘린 뒤엔 미온수로 가볍게 씻고 다시 바르기'],
+    bans: ['향 강한 제품 · 무거운 오일 베이스', '같은 수건·베개커버 돌려 쓰기'],
+    why: '피지와 땀이 남은 채 두꺼운 베이스를 덮으면 모낭이 막혀요',
+    tip: '가렵고 같은 크기로 여럿 올라오면 피부과 진료가 먼저예요. 진균성은 일반 여드름 연고가 잘 듣지 않습니다.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-bacterial', name: '모낭염 · 세균성 파데프리 선크림', short: '선크림 · 세균성', badge: '🧴 추천 화장품', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover', 'anua-matte', 'laneige-waterbank', 'abib-glutathiosome', 'beplain-sunmuse', 'chasingrabbit-glow'],
+    shopHead: '세균성 트러블에 고른 파데프리·톤업 선크림 11종',
+    ing: '얇게 밀착되는 파데프리·톤업 선크림',
+    ingNote: "두꺼운 베이스가 악화 요인이라 한 겹으로 끝나는 제품을 골랐어요",
+    prod: '파데프리·톤업 선크림 11종', dose: '하루 2~3번 얇게',
+    how: ['베이스는 얇게 한 겹만 바르기', '씻을 때 문지르지 말고 30초 안에 헹구기'],
+    bans: ['두꺼운 파운데이션 · 밀폐되는 베이스', '손으로 짜거나 만지기'],
+    why: '베이스가 두꺼우면 모공이 막혀 염증이 반복돼요',
+    tip: '붉고 아프게 곪는 자리가 커지면 피부과 진료를 먼저 받으세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-both', name: '모낭염 · 진균성·세균성 둘 다 파데프리 선크림', short: '선크림 · 둘 다', badge: '🧴 추천 화장품', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover'],
+    shopHead: '진균성·세균성 어느 쪽이어도 무난한 6종',
+    ing: '어느 쪽이어도 무난한 파데프리 선크림',
+    ingNote: "두 갈래에 모두 이름이 오른 제품부터 쓰면 안전해요",
+    prod: '파데프리·톤업 선크림 6종', dose: '하루 2~3번 얇게',
+    how: ['새 제품은 3일에 하나씩만 바꾸기', '한 겹 얇게 바르고 땀은 바로 닦기'],
+    bans: ['향 강한 제품 · 두꺼운 베이스', '여러 제품을 한꺼번에 바꾸기'],
+    why: '어느 쪽이 원인인지 모를 때 여러 제품을 바꾸면 원인을 못 찾아요',
+    tip: '2주 써도 반복되면 피부과에서 진균·세균 검사를 받아 보세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-cleanser', name: '모낭염 세안제 10종 모아보기', short: '세안제 10종', badge: '🧴 추천 화장품', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['molvany-milk', 'bioderma-micellar', 'esnature-rice', 'beplain-mung', 'ragom-gel', 'bttr-milkfoam', 'estra-atobarrier', 'zeroid-foam', 'roundlab-birch'],
+    shopHead: '1차 2종 · 2차 7종 세안제',
+    ing: '1차는 밀크·미셀라, 2차는 약산성 폼',
+    ingNote: "클렌징 오일 대신 1차는 밀크·미셀라 워터로 가는 편이 좋아요",
+    prod: '세안제 9종(링크) · 프리메라 3C 팩폼은 쿠팡에 없음', dose: '1차 30초 · 2차 30초',
+    how: ['1차는 마른 손에 밀크·미셀라로 30초', '2차는 거품을 충분히 낸 뒤 30초 안에 헹구기'],
+    bans: ['클렌징 오일 과다 사용', '뜨거운 물 · 때수건으로 문지르기'],
+    why: '오일을 오래 두르면 유화제가 모낭에 남아 트러블이 반복돼요',
+    tip: '프리메라 3C 히알루론산 스파클링 팩폼은 쿠팡 파트너스 검색에 제품이 없어 링크를 붙이지 못했어요.',
+    am: [], pm: []
+  }
+);
+
+HOME['cos-fungal'] = ['선크림은 얇게, 하루 2~3번', '땀 흘린 뒤 바로 닦고 다시 바르기', '베개커버·수건은 자주 갈기'];
+HOME['cos-bacterial'] = ['베이스는 한 겹만 바르기', '씻을 때 문지르지 않기', '곪는 자리는 손대지 않기'];
+HOME['cos-both'] = ['새 제품은 3일에 하나만', '한 겹 얇게, 땀은 바로 닦기', '2주 반복되면 진료'];
+HOME['cos-cleanser'] = ['1차는 밀크·미셀라로 30초', '2차는 거품 내 30초 안에 헹구기', '세안 뒤 3분 안에 보습'];
+
+var COSMETIC_PICKS = [
+  {
+    id: 'aou-toneup', ing: '톤업 크림(자차 없음)', head: '에이오유',
+    product: '에이오유 톤업 뽀용 크림 01 화이트, 100ml, 1개',
+    brief: '에이오유 톤업 뽀용 크림',
+    desc: '톤업과 커버를 한 번에 하는 크림이에요. 다만 자외선 차단 기능이 없어서 선크림을 따로 발라야 해요.',
+    price: 18890, size: 100, su: 'ml',
+    url: 'https://link.coupang.com/a/jo56mZ0ht6',
+    note: '자외선 차단 기능이 없어 선크림을 따로 발라야 해요.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'chosungirl-tinted', ing: '틴티드 선크림 SPF50+', head: '조선미녀',
+    product: '조선미녀 데이스크린 틴티드 선크림 21W, 40ml, 1개',
+    brief: '조선미녀 데이스크린 21W',
+    desc: 'SPF50+ PA++++ 틴티드 선크림. 얇게 펴 발라 피부톤만 정돈하는 파데프리 베이스로 쓰기 좋아요.',
+    price: 16000, size: 40, su: 'ml',
+    url: 'https://link.coupang.com/a/jo58IiPbsO',
+    note: '15C·21W·23N·25W·29N 다섯 색 중 21W로 연결했어요.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'manyo-padefree', ing: '파데프리 선크림', head: '마녀공장',
+    product: '마녀공장 파데프리 선크림, 50ml, 1개',
+    brief: '마녀공장 파데프리 선크림',
+    desc: '가볍게 스며들어 파운데이션 없이 한 겹으로 마무리되는 선크림이에요. 모공이 막히는 느낌이 적어요.',
+    price: 12820, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo6ayrWmIe',
+    note: '릴스의 모이스처 타입은 쿠팡에 따로 없어 이 제품으로 봅니다.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'forestseoul-vegan', ing: '비건 파데프리 선크림', head: '포레스트 서울',
+    product: '포레스트 서울 비건 파데프리 선크림, 80ml, 1개',
+    brief: '포레스트 서울 비건 파데프리',
+    desc: '비건 처방의 파데프리 선크림. 80ml라 얼굴·목까지 넉넉히 바르기 좋고 백탁이 적은 편이에요.',
+    price: 20900, size: 80, su: 'ml',
+    url: 'https://link.coupang.com/a/jo6TDLGc56',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'starlike-padefree', ing: '톤업 선크림 SPF50+', head: '스타라이크',
+    product: '스타라이크 파데프리 톤업 선크림, 50ml, 1개',
+    brief: '스타라이크 파데프리 톤업',
+    desc: '무기자차 톤업 선크림. 보송하게 마무리되고 잡티를 살짝 가려 파데프리 베이스로 쓰기 좋아요.',
+    price: 16500, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo6Yi6AsAC',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sikmulnara-cover', ing: '톤업 커버 선크림', head: '식물나라',
+    product: '식물나라 뽀얀쌀 생기 톤업 커버 선크림, 50ml, 1개',
+    brief: '식물나라 뽀얀쌀 톤업 커버',
+    desc: '쌀 추출물을 넣은 톤업 커버 선크림. 톤을 화사하게 올려 주지만 두껍게 바르면 밀릴 수 있어요.',
+    price: 11170, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo608mWnLw',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'nume-collagen', ing: '콜라겐 톤업 선크림', head: '누메',
+    product: '누메 파데프리 콜라겐 톤업 선크림, 50ml, 1개',
+    brief: '누메 파데프리 콜라겐 톤업',
+    desc: '콜라겐을 넣은 촉촉한 톤업 선크림. 건조한 날 파데프리 베이스로 쓰기 좋아요.',
+    price: 24320, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo62Bg7Auy',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ckd-greenpropolis', ing: '커버 선크림', head: 'CKD',
+    product: 'CKD 그린프로폴리스 올커버리 선크림, 40ml, 1개',
+    brief: 'CKD 그린프로폴리스 올커버리',
+    desc: '프로폴리스를 넣은 커버 선크림. 붉은 자리를 살짝 덮어 주면서 한 겹으로 마무리돼요.',
+    price: 11880, size: 40, su: 'ml',
+    url: 'https://link.coupang.com/a/jo64wu1UZw',
+    note: '같은 상품에 40ml 2개 21,900원 구성도 있어요.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cosnori-toneup', ing: '톤업 선베이스', head: '코스노리',
+    product: '코스노리 유어 스킨 드레스 톤업 베이스 50ml, 포슬린',
+    brief: '코스노리 유어 스킨 드레스',
+    desc: '톤업 베이스로 쓰는 비건 제품. 포슬린 색이 붉은기를 눌러 주고 메이크업 밀착을 도와요.',
+    price: 19000, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo656G2F6O',
+    note: '포슬린·아이스·스노우 중 포슬린으로 연결했어요.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'anua-matte', ing: '톤업 커버', head: '아누아',
+    product: '아누아 매트 벗 글로우 커버베이지, 50ml, 1개',
+    brief: '아누아 매트 벗 글로우 커버',
+    desc: '매트하게 마무리되는 커버 베이지. 유분이 많은 날 파데프리 대신 한 겹 바르기 좋아요.',
+    price: 17190, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo67EWtLC8',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'laneige-waterbank', ing: '톤업 선크림', head: '라네즈',
+    product: '라네즈 워터뱅크 블루 톤업 선크림, 50ml, 1개',
+    brief: '라네즈 워터뱅크 블루 톤업',
+    desc: '블루 톤으로 붉은기를 정돈하는 톤업 선크림. 수분 장벽을 함께 챙겨 건조한 날에도 편해요.',
+    price: 16650, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7aD7fBe0',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'abib-glutathiosome', ing: 'CC 선크림', head: '아비브',
+    product: '아비브 글루타치온좀 CC 선크림 토닝, 50ml, 1개',
+    brief: '아비브 글루타치온좀 CC 토닝',
+    desc: 'CC 제형으로 톤을 고르게 맞추는 선크림. 나이아신아마이드와 세라마이드가 함께 들어 있어요.',
+    price: 14900, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7b87kZgG',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'beplain-sunmuse', ing: '톤업·코렉팅 선크림', head: '비플레인',
+    product: '비플레인 선뮤즈 톤업 앤 코렉팅 선크림, 50ml, 1개',
+    brief: '비플레인 선뮤즈 톤업',
+    desc: '보라 톤으로 노란기를 정돈하는 혼합자차 선크림. 촉촉하게 발려 파데프리 베이스로 좋아요.',
+    price: 15890, size: 50, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7dARO3c4',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'chasingrabbit-glow', ing: '톤업 선', head: '체이싱래빗',
+    product: '체이싱래빗 올어바웃 글로우 톤업 선, 70ml, 1개',
+    brief: '체이싱래빗 올어바웃 글로우',
+    desc: '윤기를 더하는 톤업 선. 70ml라 얼굴·목까지 넉넉히 바를 수 있고 광택이 은은해요.',
+    price: 26880, size: 70, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7fkuTFe0',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'molvany-milk', ing: '1차 밀크 클렌저', head: '몰바니',
+    product: '몰바니 프로틴 딥 밀크 클렌저, 200ml, 1개',
+    brief: '몰바니 프로틴 딥 밀크',
+    desc: '단백질 성분의 밀크 클렌저. 오일 대신 1차 세안으로 쓰고, 2차는 약산성 폼으로 마무리하세요.',
+    price: 21090, size: 200, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7g2dhm4i',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bioderma-micellar', ing: '1차 미셀라 워터', head: '바이오더마',
+    product: '바이오더마 센시비오 H2O, 500ml, 1개',
+    brief: '바이오더마 센시비오 H2O',
+    desc: '선크림과 노폐물을 닦아 내는 1차 세안용 워터. 마른 손에 화장솜으로 30초만 닦아 내세요.',
+    price: 13580, size: 500, su: 'ml',
+    url: 'https://link.coupang.com/a/jo5tAFjoaG',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'esnature-rice', ing: '2차 약산성 폼', head: '에스네이처',
+    product: '에스네이처 아쿠아 라이스 약산성 클렌징폼, 160ml, 1개',
+    brief: '에스네이처 아쿠아 라이스',
+    desc: '쌀 추출물을 넣은 약산성 폼. 부드러운 거품이 촉촉하게 씻어 2차 세안에 부담이 적어요.',
+    price: 14000, size: 160, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7inVTs7g',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'beplain-mung', ing: '2차 약산성 폼', head: '비플레인',
+    product: '비플레인 녹두 약산성 클렌징폼 120ml + 80ml, 200ml, 1세트',
+    brief: '비플레인 녹두 약산성',
+    desc: '녹두 추출물을 넣은 약산성 폼. 거품이 부드럽고 씻은 뒤 당김이 적어 매일 쓰기 좋아요.',
+    price: 15440, size: 200, su: 'ml',
+    url: 'https://link.coupang.com/a/jo5xXdc2qi',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ragom-gel', ing: '2차 젤 클렌저', head: '라곰',
+    product: '라곰 셀럽 젤 투 워터 클렌저, 170ml, 1개',
+    brief: '라곰 셀럽 젤 투 워터',
+    desc: '젤이 물처럼 풀리는 클렌저. 미온수로 30초만 씻어 내고 바로 보습으로 넘어가세요.',
+    price: 14000, size: 170, su: 'ml',
+    url: 'https://link.coupang.com/a/jo6K3XvrQi',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bttr-milkfoam', ing: '2차 밀크 투 폼', head: 'bttr',
+    product: 'bttr 하이드라 베어리 클렌징 밀크 투 폼, 150g, 1개',
+    brief: 'bttr 하이드라 베어리',
+    desc: '밀크가 거품으로 바뀌는 클렌저. 건조한 날 1·2차 세안을 한 번에 끝내고 싶을 때 맞아요.',
+    price: 27400, size: 150, su: 'g',
+    url: 'https://link.coupang.com/a/jo7kFFTqDs',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'estra-atobarrier', ing: '2차 약산성 폼', head: '에스트라',
+    product: '에스트라 아토베리어365 젠틀 포밍클렌저, 150ml, 1개',
+    brief: '에스트라 아토베리어365 폼',
+    desc: '향료를 넣지 않은 약산성 폼. 붉어지고 예민한 날 거품을 얹어 20초만 씻어 내기 좋아요.',
+    price: 12400, size: 150, su: 'ml',
+    url: 'https://link.coupang.com/a/jo5wy6S9pQ',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'zeroid-foam', ing: '2차 뽀득 폼', head: '제로이드',
+    product: '제로이드 포밍 클렌저, 240ml, 1개',
+    brief: '제로이드 포밍 클렌저',
+    desc: '피지와 노폐물을 뽀득하게 씻어 내는 폼. 유분이 많은 날 2차 세안으로 쓰고 30초 안에 헹구세요.',
+    price: 21890, size: 240, su: 'ml',
+    url: 'https://link.coupang.com/a/jo5vjEjY1Q',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'roundlab-birch', ing: '2차 수분 클렌저', head: '라운드랩',
+    product: '라운드랩 자작나무 수분 클렌저, 150ml, 1개',
+    brief: '라운드랩 자작나무 수분',
+    desc: '자작나무 수액을 넣은 수분 클렌저. 세안 뒤 당김이 적어 건조한 날 2차 세안에 어울려요.',
+    price: 13470, size: 150, su: 'ml',
+    url: 'https://link.coupang.com/a/jo7mHKIh7k',
+    acts: [], care: [], kit: []
+  }
+];
+
 /* ISG-DATA:KO:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
@@ -10558,7 +10885,279 @@ EN_HOME_EXTRA['body-bacne-malassezia'] = [
 Object.keys(EN_HOME_EXTRA).forEach(function (id) { HOME[id] = EN_HOME_EXTRA[id]; });
 
 /* ISG-DATA:EN:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, ROUTINE_BASE: ROUTINE_BASE },
+
+/* ---------------- 2026-12-12 🧴 sunscreen picks (Korean reel, @hee.__ni) ----------------
+   The Korean app lists the actual Coupang products; the English app keeps the same
+   structure with Amazon search links, like the rest of the English product list. */
+
+FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 Sunscreen picks', pro: true });
+FLOW.steps.q1.categories.push({ id: 'cosmetic', label: 'Sunscreen picks', emoji: '🧴', hint: 'Foundation-free · tone-up', options: ['cosmetic-pick'] });
+FLOW.steps.q1.options.push({ id: 'cosmetic-pick', label: 'Which foundation-free or tone-up sunscreen should I buy?', short: 'Sunscreen picks', icon: 'shield', group: 'cosmetic', hint: 'Fungal · bacterial · both · cleansers', next: 'q2cp' });
+
+FLOW.steps.q2cp = {
+  q: 'Which case fits your breakouts?',
+  sub: 'Fungal and bacterial folliculitis need different picks — the cleanser list is here too.',
+  options: [
+    { id: 'toneup-fungal', label: 'Foundation-free sunscreen — itchy, many the same size', short: 'Sunscreen · fungal', icon: 'itch', hint: 'Possible Malassezia', result: 'cos-fungal' },
+    { id: 'toneup-bacterial', label: 'Foundation-free sunscreen — red, sore and filled with pus', short: 'Sunscreen · bacterial', icon: 'pus', hint: 'Folliculitis', result: 'cos-bacterial' },
+    { id: 'toneup-both', label: 'Foundation-free sunscreen — both sound like me', short: 'Sunscreen · both', icon: 'spark', hint: 'Six overlap', result: 'cos-both' },
+    { id: 'cleanser-list', label: 'Show me the ten cleansers together', short: 'Cleansers', icon: 'foam', hint: 'Two first · nine second', result: 'cos-cleanser' }
+  ]
+};
+
+RESULTS.push(
+  {
+    id: 'cos-fungal', name: 'Fungal folliculitis — foundation-free sunscreens', short: 'Sunscreen · fungal', badge: 'Sunscreen picks', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover', 'nume-collagen', 'ckd-greenpropolis', 'cosnori-toneup'],
+    shopHead: 'Nine foundation-free and tone-up sunscreens for fungal breakouts',
+    ing: 'Light foundation-free sunscreen',
+    ingNote: "Sweat, heavy oils and fragrance worsen Malassezia breakouts, so these sit thin and wash off easily",
+    prod: 'Nine foundation-free sunscreens', dose: 'Two to three thin layers a day',
+    how: ['Reapply two to three times, thinly', 'After sweating, rinse with lukewarm water and reapply'],
+    bans: ['Heavily fragranced products', 'Reusing the same towel or pillowcase'],
+    why: 'Sealing thick makeup over sweat and oil blocks the follicle',
+    tip: 'Itchy bumps that all look the same need a doctor — antifungal treatment, not acne cream.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-bacterial', name: 'Bacterial folliculitis — foundation-free sunscreens', short: 'Sunscreen · bacterial', badge: 'Sunscreen picks', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover', 'anua-matte', 'laneige-waterbank', 'abib-glutathiosome', 'beplain-sunmuse', 'chasingrabbit-glow'],
+    shopHead: 'Eleven foundation-free and tone-up sunscreens for bacterial breakouts',
+    ing: 'Thin foundation-free or tone-up sunscreen',
+    ingNote: "Thick bases block the pore, so these finish in one layer and wash off easily",
+    prod: 'Eleven foundation-free sunscreens', dose: 'Two to three thin layers a day',
+    how: ['Keep the base to one thin layer', 'Rinse within 30 seconds without rubbing'],
+    bans: ['Heavy foundation', 'Picking or squeezing'],
+    why: 'A thick base blocks the pore and the inflammation keeps coming back',
+    tip: 'A large, painful, pus-filled lump needs a doctor first.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-both', name: 'Folliculitis, fungal or bacterial — safe sunscreens', short: 'Sunscreen · both', badge: 'Sunscreen picks', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['aou-toneup', 'chosungirl-tinted', 'manyo-padefree', 'forestseoul-vegan', 'starlike-padefree', 'sikmulnara-cover'],
+    shopHead: 'Six that suit either case',
+    ing: 'Foundation-free sunscreen for either case',
+    ingNote: "When both kinds appear together, start with products that made both lists",
+    prod: 'Six foundation-free sunscreens', dose: 'Two to three thin layers a day',
+    how: ['Change one product every three days', 'One thin layer; wipe sweat right away'],
+    bans: ['Heavily fragranced products', 'Changing several products at once'],
+    why: 'Swapping many products at once hides which one is the cause',
+    tip: 'Still recurring after two weeks — ask for a fungal and bacterial check.',
+    am: [], pm: []
+  },
+  {
+    id: 'cos-cleanser', name: 'The ten cleansers from the reel', short: 'Cleansers', badge: 'Sunscreen picks', status: 'ok', kind: 'cosmetics', cat: 'pore',
+    act: 'cosmetic', shopIds: [],
+    picks: ['molvany-milk', 'bioderma-micellar', 'esnature-rice', 'beplain-mung', 'ragom-gel', 'bttr-milkfoam', 'estra-atobarrier', 'zeroid-foam', 'roundlab-birch'],
+    shopHead: 'Two first cleansers · seven second cleansers',
+    ing: 'Milk or micellar first, low-pH foam second',
+    ingNote: "Cleansing oils carry a lot of base oil and emulsifier, so a milk cleanser or micellar water is the safer first step",
+    prod: 'Nine cleansers with links', dose: '30 seconds each step',
+    how: ['First cleanse: milk or micellar on dry hands, 30 seconds', 'Second: lather well and rinse within 30 seconds'],
+    bans: ['Overusing cleansing oil', 'Hot water or a scrubbing towel'],
+    why: 'Oil left on the skin keeps emulsifier in the pore and the bumps return',
+    tip: 'Primera 3C Hyaluronic Sparkling Pack Foam is not listed on Coupang Partners, so it has no link here.',
+    am: [], pm: []
+  }
+);
+
+HOME['cos-fungal'] = ['Sunscreen thin, two to three times', 'Wipe sweat and reapply', 'Change pillowcases and towels often'];
+HOME['cos-bacterial'] = ['One thin layer of base', 'No rubbing when you wash', 'Leave pus-filled spots alone'];
+HOME['cos-both'] = ['Change one product every three days', 'One thin layer; wipe sweat', 'Two weeks of repeats — get seen'];
+HOME['cos-cleanser'] = ['First cleanse 30 seconds', 'Second cleanse within 30 seconds', 'Moisturise within 3 minutes'];
+
+var COSMETIC_PICKS = [
+  {
+    id: 'aou-toneup', ing: 'Tone-up cream (no SPF)', head: 'AOU',
+    product: 'AOU Tone-up Cream 01 White',
+    brief: 'AOU Tone-up Cream',
+    desc: 'A tone-up cream that evens out colour but has no UV filter — wear a sunscreen underneath.',
+    q: 'AOU tone up cream',
+    note: 'No UV filter — layer a sunscreen underneath.',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'chosungirl-tinted', ing: 'Tinted sunscreen SPF50+', head: 'Beauty of Joseon',
+    product: 'Beauty of Joseon DayScreen Tinted Sunscreen 21W',
+    brief: 'BoJ DayScreen 21W',
+    desc: 'A tinted SPF50+ PA++++ sunscreen that evens the tone in one thin layer.',
+    q: 'Beauty of Joseon DayScreen tinted sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'manyo-padefree', ing: 'Foundation-free sunscreen', head: 'Manyo Factory',
+    product: 'Manyo Factory Pade-free Sunscreen',
+    brief: 'Manyo Pade-free',
+    desc: 'A light foundation-free sunscreen that sinks in fast and leaves little on the pore.',
+    q: 'Manyo Factory pade free sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'forestseoul-vegan', ing: 'Vegan foundation-free sunscreen', head: 'Forest Seoul',
+    product: 'Forest Seoul Vegan Pade-free Sunscreen',
+    brief: 'Forest Seoul Vegan',
+    desc: 'A vegan foundation-free sunscreen in a generous 80 ml tube with little white cast.',
+    q: 'Forest Seoul vegan sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'starlike-padefree', ing: 'Tone-up sunscreen SPF50+', head: 'Starlike',
+    product: 'Starlike Pade-free Tone-up Sunscreen',
+    brief: 'Starlike Tone-up',
+    desc: 'A mineral tone-up sunscreen that sets matte and blurs marks a little.',
+    q: 'Starlike tone up sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sikmulnara-cover', ing: 'Tone-up cover sunscreen', head: 'Sikmulnara',
+    product: 'Sikmulnara Rice Tone-up Cover Sunscreen',
+    brief: 'Sikmulnara Rice Tone-up',
+    desc: 'A rice-extract tone-up cover sunscreen that brightens the tone in one layer.',
+    q: 'rice tone up cover sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'nume-collagen', ing: 'Collagen tone-up sunscreen', head: 'Nume',
+    product: 'Nume Pade-free Collagen Tone-up Sunscreen',
+    brief: 'Nume Collagen Tone-up',
+    desc: 'A hydrating tone-up sunscreen with collagen for dry days.',
+    q: 'collagen tone up sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ckd-greenpropolis', ing: 'Cover sunscreen', head: 'CKD',
+    product: 'CKD Green Propolis All Cover Sunscreen',
+    brief: 'CKD Green Propolis',
+    desc: 'A propolis cover sunscreen that softens redness while finishing in one layer.',
+    q: 'green propolis cover sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cosnori-toneup', ing: 'Tone-up base', head: 'Cosnori',
+    product: 'Cosnori Your Skin Dress Vegan Tone-up Base 50 ml, Porcelain',
+    brief: 'Cosnori Tone-up Base',
+    desc: 'A vegan tone-up base in porcelain that knocks back redness and helps makeup sit.',
+    q: 'Cosnori tone up base porcelain',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'anua-matte', ing: 'Tone-up cover', head: 'Anua',
+    product: 'Anua Matte But Glow Cover Beige 50 ml',
+    brief: 'Anua Matte Cover Beige',
+    desc: 'A matte cover beige that stands in for foundation on oily days.',
+    q: 'Anua matte cover beige',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'laneige-waterbank', ing: 'Tone-up sunscreen', head: 'Laneige',
+    product: 'Laneige Water Bank Blue Tone-up Sunscreen 50 ml',
+    brief: 'Laneige Water Bank Blue',
+    desc: 'A blue tone-up sunscreen that calms redness and adds a moisture barrier.',
+    q: 'Laneige Water Bank blue tone up sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'abib-glutathiosome', ing: 'CC sunscreen', head: 'Abib',
+    product: 'Abib Glutathiosome CC Sunscreen Toning 50 ml',
+    brief: 'Abib CC Toning',
+    desc: 'A CC sunscreen with niacinamide and ceramides that evens the tone.',
+    q: 'Abib Glutathiosome CC sunscreen toning',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'beplain-sunmuse', ing: 'Tone-up correcting sunscreen', head: 'Beplain',
+    product: 'Beplain Sun Muse Tone-up & Correcting Sunscreen 50 ml',
+    brief: 'Beplain Sun Muse',
+    desc: 'A hybrid tone-up sunscreen with a violet tint that corrects yellow tones.',
+    q: 'Beplain Sun Muse tone up correcting sunscreen',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'chasingrabbit-glow', ing: 'Tone-up sun', head: 'Chasing Rabbit',
+    product: 'Chasing Rabbit All About Glow Tone-up Sun 70 ml',
+    brief: 'Chasing Rabbit Glow',
+    desc: 'A glow tone-up sun in a 70 ml tube with a soft, dewy finish.',
+    q: 'Chasing Rabbit All About Glow tone up sun',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'molvany-milk', ing: 'Step 1 milk cleanser', head: 'Molvany',
+    product: 'Molvany Protein Deep Milk Cleanser 200 ml',
+    brief: 'Molvany Milk',
+    desc: 'A protein milk cleanser for the first cleanse when oil feels too heavy.',
+    q: 'Molvany protein deep milk cleanser',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bioderma-micellar', ing: 'Step 1 micellar water', head: 'Bioderma',
+    product: 'Bioderma Sensibio H2O 500 ml',
+    brief: 'Bioderma Sensibio H2O',
+    desc: 'A micellar water that lifts sunscreen and grime in one 30-second pass.',
+    q: 'Bioderma Sensibio H2O micellar water',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'esnature-rice', ing: 'Step 2 low-pH foam', head: 'Esnature',
+    product: 'Esnature Aqua Rice Low-pH Cleansing Foam 160 ml',
+    brief: 'Esnature Aqua Rice',
+    desc: 'A rice low-pH foam with a soft lather that rinses without a tight feel.',
+    q: 'rice low pH cleansing foam',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'beplain-mung', ing: 'Step 2 low-pH foam', head: 'Beplain',
+    product: 'Beplain Mung Bean Low-pH Cleansing Foam 200 ml',
+    brief: 'Beplain Mung Bean',
+    desc: 'A mung-bean low-pH foam that cleans without stripping, for daily use.',
+    q: 'Beplain mung bean low pH cleansing foam',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'ragom-gel', ing: 'Step 2 gel cleanser', head: 'Ragom',
+    product: 'Ragom Celeb Gel to Water Cleanser 170 ml',
+    brief: 'Ragom Gel to Water',
+    desc: 'A gel that turns watery, best rinsed within 30 seconds and followed by moisturiser.',
+    q: 'gel to water cleanser',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'bttr-milkfoam', ing: 'Step 2 milk to foam', head: 'bttr',
+    product: 'bttr Hydra Barrier Cleansing Milk to Foam 150 g',
+    brief: 'bttr Milk to Foam',
+    desc: 'A milk that foams, for drying days when you want one cleansing step.',
+    q: 'milk to foam cleanser hydra barrier',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'estra-atobarrier', ing: 'Step 2 low-pH foam', head: 'Estra',
+    product: 'Estra Atobarrier365 Gentle Foaming Cleanser 150 ml',
+    brief: 'Estra Atobarrier365',
+    desc: 'A fragrance-free low-pH foam for red, reactive days: lather, leave 20 seconds, rinse.',
+    q: 'Atobarrier365 gentle foaming cleanser',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'zeroid-foam', ing: 'Step 2 squeaky-clean foam', head: 'Zeroid',
+    product: 'Zeroid Foaming Cleanser 240 ml',
+    brief: 'Zeroid Foaming Cleanser',
+    desc: 'A foam that lifts oil and grime clean for oily days, rinsed within 30 seconds.',
+    q: 'Zeroid foaming cleanser',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'roundlab-birch', ing: 'Step 2 hydrating cleanser', head: 'Round Lab',
+    product: 'Round Lab Birch Juice Moisturizing Cleanser 150 ml',
+    brief: 'Round Lab Birch',
+    desc: 'A birch-sap cleanser that leaves little tightness, good for dry days.',
+    q: 'Round Lab birch juice moisturizing cleanser',
+    acts: [], care: [], kit: []
+  }
+];
+
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 
