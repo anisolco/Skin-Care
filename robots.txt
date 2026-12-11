@@ -1,5 +1,6 @@
 # ISOL SKIN GUIDE — https://anisolco.github.io/Skin-Care/
-# 검색엔진과 AI 검색·크롤러 모두에게 전체 공개합니다. (최종 정리: 2026-12-09)
+# 검색엔진과 AI 검색·크롤러 모두에게 전체 공개합니다. (최종 정리: 2026-12-11)
+# AI 검색용 요약 파일: https://anisolco.github.io/Skin-Care/llms.txt
 
 User-agent: *
 Allow: /

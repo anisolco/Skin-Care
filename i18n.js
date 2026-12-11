@@ -53,8 +53,8 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
-      title: 'ISOL SKIN GUIDE — 피부 고민 가이드',
-      description: '오늘 피부 고민을 고르면 연고·성분·홈케어를 한 번에 정리해 주는 3분 피부 고민 가이드. 내 제품함과 매일 루틴 체크까지. 기록은 내 기기(브라우저)에만 저장됩니다.',
+      title: 'ISOL SKIN GUIDE — 51가지 피부 고민, 성분 54종 가이드',
+      description: '여드름·건조·모공·두피·바디까지 51가지 피부 고민을 고르면 약국 연고 16종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
       navAria: '주요 메뉴'
@@ -104,8 +104,8 @@ var ISG_UI = {
     proRequiredSuffix: ' — PRO pass needed',
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
-      title: 'ISOL SKIN GUIDE — Skin concern guide',
-      description: 'Pick today’s skin concern and get the ointment, ingredient and home care in one 3-minute guide — with My Shelf and a daily routine check. Your records stay on your own device.',
+      title: 'ISOL SKIN GUIDE — Skin concern guide: 51 concerns, 54 ingredients',
+      description: 'Pick from 51 skin, body, scalp and hair concerns and get 14 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
       ogLocale: 'en_US',
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
       navAria: 'Main menu'

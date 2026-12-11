@@ -19,9 +19,27 @@
 | `manifest.json` | 홈 화면에 추가할 때 쓰는 앱 정보 |
 | `icons/` | 홈 화면 아이콘(192·512·maskable), 애플 터치 아이콘(180), 파비콘(ico·32·16) — `attachments/2026-12-10/1000028133-a0554d3fa8f54fe18ea87fcddcc1d6cc.jpg` 기반 (2026-12-10 교체) |
 | `og-image.png` | 링크 미리보기 카드 (1200×630) — 왼쪽 액자 그림만 2026-12-10 교체, 글자는 그대로 |
-| `robots.txt` | 검색·AI 크롤러 허용 + `Sitemap:` 주소 (2026-12-09) |
-| `sitemap.xml` | 사이트맵 (홈 1개 · `lastmod` 2026-12-09) |
+| `robots.txt` | 검색·AI 크롤러 허용 + `Sitemap:`·`llms.txt` 안내 (2026-12-11) |
+| `sitemap.xml` | 사이트맵 (홈 · 영어 · 개인정보 3개 · `lastmod` 2026-12-11) |
+| `llms.txt` | AI 검색용 요약 — 51가지 고민·성분 54종·연고 16/14종·무료/PRO·가격·유의점 (2026-12-11) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
+
+## 검색·AI 노출 문구 최신화 (2026-12-11 밤)
+
+검색엔진·SNS 미리보기·AI 검색에 보이는 문구를 지금 서비스 스펙(고민 51 · 성분 54 · 연고 16/14 · 무료 3/PRO 48 · 12,900원/$9.99)에 맞췄습니다.
+기준값은 `data.js`에서 직접 센 값입니다 — 고민 51(피부 17·바디 11·두피 6·헤어 9·관리 8), 성분 54(9·9·9·8·6·9·4), 결과 136, 상품 링크 108, 연고 한국어 16·영어 14.
+
+- **`index.html`** — `<title>`·`meta[name="description"]`·`og:title`·`og:description`·`twitter:*`에 51가지 고민·성분 54종·연고 16종·무료 3가지를 넣었습니다.
+  JSON-LD `SoftwareApplication.description`의 옛 `40가지 고민 질문`을 **51가지**로, `featureList` 둘째 항을 `약국 연고 16종 · 성분표 54종`으로 고쳤습니다.
+  `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했습니다.
+- **`i18n.js`** — 화면이 언어에 따라 제목·설명을 바꾸는 `ISG_UI.ko.meta`·`ISG_UI.en.meta`도 같은 문구로 맞췄습니다(영어 제목은 검사 규칙에 맞춰 `ISOL SKIN GUIDE — Skin …`으로 시작).
+- **`en/index.html`** — `/?lang=en`으로 보내는 안내 페이지의 제목·설명·OG·트위터 미리보기도 새 영어 문구로 맞췄습니다(색인은 `noindex`, 원본은 `?lang=en`).
+- **`app.js`** — 이용약관 제1조의 `나머지 23가지` → **48가지**, 연고 주석 7종 → 16·14종, 영어 전면 무료 주석 정정.
+- **`data.js`** — 질문 흐름 주석의 `나머지 42개` → **48개**.
+- **`sitemap.xml`** — `lastmod` 2026-12-09 → **2026-12-11**(홈·영어). `geo_check.py`의 lastmod 기대값도 함께 올렸습니다.
+- **`llms.txt`** — 새 파일. ChatGPT·퍼플렉시티 등 AI 검색이 그대로 인용할 수 있게 서비스 범위·무료/PRO·가격·저장 방식·의학적 한계·주요 주소를 한국어·영어로 적었습니다.
+- 버전: `index.html`의 `?v=` 네 곳 `20261211i` → **`20261211j`**.
+- 검사: `run_tests.py` · `web_check.py` · `lang_check.py` · `geo_check.py` · `part_check.py` · `pair_check.py` · `cat_split_check.py` 통과(결과는 아래 검사 기록 참고).
 
 ## 바디 고민 4종 피클 미니앱 동기화 (2026-12-11 밤)
 
@@ -638,15 +656,18 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 - **`robots.txt`** — 모든 봇 허용 + AI 크롤러 명시 허용
   (`GPTBot`·`OAI-SearchBot`·`ChatGPT-User`·`PerplexityBot`·`Perplexity-User`·`ClaudeBot`·`Claude-User`·`Claude-SearchBot`·`Google-Extended`·`Applebot`·`Applebot-Extended`·`Yeti`·`Daumoa`),
   맨 아래 `Sitemap: https://anisolco.github.io/Skin-Care/sitemap.xml`.
-- **`sitemap.xml`** — 홈 1개(`https://anisolco.github.io/Skin-Care/`), `lastmod` 2026-12-09, `changefreq` weekly, `priority` 1.0.
-  단일 페이지 앱이라 URL은 하나이고, 고민별 주소 해시는 사이트맵에 넣지 않습니다.
+- **`sitemap.xml`** — 3개(`/` · `/?lang=en` · `privacy.html`), `lastmod` 2026-12-11, `changefreq` weekly, `priority` 1.0 · 0.9 · 0.3.
+  고민별 주소 해시는 사이트맵에 넣지 않습니다.
+- **`llms.txt`** — AI 검색용 요약 파일. 서비스 범위(고민 51·성분 54·연고 16/14), 무료 3/PRO 48, 가격(12,900원/$9.99),
+  저장 방식(localStorage), 의학적 한계, 주요 주소를 한국어·영어로 적었습니다.
 - **`index.html` <head>** — `<link rel="canonical">`, `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`,
   Schema.org JSON-LD `@graph`:
   - `WebSite` + `Person`(안이솔) — 발행자
-  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(51가지 고민·성분 54종·제품함 충돌·90일 달력 등),
+  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(51가지 고민·약국 연고 16종·성분 54종·제품함 충돌·90일 달력 등),
     `offers` 2개 — 무료 0원 / PRO 3개월 **12,900원**
   - `FAQPage` 5문항 — 레티놀·BHA 병용, 무료 범위, 성분 54종, 제품함 충돌, 설치·기록 저장 위치
-- 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`, `i18n.js`의 `ISG_UI.ko.proPrice`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구, 구글 폼·리틀리 안내 문구.
+- 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`, `i18n.js`의 `ISG_UI.ko.proPrice`·`ISG_UI.en.proPrice`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구, `llms.txt`, 구글 폼·리틀리 안내 문구.
+- 고민 수·성분 수를 바꿀 때 같이 맞출 곳: `index.html`의 제목·설명·OG·트위터·JSON-LD, `i18n.js`의 `ISG_UI.ko.meta`·`ISG_UI.en.meta`, `llms.txt`, `sitemap.xml`의 `lastmod`.
 - 검수: `python3 miniapps/skin-guide-checks/geo_check.py`
 
 ## 이용약관·환불정책 · 개인정보 처리방침 (2026-12-09)
@@ -804,7 +825,7 @@ python3 -m http.server 8080
   `hasMoisture()`는 아이크림을 보습 크림으로 세지 않게 고쳤고(보습 크림이 따로 남도록), 하단 팁에 "아이크림은 눈가 뼈 라인에 쌀알만큼, 레티날은 저녁만"(`mycare.eyeCream`)을 더했습니다.
 - **두 제품의 차이**는 `차이` 줄이 아니라 카드의 `alt` 한 줄로 적었습니다 — 아침(카페인·붓기·톤)과 저녁(레티날·주름·탄력)을 **시간대로 나눠 함께 쓰는 쌍**이라, 2026-12-10 사용자 지시("함께 쓰는 제품에는 `차이` 줄 없음")를 지켰습니다.
 - 영어판은 같은 고민·결과 id, 아마존 검색링크(`tag=anisolskin-20`)만 붙습니다(가격·단가 없음).
-- 자료 규모: 고민 선택지 51(웹·미니앱 공통 47+웹 전용 바디 4) · 결과 136 · 상품 108종.
+- 자료 규모: 고민 선택지 51(피부 17·바디 11·두피 6·헤어 9·관리 8) · 결과 136 · 상품 108종.
 
 ## `acts` ↔ 추천 성분 전수 점검 (2026-12-11)
 

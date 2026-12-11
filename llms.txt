@@ -1,0 +1,50 @@
+# ISOL SKIN GUIDE (이솔 스킨 가이드)
+
+> 피부 고민을 고르면 약국 연고·성분·홈케어·아침저녁 루틴을 한 번에 정리해 주는 한국어·영어 웹 가이드. 설치·로그인 없이 브라우저에서 바로 쓰고, 기록은 방문자 기기에만 저장됩니다. 의학적 진단·처방을 대신하지 않는 참고용 셀프케어 도구입니다.
+
+- 운영: 안이솔 (이솔스) · 문의: parkpureun419@gmail.com
+- 한국어: https://anisolco.github.io/Skin-Care/
+- English: https://anisolco.github.io/Skin-Care/?lang=en
+- 언어: 한국어 · English (같은 주소에서 `?lang=` 또는 화면의 언어 칩으로 전환)
+- 최종 갱신: 2026-12-11
+
+## 무엇을 하는 서비스인가
+
+- 고민 질문 **51가지** — 다섯 카테고리: 피부 17 · 바디 11 · 두피 6 · 헤어 9 · 관리 8. 고르면 세부 질문을 거쳐 결과 카드 **136개**로 이어집니다.
+- 결과 카드에는 추천 성분과 역할, 약국 연고(사용법·주의), 홈케어, 부위별(얼굴·두피·헤어·바디) 아침·저녁 루틴이 담깁니다.
+- **성분 사전 54종** — 보습·수분 9, 피부 장벽·유분 보호 9, 미백·색소침착 관리 9, 주름·탄력 8, 각질·모공 6, 진정·민감 9, 항산화·보호 4. 성분마다 역할·추천 피부·궁합·주의점이 정리돼 있습니다.
+- **약국 연고 16종**(한국어판) / **14종**(영어판) — 성분·바르는 순서·흡수 시간·주의.
+- 내 제품함 충돌 체크 — 가진 제품끼리 같이 쓰면 안 되는 조합(예: BHA와 레티놀 같은 날)을 경고.
+- 내 기록 — 증상 이모티콘과 그날 쓴 제품을 담는 90일 달력.
+- 상품 링크 108개 — 한국어는 쿠팡 파트너스, 영어는 아마존 어소시에이츠(`tag=anisolskin-20`) 대가성 링크입니다.
+
+## 무료와 PRO
+
+- 무료: 여드름·흔적 고민 3가지(올라옴·터짐·자국) 질문과 연고·성분표 54종.
+- PRO: 나머지 48가지 고민 질문 + 내 제품함 + 내 기록(90일 달력).
+- 가격: 한국어 3개월(90일) **12,900원** · 영어 3개월(90일) **US$9.99**.
+- 이용권 코드는 `SG-XXXX-XXXX` 형식이고, 코드를 등록한 브라우저 한 곳에서 등록일부터 90일 동안 열립니다.
+
+## 알려 둘 선
+
+- 이 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담해야 합니다.
+- 가격·제품 정보는 판매처에 따라 바뀔 수 있습니다. 실제 결제 가격은 판매처 화면을 기준으로 합니다.
+- 고민·제품함·루틴 기록은 서버로 보내지 않고 방문자 브라우저의 localStorage에만 저장됩니다. 운영자도 볼 수 없고, 기기를 바꾸거나 브라우저 기록을 지우면 사라집니다.
+- 방문 통계는 GoatCounter로 경로와 단계만 세며 쿠키·개인 식별자를 쓰지 않습니다.
+
+## English
+
+- 51 concern questions across five categories — Skin 17, Body 11, Scalp 6, Hair 9, Care & Actives 8 — leading to 136 result cards.
+- 54 ingredients in seven groups (hydration 9, barrier & oil 9, brightening 9, firmness 8, exfoliating 6, soothing 9, antioxidant 4), plus 14 OTC ointments with how-to-use and cautions.
+- My Shelf flags products that should not be used on the same day (e.g. BHA with retinol), and My Log is a 90-day calendar of symptoms and products.
+- Free: the three acne and mark questions (coming up, popped, marks) and the 54-ingredient reference. PRO: the other 48 questions, My Shelf and My Log.
+- PRO pass: 3 months (90 days) for US$9.99; a code opens in one browser for 90 days from registration.
+- Reference only — not medical diagnosis or prescription. Consult a dermatologist if symptoms persist.
+- Records stay in your browser's localStorage; the operator cannot see them.
+
+## 주요 페이지
+
+- [한국어 홈](https://anisolco.github.io/Skin-Care/): 51가지 고민 질문 · 연고·성분표 · 제품함 · 내 기록
+- [English home](https://anisolco.github.io/Skin-Care/?lang=en): concerns, ingredients, My Shelf, My Log
+- [개인정보 처리방침 · Privacy Policy](https://anisolco.github.io/Skin-Care/privacy.html)
+- [사이트맵](https://anisolco.github.io/Skin-Care/sitemap.xml)
