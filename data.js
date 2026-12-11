@@ -2210,8 +2210,8 @@ var RESULTS = [
   {
     id: 'inner-acne', name: '이너뷰티 — 여드름·피지', short: '여드름 영양제', badge: '이너뷰티 · 여드름', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['zinc-bio', 'b5-jarrow'],
-    rankWhy: '아연·B5 함량이 15~30mg·500mg 범위에 맞는지 → 1일 1정으로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['zinc-bio', 'omega3-kirkland', 'b5-jarrow'],
+    rankWhy: '아연·오메가3·B5를 실제로 담았는지 → 1일 1정으로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '아연 15~30mg · 오메가3 · 판토텐산(B5)',
     ingNote: '아연이 피지와 염증 반응을, 오메가3가 균형을 도와요',
     prod: '아연 15~30mg · 오메가3 · 판토텐산', prodK: '영양제', dose: '아연은 식후 1일 1회',
@@ -2223,8 +2223,8 @@ var RESULTS = [
   {
     id: 'inner-dry', name: '이너뷰티 — 건조·장벽', short: '건조 영양제', badge: '이너뷰티 · 장벽', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['ceramide-phyto', 'ha-nutricost'],
-    rankWhy: '세라마이드·히알루론산을 실제로 담았는지 → 1일 1정인지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['ceramide-phyto', 'ha-nutricost', 'omega3-kirkland'],
+    rankWhy: '세라마이드·히알루론산·오메가3를 실제로 담았는지 → 1일 1정인지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '식물성 세라마이드 · 저분자 히알루론산 · 오메가3',
     ingNote: '세라마이드는 장벽 재료, 히알루론산은 수분을 붙잡아요',
     prod: '피토세라마이드 · 저분자 히알루론산 · 오메가3', prodK: '영양제', dose: '세라마이드 1일 1회',
@@ -5003,6 +5003,16 @@ var SHOP_LINKS = [
     product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)',
     price: 31900, pk: 120, pu: '포',
     oy: [{ url: 'https://oy.run/vs5plSt6aTyUti', product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)', price: 31900, pk: 120, pu: '포', gift: '' }],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'omega3-kirkland', ing: '오메가3 rTG', inner: true,
+    short: '커클랜드 오메가3 180정', feel: 'rTG 오메가3 · 1일 1캡슐',
+    good: 'rTG 오메가3 대용량 180정 · 1일 1캡슐 · 180일분',
+    desc: 'EPA·DHA를 rTG 형태로 담은 180정 대용량이에요. 아연과 함께 챙기는 조합으로 많이 먹고, 혈전약을 먹는다면 의사와 먼저 상의하세요.',
+    product: '커클랜드 시그니춰 슈퍼 오메가3 rTG 대용량, 180정, 1개',
+    price: 28240, pk: 180, pu: '캡슐',
+    url: 'https://link.coupang.com/a/joQJdrHPie',
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-12 뷰티 디바이스·도구 — 쿠팡 파트너스 · 올리브영 큐레이터 실발급 ---- */
