@@ -56,9 +56,12 @@ var ISG_UI = {
       codeNote: '신규 앱 사용자 · 25,000원 이상 주문 시 최대 30,000원 할인. Temu 앱에서 상품을 담고 결제할 때 코드를 입력하세요.',
       naverK: '네이버 스토어', naverMini: '네이버', naverAria: ' 네이버 스토어에서 보기',
       pickTitle: '이 고민 인기 제품', diffK: '차이', cardAria: '이 고민 인기 제품 두 개',
-      /* 대표 상품 블록 제목 — `성분명 + 대표 상품` (2026-12-10) */
+      /* 대표 상품 블록 제목 — 블록에 든 성분을 모두 적습니다 (2026-12-12 전수 점검)
+         4가지가 넘으면 한 성분만 골라 쓰지 않고 묶어서 말합니다. */
       titleMain: '대표 상품', titleWash: '세안제 대표 상품', titleEye: '이 케어 대표 용품',
-      titleFallback: '대표 상품', nameJoin: '·', titleMax: 12 },
+      titleFallback: '대표 상품', nameJoin: '·',
+      titleMany: '추천 성분 대표 상품', titleInner: '추천 영양제', titleManyInner: '추천 성분 영양제',
+      titleTool: '추천 도구', titleManyTool: '추천 도구·용품' },
     proRequiredSuffix: ' — PRO 이용권 필요',
     /* 72시간 무료 체험 배너 (2026-12-11 사용자 지시) — 체험 중에는 머리 위에 남은 시간을 보여 줍니다 */
     free: { preview: '전체 기능 2분 맛보기 중', previewLeft: '남은 시간 {m}분 {s}초',
@@ -125,8 +128,10 @@ var ISG_UI = {
       codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',
       naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
       pickTitle: 'Popular picks for this concern', diffK: 'Difference', cardAria: 'Two popular picks for this concern',
-      titleMain: 'Picks', titleWash: 'Cleanser picks', titleEye: 'Eye care picks',
-      titleFallback: 'Key products', nameJoin: ' · ', titleMax: 26 },
+      titleMain: 'picks', titleWash: 'Cleanser picks', titleEye: 'Eye care picks',
+      titleFallback: 'Key products', nameJoin: ' · ',
+      titleMany: 'Top ingredient picks', titleInner: 'supplement picks', titleManyInner: 'Top supplement picks',
+      titleTool: 'tool picks', titleManyTool: 'tool and product picks' },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
     proRequiredSuffix: ' — PRO pass needed',
     free: { preview: '2-minute full preview', previewLeft: '{m}m {s}s left',

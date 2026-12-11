@@ -1420,7 +1420,6 @@ var RESULTS = [
   /* ---- 바디 고민 5종 (2026-12-10 밤 · 사용자가 넣기로 고른 항목) ---- */
   {
     id: 'body-bacne', name: '등·가슴 여드름(등드름)', short: '등드름·가슴드름', badge: '바디 트러블 케어', status: 'sensitive', cat: 'body',
-    shopHead: '살리실산(BHA)·징크 대표 상품',
     act: 'bodybha', acts: ['bodybha'],
     shopIds: ['body-wash', 'body-mist'],
     ing: '살리실산(BHA) + 징크·나이아신아마이드',
@@ -1577,10 +1576,10 @@ var RESULTS = [
   },
   {
     id: 'eye-wrinkle', name: '눈가 잔주름·다크서클 (아이크림 케어)', short: '눈가 잔주름·다크서클', badge: '눈가 케어 가이드', status: 'ok', cat: 'eye',
+    shopHead: '카페인 · 레티날 대표 상품',
     act: 'retinal',
     acts: ['retinal'],
     shopIds: ['eye-caffeine-cream', 'eye-retinal-cream'],
-    shopHead: '카페인 · 레티날 대표 상품',
     ing: '카페인·나이아신아마이드 + 레티날',
     ingNote: "카페인이 붓기·칙칙함을, 레티날이 잔주름·탄력을 맡아요",
     alt: '아침은 카페인 아이크림(붓기·톤), 저녁은 레티날 아이크림(잔주름·탄력) — 시간대를 나눠 쓰는 조합이에요.',
@@ -3843,6 +3842,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'madecassoside', ing: '병풀·마데카소사이드',
+    head: '병풀',
     short: '마데카 크림', feel: '가볍게 펴바르는 진정 크림',
     desc: '병풀 유래 마데카식애씨드·아시아티코사이드에 판테놀·알란토인. 산뜻한 크림이지만 시트러스·라벤더 향이 있어 향에 예민하면 주의.',
     size: 80, su: 'ml',
@@ -3894,6 +3894,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'bakuchiol', ing: '바쿠치올·저자극 레티놀',
+    head: '바쿠치올',
     short: '레티놀 시카 앰플', feel: '순한 레티놀 대체 앰플',
     desc: '레티놀 0.03%(1,000IU/g)에 시카·나이아신아마이드를 더한 산뜻한 앰플. 저녁에만, 다음 날 자외선 차단은 필수예요.',
     size: 30, su: 'ml',
@@ -3978,6 +3979,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'acid-shampoo', ing: '약산성 두피 샴푸',
+    head: '약산성 샴푸',
     short: '약산성 두피 샴푸', feel: '매일 쓰는 순한 샴푸',
     desc: '약산성 두피 샴푸. 매일 써도 당김이 적어 민감·건조 두피에 맞고, 미온수로 1분 안에 헹궈 두피 열을 줄이세요.',
     size: 500, su: 'ml',
@@ -4074,6 +4076,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleansing-oil', ing: '블랙헤드 클렌징 오일',
+    head: '클렌징 오일',
     short: '블랙헤드 클렌징 오일', feel: '선크림·피지 녹이는 오일',
     desc: 'PHA를 더한 클렌징 오일. 선크림·피지를 녹여 내고 물로 깨끗이 씻기며, 블랙헤드가 많은 코·턱에 30초 문지르세요.',
     size: 300, su: 'ml',
@@ -4083,6 +4086,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'sun-cream', ing: '순한 선크림 SPF50+',
+    head: '선크림',
     short: '독도 선크림', feel: '매일 바르는 자외선 차단',
     desc: '유기자차 SPF50+ PA++++. 무향·무에탄올 수분 제형이라 매일 얼굴에 바르기 좋고, 두 시간마다 덧바르세요.',
     size: 50, su: 'ml',
@@ -4094,6 +4098,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'dandruff-shampoo', ing: '지루성 두피 샴푸',
+    head: '지루성 샴푸',
     short: '메르필 지루성 샴푸', feel: '비듬·각질 두피용 샴푸',
     desc: '지루성 두피용 약산성 샴푸. 비듬·각질과 냄새를 겨냥해 주 2~3회, 거품을 3~5분 두고 헹구면 더 좋아요.',
     size: 310, su: 'ml',
@@ -4103,6 +4108,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleanser-acne', ing: '여드름·지성 약산성 젤 클렌저',
+    head: '약산성 젤 클렌저',
     short: '약산성 젤 폼', feel: '피지 씻는 젤 클렌저',
     desc: '약산성 젤 폼. 피지를 씻어 내면서도 당김이 적어 지성·여드름 피부의 매일 세안에 맞고, 30초 안에 헹구세요.',
     size: 200, su: 'ml',
@@ -4114,6 +4120,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleanser-dry', ing: '건조·속당김·민감용 순한 밀크 클렌저',
+    head: '밀크 클렌저',
     short: '세타필 클렌저', feel: '속당김 적은 밀크 클렌저',
     desc: '밀크 타입 순한 클렌저. 거품 없이 닦아 내 속당김이 적고, 건조·민감 피부의 아침 세안이나 물 세안이 따가울 때 좋아요.',
     size: 473, su: 'ml',
@@ -4125,6 +4132,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-wash', ing: '등드름·모공각화증 각질제거 바디워시',
+    head: '등드름 바디워시',
     short: 'SA 바디워시', feel: '피지·각질 씻는 바디워시',
     desc: '살리실산을 더한 바디워시. 등·가슴 피지와 팔뚝 닭살을 씻어 내고, 1~2분 두었다 헹구면 각질이 덜 쌓여요.',
     size: 473, su: 'ml',
@@ -4137,6 +4145,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'eye-warm-mask', ing: '마이봄샘 온찜질용 온열 안대',
+    head: '온열 안대',
     short: '온열 안대', feel: '마이봄샘 온찜질 도구',
     desc: '충전식 무선 온열 안대. 전자레인지 없이 따뜻한 온찜질로 마이봄샘 기름을 녹여, 10분씩 하루 1~2회 눈이 뻑뻑할 때.',
     product: '모레아 C타입 무선 온열 안대 (충전기 포함 구성), gray, MOR01',
@@ -4145,6 +4154,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'eye-lid-cleanser', ing: '눈꺼풀 세정 티슈·리드 클리너',
+    head: '리드 클리너',
     short: '리드 클리너', feel: '눈꺼풀 위생 티슈',
     desc: '눈꺼풀 세정제. 속눈썹 뿌리의 눈곱·화장 잔여물을 닦아 다래끼·눈꺼풀 염증을 줄이며, 눈에 직접 넣지 마세요.',
     pk: 30, pu: '매',
@@ -4175,6 +4185,7 @@ var SHOP_LINKS = [
      home: true → 결과 카드에서 '성분' 대신 '생활템'으로 묶어 보여 줍니다. */
   {
     id: 'face-towel', ing: '일회용 순면 페이스 타월', tag: '일회용 타월', home: true,
+    head: '페이스 타월',
     short: '일회용 페이스타월', feel: '위생용 일회용 타월',
     desc: '일회용 순면 타월. 물기·세균 묻은 수건 대신 한 장씩 써서 여드름·트러블 반복을 줄이고, 100매입 2개로 오래 써요.',
     pk: 200, pu: '매',
@@ -4184,6 +4195,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cotton-pad', ing: '순면 5겹 화장솜', tag: '5겹 화장솜', home: true,
+    head: '화장솜',
     short: '5겹 화장솜', feel: '결 관리용 화장솜',
     desc: '5겹 화장솜. 두툼해 토너를 적셔 닦아도 밀리지 않고, 한 장을 갈라 쓰면 두 배로 오래 써요.',
     pk: 160, pu: '개',
@@ -4193,6 +4205,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'humidifier', ing: '탁상용 미니 가습기', tag: '미니 가습기', home: true,
+    head: '미니 가습기',
     short: '미니 가습기', feel: '건조한 방 습도 채우기',
     desc: '600ml USB 미니 가습기. 책상 옆에서 건조한 방 습도를 40~60%로 올려 주고, 물은 매일 갈아 세균 번식을 막으세요.',
     product: '홈플래닛 무드 라이팅 미스트 분사 USB 미니 가습기 600ml, 화이트, LLD-J261',
@@ -4201,6 +4214,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'pillowcase', ing: '순면 베개커버', tag: '베개커버', home: true,
+    head: '베개커버',
     short: '베개커버', feel: '베개 위생 관리',
     desc: '지퍼형 순면 베개커버 2장. 일주일에 두 번 갈아 주면 뺨·턱 트러블이 줄고, 지퍼라 베개가 밀리지 않아요.',
     pk: 2, pu: '장',
@@ -4210,6 +4224,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'shave-gel', ing: '순한 저자극 쉐이빙 젤', tag: '쉐이빙 젤', home: true,
+    head: '쉐이빙 젤',
     short: '쉐이빙 젤', feel: '면도 자극 줄이는 젤',
     desc: '민감 피부용 쉐이빙 젤. 면도날이 피부에 덜 끌리게 막을 만들어 자극·붉은기를 줄이며, 면도 뒤엔 무향 보습제를 바르세요.',
     size: 195, su: 'g',
@@ -4290,6 +4305,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'fatty-acids', ing: '리놀레산(지방산) 로즈힙 오일',
+    head: '리놀레산',
     short: '로즈힙 오일', feel: '결 유연하게 하는 오일',
     desc: '리놀레산이 많은 로즈힙 오일. 거친 결을 유연하게 하고, 크림에 1~2방울 섞거나 마지막에 얇게 덮어요.',
     size: 30, su: 'ml',
@@ -4533,6 +4549,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 바디·헤어 전용 10종 (두피 스케일러·토닉, 등드름 미스트, 락틱·우레아, 튼살·셀룰라이트·착색) ---- */
   {
     id: 'scalp-scaler', ing: '두피 스케일러',
+    head: '두피 스케일러',
     short: '라보에이치 스케일러', feel: '지성·각질 두피 주 1~2회',
     desc: '씨솔트·살리실산 스케일러. 샴푸 전 두피에 2~3분 문질러 헹구면 묵은 각질·냄새가 덜해지고, 주 1~2회면 충분해요.',
     size: 208, su: 'g',
@@ -4542,6 +4559,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-tonic', ing: '두피 진정 시카 토닉',
+    head: '시카 두피 토닉',
     short: '라운드랩 소나무 토닉', feel: '건조·민감 두피 수분 진정',
     desc: '소나무·시카 두피 토닉. 건조하고 예민한 두피에 수분을 채워 당김을 줄이고, 샴푸 후 물기를 뺀 두피에 뿌려 두드려요.',
     size: 100, su: 'ml',
@@ -4551,6 +4569,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-tonic-teatree', ing: '지성 두피 티트리 토닉',
+    head: '티트리 두피 토닉',
     short: '아로마티카 티트리 토닉', feel: '지성·비듬 두피 가볍게',
     desc: '티트리 퓨리파잉 토닉. 지성·비듬 두피의 냄새와 열감을 가볍게 잡고, 뿌린 뒤 드라이로 시원하게 말리면 더 산뜻해요.',
     size: 100, su: 'ml',
@@ -4560,6 +4579,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-mist', ing: '등드름 BHA 바디 미스트',
+    head: '등드름 BHA 미스트',
     short: '낫포유 바디미스트', feel: '샤워 뒤 등·가슴에 뿌리는 BHA',
     desc: '만델릭·베타인살리실레이트·LHA를 담은 분사형 미스트. 등·가슴에 뿌려 피지·트러블을 겨냥하지만 에탄올이 있어 민감하면 따끔해요.',
     size: 200, su: 'ml',
@@ -4587,6 +4607,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'bio-oil', ing: '바이오오일 (튼살·보습)',
+    head: '바이오오일',
     short: '바이오오일', feel: '붉은 튼살 마사지 오일',
     desc: '붉은 튼살 마사지 오일. 비타민A·E와 식물성 오일로 보습하며 하루 2번 돌리듯 마사지하고, 임신 중엔 성분 확인부터.',
     size: 200, su: 'ml',
@@ -4597,6 +4618,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'stretch-cream', ing: '튼살크림 (세라마이드)',
+    head: '튼살크림',
     short: '일리윤 튼살크림', feel: '흰 튼살 두껍게 보습',
     desc: '세라마이드 튼살크림. 흰 튼살은 흔적을 옅게 하기보다 보습을 두껍게 유지하는 게 핵심이라, 하루 2번 넉넉히.',
     size: 330, su: 'ml',
@@ -4628,6 +4650,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 바디 고민 5종 전용 2종 (땀·체취) ---- */
   {
     id: 'deo-stick', ing: '무향 미네랄 데오도란트 스틱',
+    head: '데오도란트',
     short: '크리스탈 데오 스틱', feel: '겨드랑이 무향 데오도란트',
     desc: '무향 미네랄 데오도란트 스틱 40g. 씻고 완전히 말린 겨드랑이에 두세 번 굴려 바르고, 향·알루미늄 없이 냄새만 잡아요.',
     size: 40, su: 'g',
@@ -4637,6 +4660,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-wash-deo', ing: '데오리셋 바디워시',
+    head: '데오 바디워시',
     short: '랩신 제로시스', feel: '땀·체취 씻어 내는 워시',
     desc: '땀·체취용 데오리셋 바디워시 500ml. 겨드랑이·가슴·발을 거품으로 씻고 1분 안에 헹구면 냄새 원인 균과 피지가 덜 남아요.',
     size: 500, su: 'ml',
@@ -4647,6 +4671,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 헤어 고민 5종 전용 7종 + 기존 아르간 오일 1종 (열·윤기·컬러·엉킴·정전기) ---- */
   {
     id: 'heat-mist', ing: '히트 프로텍트 미스트',
+    head: '히트 프로텍트 미스트',
     short: '토코보 히트 프루프', feel: '드라이·고데기 전 뿌리는 미스트',
     desc: '아미노산·실리콘 히트 프로텍트 미스트 100ml. 젖은 모발에 뿌려 1~2분 말린 뒤 열기구를 쓰면 큐티클 손상이 덜해요.',
     size: 100, su: 'ml',
@@ -4657,6 +4682,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'heat-essence', ing: '열 보호 헤어 에센스',
+    head: '열 보호 에센스',
     short: '미센트01 헤어에센스', feel: '열기구 전 소량 펴 바르는 에센스',
     desc: '열보호 표기 헤어 에센스 200ml. 고데기·드라이 전 모발에 소량 펴 바르고, 젖은 채로 열기구를 대지 않게 마른 뒤 쓰세요.',
     size: 200, su: 'ml',
@@ -4666,6 +4692,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'silk-gloss-oil', ing: '실크 단백질 광택 오일',
+    head: '실크 광택 오일',
     short: '실크테라피 오리지널', feel: '마른 끝에 윤기 한 펌프',
     desc: '실크 단백질 광택 에센스 130ml. 마른 모발 끝에 1~2펌프만 발라 큐티클을 코팅하고, 칙칙한 겉면을 매끈하게 정돈해 윤기를 살려요.',
     size: 130, su: 'ml',
@@ -4676,6 +4703,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'purple-shampoo', ing: '보색(퍼플) 샴푸',
+    head: '퍼플 샴푸',
     short: '파놀라 노옐로우', feel: '노란기 잡는 보라색 샴푸',
     desc: '노옐로우 보색샴푸 1L. 보라 색소가 탈색모의 노란기를 중화하고, 3~5분 두었다 헹구되 매일보다 주 2~3회 일반 샴푸와 번갈아 쓰세요.',
     size: 1000, su: 'ml',
@@ -4685,6 +4713,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'color-treatment', ing: '컬러 케어 트리트먼트',
+    head: '컬러 트리트먼트',
     short: '헤어플러스 컬러본드', feel: '염색모 색 유지 보색 트리트먼트',
     desc: '보라 피그먼트 컬러 트리트먼트 300ml. 염색·탈색모의 노란기를 중화하며 단백질로 채우고, 샴푸 후 2~3분 두었다 헹구세요.',
     size: 300, su: 'ml',
@@ -4694,6 +4723,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'detangle-mist', ing: '디탱글링 노워시 미스트',
+    head: '디탱글링 미스트',
     short: '미쟝센 엉킴제로', feel: '젖은 머리 빗질 전에 뿌리기',
     desc: '엉킴 해소 노워시 트리트먼트 미스트 150ml. 타월 드라이 후 엉킨 부위에 뿌리고 넓은 살 빗으로 끝부터 빗으면 끊어짐 없이 풀려요.',
     size: 150, su: 'ml',
@@ -4704,6 +4734,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'leavein-treatment', ing: '노워시 트리트먼트 (단백질·오일)',
+    head: '노워시 트리트먼트',
     short: '실크테라피 노워시', feel: '샴푸 뒤 뿌리고 마는 노워시',
     desc: '젖은 모발에 뿌려 마는 노워시 트리트먼트 200ml. 단백질과 오일이 모발을 코팅해 엉킴·정전기를 줄이고 드라이 시간도 짧아져요.',
     size: 200, su: 'ml',
@@ -4713,6 +4744,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'flyaway-stick', ing: '잔머리 픽서 스틱',
+    head: '잔머리 픽서',
     short: '아임핑키 잔머리 스틱', feel: '마무리 잔머리 눌러 붙이기',
     desc: '잔머리 픽서 스틱 왁스 20g. 마른 머리 잔머리에 쓱쓱 문질러 눌러 붙이고, 기름지지 않게 소량만 써야 떡지지 않아요.',
     size: 20, su: 'g',
@@ -4723,6 +4755,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'anti-static-cream', ing: '프리즈 컨트롤 헤어 크림',
+    head: '프리즈 컨트롤 크림',
     short: '실크테라피 프리즈 크림', feel: '정전기·부스스함 눌러 주는 크림',
     desc: '정전기·부스스함용 헤어 크림 에센스. 마른 머리에 소량 펴 바르면 수분 밸런스를 맞춰 들뜬 잔머리와 겉면을 차분하게 정돈해요.',
     size: 300, su: 'ml',
@@ -4733,6 +4766,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
   {
     id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
+    head: '티트리 샴푸',
     short: '아로마티카 티트리 샴푸', feel: '지성·냄새 두피 매일 세정',
     desc: '티트리 퓨리파잉 샴푸. 지성 두피의 피지·냄새를 매일 세정으로 잡고, 미온수로 1분 안에 헹궈 열과 냄새를 줄이세요.',
     size: 400, su: 'ml',
@@ -4742,6 +4776,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-salt-scaler', ing: '씨솔트 두피 스케일러',
+    head: '씨솔트 두피 스케일러',
     short: '닥터포헤어 씨솔트', feel: '샴푸 전 주 1~2회 각질·피지',
     desc: '씨솔트 두피 스케일러. 샴푸 전 주 1~2회 두피에 문질러 각질·피지를 벗기고, 긁지 말고 손끝으로 원을 그리세요.',
     size: 250, su: 'g',
@@ -4751,6 +4786,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cica-shampoo', ing: '약산성 시카 진정 샴푸',
+    head: '시카 샴푸',
     short: '라운드랩 소나무 샴푸', feel: '건조·가려운 두피 순하게',
     desc: '약산성 시카 샴푸. 건조하고 가려운 두피를 순하게 씻어 당김을 줄이고, 두피에 거품을 30초 두었다 헹구세요.',
     size: 400, su: 'ml',
@@ -4760,6 +4796,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-moist-ampoule', ing: '두피 보습 앰플',
+    head: '두피 보습 앰플',
     short: '두피부 드라이 앰플', feel: '건조 두피 수분 잠금',
     desc: '두피 보습 드라이 앰플. 샴푸 후 물기를 살짝 뺀 두피에 뿌려 수분을 잠그고, 끈적임 없이 마무리되는 타입이에요.',
     size: 250, su: 'ml',
@@ -4769,6 +4806,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ryo-hairloss-shampoo', ing: '탈모증상완화 기능성 샴푸',
+    head: '탈모 샴푸',
     short: '려 함빛 샴푸', feel: '기능성 샴푸 매일',
     desc: '탈모증상완화 기능성 샴푸. 손상모 영양까지 겸해 매일 쓰기 좋고, 두피에 거품을 1~2분 두었다 미온수로 헹구세요.',
     size: 960, su: 'ml',
@@ -4778,6 +4816,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'laboh-tonic', ing: '두피강화 토닉세럼',
+    head: '두피 토닉세럼',
     short: '라보에이치 토닉세럼', feel: '가르마·정수리 뿌리 케어',
     desc: '두피강화 토닉세럼. 가르마·정수리 뿌리에 1~2ml씩 발라 두드리고, 드라이 전에 써서 흡수를 돕는 제품이에요.',
     size: 100, su: 'ml',
@@ -4787,6 +4826,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cooling-scalp-mist', ing: '쿨링 두피 미스트',
+    head: '쿨링 두피 미스트',
     short: '제이숲 쿨링 미스트', feel: '열 오를 때 수시로',
     desc: '두피 쿨링 미스트. 열이 오르고 땀이 찰 때 두피에 수시로 뿌려 열감을 낮추고, 뿌린 뒤 손끝으로 가볍게 두드려요.',
     size: 200, su: 'ml',
@@ -4796,6 +4836,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-spa-tonic', ing: '헤드스파 진정 토닉',
+    head: '진정 두피 토닉',
     short: '쿤달 두피 토닉', feel: '샴푸 뒤 붉은 두피 진정',
     desc: '헤드스파 진정 토닉. 샴푸 뒤 붉어진 두피에 수분과 진정을 더하고, 뿌린 뒤 드라이로 시원하게 마무리하면 좋아요.',
     size: 100, su: 'ml',
@@ -4806,6 +4847,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 머릿결 전용 8종 (푸석·손상모·반곱슬·가느다란 모발) ---- */
   {
     id: 'hair-mist', ing: '판테놀 노워시 수분 미스트',
+    head: '판테놀 미스트',
     short: '미샤 데미지드 미스트', feel: '타월 드라이 뒤 뿌리는 수분 미스트',
     desc: '판테놀 노워시 수분 미스트. 타월 드라이 뒤 모발에 뿌려 헹구지 않고 수분을 채우며, 끝이 뻣뻣한 날 여러 번 뿌려도 돼요.',
     size: 200, su: 'ml',
@@ -4815,6 +4857,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'argan-oil', ing: '아르간 오일 헤어세럼',
+    head: '아르간 오일',
     short: '하라즈 아르간 오일', feel: '끝부분에 1~2펌프 가볍게',
     desc: '아르간 오일 헤어 세럼. 모발 끝에 1~2펌프만 발라 윤기를 더하고, 뿌리까지 바르면 금방 무거워지니 끝부분만.',
     size: 100, su: 'ml',
@@ -4824,6 +4867,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'unove-treatment', ing: '단백질·아미노산 트리트먼트',
+    head: '단백질 트리트먼트',
     short: '어노브 딥 데미지 EX', feel: '끊어진 손상모 3~5분 집중 케어',
     desc: '단백질·아미노산 트리트먼트. 끊어진 손상모에 3~5분 두고 헹구면 결이 정돈되고, 매일보다 주 2~3회가 적당해요.',
     size: 320, su: 'ml',
@@ -4834,6 +4878,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'jsoop-pack', ing: '케라틴 헤어팩(대용량)',
+    head: '케라틴 헤어팩',
     short: '제이숲 케라틴 팩', feel: '매일 두껍게 바르는 1L 팩',
     desc: '케라틴 헤어팩 1L 대용량. 매일 두껍게 발라도 부담이 없어 손상모가 심한 시기에 좋고, 3분 두고 헹구세요.',
     size: 1000, su: 'ml',
@@ -4843,6 +4888,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'miseenscene-serum', ing: '실리콘 스무딩 세럼',
+    head: '실리콘 세럼',
     short: '미쟝센 퍼펙트 세럼', feel: '엉킨 끝을 코팅해 매끈하게',
     desc: '실리콘 스무딩 세럼. 엉킨 끝을 코팅해 매끈하게 정리하고, 소량만 발라야 겉도는 느낌이 적어요.',
     size: 80, su: 'ml',
@@ -4853,6 +4899,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'camellia-oil', ing: '동백 오일',
+    head: '동백 오일',
     short: '제주바담 동백 오일', feel: '가볍게 퍼지는 식물성 오일',
     desc: '동백 오일. 아르간보다 가볍게 퍼져 뻣뻣한 모발에 소량 발라도 부담이 적고, 끝부분에 1~2방울이면 충분해요.',
     size: 100, su: 'ml',
@@ -4862,6 +4909,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'caffeine-shampoo', ing: '카페인 볼륨 샴푸',
+    head: '카페인 샴푸',
     short: '힐링버드 볼륨 샴푸', feel: '뿌리를 세우는 1L 볼륨 샴푸',
     desc: '카페인·PDRN 볼륨 샴푸 1L. 뿌리를 세워 힘없는 모발에 볼륨을 주고, 두피에 거품을 1분 두었다 헹구면 더 개운해요.',
     size: 1000, su: 'ml',
@@ -4871,6 +4919,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'root-essence', ing: '로즈마리 뿌리 에센스',
+    head: '로즈마리 에센스',
     short: '아로마티카 루트 에센스', feel: '드라이 전 뿌리에 가볍게',
     desc: '로즈마리 뿌리 에센스. 드라이 전 뿌리에 가볍게 발라 볼륨과 두피 컨디션을 챙기고, 끈적임 없이 마무리돼요.',
     size: 100, su: 'ml',
@@ -4880,6 +4929,7 @@ var SHOP_LINKS = [
   }
 ,  {
     id: 'gel-cream', ing: '논코메도제닉 수딩 젤크림',
+    head: '수딩 젤크림',
     short: '에스네이처 젤크림', feel: '오일 없이 가벼운 젤크림',
     desc: '오일 없이 물처럼 퍼지는 젤크림. 피지·좁쌀 부위에도 모공을 막지 않고 수분 세럼 위에 얇게 덮기 좋아요.',
     size: 80, su: 'ml',
@@ -4900,6 +4950,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'soothing', ing: '무향 저자극 진정 크림',
+    head: '진정 크림',
     short: '에스트라 수딩크림', feel: '향료 없는 수딩 크림',
     desc: '향료 없이 만든 저자극 수딩 크림. 세라마이드·판테놀로 붉고 예민한 날에도 얇게 바르기 좋아요.',
     size: 80, su: 'ml',
@@ -4914,6 +4965,7 @@ var SHOP_LINKS = [
      테무 가격은 쿠폰·지역·앱/웹에 따라 달라져 고정값을 적지 않습니다(가격 표기 없음). */
   {
     id: 'gua-sha', ing: '스테인리스 괄사 마사지기', market: 'temu', tool: true,
+    head: '스테인리스 괄사',
     short: '스테인리스 괄사', feel: '눈가·얼굴·바디 마사지 도구',
     desc: '스테인리스 물고기형 괄사 하나로 눈가·턱선·허벅지를 쓸어 붓기와 결을 정리해요. 크림이나 오일을 바른 뒤 가볍게, 피부가 붉거나 따가우면 그날은 건너뛰세요.',
     product: 'NILIYA 스테인리스 물고기형 괄사 보드, 1개 (눈가·얼굴·전신)',
@@ -4967,6 +5019,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'vitc-sola-oy', ing: '비타민C 젤리 스틱', inner: true,
+    head: '비타민C',
     short: '비타민C 젤리스틱 10포', feel: '젤리 · 10포(10일분)',
     good: '젤리 스틱 10포 · 물 없이 한 포 · 10일분',
     desc: '올리브영에서만 파는 고려은단 젤리 스틱이에요. 10포라 여행·출장에 챙기기 좋고, 가볍게 비타민C를 시작할 때 부담이 적어요.',
@@ -4997,6 +5050,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'collagen-everfit-oy', ing: '저분자 콜라겐 + 비타민C', inner: true,
+    head: '저분자 콜라겐',
     short: '에버핏 콜라겐 60포 2통', feel: '저분자 콜라겐+비오틴+C · 120일분',
     good: '저분자 콜라겐에 비오틴·비타민C까지 한 포 · 120일분',
     desc: '저분자 콜라겐에 비오틴과 비타민C를 함께 담은 스틱형이에요. 콜라겐 합성에는 비타민C가 필요해서 따로 챙길 품목이 줄고, 60포 2통이면 4개월분이에요.',
@@ -5007,6 +5061,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'omega3-kirkland', ing: '오메가3 rTG', inner: true,
+    head: '오메가3',
     short: '커클랜드 오메가3 180정', feel: 'rTG 오메가3 · 1일 1캡슐',
     good: 'rTG 오메가3 대용량 180정 · 1일 1캡슐 · 180일분',
     desc: 'EPA·DHA를 rTG 형태로 담은 180정 대용량이에요. 아연과 함께 챙기는 조합으로 많이 먹고, 혈전약을 먹는다면 의사와 먼저 상의하세요.',
@@ -5018,6 +5073,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-12 뷰티 디바이스·도구 — 쿠팡 파트너스 · 올리브영 큐레이터 실발급 ---- */
   {
     id: 'gua-sha-face', ing: '얼굴 괄사', tool: true,
+    head: '얼굴 괄사',
     short: '얼굴 괄사', feel: '턱선·볼 라인용 작은 괄사',
     good: '작은 곡선 날 · 얼굴 라인 3~5분 · 1개',
     desc: '턱선과 볼 라인에 맞춘 작은 괄사예요. 크림·오일을 바른 뒤 귀밑 방향으로만 짧게 쓸고, 여드름·상처 부위는 피하세요.',
@@ -5028,6 +5084,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'gua-sha-face-oy', ing: '얼굴 괄사 (모양 선택)', tool: true,
+    head: '얼굴 괄사',
     short: '필리밀리 괄사', feel: '눈가·볼 모양 골라 담기',
     good: '눈가·볼 모양을 골라 담는 괄사 · 1개',
     desc: '올리브영에서 눈가·볼·턱선 모양 중 하나를 골라 담는 괄사예요. 부위별로 모양이 달라 손이 가는 곳에 맞춰 고를 수 있어요.',
@@ -5038,6 +5095,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'gua-sha-body', ing: '바디 괄사', tool: true,
+    head: '바디 괄사',
     short: '바디 괄사 2개', feel: '전신·허벅지용 큰 괄사',
     good: '전신용 큰 날 · 2개 세트 · 1개당 2,745원',
     desc: '허벅지·팔처럼 넓은 부위를 쓸기 좋은 큰 괄사 2개 세트예요. 오일을 바르고 림프 방향으로만 부드럽게, 멍이 잘 드는 편이면 약하게 하세요.',
@@ -5048,6 +5106,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'gua-sha-body-oy', ing: '바디 괄사 (손 모양)', tool: true,
+    head: '바디 괄사',
     short: 'SNPE 도깨비손', feel: '손 모양 지압 괄사',
     good: '손 모양 돌기로 지압까지 · 림프 마사지',
     desc: '손 모양 돌기가 달린 지압형 괄사예요. 넓게 쓸어내리는 괄사와 달리 눌러 주는 느낌이 있어 승모근·종아리에 쓰기 좋아요.',
@@ -5058,6 +5117,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cooling-roller', ing: '아이스 롤러', tool: true,
+    head: '아이스 롤러',
     short: '아이스 페이스롤러', feel: '스테인리스 냉찜질 롤러',
     good: '스테인리스 헤드 · 냉동실 보관 뒤 5~10분',
     desc: '스테인리스 헤드를 냉동실에 두고 쓰는 아이스 롤러예요. 얼굴 전체를 굴려 열감을 잠시 가라앉히고, 한 자리에 오래 대지 마세요.',
@@ -5068,6 +5128,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-brush-shop', ing: '두피 브러시', tool: true,
+    head: '두피 브러시',
     short: '두피 샴푸 브러쉬', feel: '실리콘 돌기 · 샴푸 마사지',
     good: '말랑한 실리콘 돌기 · 샴푸할 때 1분 · 1개',
     desc: '샴푸 거품 위에서 두피를 원을 그리듯 눌러 주는 실리콘 브러시예요. 손톱보다 고르게 세정되고, 두피 상처·뾰루지가 있으면 쓰지 마세요.',
@@ -6340,7 +6401,6 @@ var RESULTS = [
   /* ---- five body concerns (2026-12-10 night) ---- */
   {
     id: 'body-bacne', name: 'Back and chest acne (bacne)', short: 'Bacne', badge: 'Body breakout care', status: 'sensitive', cat: 'body',
-    shopHead: 'Salicylic acid (BHA) & zinc picks',
     act: 'bodybha', acts: ['bodybha'],
     shopIds: ['body-wash', 'body-mist'],
     ing: 'Salicylic acid (BHA) + zinc · niacinamide',
@@ -6497,10 +6557,10 @@ var RESULTS = [
   },
   {
     id: 'eye-wrinkle', name: 'Fine lines & dark circles (eye cream)', short: 'Eye lines & circles', badge: 'Eye care guide', status: 'ok', cat: 'eye',
+    shopHead: 'Caffeine · retinal eye cream',
     act: 'retinal',
     acts: ['retinal'],
     shopIds: ['eye-caffeine-cream', 'eye-retinal-cream'],
-    shopHead: 'Caffeine · retinal eye cream',
     ing: 'Caffeine · niacinamide + low-dose retinal',
     ingNote: "Caffeine for puffiness and shadow, retinal for fine lines and firmness",
     alt: 'Morning takes the caffeine cream for puffiness and tone; evening takes the retinal cream for fine lines — a pair split by time of day.',
@@ -8657,6 +8717,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'madecassoside', ing: 'Centella · madecassoside',
+    head: 'Centella',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     desc: 'Centella ampoule — madecassic acid and asiaticoside in a watery base. Light and calming for redness, and easy to layer under a cream.',
     product: 'SKIN1004 Madagascar Centella Ampoule', q: 'SKIN1004 Madagascar Centella Ampoule',
@@ -8689,6 +8750,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'bakuchiol', ing: 'Bakuchiol · gentle retinol',
+    head: 'Bakuchiol',
     short: 'bakuchiol 5% serum', feel: 'gentle retinol alternative',
     desc: '5% bakuchiol, a plant retinol alternative for firmness and texture — night use, and sunscreen the next morning.',
     product: 'A bakuchiol serum (5%)', q: 'bakuchiol serum 5%',
@@ -8713,6 +8775,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'aloe', ing: 'Aloe · water gel',
+    head: 'Aloe',
     short: 'aloe 92% soothing gel', feel: 'cooling water gel for heat',
     desc: 'A 90%+ aloe soothing gel, fragrance- and alcohol-free. Chill it, spread thin on hot skin, then cover with cream before it dries tight.',
     product: 'A 90%+ aloe soothing gel', q: 'aloe vera soothing gel 92',
@@ -8736,6 +8799,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'urea-foot', ing: 'Urea 10–20% foot cream',
+    head: 'Urea foot cream',
     short: 'Kerasal Foot Repair', feel: 'urea foot cream for cracked heels',
     desc: 'A 10% urea foot cream for cracked heels. A thick layer under socks softens callus overnight, and it stays cheap per use.',
     vs: { 'urea-foot-nella': "Kerasal comes as a small tube for heels; Nella's 100 ml is bigger and cheaper for a thick layer on callus — nearly the same formula." },
@@ -8751,6 +8815,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'acid-shampoo', ing: 'Low-pH scalp shampoo',
+    head: 'Low-pH shampoo',
     short: 'low-pH scalp shampoo', feel: 'gentle everyday shampoo',
     desc: 'A low-pH scalp shampoo gentle enough for daily washing on dry, sensitive scalps — rinse in lukewarm water within a minute.',
     product: 'A low-pH scalp shampoo', q: 'low pH scalp shampoo',
@@ -8765,6 +8830,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'egf-cream', ing: 'EGF recovery cream',
+    head: 'EGF',
     short: 'EGF recovery cream', feel: 'moisturising cream with EGF',
     desc: 'An EGF recovery cream for post-irritation redness and dryness — one layer over serum. On open or oozing skin, see a doctor first.',
     product: 'An EGF recovery cream', q: 'EGF cream skin recovery',
@@ -8812,6 +8878,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'lha-pad', ing: 'LHA pore pads',
+    head: 'LHA',
     short: 'Abib LHA pore pads', feel: 'pore pads for bumpy texture',
     desc: 'Fragrance- and alcohol-free pads with 0.45% salicylic acid and LHA — wipe daily, or leave on five to ten minutes around the pores.',
     product: 'LHA pore pads (Abib Green LHA)', q: 'LHA pore pad',
@@ -8820,6 +8887,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleansing-oil', ing: 'Cleansing oil for pores',
+    head: 'Cleansing oil',
     short: 'Anua Heartleaf cleansing oil', feel: 'pore cleansing oil',
     desc: 'A heartleaf cleansing oil — it melts sunscreen and sebum and rinses clean, so work it 30 seconds into a blackhead-prone nose and chin.',
     product: 'Anua Heartleaf Pore Control Cleansing Oil', q: 'Anua Heartleaf Pore Control Cleansing Oil',
@@ -8827,6 +8895,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'sun-cream', ing: 'Gentle sunscreen SPF 50',
+    head: 'Sunscreen',
     short: 'Anthelios SPF 60', feel: 'daily sunscreen',
     desc: 'A lightweight SPF 60 milk that leaves little white cast — easy daily wear, but reapply every two hours outdoors.',
     product: 'La Roche-Posay Anthelios Melt-in Milk SPF 60', q: 'La Roche-Posay Anthelios sunscreen SPF 50',
@@ -8834,6 +8903,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'dandruff-shampoo', ing: 'Seborrheic scalp shampoo',
+    head: 'Dandruff shampoo',
     short: 'Nizoral A-D', feel: 'ketoconazole shampoo for flaky scalp',
     desc: 'Ketoconazole 1% anti-dandruff shampoo — used twice a week, lathered and left three to five minutes before rinsing.',
     product: 'Nizoral A-D (1% ketoconazole)', q: 'Nizoral A-D ketoconazole shampoo',
@@ -8841,6 +8911,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleanser-acne', ing: 'Low-pH gel cleanser for oily skin',
+    head: 'Gel cleanser',
     short: 'CeraVe Foaming Cleanser', feel: 'foaming gel cleanser',
     desc: 'A foaming gel cleanser with ceramides and niacinamide — it lifts oil without the tight after-feel. Rinse within 30 seconds.',
     product: 'CeraVe Foaming Facial Cleanser', q: 'CeraVe Foaming Facial Cleanser',
@@ -8848,6 +8919,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleanser-dry', ing: 'Gentle milk or cream cleanser',
+    head: 'Milk cleanser',
     short: 'CeraVe Hydrating Cleanser', feel: 'gentle cream cleanser',
     desc: 'A cream cleanser with no foam and no tight feeling — good for dry, sensitive skin in the morning or when water stings.',
     product: 'CeraVe Hydrating Facial Cleanser', q: 'CeraVe Hydrating Facial Cleanser',
@@ -8855,6 +8927,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-wash', ing: 'SA body wash for body acne and KP',
+    head: 'SA body wash',
     short: 'CeraVe SA Body Wash', feel: 'SA body wash for bumpy skin',
     desc: 'An SA body wash for back and chest oil and bumpy arms — leave it a minute or two before rinsing so flakes build up less.',
     vs: { 'body-mist': "CeraVe SA is a BHA wash for the whole back in the shower; the Nopuyu mist is BHA you spray on hard-to-reach spots afterwards — the whole back breaks out, take the wash; a few spots keep returning, take the mist." },
@@ -8863,6 +8936,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'eye-warm-mask', ing: 'Warm eye compress',
+    head: 'Warm eye mask',
     short: 'Bruder warm compress', feel: 'warm compress for the eyelids',
     desc: 'A microwaveable moist heat compress. Ten minutes once or twice a day loosens meibomian oil when eyes feel gritty.',
     product: 'Bruder Moist Heat Eye Compress', q: 'Bruder Moist Heat Eye Compress',
@@ -8870,6 +8944,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'eye-lid-cleanser', ing: 'Eyelid cleansing wipes',
+    head: 'Lid cleanser',
     short: 'Ocusoft lid wipes', feel: 'eyelid cleansing wipes',
     desc: 'Eyelid wipes for the crust and makeup at the lash line, cutting stye and lid irritation. Never in the eye itself.',
     product: 'Ocusoft Lid Scrub Plus wipes', q: 'Ocusoft Lid Scrub eyelid cleanser',
@@ -8893,6 +8968,7 @@ var SHOP_LINKS = [
   /* ---- everyday home items ---- */
   {
     id: 'face-towel', ing: 'Disposable cotton face towels', tag: 'Face towels', home: true,
+    head: 'Face towel',
     short: 'disposable face towels', feel: 'disposable cotton face towels',
     desc: 'Disposable cotton face towels — one fresh sheet instead of a damp, germy towel helps break repeated breakouts.',
     product: 'Disposable cotton face towels', q: 'disposable cotton face towel',
@@ -8900,6 +8976,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cotton-pad', ing: '5-layer cotton pads', tag: 'Cotton pads', home: true,
+    head: 'Cotton pads',
     short: '5-layer cotton pads', feel: 'multi-layer cotton pads',
     desc: 'Five-layer cotton pads, thick enough to wipe with toner without dragging — split one in two and the pack lasts twice as long.',
     product: 'Multi-layer cotton pads', q: 'cotton pads 5 layer',
@@ -8907,6 +8984,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'humidifier', ing: 'Small humidifier', tag: 'Humidifier', home: true,
+    head: 'Mini humidifier',
     short: 'small humidifier', feel: 'cool-mist humidifier for dry rooms',
     desc: 'A small USB cool-mist humidifier for desk-side use — it lifts a dry room toward 40–60%. Change the water daily.',
     product: 'A small cool-mist humidifier', q: 'small cool mist humidifier bedroom',
@@ -8914,6 +8992,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'pillowcase', ing: 'Cotton pillowcase', tag: 'Pillowcase', home: true,
+    head: 'Pillowcase',
     short: 'cotton pillowcase', feel: 'cotton pillowcase 2-pack',
     desc: 'A zippered cotton pillowcase two-pack. Change it twice a week to cut cheek and jaw breakouts.',
     product: 'Cotton pillowcase (2-pack)', q: 'cotton pillowcase 2 pack',
@@ -8921,6 +9000,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'shave-gel', ing: 'Gentle shaving gel', tag: 'Shaving gel', home: true,
+    head: 'Shaving gel',
     short: 'Gillette sensitive shave gel', feel: 'gentle shaving gel',
     desc: 'A sensitive-skin shave gel — it cushions the blade and cuts dragging and redness. Follow with a fragrance-free moisturizer.',
     product: 'Gillette Series Sensitive Shave Gel', q: 'Gillette Series Sensitive Skin Shave Gel',
@@ -8980,6 +9060,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'fatty-acids', ing: 'Linoleic acid (rosehip oil)', bar: ['fattyacids'],
+    head: 'Linoleic acid',
     short: 'rosehip seed oil', feel: 'rosehip oil that softens texture',
     desc: 'Rosehip seed oil, high in linoleic acid, to make rough texture supple — a drop or two mixed into cream or pressed on last.',
     product: 'A rosehip seed oil', q: 'rosehip seed oil cold pressed',
@@ -8994,6 +9075,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'phytosphingosine', ing: 'Phytosphingosine', bar: ['phytosphingosine'],
+    head: 'Phytosphingosine',
     short: 'phytosphingosine cream', feel: 'barrier-building cream',
     desc: 'A low-pH barrier cream with phytosphingosine, a ceramide precursor — daily wear for days when skin is red and tight.',
     product: 'A barrier cream with phytosphingosine', q: 'phytosphingosine barrier cream',
@@ -9001,6 +9083,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'mineral-oil', ing: 'Mineral oil', bar: ['mineraloil'],
+    head: 'Mineral oil',
     short: 'Johnson\'s Baby Oil', feel: 'gentle mineral oil film',
     desc: 'Baby oil — apply to damp skin after a bath to seal water in. Better for the body and baby skin than the face.',
     product: 'Johnson\'s Baby Oil', q: 'Johnsons Baby Oil',
@@ -9080,6 +9163,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'vitamin-e', ing: 'Vitamin E (tocopherol)', wr: ['vitamine'],
+    head: 'Vitamin E',
     short: 'tocopherol serum', feel: 'vitamin E antioxidant serum',
     desc: 'A tocopherol serum that slows lipid oxidation — layer it after vitamin C for the classic antioxidant pairing.',
     product: 'A tocopherol vitamin E serum', q: 'tocopherol vitamin E serum',
@@ -9154,6 +9238,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 body & hair picks (10) ---- */
   {
     id: 'scalp-scaler', ing: 'Scalp scaler',
+    head: 'Scalp scaler',
     short: 'Labo-H Scalp Scaler', feel: 'weekly scaler for oily, flaky scalp',
     desc: 'A sea-salt and salicylic scaler. Massage into the scalp two or three minutes before shampoo — once or twice a week is enough.',
     product: 'A scalp scaler for an oily, flaky scalp', q: 'scalp scaler oily flaky scalp',
@@ -9161,6 +9246,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-tonic', ing: 'Calming cica scalp tonic',
+    head: 'Cica scalp tonic',
     short: 'Round Lab Pine Scalp Tonic', feel: 'calming moisture for a dry scalp',
     desc: 'A pine and cica scalp tonic for a dry, sensitive scalp — spray on a towel-dried scalp after washing and pat it in.',
     product: 'Round Lab Pine Calming Cica Scalp Tonic', q: 'Round Lab Pine Calming Cica scalp tonic',
@@ -9168,6 +9254,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-tonic-teatree', ing: 'Tea tree tonic for oily scalp',
+    head: 'Tea tree scalp tonic',
     short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
     desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish.',
     product: 'Aromatica Tea Tree Purifying Tonic', q: 'Aromatica Tea Tree Purifying Tonic',
@@ -9175,6 +9262,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-mist', ing: 'BHA body mist for back acne',
+    head: 'BHA body mist',
     short: 'Nopuyu Body Mist', feel: 'BHA mist for back and chest',
     desc: 'A spray-on BHA mist for the back and chest — handy upside down, and easy to use daily after showering.',
     product: 'A bacne body mist with BHA', q: 'bacne body mist salicylic acid',
@@ -9182,6 +9270,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'lactic-body', ing: '12% lactic acid body lotion',
+    head: 'Lactic acid lotion',
     short: 'AmLactin 12% Lotion', feel: 'lactic acid for bumpy arms and legs',
     desc: 'A 12% lactic acid lotion. It smooths bumpy arms and thighs faster than urea but can sting — start three or four times a week.',
     product: 'AmLactin Daily 12% Lactic Acid Lotion', q: 'AmLactin Daily 12% lactic acid lotion',
@@ -9189,6 +9278,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'urea-foot-nella', ing: '10% urea foot cream',
+    head: 'Urea foot cream',
     short: 'Nella Urea Foot Cream', feel: 'daily urea cream for callus and heels',
     desc: 'A 10% urea foot cream in a larger 100 ml tube — close to Derma B\'s formula, so you can apply it generously for less.',
     product: 'A 10% urea foot cream', q: 'urea 10 foot cream cracked heels',
@@ -9196,6 +9286,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'bio-oil', ing: 'Body oil for stretch marks',
+    head: 'Body oil',
     short: 'Bio-Oil', feel: 'massage oil for new stretch marks',
     desc: 'A massage oil for new red stretch marks — vitamins A and E in plant oils, twice a day. In pregnancy, check the ingredients first.',
     product: 'Bio-Oil Skincare Oil', q: 'Bio-Oil Skincare Oil',
@@ -9204,6 +9295,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'stretch-cream', ing: 'Stretch mark cream with ceramides',
+    head: 'Stretch mark cream',
     short: 'Illiyoon Stretch Cream', feel: 'thick ceramide care for old stretch marks',
     desc: 'A ceramide stretch-mark cream. With old white marks little fades, so the job is thick, steady moisture — twice a day.',
     product: 'A ceramide stretch mark cream', q: 'stretch mark cream ceramide',
@@ -9212,6 +9304,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'caffeine-body', ing: 'Caffeine and niacinamide body lotion',
+    head: 'Caffeine body lotion',
     short: 'APLB Caffeine Lotion', feel: 'caffeine body lotion for cellulite massage',
     desc: 'A caffeine and niacinamide body lotion — massage it into thighs and calves where cellulite shows; only steady use matters.',
     product: 'A caffeine and niacinamide body lotion', q: 'caffeine niacinamide body lotion',
@@ -9220,6 +9313,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'tranexamic-body', ing: 'Tranexamic acid and niacinamide body lotion',
+    head: 'Tranexamic body lotion',
     short: 'APLB Tranexamic Lotion', feel: 'brightening body care for folds',
     desc: 'A tranexamic acid and niacinamide lotion for folds like underarms and the groin. If it stings, use it every other day.',
     product: 'A tranexamic acid and niacinamide body lotion', q: 'tranexamic acid niacinamide body lotion',
@@ -9229,6 +9323,7 @@ var SHOP_LINKS = [
   /* ---- two deo products for the body concerns (2026-12-10 night) ---- */
   {
     id: 'deo-stick', ing: 'Fragrance-free mineral deodorant stick',
+    head: 'Deodorant',
     short: 'Crystal Deodorant Stick', feel: 'unscented mineral stick for underarms',
     desc: 'An unscented mineral salt deodorant stick — glide it on clean, dry underarms to keep odour down without fragrance or aluminium.',
     product: 'Crystal Body Deodorant Stick, unscented', q: 'Crystal unscented deodorant stick',
@@ -9236,6 +9331,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'body-wash-deo', ing: 'Deodorizing body wash for body odour',
+    head: 'Deodorizing body wash',
     short: 'Labsin Deo-Reset Wash', feel: 'wash that cuts sweat odour',
     desc: 'A deodorizing body wash for sweat and body odour — lather on underarms, chest and feet, then rinse within a minute in lukewarm water.',
     product: 'A deodorizing body wash', q: 'deodorizing body wash sweat odour',
@@ -9244,6 +9340,7 @@ var SHOP_LINKS = [
   /* ---- nine hair concern picks (heat · shine · colour · tangle · static) ---- */
   {
     id: 'heat-mist', ing: 'Heat-protect mist',
+    head: 'Heat-protect mist',
     short: 'Tocobo Heat Proof', feel: 'a mist before dryers and irons',
     desc: 'An amino-acid and silicone heat-protect mist — spray on damp hair, let it dry a minute or two, then use hot tools to limit cuticle damage.',
     product: 'Tocobo Heat Proof Hair Mist 02 My Default, 100ml', q: 'Tocobo Heat Proof Hair Mist',
@@ -9252,6 +9349,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'heat-essence', ing: 'Heat-protect hair essence',
+    head: 'Heat-protect essence',
     short: 'Mise-en-scène Heat Essence', feel: 'a light essence before hot tools',
     desc: 'A heat-protect essence and mist — spread a little on the hair before straightening or blow-drying, and never use hot tools on soaking wet hair.',
     product: 'Mise-en-scène Heat Protect Hair Essence, 200ml', q: 'Mise en scene heat protect hair essence',
@@ -9259,6 +9357,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'silk-gloss-oil', ing: 'Silk protein gloss oil',
+    head: 'Silk gloss oil',
     short: 'Silk Therapy Original', feel: 'one pump of shine on dry ends',
     desc: 'A silk protein gloss essence — one or two pumps on dry ends coat the cuticle and smooth a dull surface into shine without weighing hair down.',
     product: 'Silk Therapy Original Hair Essence, 130ml', q: 'Silk Therapy original hair essence',
@@ -9267,6 +9366,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'purple-shampoo', ing: 'Purple (toning) shampoo',
+    head: 'Purple shampoo',
     short: 'Fanola No Yellow', feel: 'violet shampoo that cancels brass',
     desc: 'A violet toning shampoo — the purple pigment neutralises yellow in bleached hair; leave it 3–5 minutes and use it two or three times a week, not daily.',
     product: 'Fanola No Yellow Shampoo, 1L', q: 'Fanola No Yellow shampoo',
@@ -9274,6 +9374,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'color-treatment', ing: 'Colour-care treatment',
+    head: 'Colour treatment',
     short: 'Hair Plus Color Bond', feel: 'violet treatment that holds colour',
     desc: 'A violet pigment colour treatment — it tones down brassiness in dyed or bleached hair while protein refills the strand; leave 2–3 minutes after shampoo.',
     product: 'Hair Plus Color Bond Treatment, 300ml', q: 'Hair Plus color bond treatment',
@@ -9281,6 +9382,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'detangle-mist', ing: 'Detangling leave-in mist',
+    head: 'Detangling mist',
     short: 'Mise-en-scène Detangler', feel: 'spray before combing damp hair',
     desc: 'A leave-in detangling mist — spray the tangled sections after towel drying and comb from the ends up with a wide-tooth comb so hair does not snap.',
     product: 'Mise-en-scène Perfect Detangling Leave-in Treatment, 150ml', q: 'Mise en scene detangling leave in treatment',
@@ -9289,6 +9391,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'leavein-treatment', ing: 'Leave-in treatment (protein and oil)',
+    head: 'Leave-in treatment',
     short: 'Silk Therapy Leave-in', feel: 'spray and go after washing',
     desc: 'A leave-in treatment sprayed on damp hair — protein and oils coat the strand, cutting tangles and static and shortening drying time.',
     product: 'Silk Therapy No-Wash Treatment, 200ml', q: 'Silk Therapy no wash treatment',
@@ -9296,6 +9399,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'flyaway-stick', ing: 'Flyaway fixer stick',
+    head: 'Flyaway fixer',
     short: 'Im Pinky Flyaway Stick', feel: 'presses down flyaways to finish',
     desc: 'A flyaway fixer wax stick — swipe it over dry flyaways to press them down; a small amount keeps it from looking greasy.',
     product: 'Im Pinky Flyaway Hair Wax Stick, 20g', q: 'flyaway hair wax stick',
@@ -9304,6 +9408,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'anti-static-cream', ing: 'Frizz control hair cream',
+    head: 'Frizz control cream',
     short: 'Silk Therapy Frizz Cream', feel: 'cream that calms static and frizz',
     desc: 'A frizz-control hair cream — a small amount on dry hair balances moisture and settles static and the fluffy surface without stickiness.',
     product: 'Silk Therapy Frizz Control Hair Cream, 150ml', q: 'Silk Therapy frizz control hair cream',
@@ -9312,6 +9417,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 scalp concern picks (oily · dry · shedding · heat) ---- */
   {
     id: 'tea-tree-shampoo', ing: 'Tea tree purifying shampoo',
+    head: 'Tea tree shampoo',
     short: 'Tea tree shampoo', feel: 'a daily wash for an oily, odorous scalp',
     desc: 'A tea tree purifying shampoo for daily washing of an oily, odorous scalp — rinse in lukewarm water within a minute.',
     product: 'A tea tree purifying shampoo', q: 'tea tree purifying shampoo oily scalp',
@@ -9319,6 +9425,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-salt-scaler', ing: 'Sea salt scalp scaler',
+    head: 'Sea salt scalp scaler',
     short: 'Sea salt scaler', feel: 'scrubbed in before shampoo once or twice a week',
     desc: 'A sea-salt scalp scaler used before shampoo once or twice a week — work it in circles with fingertips, never scratch.',
     product: 'A sea salt scalp scaler', q: 'sea salt scalp scaler',
@@ -9326,6 +9433,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cica-shampoo', ing: 'Low-pH centella soothing shampoo',
+    head: 'Cica shampoo',
     short: 'Cica soothing shampoo', feel: 'gentle wash for a dry, itchy scalp',
     desc: 'A low-pH cica shampoo that washes a dry, itchy scalp gently with less tightness — leave the lather 30 seconds before rinsing.',
     product: 'A low-pH centella soothing shampoo', q: 'low pH cica soothing shampoo',
@@ -9333,6 +9441,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-moist-ampoule', ing: 'Hydrating scalp ampoule',
+    head: 'Hydrating scalp ampoule',
     short: 'Scalp hydrating ampoule', feel: 'locks water into a dry scalp',
     desc: 'A waterless scalp ampoule — spray it on a towel-dried scalp to lock moisture in, and it finishes without stickiness.',
     product: 'A hydrating scalp ampoule', q: 'hydrating scalp ampoule panthenol',
@@ -9340,6 +9449,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ryo-hairloss-shampoo', ing: 'Hair-loss relief functional shampoo',
+    head: 'Hair-loss shampoo',
     short: 'Hair-loss relief shampoo', feel: 'an everyday functional wash',
     desc: 'A hair-loss relief functional shampoo that also treats damaged ends — daily use, lather left a minute or two before a lukewarm rinse.',
     product: 'A hair-loss relief functional shampoo', q: 'hair loss relief functional shampoo',
@@ -9347,6 +9457,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'laboh-tonic', ing: 'Scalp strengthening tonic serum',
+    head: 'Scalp tonic serum',
     short: 'Scalp strengthening tonic', feel: 'root care along the parting and crown',
     desc: 'A scalp strengthening tonic serum — dot a millilitre or two along the parting and crown, pat it in, and use it before drying.',
     product: 'A scalp strengthening tonic serum', q: 'scalp strengthening tonic serum caffeine',
@@ -9354,6 +9465,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cooling-scalp-mist', ing: 'Cooling scalp mist',
+    head: 'Cooling scalp mist',
     short: 'Cooling scalp mist', feel: 'a spritz whenever the scalp heats up',
     desc: 'A cooling scalp mist to spritz whenever the scalp heats up or sweats — pat it in lightly with your fingertips.',
     product: 'A cooling scalp mist', q: 'cooling scalp mist menthol',
@@ -9361,6 +9473,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'scalp-spa-tonic', ing: 'Soothing head spa tonic',
+    head: 'Head spa tonic',
     short: 'Soothing scalp tonic', feel: 'calms a flushed scalp after washing',
     desc: 'A soothing head-spa tonic for a scalp flushed after washing — add moisture and calm, then finish with a cool blow-dry.',
     product: 'A soothing scalp tonic', q: 'soothing scalp tonic aloe',
@@ -9369,6 +9482,7 @@ var SHOP_LINKS = [
   /* ---- 2026-12-10 hair texture picks (dry · damaged · frizzy · flat) ---- */
   {
     id: 'hair-mist', ing: 'Panthenol leave-in mist',
+    head: 'Panthenol mist',
     short: 'Panthenol hair mist', feel: 'a water-light mist on towel-dried hair',
     desc: 'A panthenol leave-in mist — spray it on towel-dried hair for moisture without rinsing, and re-spray on dry, stiff days.',
     product: 'A panthenol leave-in hair mist', q: 'panthenol leave-in hair mist',
@@ -9376,6 +9490,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'argan-oil', ing: 'Argan hair oil',
+    head: 'Argan oil',
     short: 'Argan hair oil', feel: '1–2 pumps on the ends only',
     desc: 'An argan oil hair serum — one or two pumps on the ends for shine, and keep it off the roots or hair goes flat fast.',
     product: 'An argan oil hair serum', q: 'argan oil hair serum',
@@ -9383,6 +9498,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'unove-treatment', ing: 'Protein and amino acid treatment',
+    head: 'Protein treatment',
     short: 'Protein treatment', feel: 'a rich 3–5 minute mask for broken ends',
     desc: 'A protein and amino acid treatment — three to five minutes on broken hair smooths the cuticle; two or three times a week.',
     product: 'A protein and amino acid hair treatment', q: 'protein amino acid hair treatment damaged',
@@ -9391,6 +9507,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'jsoop-pack', ing: 'Keratin hair mask (large)',
+    head: 'Keratin hair mask',
     short: 'Keratin hair mask', feel: 'a 1 L mask you can use every wash',
     desc: 'A 1 L keratin hair mask — cheap enough to use thickly every wash when hair is badly damaged. Three minutes, then rinse.',
     product: 'A keratin hair mask, 1 L', q: 'keratin hair mask 1L',
@@ -9398,6 +9515,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'miseenscene-serum', ing: 'Silicone smoothing serum',
+    head: 'Silicone serum',
     short: 'Smoothing hair serum', feel: 'coats tangled ends smooth',
     desc: 'A silicone smoothing serum that coats tangled ends smooth — a small amount only, or it looks greasy.',
     product: 'A silicone smoothing hair serum', q: 'smoothing hair serum frizz',
@@ -9406,6 +9524,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'camellia-oil', ing: 'Camellia oil',
+    head: 'Camellia oil',
     short: 'Camellia hair oil', feel: 'a light plant oil that spreads easily',
     desc: 'Camellia oil, lighter than argan — a drop or two on the ends softens stiff hair without weighing it down.',
     product: 'A camellia hair oil', q: 'camellia oil hair',
@@ -9413,6 +9532,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'caffeine-shampoo', ing: 'Caffeine volume shampoo',
+    head: 'Caffeine shampoo',
     short: 'Caffeine shampoo', feel: 'a 1 L shampoo that lifts the roots',
     desc: 'A caffeine root volume shampoo in a 1 L bottle — it lifts flat roots; leave the lather a minute before rinsing.',
     product: 'A caffeine root volume shampoo', q: 'caffeine biotin volume shampoo',
@@ -9420,6 +9540,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'root-essence', ing: 'Rosemary root essence',
+    head: 'Rosemary essence',
     short: 'Rosemary root essence', feel: 'a light root essence before drying',
     desc: 'A rosemary root essence — apply lightly at the roots before drying for volume and scalp condition, without stickiness.',
     product: 'A rosemary scalp root essence', q: 'rosemary root scalp essence',
@@ -9427,6 +9548,7 @@ var SHOP_LINKS = [
   }
 ,  {
     id: 'gel-cream', ing: 'Non-comedogenic gel cream',
+    head: 'Soothing gel cream',
     short: 'Essenherb gel cream', feel: 'light oil-free gel cream',
     desc: 'An oil-free gel cream that spreads like water and seals a hydrating serum without clogging pores — a light layer for oily, blemish-prone skin.',
     product: 'Essenherb Aqua Oasis Water Gel Cream', q: 'Essenherb Aqua Oasis Water Gel Cream',
@@ -9441,6 +9563,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'soothing', ing: 'Fragrance-free soothing cream',
+    head: 'Soothing cream',
     short: 'Aestura Hydro Soothing Cream', feel: 'fragrance-free soothing cream',
     desc: 'A fragrance-free soothing cream with ceramides and panthenol — thin enough for red, easily irritated days and light under sunscreen.',
     product: 'Aestura Atobarrier 365 Hydro Soothing Cream', q: 'Aestura Atobarrier 365 Hydro Soothing Cream',

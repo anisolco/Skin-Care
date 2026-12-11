@@ -1892,59 +1892,94 @@
     return out;
   }
 
-  /* ---------------- 대표 상품 블록 제목 (2026-12-10 사용자 요청) --------------
+  /* ---------------- 대표 상품 블록 제목 (2026-12-10 사용자 요청 · 2026-12-12 전수 점검) --------------
      `이 성분`처럼 무엇을 말하는지 알 수 없는 제목 대신, 그 카드에 실제로 붙은
-     제품의 성분명을 그대로 씁니다 — `세라마이드·스쿠알란 대표 상품`.
-     성분명은 제품 표기(`ing`)에서 괄호·농도·제형 이름을 덜어 내고 1~2개만 씁니다. */
+     제품의 성분명을 씁니다. 상품이 둘 이상이면 **블록에 든 성분을 모두** `·`로 이어
+     적습니다 — 첫 상품 이름만 쓰면 `아연 15mg 대표 상품` 안에 오메가3·판토텐산이
+     들어 있는 것처럼 제목과 내용이 어긋나기 때문입니다.
+     data.js의 상품에 `head`(짧은 이름)가 있으면 그것을 씁니다 — 두피·헤어·도구처럼
+     성분이 아니라 제품 이름인 경우입니다.
+     성분명은 제품 표기(`ing`)에서 함량·제형·수식어를 덜어 냅니다. */
 
   /* 성분 표기 끝에 붙는 제형·수식어 — 앞에 띄어쓰기가 있을 때만 덜어 냅니다
      (`노워시`의 `워시`처럼 단어 안쪽 글자는 건드리지 않음) */
-  var SHOP_FORM_KO = /\s(바디로션|바디워시|트리트먼트|스케일러|풋크림|핸드크림|선크림|수분|보습|진정|세럼|크림|앰플|토너|로션|패드|샴푸|워시|미스트|에센스|오일|젤|밤|패치|클렌저|폼|안대|티슈|가습기|커버|타월|스팟|모공|재생|함유|베이스|바디)$/;
-  var SHOP_FORM_EN = /\s(serums?|creams?|toners?|lotions?|pads?|shampoos?|washes|wash|mists?|essences?|oils?|gels?|balms?|patches|patch|cleansers?|foams?|treatments?|masks?|tissues?|humidifiers?|covers?|towels?|spots?|body|moisturisers?|ampoules?|sunscreen)$/i;
-  var SHOP_ADJ_KO = /^(고함량|순한|저자극|무향)\s+/;
-  var SHOP_ADJ_EN = /^(gentle|mild|light|low-?pH|high-?strength|soothing)\s+/i;
+  var SHOP_FORM_KO = /\s(바디로션|바디워시|트리트먼트|헤어팩|헤어세럼|헤어오일|헤어미스트|헤어크림|스케일러|풋크림|핸드크림|선크림|수분|보습|진정|세럼|크림|앰플|토너|로션|패드|샴푸|워시|미스트|에센스|오일|젤|밤|패치|클렌저|폼|안대|티슈|가습기|커버|타월|스팟|모공|재생|함유|베이스|바디|스틱|롤러|브러시|마사지기|토닉|rTG)$/;
+  var SHOP_FORM_EN = /\s(serums?|creams?|toners?|lotions?|pads?|shampoos?|washes|wash|mists?|essences?|oils?|gels?|balms?|patches|patch|cleansers?|foams?|treatments?|masks?|tissues?|humidifiers?|covers?|towels?|spots?|body|moisturisers?|moisturizers?|ampoules?|sunscreen|sticks?|rollers?|brushes?|devices?|tonics?|rTG)$/i;
+  var SHOP_ADJ_KO = /^(고함량|순한|저자극|무향|리포좀|피토|저분자|유기농|고순도|데일리)\s*/;
+  var SHOP_ADJ_EN = /^(gentle|mild|light|low-?pH|high-?strength|soothing|liposomal|phyto|low-molecular|fragrance-free|daily)\s*/i;
+  /* 성분이 아니라 쓰임을 말하는 낱말 — 제목에 따로 세우지 않습니다 */
+  var SHOP_FILLER = /^(수분|보습|진정|재생|보호|쿨링|케어|모공|스팟|바디|얼굴|헤어|두피|water|moisture|hydration|soothing|calming|recovery|repair|care)$/i;
+  /* 함량 표기 — `아연 15mg`, `비타민C 1,000mg`, `2.5~5g`, `우레아 10~20%` */
+  var SHOP_DOSE = /[\d.,]+\s*(?:[~\-–]\s*[\d.,]+\s*)?(?:%|mg|mcg|μg|iu|ml|l|g)\b|[\d.,]+\s*(?:[~\-–]\s*[\d.,]+\s*)?(?:%|정|캡슐|포|병|매|개|회|분)/gi;
 
   function shopPlainIng(raw) {
     var v = String(raw === undefined || raw === null ? '' : raw);
-    v = v.replace(/\([^)]*\)/g, ' ').replace(/[\d.]+\s*%/g, ' ').replace(/SPF\s*\d+\+?/gi, ' ');
+    /* 짧은 괄호(`판토텐산(B5)`)는 성분 이름의 일부라 남기고, 긴 괄호 설명만 덜어 냅니다 */
+    v = v.replace(/\(([^)]{5,})\)/g, ' ');
+    v = v.replace(/([^\s])\s+\(/g, '$1(').replace(/\)\s+/g, ') ');
+    v = v.replace(SHOP_DOSE, ' ').replace(/SPF\s*\d+\+?/gi, ' ');
     return v.replace(/\s+/g, ' ').trim();
   }
 
-  /* 성분 하나만 — `병풀·마데카소사이드`는 앞 성분 `병풀`로, 두 글자처럼 너무 짧으면 그대로 */
-  function shopIngName(raw) {
-    var v = shopPlainIng(raw);
-    var first = v.split(/\s*[·+]\s*/)[0].trim();
-    if (first.replace(/\s/g, '').length >= 3) v = first;
-    for (var k = 0; k < 4; k++) {
-      var m = v.match(SHOP_FORM_KO) || v.match(SHOP_FORM_EN);
-      if (!m || v.length <= m[1].length + 2) break;
-      v = v.slice(0, v.length - m[1].length - 1).trim();
+  /* 제품 하나의 성분 표기 → 성분 이름들 (`병풀·마데카소사이드` → 병풀, 마데카소사이드) */
+  function shopIngNames(raw) {
+    var parts = shopPlainIng(raw).split(/\s*[·+&/,]\s*/);
+    var out = [], i, v, m, k;
+    for (i = 0; i < parts.length; i++) {
+      v = parts[i].trim();
+      for (k = 0; k < 4; k++) {
+        m = v.match(SHOP_FORM_KO) || v.match(SHOP_FORM_EN);
+        if (!m || v.length <= m[1].length + 2) break;
+        v = v.slice(0, v.length - m[1].length - 1).trim();
+      }
+      for (k = 0; k < 3; k++) v = v.replace(SHOP_ADJ_KO, '').replace(SHOP_ADJ_EN, '').trim();
+      if (SHOP_FILLER.test(v.replace(/\(.*\)/, '').trim())) continue;
+      if (v.replace(/\s/g, '').length >= 2) out.push(v);
     }
-    v = v.replace(SHOP_ADJ_KO, '').replace(SHOP_ADJ_EN, '').trim();
-    return v;
+    return out;
   }
 
-  /* 블록 제목 — 카드에 보이는 제품 성분 1~2개 + `대표 상품` (세안제·눈가는 그 이름으로) */
+  /* 블록에 든 이름 모음 — 중복은 물론, 한쪽이 다른 쪽에 들어 있으면
+     (`얼굴 괄사` ⊂ `얼굴 괄사 모양 선택`) 짧은 쪽 하나만 남깁니다 */
+  function shopIngList(links, fallbackIng) {
+    var names = [], i, j, list;
+    function add(name) {
+      var k = name.replace(/\s/g, '').toLowerCase(), at = -1;
+      for (var s = 0; s < names.length; s++) {
+        var sk = names[s].replace(/\s/g, '').toLowerCase();
+        if (sk === k || sk.indexOf(k) > -1) return;
+        if (k.indexOf(sk) > -1) at = s;
+      }
+      if (at > -1) names[at] = name; else names.push(name);
+    }
+    for (i = 0; i < (links || []).length; i++) {
+      list = links[i].head ? [links[i].head] : shopIngNames(links[i].ing);
+      for (j = 0; j < list.length; j++) add(list[j]);
+    }
+    if (!names.length && fallbackIng) {
+      list = shopIngNames(fallbackIng);
+      for (j = 0; j < list.length; j++) add(list[j]);
+    }
+    return names;
+  }
+
+  /* 블록 제목 — `아연·오메가3·판토텐산(B5) 추천 영양제`, `판테놀·세라마이드 대표 상품`.
+     4가지가 넘으면 제목만 길어지므로 묶어서 말합니다(한 성분만 골라 쓰지 않음). */
   function shopTitle(r, links) {
     /* data.js에서 결과마다 제목을 따로 정한 경우 (예: 등드름 = 살리실산·징크) */
     if (r && r.shopHead) return r.shopHead;
     if (r && r.kind === 'wash') return UI.shop.titleWash;
     if (r && r.kind === 'eye') return UI.shop.titleEye;
-    var names = [], seen = {}, i, n, out;
-    for (i = 0; i < (links || []).length && names.length < 2; i++) {
-      n = shopIngName(links[i].ing);
-      if (!n || seen[n]) continue;
-      seen[n] = true;
-      names.push(n);
-    }
-    if (!names.length) {
-      n = shopIngName(r && r.ing);
-      if (n) names.push(n);
-    }
+    var names = shopIngList(links, r && r.ing);
+    var kind = (r && r.kind) || '';
+    var one = kind === 'inner' ? UI.shop.titleInner
+      : kind === 'tool' ? UI.shop.titleTool : UI.shop.titleMain;
     if (!names.length) return UI.shop.titleFallback;
-    out = names.join(UI.shop.nameJoin);
-    if (names.length > 1 && out.length > (UI.shop.titleMax || 12) && names[0].length >= 3) out = names[0];
-    return out + ' ' + UI.shop.titleMain;
+    if (names.length > 3) {
+      return kind === 'inner' ? UI.shop.titleManyInner
+        : kind === 'tool' ? UI.shop.titleManyTool : UI.shop.titleMany;
+    }
+    return names.join(UI.shop.nameJoin) + ' ' + one;
   }
 
   /* ---------------- 2026-12-12 이너뷰티·도구 순위 카드 (사용자 요청) ----------------
