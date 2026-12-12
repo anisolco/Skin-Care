@@ -572,7 +572,32 @@ var ISG_EN_DICT = {
   '메모를 고쳐 두었어요': 'Your note was updated',
   '그날 피부·쓴 제품 메모': 'Note on your skin and products that day',
   ' 기록 고치기': ' edit record',
-  ' 기록 지우기': ' delete record'
+  ' 기록 지우기': ' delete record',
+
+  /* ---- 제품함 → 루틴 (2026-12-12) ---- */
+  '내 제품': 'My product',
+  '단계 확인 필요': 'Step unclear',
+  '이름·성분만으로는 어느 단계인지 알 수 없어요. 어디에 넣을지 골라 주세요.':
+    'The name and ingredients do not tell us the step. Choose where it goes.',
+  '제품함에 담아 둔 내 제품으로 순서를 맞췄어요. 다른 제품은 제품함에서 담아 두면 여기에도 함께 나와요.':
+    'The order uses the products in My Shelf. Tick more products there to see them here too.',
+  '내 제품 충돌 주의 · 같이 바르지 마세요': 'My products clash · do not apply together',
+  '단계를 정했어요': 'Step saved',
+  '세안 단계': 'Cleansing step',
+  '토너·각질 단계': 'Toner & exfoliation step',
+  '수분 단계': 'Hydration step',
+  '눈가 단계': 'Eye step',
+  '보습 단계': 'Moisture step',
+  '연고 단계': 'Treatment step',
+  '오일 단계': 'Oil step',
+  '선크림 단계': 'Sunscreen step',
+  '토너·각질': 'Toner/exfol',
+  '수분': 'Hydration',
+  '눈가': 'Eye',
+  '보습': 'Moisture',
+  '연고': 'Treatment',
+  '오일': 'Oil',
+  '선크림': 'Sunscreen'
 };
 
 var ISG_I18N = (function () {
@@ -636,6 +661,15 @@ var ISG_I18N = (function () {
     /* 개수 */
     if ((m = s.match(/^보유 (\d+)개$/))) return m[1] + ' owned';
     if ((m = s.match(/^(\d+)개$/))) return m[1];
+    /* 제품함 → 루틴 단계 안내 — "수분 단계 · 세럼" (2026-12-12) */
+    if ((m = s.match(/^(세안|토너·각질|수분|눈가|보습|연고|오일|선크림) 단계 · (.+)$/))) {
+      var ST_EN = { '세안': 'Cleansing', '토너·각질': 'Toner & exfoliation', '수분': 'Hydration',
+        '눈가': 'Eye', '보습': 'Moisture', '연고': 'Treatment', '오일': 'Oil', '선크림': 'Sunscreen' };
+      var FORM_EN = { '세럼': 'serum', '크림': 'cream', '토너': 'toner', '로션': 'lotion', '젤': 'gel',
+        '앰플': 'ampoule', '에센스': 'essence', '오일': 'oil', '연고': 'ointment', '패치': 'patch',
+        '밤': 'balm', '선크림': 'sunscreen', '클렌저': 'cleanser', '아이크림': 'eye cream' };
+      return ST_EN[m[1]] + ' step · ' + (FORM_EN[m[2]] || m[2]);
+    }
     if ((m = s.match(/^‘(.+)’ 고민은$/))) return 'The “' + m[1] + '” concern';
     if ((m = s.match(/^(.+) 삭제$/))) return 'Delete ' + m[1];
     if ((m = s.match(/^시행일 ([\d-]+) · 운영 (.+) · 문의 (.+)$/))) {

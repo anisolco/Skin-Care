@@ -2363,6 +2363,287 @@
       '<ul class="warn-list">' + lis + '</ul>' + more + '</section>';
   }
 
+  /* ---------------- 내 제품함 → 아침·저녁 루틴 (2026-12-12) ----------------
+     제품함(sg_kit_)에 담아 둔 제품을 오늘 루틴 순서 안에 넣습니다.
+     순서는 기존 규칙 그대로 — 세안 → 토너·각질 → 수분 → 눈가 → 보습 → 연고 → 오일 → 선크림.
+     이름·성분으로 단계를 알 수 없는 제품은 '기타'로 밀지 않고 `단계 확인 필요`에 모아
+     사용자가 직접 고르게 합니다 (고른 단계는 sg_kstage_ 에 제품별로 저장). */
+
+  var KIT_STAGE_KEY = 'sg_kstage_';
+  var KIT_STAGE_RANK = { cleanse: 10, exfol: 20, hyd: 30, eye: 35, moist: 40, oint: 50, oil: 60, sun: 70 };
+  var KIT_STAGE_LABEL = {
+    cleanse: '세안 단계', exfol: '토너·각질 단계', hyd: '수분 단계', eye: '눈가 단계',
+    moist: '보습 단계', oint: '연고 단계', oil: '오일 단계', sun: '선크림 단계'
+  };
+  /* 단계 확인 필요 — 사용자가 직접 고르는 버튼 (루틴 순서대로) */
+  var KIT_STAGE_CHOICES = [
+    { st: 'cleanse', t: '세안' }, { st: 'exfol', t: '토너·각질' }, { st: 'hyd', t: '수분' },
+    { st: 'eye', t: '눈가' }, { st: 'moist', t: '보습' }, { st: 'oint', t: '연고' },
+    { st: 'oil', t: '오일' }, { st: 'sun', t: '선크림' }
+  ];
+  /* 이름만으로는 겔·연고를 가르기 어려운 기본 제품은 제품 id로 한 번 더 짚어 둡니다 */
+  var KIT_STAGE_BY_ID = {
+    acnon: 'oint', acrin: 'oint', patima: 'oint', sevita: 'oint', azelia: 'oint',
+    melatoning: 'oint', noscarna: 'oint', 'acne-patch': 'oint',
+    panthenol: 'moist', cica: 'moist', ceramide: 'moist', oat: 'moist',
+    'bha-toner': 'exfol', 'aha-toner': 'exfol', 'pha-toner': 'exfol',
+    niacinamide: 'hyd', retinol: 'hyd', vitc: 'hyd', aloe: 'hyd', 'ha-serum': 'hyd'
+  };
+  /* 제품 이름 → 단계. 기존 STEP_RULES와 같은 차례로 봅니다 */
+  var KIT_STAGE_RULES = [
+    { st: 'sun', re: /선크림|자외선 ?차단|sunscreen|spf/i },
+    { st: 'cleanse', re: /세안|클렌징|클렌저|폼|미온수|미지근한|cleans|cleanser|foam/i },
+    { st: 'oint', re: /연고|애크논|파티마|아젤리아|아젤라산|멜라토닝|세비타비|패치|살리실산|히드로퀴논|벤조일|ointment|patch|benzoyl|hydroquinone|salicylic|azelaic/i },
+    { st: 'eye', re: /아이크림|eye ?cream/i },
+    { st: 'moist', re: /크림|로션|밤$|버터|cream|lotion|balm|butter|moistur/i, not: /토너|패드|필링|toner|pad|exfoli/i },
+    { st: 'exfol', re: /토너|패드|필링|각질|BHA|AHA|PHA|LHA|toner|pad|exfoli/i },
+    { st: 'hyd', re: /세럼|앰플|에센스|로션|(^|[^아])젤|수분|serum|ampoule|essence|lotion|(^|[^a])gel|hydrat/i },
+    { st: 'oil', re: /오일|스쿠알란|바셀린|oil|squalane|petrolat/i }
+  ];
+  /* 이름으로 못 알아볼 때만 — 성분 계열이 분명한 것만 단계를 짚습니다 */
+  var KIT_ACT_STAGE = [
+    { st: 'oint', acts: ['nsaid', 'bpo', 'hydroquinone', 'azelaic', 'scar', 'patch'] },
+    { st: 'moist', acts: ['barrier', 'soothing'] },
+    { st: 'hyd', acts: ['ha'] }
+  ];
+  /* '수분 단계 · 세럼'의 제형 낱말 */
+  var KIT_FORM_RULES = [
+    [/선크림|자외선 ?차단|sunscreen|spf/i, '선크림'],
+    [/아이크림|eye ?cream/i, '아이크림'],
+    [/클렌저|클렌징|폼|cleanser|foam/i, '클렌저'],
+    [/토너|패드|toner|pad/i, '토너'],
+    [/앰플|ampoule/i, '앰플'],
+    [/세럼|serum/i, '세럼'],
+    [/에센스|essence/i, '에센스'],
+    [/로션|lotion/i, '로션'],
+    [/크림|cream/i, '크림'],
+    [/젤|겔|gel/i, '젤'],
+    [/오일|oil/i, '오일'],
+    [/연고|ointment/i, '연고'],
+    [/패치|patch/i, '패치'],
+    [/밤$|버터|balm|butter/i, '밤']
+  ];
+  var KIT_FORM_RE = /크림|로션|세럼|앰플|에센스|토너|패드|젤|겔|오일|연고|패치|버터|클렌저|클렌징|폼|선크림|아이크림|cream|lotion|serum|ampoule|essence|toner|pad|gel|oil|ointment|patch|balm|butter|cleanser|foam|sunscreen|spf/gi;
+
+  function kitStageOf(p) {
+    var saved = safeGet(KIT_STAGE_KEY + p.id);
+    if (saved && KIT_STAGE_LABEL[saved]) return saved;
+    if (!p.custom && KIT_STAGE_BY_ID[p.id]) return KIT_STAGE_BY_ID[p.id];
+    var n = p.name || '', i, k;
+    for (i = 0; i < KIT_STAGE_RULES.length; i++) {
+      var rule = KIT_STAGE_RULES[i];
+      if (rule.not && rule.not.test(n)) continue;
+      if (rule.re.test(n)) return rule.st;
+    }
+    var acts = p.acts || [];
+    for (i = 0; i < KIT_ACT_STAGE.length; i++) {
+      for (k = 0; k < KIT_ACT_STAGE[i].acts.length; k++) {
+        if (acts.indexOf(KIT_ACT_STAGE[i].acts[k]) > -1) return KIT_ACT_STAGE[i].st;
+      }
+    }
+    return '';
+  }
+
+  function kitFormWord(p) {
+    var n = p.name || '';
+    for (var i = 0; i < KIT_FORM_RULES.length; i++) if (KIT_FORM_RULES[i][0].test(n)) return KIT_FORM_RULES[i][1];
+    return '';
+  }
+
+  /* 그 단계에 왜 들어갔는지 한 줄 — 예: '수분 단계 · 세럼' */
+  function kitWhy(p, st) {
+    var label = KIT_STAGE_LABEL[st] || '', form = kitFormWord(p);
+    if (!form || label.indexOf(form) > -1) return label;
+    return label + ' · ' + form;
+  }
+
+  /* 어느 부위 제품인지 — 얼굴 줄에 섞으면 안 되는 이름만 갈라 둡니다 */
+  function kitPartOf(p) {
+    var n = p.name || '';
+    if (/샴푸|두피|스케일러|토닉|scalp|shampoo|tonic/i.test(n)) return 'scalp';
+    if (/헤어|컨디셔너|린스|트리트먼트|hair|conditioner|rinse/i.test(n)) return 'hair';
+    if (/바디|핸드|풋|뒤꿈치|발꿈치|데오|샤워|워시|스크럽|body|hand|foot|deo|shower|wash|scrub/i.test(n)) return 'body';
+    return 'face';
+  }
+
+  function kitNormName(s) {
+    return String(s || '').replace(/\([^)]*\)/g, '').replace(/[\s·・,%~+]+/g, '').toLowerCase();
+  }
+
+  function kitCore(s) {
+    return kitNormName(s).replace(KIT_FORM_RE, '');
+  }
+
+  /* 기본 뼈대로 채워 넣은 단계는 같은 단계의 내 제품이 있으면 그 이름으로 바꿔 보여 줍니다 */
+  var KIT_PLACEHOLDER = { hyd: /^수분 세럼(\(|$)/, moist: /^보습 크림(\(|$)/, sun: /^선크림/ };
+
+  function kitTakesStep(step, it) {
+    if (typeof step !== 'string' || !step) return false;
+    if (stepRank(step) !== KIT_STAGE_RANK[it.st]) return false;
+    var s = kitNormName(step), n = kitNormName(it.p.name);
+    if (n && (s === n || s.indexOf(n) > -1 || n.indexOf(s) > -1)) return true;
+    var sc = kitCore(step), nc = kitCore(it.p.name);
+    if (sc.length > 1 && nc.length > 1 && (sc.indexOf(nc) > -1 || nc.indexOf(sc) > -1)) return true;
+    return !!(KIT_PLACEHOLDER[it.st] && KIT_PLACEHOLDER[it.st].test(step));
+  }
+
+  /* 루틴 한 줄 — 기존 단계 순서는 그대로 두고, 내 제품을 제 단계 자리에 넣습니다 */
+  function kitMixLine(steps, items) {
+    var left = items.slice(), out = [], i, k, hit;
+    for (i = 0; i < steps.length; i++) {
+      hit = -1;
+      for (k = 0; k < left.length; k++) if (kitTakesStep(steps[i], left[k])) { hit = k; break; }
+      if (hit > -1) {
+        out.push({ t: left[hit].p.name, why: left[hit].why, kit: true, r: KIT_STAGE_RANK[left[hit].st], i: i });
+        left.splice(hit, 1);
+      } else {
+        out.push({ t: steps[i], r: stepRank(steps[i]), i: i });
+      }
+    }
+    if (!left.length) return out;
+    for (k = 0; k < left.length; k++) {
+      out.push({ t: left[k].p.name, why: left[k].why, kit: true, r: KIT_STAGE_RANK[left[k].st], i: steps.length + k });
+    }
+    out.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    return out;
+  }
+
+  /* 루틴 객체에 내 제품을 얹습니다 — 제품함이 비어 있으면 지금 그대로 돌려줍니다 */
+  function kitRoutine(routine) {
+    var out = { am: routine.am, pm: routine.pm, parts: routine.parts, ask: [], used: 0 };
+    var owned = kitOwned(), i, k, m;
+    if (!owned.length || routine.urgent) return out;
+    /* 이 루틴이 고른 고민의 성분 계열 — 흉터 전용 제품을 가려내는 데 씁니다 */
+    var racts = {}, rids = routine.ids || [];
+    for (i = 0; i < rids.length; i++) {
+      var ra = actsOf(resultById(rids[i]));
+      for (m = 0; m < ra.length; m++) racts[ra[m]] = true;
+    }
+    var pool = { face: [], scalp: [], hair: [], body: [] };
+    for (i = 0; i < owned.length; i++) {
+      var p = owned[i], st = kitStageOf(p);
+      if (!st) { out.ask.push(p); continue; }
+      /* 흉터·자국 전용 제품은 아문 뒤(scar) 결과에서만 — 진행 중 염증·열린 상처 루틴에는 넣지 않습니다 */
+      if (isScarName(p) && !racts.scar) continue;
+      pool[kitPartOf(p)].push({ p: p, st: st, why: kitWhy(p, st) });
+      out.used++;
+    }
+    var byKey = {}, order = [];
+    if (routine.parts) {
+      for (i = 0; i < routine.parts.length; i++) {
+        var pr = routine.parts[i];
+        byKey[pr.key] = { key: pr.key, am: pr.am.slice(), pm: pr.pm.slice() };
+        order.push(pr.key);
+      }
+    } else {
+      var only = (routine.partKeys && routine.partKeys.length) ? routine.partKeys[0] : 'face';
+      byKey[only] = { key: only, am: routine.am.slice(), pm: routine.pm.slice() };
+      order.push(only);
+    }
+    /* 오늘 루틴에 없는 부위의 제품은 그 부위 줄을 하나 더 만들어 넣습니다
+       (얼굴 루틴에 바디 로션을 섞지 않으려고) */
+    var extra = false;
+    for (i = 0; i < PART_KEYS.length; i++) {
+      k = PART_KEYS[i];
+      if (!pool[k].length || byKey[k]) continue;
+      byKey[k] = { key: k, am: [], pm: [] };
+      order.push(k);
+      extra = true;
+    }
+    for (i = 0; i < order.length; i++) {
+      k = order[i];
+      var rowObj = byKey[k], items = pool[k] || [], amIt = [], pmIt = [], n;
+      for (n = 0; n < items.length; n++) {
+        var it = items[n];
+        amIt.push(it);
+        /* 선크림은 아침 단계 — 저녁 줄에는 넣지 않습니다 */
+        if (it.st !== 'sun') pmIt.push(it);
+      }
+      rowObj.am = kitMixLine(rowObj.am, amIt);
+      rowObj.pm = kitMixLine(rowObj.pm, pmIt);
+    }
+    var parts = [];
+    for (i = 0; i < order.length; i++) {
+      var pv = byKey[order[i]];
+      if (pv.am.length || pv.pm.length) parts.push(pv);
+    }
+    if (!extra && !routine.parts && parts.length === 1) {
+      out.am = parts[0].am;
+      out.pm = parts[0].pm;
+      out.parts = undefined;
+      return out;
+    }
+    out.parts = parts;
+    return out;
+  }
+
+  /* 단계 하나 — 내 제품만 배지와 '어느 단계 · 무슨 제형' 한 줄을 함께 보여 줍니다 */
+  function stepKitHtml(s) {
+    if (!s || typeof s === 'string') return esc(s);
+    if (!s.kit) return esc(s.t);
+    return '<span class="stepkit">' +
+      '<span class="stepkit-top"><i class="stepkit-tag">내 제품</i>' +
+      '<b class="stepkit-n">' + esc(s.t) + '</b></span>' +
+      (s.why ? '<span class="stepkit-w">' + esc(s.why) + '</span>' : '') + '</span>';
+  }
+
+  /* 화살표는 뒤 단계와 함께 줄을 바뀝니다 — 좁은 화면에서 `→`만 줄 끝에 남지 않게.
+     내 제품이 하나도 없는 줄은 예전 그대로(문자열 + 화살표) 그립니다. */
+  function stepJoinHtml(steps) {
+    var anyKit = false, out = [], i, inner;
+    for (i = 0; i < steps.length; i++) {
+      if (steps[i] && typeof steps[i] !== 'string' && steps[i].kit) anyKit = true;
+    }
+    if (!anyKit) {
+      return steps.map(function (s) { return esc(typeof s === 'string' ? s : s.t); }).join('<i class="arw">→</i>');
+    }
+    for (i = 0; i < steps.length; i++) {
+      inner = stepKitHtml(steps[i]);
+      out.push('<span class="stp">' + (i ? '<i class="arw">→</i>' : '') + inner + '</span>');
+    }
+    return out.join('');
+  }
+
+  /* 단계를 알 수 없는 제품 — 기타로 밀지 않고 여기서 직접 고르게 합니다 */
+  function kitAskHtml(ask) {
+    if (!ask || !ask.length) return '';
+    var rows = ask.map(function (p) {
+      var btns = KIT_STAGE_CHOICES.map(function (c) {
+        return '<button type="button" data-act="kit-stage" data-val="' + esc(p.id + '|' + c.st) + '">' + esc(c.t) + '</button>';
+      }).join('');
+      return '<div class="kitask-i"><b class="kitask-n">' + esc(p.name) + '</b>' +
+        '<span class="kitask-b">' + btns + '</span></div>';
+    }).join('');
+    return '<div class="kitask">' +
+      '<p class="kitask-k">단계 확인 필요 <span>' + ask.length + '개</span></p>' +
+      '<p class="kitask-p">이름·성분만으로는 어느 단계인지 알 수 없어요. 어디에 넣을지 골라 주세요.</p>' +
+      rows + '</div>';
+  }
+
+  /* 루틴 화면의 내 제품 충돌 — 결과 성분끼리 이미 보여 준 경고는 빼고 남은 것만 */
+  function kitRoutineWarnings(list) {
+    if (!kitOwned().length) return [];
+    var base = conflictWarnings(list || [], false), seen = {}, out = [], i, all;
+    for (i = 0; i < base.length; i++) seen[base[i].tag] = true;
+    all = conflictWarnings(list || [], true);
+    for (i = 0; i < all.length; i++) if (!seen[all[i].tag]) out.push(all[i]);
+    return out;
+  }
+
+  function kitWarnHtml(list) {
+    var ws = kitRoutineWarnings(list);
+    if (!ws.length) return '';
+    var lis = ws.slice(0, 2).map(function (w) {
+      return '<li><b class="rtwarn-tag">' + esc(w.tag) + '</b>' +
+        '<span class="rtwarn-why">' + esc(w.why) + '</span>' +
+        '<em class="rtwarn-tip">' + esc(w.tip) + '</em></li>';
+    }).join('');
+    return '<section class="rtwarn" role="alert" aria-label="내 제품 충돌 경고">' +
+      '<div class="rtwarn-top"><span class="rtwarn-ic" aria-hidden="true">!</span>' +
+      '<b class="rtwarn-h">내 제품 충돌 주의 · 같이 바르지 마세요</b></div>' +
+      '<ul class="rtwarn-list">' + lis + '</ul></section>';
+  }
+
   /* ---------------- 루틴 · 홈케어 체크리스트 ---------------- */
 
   function recordOn(date) {
@@ -2535,7 +2816,9 @@
     return false;
   }
 
-  function joined(steps) { return steps.join(' '); }
+  /* 단계 하나가 문자열이거나 { t, why, kit } 객체일 수 있습니다 (제품함 제품) */
+  function stepText(s) { return typeof s === 'string' ? s : ((s && s.t) || ''); }
+  function joined(steps) { return steps.map(stepText).join(' '); }
 
   function hasSunscreen(steps) { return /선크림|sunscreen|spf/i.test(joined(steps)); }
   function hasShampoo(steps) { return /샴푸|shampoo/i.test(joined(steps)); }
@@ -2683,7 +2966,7 @@
     if (ids.indexOf('urgent') > -1) {
       return {
         am: ['연고 씻어내기'], pm: ['피부과 진료'],
-        note: '오늘은 아무것도 바르지 말고 진료부터 받으세요.'
+        note: '오늘은 아무것도 바르지 말고 진료부터 받으세요.', urgent: true, ids: ids
       };
     }
 
@@ -2747,7 +3030,9 @@
     var out = {
       am: amFlat,
       pm: pmFlat,
-      note: tags.length ? tags[0].line : '따갑거나 붉어지면 바로 멈추고 보습만 하세요.'
+      note: tags.length ? tags[0].line : '따갑거나 붉어지면 바로 멈추고 보습만 하세요.',
+      ids: ids,
+      partKeys: parts.map(function (p) { return p.key; })
     };
     /* 두 부위 이상이면 화면에서 부위별 줄로 나눠 보여 줍니다 */
     if (parts.length > 1) out.parts = parts;
@@ -3010,8 +3295,10 @@
   }
 
   function routineHtml(routine, showNote) {
+    /* 제품함에 담아 둔 제품을 같은 순서 안에 얹습니다 (비어 있으면 그대로) */
+    var RT = kitRoutine(routine);
     function line(steps) {
-      return steps.map(function (s) { return esc(s); }).join('<i class="arw">→</i>');
+      return stepJoinHtml(steps);
     }
     /* 부위별 줄 — 얼굴·두피·바디를 작은 칩으로 나눠 보여 줍니다 */
     function partRows(kind, parts) {
@@ -3024,21 +3311,30 @@
       return '<div class="day-parts">' + rows.join('') + '</div>';
     }
     function row(kind, name, flat) {
-      var many = [], i;
-      if (routine.parts) {
-        for (i = 0; i < routine.parts.length; i++) {
-          if (routine.parts[i][kind].length) many.push(routine.parts[i]);
+      var many = [], i, use = flat;
+      if (RT.parts) {
+        for (i = 0; i < RT.parts.length; i++) {
+          if (RT.parts[i][kind].length) many.push(RT.parts[i]);
         }
       }
       if (many.length > 1) return '<div class="day-row"><span class="day-k">' + name + '</span>' + partRows(kind, many) + '</div>';
-      if (!flat.length) return '';
-      return '<div class="day-row"><span class="day-k">' + name + '</span><p class="day-v">' + line(flat) + '</p></div>';
+      if (many.length === 1) use = many[0][kind];
+      if (!use.length) return '';
+      return '<div class="day-row"><span class="day-k">' + name + '</span><p class="day-v">' + line(use) + '</p></div>';
     }
+    /* 선크림 안내는 실제로 보이는 아침 줄에서 봅니다 */
+    var sun = false, si;
+    if (RT.parts) {
+      for (si = 0; si < RT.parts.length; si++) if (hasSunscreen(RT.parts[si].am)) sun = true;
+    } else sun = hasSunscreen(RT.am);
     return '<section class="days" aria-label="아침 저녁 루틴">' +
       '<h2 class="days-h">아침 · 저녁 루틴</h2>' +
-      row('am', '아침', routine.am) +
-      row('pm', '저녁', routine.pm) +
-      (hasSunscreen(routine.am) ? '<p class="day-note sun">선크림은 얼굴에 손가락 두 마디 길이만큼 넉넉히, 2~3시간마다 덧바르세요.</p>' : '') +
+      row('am', '아침', RT.am) +
+      row('pm', '저녁', RT.pm) +
+      (sun ? '<p class="day-note sun">선크림은 얼굴에 손가락 두 마디 길이만큼 넉넉히, 2~3시간마다 덧바르세요.</p>' : '') +
+      kitWarnHtml(routine.ids) +
+      kitAskHtml(RT.ask) +
+      (RT.used ? '<p class="day-note kit">제품함에 담아 둔 내 제품으로 순서를 맞췄어요. 다른 제품은 제품함에서 담아 두면 여기에도 함께 나와요.</p>' : '') +
       (routine.note && showNote !== false ? '<p class="day-note">' + esc(routine.note) + '</p>' : '') +
       '</section>';
   }
@@ -5881,6 +6177,16 @@
       showToast('제품함에서 뺐어요');
       return;
     }
+    /* 단계 확인 필요 — 사용자가 고른 단계를 제품별로 저장합니다 (2026-12-12) */
+    if (act === 'kit-stage') {
+      var kb = String(val || '').split('|');
+      if (kb.length === 2 && KIT_STAGE_LABEL[kb[1]]) {
+        safeSet(KIT_STAGE_KEY + kb[0], kb[1]);
+        render(true);
+        showToast('단계를 정했어요');
+      }
+      return;
+    }
     if (act === 'go-kit') {
       goTab('kit');
       return;
@@ -6068,7 +6374,15 @@
       toggle: kitToggle,
       add: kitAdd,
       remove: kitRemove,
-      match: kitMatchProducts
+      match: kitMatchProducts,
+      /* 검수용 — 제품이 어느 루틴 단계로 들어가는지 · 루틴에 얹은 결과 (2026-12-12) */
+      stage: kitStageOf,
+      why: kitWhy,
+      part: kitPartOf,
+      stageSet: function (id, st) { return (KIT_STAGE_LABEL[st] ? safeSet(KIT_STAGE_KEY + id, st) : false); },
+      stageClear: function (id) { return safeRemove(KIT_STAGE_KEY + id); },
+      routine: function (rt) { return kitRoutine(rt); },
+      html: function (rt) { return routineHtml(rt); },
     },
     warnings: conflictWarnings,
     pro: {

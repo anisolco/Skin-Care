@@ -1672,6 +1672,192 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   .part-chip { justify-self: start; padding: 1px 8px; margin-top: 2px; }
 }
 
+/* 제품함 제품을 루틴에 넣을 때 (2026-12-12) — `내 제품` 배지와 단계 한 줄 */
+
+/* 단계 하나와 앞 화살표를 한 덩어리로 — 화살표만 줄 끝에 남지 않게 합니다 */
+.stp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.stp > .arw { flex: none; }
+
+.stepkit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin: 1px 0;
+  padding: 3px 8px 4px;
+  border: 1px solid var(--accent-line);
+  border-radius: 9px;
+  background: var(--accent-wash);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stepkit-top {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1px 5px;
+  min-width: 0;
+}
+
+.stepkit-n { font-weight: 600; word-break: keep-all; }
+
+.stepkit-tag {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: calc(9px * var(--fs));
+  line-height: 1.5;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.stepkit-w {
+  font-size: calc(10px * var(--fs));
+  line-height: 1.3;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 단계 확인 필요 — 단계를 알 수 없는 제품을 직접 고르게 */
+
+.kitask {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.kitask-k {
+  margin: 0 0 3px;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  letter-spacing: .03em;
+  color: var(--amber);
+}
+
+.kitask-k span { color: var(--muted); }
+
+.kitask-p {
+  margin: 0 0 6px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.kitask-i {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.kitask-i:first-of-type { border-top: 0; }
+
+.kitask-n {
+  font-size: calc(12px * var(--fs));
+  font-weight: 600;
+}
+
+.kitask-b { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.kitask-b button {
+  padding: 3px 9px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--read);
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.kitask-b button:active { background: var(--accent-wash); border-color: var(--accent-line); }
+
+/* 루틴 화면의 내 제품 충돌 — 결과 성분끼리의 빨간 `충돌 주의`와 따로 보여 줍니다 */
+
+.rtwarn {
+  margin: 9px 0 0;
+  padding: 9px 11px 10px;
+  border: 1px solid var(--red-line);
+  border-radius: 12px;
+  background: var(--red-soft);
+}
+
+.rtwarn-top { display: flex; align-items: center; gap: 7px; }
+
+.rtwarn-ic {
+  flex: none;
+  width: 16px; height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--red);
+  color: var(--on-red);
+  font-family: var(--mono);
+  font-size: calc(11px * var(--fs));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rtwarn-h {
+  font-family: var(--pixel);
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 400;
+  color: var(--red);
+  word-break: keep-all;
+}
+
+.rtwarn-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.rtwarn-tag {
+  display: block;
+  font-family: var(--pixel);
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 600;
+  color: var(--red);
+}
+
+.rtwarn-why {
+  display: block;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.rtwarn-tip {
+  display: block;
+  font-style: normal;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.4;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.rtwarn-tip::before { content: "→ "; }
+
+.day-note.kit { border-top: 0; padding-top: 0; margin-top: 7px; }
+
+
 /* 고민별 추천 카드 */
 
 .mix { margin-top: 18px; }
