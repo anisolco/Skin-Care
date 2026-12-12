@@ -68,6 +68,8 @@
     legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
     panel: false,    /* 맞춤 보기(글자 크기·컬러 테마) 시트를 연 상태 */
     mycKey: '',      /* 방금 담은 내 고민 조합 (같은 조합은 다시 저장하지 않음) */
+    ing: false,      /* 오늘의 성분 — 자세히 보기 펼침 */
+    lvDraft: null,   /* 오늘 기록 네 항목 입력 초안 (null = 저장 값 그대로) */
     toastTimer: null
   };
 
@@ -539,6 +541,8 @@
       symptoms: o.symptoms || [],
       products: o.products || [],
       memo: o.memo || '',
+      /* 2026-12-12 — 붉은기·건조함·각질·트러블 네 항목 (옛 기록엔 없는 칸이라 null) */
+      levels: (o.levels && typeof o.levels === 'object') ? o.levels : null,
       src: o.src || 'legacy',
       savedAt: o.savedAt || ''
     };
@@ -601,6 +605,357 @@
     rec.savedAt = new Date().toISOString();
     var ok = safeSet(todayKey(), JSON.stringify(rec));
     return ok ? rec : null;
+  }
+
+
+  /* ---------------- 다시 찾아오는 화면 (2026-12-12)
+
+     홈은 '연속 기록 띠 → 오늘의 성분 → 어제와 비교 → 오늘 기록' 네 가지를 고민 질문 위에
+     모아 보여 주고, 내 기록 탭은 같은 네 항목(붉은기·건조함·각질·트러블)을 직접 고칠 수 있게 합니다.
+     새 저장소는 만들지 않고 기존 sg_log_d{날짜} 레코드에 levels 한 칸만 더합니다. 옛 기록처럼
+     levels가 없으면 없는 값으로 보고, 화면도 아는 만큼만 말합니다(모르는 값을 지어내지 않습니다). */
+
+  var LV_KEYS = ['red', 'dry', 'flake', 'acne'];     /* 붉은기 · 건조함 · 각질 1~3, 트러블은 개수 */
+  var LV_ACNE_MAX = 4;                               /* 트러블 화면 값 0~4 (4 = 4개 이상) */
+
+  var RC_FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3 3.2 5.6 5.9 5.6 9.1a5.6 5.6 0 0 1-11.2 0c0-3.2 2.6-5.9 5.6-9.1z"/><path d="M12 12.4c1.4 1.4 2.2 2.5 2.2 3.6a2.2 2.2 0 0 1-4.4 0c0-1.1.8-2.2 2.2-3.6z"/></svg>';
+  var RC_LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.2l5.1-1.9z"/><path d="M18.4 15.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></svg>';
+
+  /* 화면 문구 — ISG_UI[언어].recap (i18n.js) */
+  function rc(k) {
+    var m = (UI && UI.recap) || null;
+    if (m && m[k] !== undefined) return m[k];
+    var d = (ISG_UI.ko && ISG_UI.ko.recap) || {};
+    return d[k] !== undefined ? d[k] : '';
+  }
+
+  function lvName(k) { return rc('lv_' + k); }
+
+  function lvFill(tpl, pairs) {   /* '{n}' '{name}' '{d}' '{t}' 자리를 채웁니다 */
+    var out = String(tpl || '');
+    for (var i = 0; i < pairs.length; i += 2) out = out.split('{' + pairs[i] + '}').join(String(pairs[i + 1]));
+    return out;
+  }
+
+  /* 레코드의 네 항목 — 범위를 벗어난 값은 버립니다 (옛 기록·깨진 값 방어) */
+  function lvOf(rec) {
+    var box = rec && rec.levels ? rec.levels : null, out = {};
+    if (!box || typeof box !== 'object') return out;
+    for (var i = 0; i < LV_KEYS.length; i++) {
+      var k = LV_KEYS[i], v = box[k];
+      if (v === undefined || v === null || v === '') continue;
+      v = Number(v);
+      if (isNaN(v)) continue;
+      if (k === 'acne') {
+        if (v >= 0 && v <= 20) out[k] = Math.round(v);
+      } else if (v >= 1 && v <= 3) out[k] = Math.round(v);
+    }
+    return out;
+  }
+
+  function lvAny(lv) {
+    for (var i = 0; i < LV_KEYS.length; i++) if (lv[LV_KEYS[i]] !== undefined) return true;
+    return false;
+  }
+
+  /* 달력 한 칸에 쓸 표시 — 네 항목만 남긴 날도 '기록한 날'로 보이게 */
+  function lvSym(lv) {
+    if (lv.acne > 0 || lv.red >= 2) return '🔴';
+    if (lv.dry !== undefined || lv.flake !== undefined) return '💧';
+    if (lv.red !== undefined) return '🔴';
+    return '';
+  }
+
+  function dayBefore(iso, n) {
+    var d = parseISO(iso);
+    if (isNaN(d.getTime())) return '';
+    d.setDate(d.getDate() - (n || 1));
+    return isoOf(d);
+  }
+
+  /* 연속 기록 — sg_log_d* 에 실제로 남은 날짜만 셉니다. 오늘 아직 안 남겼으면 어제까지 셉니다. */
+  function streakInfo(logs) {
+    var have = {}, i;
+    for (i = 0; i < logs.length; i++) have[logs[i].date] = true;
+    var td = todayISO(), n = 0, d = have[td] ? td : dayBefore(td, 1);
+    while (have[d] && n < 3650) { n++; d = dayBefore(d, 1); }
+    return { days: n, today: !!have[td], next: have[td] ? n : n + 1 };
+  }
+
+  /* 띠 오른쪽 점 — 최근 7일 (끝이 오늘) */
+  function streakWeek(logs) {
+    var have = {}, out = [], i;
+    for (i = 0; i < logs.length; i++) have[logs[i].date] = true;
+    for (i = 6; i >= 0; i--) out.push({ on: !!have[dayBefore(todayISO(), i)], now: i === 0 });
+    return out;
+  }
+
+  /* 오늘의 성분 — data.js 성분표를 날짜로 돌립니다. 기기 시간 0시에 다음 성분으로 바뀝니다. */
+  function ingPool() {
+    var fams = [SOOTHE, HYDRATION, BARRIER, BRIGHT, WRINKLE, EXFOL, ANTIOX];
+    var out = [], seen = {}, i, j, a, it;
+    for (i = 0; i < fams.length; i++) {
+      a = fams[i] || [];
+      for (j = 0; j < a.length; j++) {
+        it = a[j];
+        if (!it || !it.id || !it.name || !it.desc) continue;
+        if (seen[it.id]) continue;
+        seen[it.id] = 1;
+        out.push(it);
+      }
+    }
+    return out;
+  }
+
+  function ingToday() {
+    var pool = ingPool();
+    if (!pool.length) return null;
+    var d = new Date();
+    var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return pool[((day % pool.length) + pool.length) % pool.length];
+  }
+
+  function clockOf(stamp) {
+    var d = new Date(String(stamp || ''));
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* 오늘 레코드의 저장 시각 — '오늘 12:40 저장' */
+  function savedLabel(rec) {
+    var t = rec ? clockOf(rec.savedAt) : '';
+    return t ? lvFill(rc('cmpSaved'), ['t', t]) : '';
+  }
+
+  /* 입력칸 기본값 — 오늘 값 → 없으면 어제 값 (항목마다 따로) */
+  function lvBase() {
+    var t = lvOf(logRecordAt(todayISO()));
+    var y = lvOf(logRecordAt(dayBefore(todayISO(), 1)));
+    var out = {}, i, k;
+    for (i = 0; i < LV_KEYS.length; i++) {
+      k = LV_KEYS[i];
+      if (t[k] !== undefined) out[k] = t[k];
+      else if (y[k] !== undefined) out[k] = y[k];
+    }
+    return { lv: out, today: lvAny(t), yest: lvAny(y) };
+  }
+
+  /* 같은 날짜 레코드에 levels만 더합니다 — 상태 태그·메모·제품은 그대로 둡니다 */
+  function lvSave(date, lv) {
+    if (!date) return false;
+    var rec = logRecordAt(date);
+    if (!rec) {
+      rec = { id: 'd' + date, date: date, state: '', states: [], ointments: [],
+        status: 'ok', symptoms: [], products: [], memo: '', src: 'daily', savedAt: '' };
+    }
+    var box = {}, i, k, v;
+    for (i = 0; i < LV_KEYS.length; i++) {
+      k = LV_KEYS[i]; v = lv[k];
+      if (v === undefined || v === null || v === '') continue;
+      box[k] = v;
+    }
+    rec.levels = box;
+    if (!rec.states) rec.states = rec.state ? [rec.state] : [];
+    if (!rec.symptoms) rec.symptoms = [];
+    rec.savedAt = new Date().toISOString();
+    return safeSet(LOG_PREFIX + 'd' + date, JSON.stringify(rec));
+  }
+
+  function lvTap(val) {
+    var p = String(val || '').split(':');
+    var k = p[0], v = Number(p[1]);
+    if (LV_KEYS.indexOf(k) === -1 || isNaN(v)) return;
+    var cur = S.lvDraft || lvBase().lv, next = {}, i, key;
+    for (i = 0; i < LV_KEYS.length; i++) {
+      key = LV_KEYS[i];
+      if (cur[key] !== undefined) next[key] = cur[key];
+    }
+    if (next[k] === v) delete next[k];   /* 같은 값을 다시 누르면 지웁니다 */
+    else next[k] = v;
+    S.lvDraft = next;
+    render(true);
+  }
+
+  function lvSaveToday() {
+    var eff = S.lvDraft || lvBase().lv;
+    if (!lvAny(eff)) { showToast(rc('recNeed')); return; }
+    if (!lvSave(todayISO(), eff)) { showToast('저장하지 못했어요'); return; }
+    S.lvDraft = null;
+    render(true);
+    showToast(rc('recSaved'));
+  }
+
+  /* 그 항목이 2단계 이상인 날이 오늘까지 며칠 이어졌는지 */
+  function lvRunDays(k, map) {
+    var n = 0, d = todayISO();
+    for (var i = 0; i < 60; i++) {
+      var lv = lvOf(map ? map[d] : logRecordAt(d));
+      if (lv[k] === undefined || lv[k] < 2) break;
+      n++;
+      d = dayBefore(d, 1);
+    }
+    return n;
+  }
+
+  /* 관찰 — 저장된 값에서 규칙에 맞는 것만 문장으로 만듭니다. 맞는 게 없으면 아무 말도 하지 않습니다. */
+  function obsText(t, y, map) {
+    var out = [], i, k, n, d;
+    for (i = 0; i < 3; i++) {
+      k = LV_KEYS[i];
+      if (t[k] === undefined || t[k] < 2) continue;
+      n = lvRunDays(k, map);
+      if (n >= 3) { out.push(lvFill(rc('obsStreak'), ['n', n, 'name', lvName(k)])); break; }
+    }
+    if (out.length < 2 && lvAny(t) && lvAny(y)) {
+      for (i = 0; i < 3; i++) {
+        k = LV_KEYS[i];
+        if (t[k] === undefined || y[k] === undefined) continue;
+        d = y[k] - t[k];
+        if (!d) continue;
+        out.push(lvFill(d > 0 ? rc('obsDown') : rc('obsUp'), ['name', lvName(k), 'd', Math.abs(d)]));
+        break;
+      }
+      if (out.length < 2 && t.acne !== undefined && y.acne !== undefined && t.acne !== y.acne) {
+        d = y.acne - t.acne;
+        out.push(lvFill(d > 0 ? rc('obsAcneDown') : rc('obsAcneUp'), ['d', Math.abs(d)]));
+      }
+    }
+    return out.slice(0, 2).join(' ');
+  }
+
+  /* ---- 홈: 연속 기록 띠 ---- */
+  function streakStripHtml(logs) {
+    var st = streakInfo(logs), week = streakWeek(logs), dots = [], i;
+    var main = st.days ? lvFill(rc('streakDays'), ['n', st.days]) : rc('streakZero');
+    var sub = st.days ? (st.today ? lvFill(rc('streakTodaySub'), ['n', st.days])
+                                  : lvFill(rc('streakNextSub'), ['n', st.next]))
+                      : rc('streakZeroSub');
+    for (i = 0; i < week.length; i++) dots.push('<i class="' + (week[i].on ? 'on' : (week[i].now ? 'now' : '')) + '"></i>');
+    return '<section class="rc-strip" aria-label="' + esc(rc('streakAria') + ' ' + main) + '">' +
+      '<span class="rc-flame" aria-hidden="true">' + RC_FLAME + '</span>' +
+      '<span class="rc-st"><b class="rc-t">' + esc(main) + '</b>' +
+      '<span class="rc-s">' + esc(sub) + '</span></span>' +
+      '<span class="rc-dots" aria-hidden="true">' + dots.join('') + '</span>' +
+      '</section>';
+  }
+
+  /* ---- 홈: 오늘의 성분 카드 ---- */
+  function ingCardHtml() {
+    var it = ingToday();
+    if (!it) return '';
+    var tags = [], parts = String(it.for || '').split('·'), i, p;
+    for (i = 0; i < parts.length && tags.length < 3; i++) {
+      p = parts[i].replace(/^\s+|\s+$/g, '');
+      if (p) tags.push('<span class="rc-tag">' + esc(p) + '</span>');
+    }
+    var pairs = (it.pairs || []).slice(0, 3).join(' · ');
+    var open = !!S.ing, out = [];
+    out.push('<section class="rc-ing" aria-label="' + esc(rc('ingKicker') + ' · ' + it.name) + '">');
+    out.push('<div class="rc-ing-top"><span class="rc-ico" aria-hidden="true">' + RC_LEAF + '</span>' +
+      '<span class="rc-ing-h"><span class="rc-k">' + esc(rc('ingKicker')) + ' · ' + esc(fmtShort(todayISO())) + '</span>' +
+      '<b class="rc-nm">' + esc(it.name) + '</b>' +
+      (it.en && it.en.toLowerCase && it.en.toLowerCase() !== String(it.name).toLowerCase()
+        ? '<span class="rc-en">' + esc(it.en) + '</span>' : '') + '</span></div>');
+    if (tags.length) out.push('<div class="rc-tags">' + tags.join('') + '</div>');
+    if (it.role) out.push('<p class="rc-sum">' + esc(it.role) + '</p>');
+    if (open) {
+      out.push('<div class="rc-morebody">');
+      out.push('<p class="rc-desc">' + esc(it.desc) + '</p>');
+      if (pairs) out.push('<p class="rc-pair"><b>' + esc(rc('ingPairs')) + '</b>' + esc(pairs) + '</p>');
+      if (it.note) out.push('<p class="rc-pair"><b>' + esc(rc('ingNote')) + '</b>' + esc(it.note) + '</p>');
+      out.push('</div>');
+    }
+    out.push('<button type="button" class="rc-toggle" data-act="ing-more" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span>' + esc(open ? rc('ingClose') : rc('ingMore')) + '</span>' + CHEV + '</button>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  /* ---- 어제와 비교 카드 (홈·내 기록 함께) ---- */
+  function cmpCellHtml(k, t, y) {
+    var unit = k === 'acne' ? rc('unit') : '';
+    function num(v) {   /* 트러블 4개 이상은 '4+'로, 모르는 값은 '–'로 */
+      if (v === undefined) return '–';
+      if (k === 'acne' && v >= LV_ACNE_MAX) return LV_ACNE_MAX + rc('plus') + unit;
+      return v + unit;
+    }
+    var d = (t[k] === undefined || y[k] === undefined) ? 0 : t[k] - y[k];
+    var sign = '';
+    if (d) {
+      sign = '<span class="rc-d ' + (d < 0 ? 'good' : 'bad') + '">' +
+        esc((d < 0 ? '▼' : '▲') + Math.abs(d) + unit) + '</span>';
+    }
+    return '<div class="rc-cell"><span class="rc-k2">' + esc(lvName(k)) + '</span>' +
+      '<span class="rc-v"><span class="rc-old">' + esc(num(y[k])) + '</span>' +
+      '<span class="rc-arrow" aria-hidden="true">→</span><b>' + esc(num(t[k])) + '</b>' + sign + '</span></div>';
+  }
+
+  function cmpCardHtml() {
+    var map = logsMap(allLogs());
+    var td = todayISO(), rec = map[td];
+    var t = lvOf(rec), y = lvOf(map[dayBefore(td, 1)]);
+    var hasT = lvAny(t), hasY = lvAny(y), out = [], i;
+    out.push('<section class="rc-cmp" aria-label="' + esc(rc('cmpTitle')) + '">');
+    out.push('<div class="rc-cmp-h"><h2>' + esc(rc('cmpTitle')) + '</h2>' +
+      (hasT && savedLabel(rec) ? '<span class="rc-saved">' + esc(savedLabel(rec)) + '</span>' : '') +
+      '</div>');
+    if (hasT || hasY) {
+      out.push('<div class="rc-grid">');
+      for (i = 0; i < LV_KEYS.length; i++) out.push(cmpCellHtml(LV_KEYS[i], t, y));
+      out.push('</div>');
+    }
+    var note = obsText(t, y, map);
+    if (note) out.push('<div class="rc-note"><b>' + esc(rc('obsK')) + '</b><span>' + esc(note) + '</span></div>');
+    if (!hasT || !hasY) {
+      out.push('<p class="rc-guide">' + esc(hasY ? rc('cmpNoToday') : (hasT ? rc('cmpNoYest') : rc('cmpNoBoth'))) + '</p>');
+    }
+    if (hasT || hasY) out.push('<p class="rc-scale">' + esc(rc('cmpScale')) + '</p>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  /* ---- 홈: 오늘 기록하기 버튼 ---- */
+  function recCtaHtml() {
+    var b = lvBase(), rec = logRecordAt(todayISO());
+    var sub = b.today ? (savedLabel(rec) || rc('ctaEmpty')) : (b.yest ? rc('ctaPrefill') : rc('ctaEmpty'));
+    return '<button type="button" class="rc-cta" data-act="go-log">' +
+      '<span class="rc-cta-t">' + esc(b.today ? rc('ctaEdit') : rc('ctaTitle')) + '</span>' +
+      '<span class="rc-cta-s">' + esc(sub) + '</span>' +
+      '<span class="rc-cta-go" aria-hidden="true">' + CHEV + '</span></button>';
+  }
+
+  /* ---- 내 기록: 오늘 네 항목 입력 ---- */
+  function recCardHtml() {
+    var base = lvBase(), eff = S.lvDraft || base.lv;
+    var rec = logRecordAt(todayISO());
+    var out = [], i, j, k, top, v, lab;
+    out.push('<section class="rc-rec" aria-label="' + esc(rc('recTitle')) + '">');
+    out.push('<div class="rc-rec-h"><h2>' + esc(rc('recTitle')) + '<em>· ' + esc(rc('rec10')) + '</em></h2>' +
+      (base.today && savedLabel(rec) ? '<span class="rc-saved">' + esc(savedLabel(rec)) + '</span>' : '') + '</div>');
+    out.push('<p class="rc-rec-sub">' + esc(rc('recSub')) + '</p>');
+    for (i = 0; i < LV_KEYS.length; i++) {
+      k = LV_KEYS[i];
+      top = k === 'acne' ? LV_ACNE_MAX : 3;
+      out.push('<div class="rc-lvr"><span class="rc-lvk">' + esc(lvName(k)) + '</span><div class="rc-lvb">');
+      for (j = (k === 'acne' ? 0 : 1); j <= top; j++) {
+        v = j;
+        lab = (k === 'acne' && j === LV_ACNE_MAX) ? LV_ACNE_MAX + rc('plus') : String(j);
+        out.push('<button type="button" class="rc-lv' + (eff[k] === v ? ' on' : '') + '" data-act="lv"' +
+          ' data-val="' + esc(k + ':' + v) + '" aria-pressed="' + (eff[k] === v ? 'true' : 'false') + '"' +
+          ' aria-label="' + esc(lvName(k) + ' ' + lab) + '">' + esc(lab) + '</button>');
+      }
+      out.push('</div></div>');
+    }
+    out.push('<p class="rc-scale">' + esc(rc('cmpScale')) + '</p>');
+    if (!base.today && base.yest) out.push('<p class="rc-prefill">' + esc(rc('prefill')) + '</p>');
+    out.push('<div class="rc-rec-f"><button type="button" class="rc-save" data-act="lv-save">' + esc(rc('recSave')) + '</button></div>');
+    out.push('</section>');
+    return out.join('');
+  }
+
+  /* 홈에서 모아 보여 주는 네 가지 — 고민 질문 위에 놓습니다 */
+  function recapHtml() {
+    return '<div class="rc-wrap">' + streakStripHtml(allLogs()) + ingCardHtml() + cmpCardHtml() + recCtaHtml() + '</div>';
   }
 
   /* ---------------- icons ---------------- */
@@ -3622,6 +3977,7 @@
     out.push(mast());
     out.push(proBannerHtml());
     out.push(startCard());
+    out.push(recapHtml());
     out.push('<div class="quiz">');
     out.push(barHtml());
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
@@ -5568,6 +5924,8 @@
     if (!date) return '<span class="cal-b" aria-hidden="true"></span>';
     var ids = stateIds(rec);
     var syms = unique(ids.map(symOf));
+    var lv = lvOf(rec);
+    if (!syms.length) { var lvs = lvSym(lv); if (lvs) syms = [lvs]; }
     var shown = syms.slice(0, 2);
     var marked = rtMarked(date);
     var future = date > td;
@@ -5579,6 +5937,11 @@
       names.push(st ? st.name : ids[i]);
     }
     var label = fmtDate(date);
+    if (!names.length && lvAny(lv)) {
+      var lvn = [];
+      for (var li = 0; li < LV_KEYS.length; li++) if (lv[LV_KEYS[li]] !== undefined) lvn.push(lvName(LV_KEYS[li]));
+      names = lvn;
+    }
     label += names.length ? ' · ' + names.join(', ') : ' · 기록 없음';
     if (marked) label += ' · 루틴 체크';
     var inner = '<span class="cal-n">' + Number(date.slice(8, 10)) + '</span>' +
@@ -5667,7 +6030,9 @@
         var r = logMap[d] || null;
         var ids = stateIds(r);
         var st = ids.length ? stateById(ids[0]) : null;
-        var label = st ? st.name : (r && r.memo ? r.memo.slice(0, 24) : '루틴만 체크');
+        var lvv = lvOf(r), lvn = [];
+        for (var lk = 0; lk < LV_KEYS.length; lk++) if (lvv[LV_KEYS[lk]] !== undefined) lvn.push(lvName(LV_KEYS[lk]));
+        var label = st ? st.name : (r && r.memo ? r.memo.slice(0, 24) : (lvn.length ? lvn.slice(0, 2).join(' · ') : '루틴만 체크'));
         if (ids.length > 1) label += ' 외 ' + (ids.length - 1);
         var extra = r && r.ointments && r.ointments.length ? '연고 ' + r.ointments.length : '';
         var sum = rtSummary(d);
@@ -5980,6 +6345,10 @@
 
     out.push(proBannerHtml());
 
+    /* 오늘 네 항목 입력 → 어제와 비교 → 달력 순서 (2026-12-12) */
+    out.push(recCardHtml());
+    out.push(cmpCardHtml());
+
     /* 달력은 지난 기록을 한눈에 보는 자리 — 그 아래로 내 고민과 케어 순서가 이어집니다 */
     out.push(calHtml(logs));
     out.push(myConcernsHtml());
@@ -6222,6 +6591,24 @@
       S.saved = ids;
       render(true);
       showToast('오늘 기록에 저장했어요');
+      return;
+    }
+    if (act === 'ing-more') {
+      S.ing = !S.ing;
+      render(true);
+      return;
+    }
+    if (act === 'go-log') {
+      if (!proOpen()) S.lockHint = 'save';
+      goTab('log');
+      return;
+    }
+    if (act === 'lv') {
+      lvTap(val);
+      return;
+    }
+    if (act === 'lv-save') {
+      lvSaveToday();
       return;
     }
     if (act === 'myc-done') {
@@ -6582,6 +6969,29 @@
       label: function (st) { return STATUS_LABEL[st] || ''; }
     },
     view: { kit: viewKit, log: viewLog },
+    /* 검수용 — 다시 찾아오는 화면 (2026-12-12) */
+    recap: {
+      html: recapHtml,
+      text: rc,
+      strip: function () { return streakStripHtml(allLogs()); },
+      card: function () { return recCardHtml(); },
+      cmp: function () { return cmpCardHtml(); },
+      streak: function () { return streakInfo(allLogs()); },
+      week: function () { return streakWeek(allLogs()); },
+      levels: function (date) { return lvOf(logRecordAt(date || todayISO())); },
+      save: function (lv) { return lvSave(todayISO(), lv); },
+      tap: lvTap,
+      saveDraft: lvSaveToday,
+      base: lvBase,
+      observation: function () {
+        var map = logsMap(allLogs());
+        return obsText(lvOf(map[todayISO()]), lvOf(map[dayBefore(todayISO(), 1)]), map);
+      },
+      ingredient: function () {
+        var it = ingToday();
+        return it ? { id: it.id, name: it.name, en: it.en, n: ingPool().length } : null;
+      }
+    },
     data: {
       FLOW: FLOW,
       RESULTS: RESULTS,
