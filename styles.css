@@ -3458,6 +3458,57 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 /* 단일 고민 결과 — 대표 상품 블록 안의 차이 줄 */
 .shop > .shop-diff { margin-top: 9px; }
 
+/* 제품 차이 자세히 — 대표 상품 아래 접히는 비교 (2026-12-12)
+   같은 성분 대안과 무엇이 다른지 6줄까지. 접힌 채로 두어 결과 화면 길이를 늘리지 않습니다. */
+.shop-more {
+  margin: 7px 1px 0;
+}
+
+.shop-more-sum {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 8px;
+  border: 1.5px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: calc(11px * var(--fs));
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  list-style: none;
+  word-break: keep-all;
+}
+
+.shop-more-sum::-webkit-details-marker { display: none; }
+
+.shop-more-sum::after {
+  content: '▾';
+  font-size: calc(9px * var(--fs));
+  line-height: 1;
+}
+
+.shop-more[open] .shop-more-sum::after { content: '▴'; }
+
+.shop-more-list {
+  margin: 7px 0 2px;
+  padding: 9px 12px 9px 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.6;
+  letter-spacing: -.005em;
+  word-break: keep-all;
+}
+
+.shop-more-list li { margin: 3px 0; }
+
+.shop-more-list li::marker { color: var(--accent); }
+
 /* 공정위 대가성 고지 */
 .shop-note {
   margin: 12px 2px 0;

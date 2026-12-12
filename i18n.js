@@ -390,6 +390,8 @@ var ISG_EN_DICT = {
   '이 케어 대표 용품': 'Picks for this care',
   '이 케어 대표 성분·생활템': 'Picks and household items for this care',
   '고른 고민 대표 상품': 'Picks for your concerns',
+  /* 제품 차이 자세히 — 대표 상품 아래 접히는 비교 (2026-12-12) */
+  '제품 차이 · 자세히': 'How it differs',
 
   /* ---- 복합 해결책 ---- */
   '복합 해결책': 'Combined plan',

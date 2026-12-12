@@ -2023,12 +2023,24 @@
     return out;
   }
 
+  /* 제품 차이 자세히 — 대표 상품 아래에 접히는 비교 (2026-12-12)
+     data.js 상품의 `diff` 배열(같은 성분 대안과의 차이)을 그대로 펼쳐 보여 줍니다.
+     설명이 있는 상품에만 붙고, 없으면 아무것도 그리지 않습니다. */
+  function shopDiffMoreHtml(l) {
+    if (!l || !l.diff || !l.diff.length) return '';
+    return '<details class="shop-more">' +
+      '<summary class="shop-more-sum">' + esc('제품 차이 · 자세히') + '</summary>' +
+      '<ul class="shop-more-list">' +
+      l.diff.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ul></details>';
+  }
+
   function shopBlock(links, title, diffHtml, r) {
     if (!links || !links.length) return '';
     var head = title || UI.shop.titleFallback;
     var body = (r && (r.kind === 'inner' || r.kind === 'tool'))
       ? rankBlock(r, links)
-      : links.map(function (l) { return shopAnchor(l, 'shop-a'); }).join('');
+      : links.map(function (l) { return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l); }).join('');
     return '<section class="shop" aria-label="' + esc(head) + '">' +
       '<div class="shop-head">' +
       '<h2 class="shop-h">' + esc(head) + '</h2></div>' +
@@ -4219,7 +4231,7 @@
           '<div><span class="hyd-gk">함께 쓰면 좋은 성분</span><span class="hyd-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="hyd-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="hyd-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          (l ? '<div class="hyd-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4259,7 +4271,7 @@
           '<div><span class="bar-gk">함께 쓰면 좋은 성분</span><span class="bar-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bar-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bar-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          (l ? '<div class="bar-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4299,7 +4311,7 @@
           '<div><span class="bri-gk">함께 쓰면 좋은 성분</span><span class="bri-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bri-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bri-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          (l ? '<div class="bri-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4341,7 +4353,7 @@
           '<div><span class="ing-gk">함께 쓰면 좋은 성분</span><span class="ing-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="ing-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="ing-shop">' + shopAnchor(l, 'shop-a') + '</div>' : '') +
+          (l ? '<div class="ing-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
