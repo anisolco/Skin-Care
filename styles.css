@@ -5092,8 +5092,14 @@ body.is-pro .tab-lock { display: none; }
 
 .mango-badge:active { transform: translateY(1px); opacity: .95; }
 
-/* 드림보트 — 로고 없이 같은 톤의 글자 배지로만 (2026-12-12) */
+/* 드림보트 — 로고 없이 같은 톤의 글자 배지로만 (2026-12-12)
+   좁은 화면(420px 이하)에서는 두 배지가 한 줄에 나란히 놓이도록 'FEATURED ON' 라벨을 숨깁니다. */
 .mango-badge-boat { padding-left: 11px; padding-right: 11px; }
+
+@media (max-width: 420px) {
+  .mango-badge-boat .mango-k { display: none; }
+  .mango-badge-wrap { gap: 5px; }
+}
 
 .mango-mark {
   display: block;
