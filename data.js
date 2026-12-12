@@ -1070,7 +1070,7 @@ var RESULTS = [
     id: 'pore-loose', name: '처진 세로 모공', short: '세로 모공', badge: '탄력·모공', status: 'sensitive', cat: 'pore',
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['bakuchiol'],
+    shopIds: ['retinol'],
     ing: '저자극 레티놀 · 바쿠치올',
     ingNote: "레티놀이 콜라겐을 채우고 바쿠치올이 순하게 받쳐요",
     prod: '레티놀 시카 모공 앰플', dose: '밤 1번 · 이틀에 하루부터',
@@ -1120,7 +1120,7 @@ var RESULTS = [
     id: 'wrinkle-lift', name: '처진 탄력·모공 주름', short: '처진 탄력', badge: '탄력·주름', status: 'ok', cat: 'wrinkle',
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
+    shopIds: ['retinol', 'peptide', 'egf-cream'],
     ing: '저자극 레티놀 · 펩타이드',
     ingNote: "레티놀이 콜라겐을, 펩타이드가 탄력 기반을 채워요",
     prod: '레티놀 시카 모공 앰플 + EGF 크림', dose: '밤 1번 · 이틀에 하루부터',
@@ -2035,7 +2035,7 @@ var RESULTS = [
   {
     id: 'wr-bakuchiol', name: '바쿠치올 순한 탄력 케어', short: '바쿠치올', badge: '주름·탄력 성분', status: 'ok', kind: 'wr', cat: 'wrinkle',
     wrId: 'bakuchiol', act: 'bakuchiol',
-    shopIds: ['bakuchiol-b5'],
+    shopIds: ['bakuchiol'],
     ing: '바쿠치올', ingNote: "자극 적은 식물 유래 레티놀 대안으로 탄력·결을 도와요",
     prod: '더마팩토리 바쿠치올 5% 앰플', dose: '밤 · 하루 1번',
     how: ['세안 후 얼굴 전체에 얇게', '흡수되면 보습 크림으로 덮기'],
@@ -3523,7 +3523,7 @@ var WRINKLE = [
     desc: '식물에서 유래한 레티놀 대안 성분으로 탄력과 피부결을 관리해요. 레티놀보다 자극이 적어 예민한 피부도 시도하기 쉬워요.',
     pairs: ['히알루론산', '세라마이드'],
     note: '레티놀과 같은 날 겹치지 않기',
-    shop: 'bakuchiol-b5'
+    shop: 'bakuchiol'
   },
   {
     id: 'vitamine', name: '비타민 E', en: 'Tocopherol',
@@ -3845,11 +3845,11 @@ var BANS = [
 
 var PRODUCTS = [
   { id: 'acnon', name: '애크논 크림', ing: '이부프로펜피코놀', acts: ['nsaid'], group: '약국 연고', use: '붓고 아픈 뾰루지에 콕' },
-  { id: 'acrin', name: '애크린겔', ing: '살리실산 2%', acts: ['bha'], group: '약국 연고', use: '좁쌀·블랙헤드에 얇게' },
+  { id: 'acrin', name: '애크린겔', ing: '살리실산 2%', acts: ['bha'], group: '약국 연고', use: '좁쌀·블랙헤드에 밤 1번' },
   { id: 'patima', name: '파티마겔 2.5%', ing: '벤조일퍼옥사이드', acts: ['bpo'], group: '약국 연고', use: '고름 올라온 곳에 밤 1번' },
   { id: 'sevita', name: '세비타비겔', ing: '니코틴산아미드 4%', acts: ['niacinamide'], group: '약국 연고', use: '예민한 트러블에 하루 2번' },
-  { id: 'azelia', name: '아젤리아 크림', ing: '아젤라산 20%', acts: ['azelaic'], group: '약국 연고', use: '여드름 + 붉은기에' },
-  { id: 'melatoning', name: '멜라토닝 크림', ing: '히드로퀴논 2%', acts: ['hydroquinone'], group: '약국 연고', use: '갈색 자국에 자국만' },
+  { id: 'azelia', name: '아젤리아 크림', ing: '아젤라산 20%', acts: ['azelaic'], group: '약국 연고', use: '여드름 + 붉은기에 밤 1번' },
+  { id: 'melatoning', name: '멜라토닝 크림', ing: '히드로퀴논 2%', acts: ['hydroquinone'], group: '약국 연고', use: '갈색 자국에 자국만 · 밤 1번' },
   /* 노스카나겔(헤파리노이드·알란토인·덱스판테놀)은 흉터 연고 — 진행 중인 여드름·결절·낭종·
      화농성 트러블과 열린 상처에는 붙지 않도록 'soothing'이 아니라 'scar' 계열로 둡니다. */
   { id: 'noscarna', name: '노스카나겔', ing: '헤파리노이드', acts: ['scar'], group: '약국 연고', use: '닫힌 흉터·자국에' },
@@ -4078,18 +4078,22 @@ var SHOP_LINKS = [
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
-    id: 'bakuchiol', ing: '바쿠치올·저자극 레티놀',
+    id: 'bakuchiol', ing: '바쿠치올',
     head: '바쿠치올',
-    short: '레티놀 시카 앰플', feel: '순한 레티놀 대체 앰플',
-    brief: '이니스프리 레티놀 시카 앰플',
-    desc: '레티놀 0.03%(1,000IU/g)에 시카·나이아신아마이드를 더한 산뜻한 앰플. 저녁에만, 다음 날 자외선 차단은 필수예요.',
-    size: 30, su: 'ml',
-    product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
-    price: 20950, url: 'https://link.coupang.com/a/jfYlN3SnS0',
-    oy: [{url: 'https://oy.run/s0VZaMS82ham0n', product: '이니스프리 레티놀 시카 모공 흔적 앰플 30ml 더블 기획(1+1)', price: 25900, size: 60, su: 'ml', gift: '1+1 (30ml 2개)'}],
-
-    naver: [{ url: 'https://naver.me/G6ReJTzY', product: '이니스프리 레티놀 시카 흔적 앰플 80ml', price: 50920, store: '이니스프리 공식몰', size: 80, su: 'ml'}],
-    acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol']
+    short: '바쿠치올 5% 앰플', feel: '순한 탄력 앰플',
+    brief: '더마팩토리 바쿠치올 5% 앰플',
+    desc: '바쿠치올 5% 앰플. 20ml에 바쿠치올 1g이 들고 성분 4번째라 함량을 믿고 쓸 수 있어요. 무향·비피다발효물 베이스의 로션 타입으로, 레티놀 없이 탄력을 보고 싶거나 레티놀이 따가운 날 밤에 대신 쓰기 좋아요.',
+    size: 20, su: 'ml',
+    product: '더마팩토리 바쿠치올 5% 앰플, 20ml, 1개',
+    price: 15450, url: 'https://link.coupang.com/a/jjvPiNMulg',
+    diff: [
+      '바쿠치올 함량이 5%와 0.25%로 20배 차이예요. 더마팩토리는 20ml에 바쿠치올 1g, 코스알엑스는 50ml에 0.125g이 들어 있어요.',
+      '더마팩토리는 바쿠치올이 성분 4번째이고 비피다발효물 베이스의 로션 타입 튜브예요. 코스알엑스는 바쿠치올이 14번째이고 펩타이드 6종을 더한 묽은 세럼이라 제형과 쓰임이 달라요.',
+      '코스알엑스는 변성알코올이 16번째라 알코올에 예민하면 피하고, 더마팩토리는 무향이지만 실리콘이 2종 들어 있어요.',
+      '100ml 값은 더마팩토리 약 7만 7,250원, 코스알엑스 약 5만 6,000원이에요. 다만 바쿠치올 1g당으로 보면 더마팩토리 약 1만 5,450원, 코스알엑스 약 22만 4,000원이에요.',
+      '바쿠치올 자체를 보려면 더마팩토리, 펩타이드·수분까지 함께 원하면 코스알엑스예요.'
+    ],
+    acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol'], wr: ['bakuchiol']
   },
   {
     id: 'oatmeal', ing: '콜로이드 오트밀',
@@ -4436,7 +4440,7 @@ var SHOP_LINKS = [
     id: 'eye-caffeine-cream', ing: '카페인·나이아신아마이드',
     short: '라네즈 아이크림', feel: '아침 붓기·톤 크림',
     brief: '라네즈 워터뱅크 아이크림',
-    desc: '카페인·나이아신아마이드·글루타치온에 저분자 히알루론산을 담았어요. 눈가 붓기와 다크서클 완화를 인체적용시험으로 확인한 크림이에요.',
+    desc: '카페인·나이아신아마이드·글루타치온에 저분자 히알루론산을 담았어요. 눈가 붓기와 다크서클 완화를 인체적용시험으로 확인한 크림이에요. 다만 전성분 39번째에 향료가 있어 향에 예민하면 눈가에 바르기 전에 팔 안쪽에 먼저 테스트하세요.',
     size: 25, su: 'ml',
     product: '라네즈 워터뱅크 블루히알루로닉 아이크림, 25ml, 1개',
     price: 24300, url: 'https://link.coupang.com/a/jm6WhgtMJg',
@@ -4714,17 +4718,6 @@ var SHOP_LINKS = [
     wr: ['retinal']
   },
   {
-    id: 'bakuchiol-b5', ing: '바쿠치올',
-    short: '바쿠치올 5% 앰플', feel: '순한 탄력 앰플',
-    brief: '더마팩토리 바쿠치올 5% 앰플',
-    desc: '바쿠치올 5% 앰플. 레티놀 없이 탄력을 보고 싶거나 레티놀이 따가운 날 밤에 대신 쓰기 좋아요.',
-    size: 20, su: 'ml',
-    product: '더마팩토리 바쿠치올 5% 앰플, 20ml, 1개',
-    price: 15450, url: 'https://link.coupang.com/a/jjvPiNMulg',
-    acts: [], care: [], kit: [],
-    wr: ['bakuchiol']
-  },
-  {
     id: 'peptide', ing: '펩타이드',
     short: '6 펩타이드 세럼', feel: '피부 결 탄력 올리는 세럼',
     brief: '코스알엑스 6 펩타이드 세럼',
@@ -4888,7 +4881,7 @@ var SHOP_LINKS = [
     head: '티트리 두피 토닉',
     short: '아로마티카 티트리 토닉', feel: '지성·비듬 두피 가볍게',
     brief: '아로마티카 티트리 토닉',
-    desc: '티트리 퓨리파잉 토닉. 지성·비듬 두피의 냄새와 열감을 가볍게 잡고, 뿌린 뒤 드라이로 시원하게 말리면 더 산뜻해요.',
+    desc: '티트리 퓨리파잉 토닉. 지성·비듬 두피의 냄새와 열감을 가볍게 잡고, 뿌린 뒤 드라이로 시원하게 말리면 더 산뜻해요. 다만 전성분 1번째가 에탄올이라 건조하거나 예민한 두피는 주의하세요.',
     size: 100, su: 'ml',
     product: '아로마티카 티트리 퓨리파잉 토닉, 100ml, 1개',
     price: 11190, url: 'https://link.coupang.com/a/jlyjaT6qNo',
@@ -5817,7 +5810,6 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   }
 ];
-
 /* ISG-DATA:KO:END */
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
@@ -6676,7 +6668,7 @@ var RESULTS = [
     id: 'pore-loose', name: 'Sagging, elongated pores', short: 'Vertical pores', badge: 'Firmness & pores', status: 'sensitive', cat: 'pore',
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol'],
-    shopIds: ['bakuchiol'],
+    shopIds: ['retinol'],
     ing: 'Gentle retinol · bakuchiol',
     ingNote: "Retinol supports the pore wall collagen, bakuchiol backs it gently",
     prod: 'A gentle retinol or bakuchiol serum',
@@ -6730,7 +6722,7 @@ var RESULTS = [
     id: 'wrinkle-lift', name: 'Sagging firmness and pore lines', short: 'Sagging firmness', badge: 'Firmness & lines', status: 'ok', cat: 'wrinkle',
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol', 'barrier'],
-    shopIds: ['bakuchiol', 'peptide', 'egf-cream'],
+    shopIds: ['retinol', 'peptide', 'egf-cream'],
     ing: 'Gentle retinol · peptides',
     ingNote: "Retinol builds collagen, peptides support firmness",
     prod: 'A retinol or bakuchiol serum + an EGF cream',
@@ -7629,7 +7621,7 @@ var RESULTS = [
   {
     id: 'wr-bakuchiol', name: 'Bakuchiol gentle firmness care', short: 'Bakuchiol', badge: 'Firmness ingredient', status: 'ok', kind: 'wr', cat: 'wrinkle',
     wrId: 'bakuchiol', act: 'bakuchiol',
-    shopIds: ['bakuchiol-b5'],
+    shopIds: ['bakuchiol'],
     ing: 'Bakuchiol', ingNote: "A plant retinol alternative, gentle on firmness and texture",
     prod: 'A 5% bakuchiol ampoule', dose: 'Night · once a day',
     how: ['Spread thin over the whole face after cleansing', 'Cover with a moisturizer once absorbed'],
@@ -9032,7 +9024,7 @@ var WRINKLE = [
     desc: 'A plant-derived alternative to retinol for firmness and texture. It is less irritating than retinol, so sensitive skin can try it too.',
     pairs: ['Hyaluronic acid', 'Ceramide'],
     note: 'Do not overlap with retinol on the same day',
-    shop: 'bakuchiol-b5'
+    shop: 'bakuchiol'
   },
   {
     id: 'vitamine', name: 'Vitamin E', en: 'Tocopherol',
@@ -9497,11 +9489,18 @@ var SHOP_LINKS = [
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
-    id: 'bakuchiol', ing: 'Bakuchiol · gentle retinol',
+    id: 'bakuchiol', ing: 'Bakuchiol',
     head: 'Bakuchiol',
-    short: 'bakuchiol 5% serum', feel: 'gentle retinol alternative',
-    desc: '5% bakuchiol, a plant retinol alternative for firmness and texture — night use, and sunscreen the next morning.',
-    product: 'A bakuchiol serum (5%)', q: 'bakuchiol serum 5%',
+    short: '5% bakuchiol ampoule', feel: 'gentle firming ampoule',
+    desc: 'A 5% bakuchiol ampoule — 1g of bakuchiol in 20ml, listed 4th on the label. Fragrance-free, lotion-type tube; use it at night instead of retinol, or on nights retinol stings.',
+    product: 'A 5% bakuchiol ampoule (20ml)', q: 'bakuchiol 5% ampoule',
+    diff: [
+      'The bakuchiol content is 5% vs 0.25% — a 20-fold difference. This one has 1g in 20ml; COSRX has 0.125g in 50ml.',
+      'Bakuchiol is the 4th ingredient here in a bifida ferment base, a lotion-type tube. In COSRX it is 14th in a thin serum with six peptides, so the texture and use differ.',
+      'COSRX lists denatured alcohol 16th, so skip it if alcohol stings; this one is fragrance-free but contains two silicones.',
+      'Per 100ml this is about $11 vs $20 for COSRX (KRW 77,250 vs 56,000); per 1g of bakuchiol it is about KRW 15,450 vs KRW 224,000.',
+      'For bakuchiol itself, this one; if you also want peptides and hydration, COSRX.'
+    ],
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol'], wr: ['bakuchiol']
   },
   {
@@ -9701,7 +9700,7 @@ var SHOP_LINKS = [
   {
     id: 'eye-caffeine-cream', ing: 'Caffeine · niacinamide',
     short: 'Laneige Water Bank eye cream', feel: 'morning de-puff and tone',
-    desc: 'Caffeine with niacinamide, glutathione and low-molecular hyaluronic acid in a light cream, tested for under-eye puffiness and dark circles.',
+    desc: 'Caffeine with niacinamide, glutathione and low-molecular hyaluronic acid in a light cream, tested for under-eye puffiness and dark circles. Fragrance sits 39th on the ingredient list, so patch-test on the inner arm first if fragrance bothers you.',
     product: 'Laneige Water Bank Blue Hyaluronic Eye Cream', q: 'Laneige Water Bank Blue Hyaluronic Eye Cream',
     acts: [], care: [], kit: []
   },
@@ -9889,13 +9888,6 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'bakuchiol-b5', ing: 'Bakuchiol', wr: ['bakuchiol'],
-    short: '5% bakuchiol serum', feel: 'gentle firming serum',
-    desc: 'A 5% bakuchiol serum for firmness without retinol — use it at night on days when retinol stings.',
-    product: 'A 5% bakuchiol serum', q: 'bakuchiol 5% serum',
-    acts: [], care: [], kit: []
-  },
-  {
     id: 'peptide', ing: 'Peptide', wr: ['peptide'],
     short: 'COSRX 6 Peptide Serum', feel: 'peptide booster serum',
     desc: 'A six-peptide booster, water-light as a first step after washing — pour it on and cover with cream.',
@@ -10004,7 +9996,7 @@ var SHOP_LINKS = [
     id: 'scalp-tonic-teatree', ing: 'Tea tree tonic for oily scalp',
     head: 'Tea tree scalp tonic',
     short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
-    desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish.',
+    desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish. Ethanol is the first ingredient, so dry or sensitive scalps should be careful.',
     product: 'Aromatica Tea Tree Purifying Tonic', q: 'Aromatica Tea Tree Purifying Tonic',
     acts: [], care: [], kit: []
   },

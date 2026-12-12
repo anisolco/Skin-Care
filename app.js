@@ -2469,13 +2469,27 @@
     return label + ' · ' + form;
   }
 
-  /* 제품함 안내 문구(use)에 적힌 시간 규칙을 그대로 따릅니다 — 새 규칙을 만들지 않고
-     기본 제품의 '밤에만'(레티놀·AHA) · '아침'(비타민C) 표기를 읽습니다. */
+  /* 시간대 규칙 (2026-12-12) — `use` 문구만으로는 히드로퀴논(멜라토닝)·과산화벤조일(파티마겔)처럼
+     밤 1회인 연고를 아침 줄에 넣게 됩니다. 제품 id → 안내 문구 → 제품 이름 순으로 읽습니다. */
+  var KIT_WHEN_BY_ID = {
+    melatoning: 'pm', acrin: 'pm', patima: 'pm', azelia: 'pm', 'acne-patch': 'pm',
+    retinol: 'pm', 'aha-toner': 'pm',
+    /* 영어판 제품함 id — 같은 시간대 규칙을 씁니다 (2026-12-12) */
+    bpo: 'pm', sa2: 'pm', azelaic: 'pm', hydroquinone: 'pm', adapalene: 'pm'
+  };
+  var KIT_WHEN_PM_NAME = /멜라토닝|히드로퀴논|레티놀|레티날|아다팔렌|디페린|AHA|글리콜|락틱|hydroquinone|retin|adapalene/i;
+  var KIT_WHEN_AM_NAME = /선크림|자외선 ?차단|sunscreen|spf/i;
+
   function kitWhenOf(p) {
+    if (!p) return '';
+    if (!p.custom && KIT_WHEN_BY_ID[p.id]) return KIT_WHEN_BY_ID[p.id];
     var u = String(p.use || '');
-    if (/밤에만|밤만|저녁에만|night|pm only/i.test(u)) return 'pm';
+    if (/밤에만|밤만|밤\s?1번|밤\s?한\s?번|저녁에만|저녁|night|pm only/i.test(u)) return 'pm';
     if (/아침에만|아침만|morning|am only/i.test(u)) return 'am';
     if (/아침/.test(u) && !/밤|저녁/.test(u)) return 'am';
+    var n = String(p.name || '');
+    if (KIT_WHEN_PM_NAME.test(n)) return 'pm';
+    if (KIT_WHEN_AM_NAME.test(n)) return 'am';
     return '';
   }
 
@@ -2509,24 +2523,115 @@
     return !!(KIT_PLACEHOLDER[it.st] && KIT_PLACEHOLDER[it.st].test(step));
   }
 
-  /* 루틴 한 줄 — 기존 단계 순서는 그대로 두고, 내 제품을 제 단계 자리에 넣습니다 */
+  /* 루틴 한 줄 — 기존 단계 순서는 그대로 두고, 내 제품을 제 단계 자리에 넣습니다.
+     2026-12-12: 같은 단계의 기본 줄이 이미 있으면 내 제품이 그 자리를 대신합니다
+     (세라마이드 크림 → 장벽 크림 → 판테놀 크림처럼 크림이 2~3개 이어지던 문제). */
   function kitMixLine(steps, items) {
-    var left = items.slice(), out = [], i, k, hit;
+    var left = items.slice(), out = [], taken = {}, rankTaken = {}, i, k, it, r;
+    function push(it, at) {
+      r = KIT_STAGE_RANK[it.st];
+      out.push({ t: it.p.name, why: it.why, kit: true, st: it.st, a: it.p.acts || [], r: r, i: at });
+      rankTaken[r] = true;
+    }
+    /* 1) 이름·단계가 맞는 자리 — 내 제품이 그 기본 줄을 대신합니다 */
     for (i = 0; i < steps.length; i++) {
-      hit = -1;
-      for (k = 0; k < left.length; k++) if (kitTakesStep(steps[i], left[k])) { hit = k; break; }
-      if (hit > -1) {
-        out.push({ t: left[hit].p.name, why: left[hit].why, kit: true, r: KIT_STAGE_RANK[left[hit].st], i: i });
-        left.splice(hit, 1);
-      } else {
-        out.push({ t: steps[i], r: stepRank(steps[i]), i: i });
+      for (k = 0; k < left.length; k++) {
+        if (!kitTakesStep(steps[i], left[k])) continue;
+        push(left[k], i);
+        taken[i] = true;
+        left.splice(k, 1);
+        break;
       }
     }
-    if (!left.length) return out;
-    for (k = 0; k < left.length; k++) {
-      out.push({ t: left[k].p.name, why: left[k].why, kit: true, r: KIT_STAGE_RANK[left[k].st], i: steps.length + k });
+    /* 2) 남은 내 제품 — 같은 단계의 빈 기본 줄을 차지합니다 */
+    for (k = left.length - 1; k >= 0; k--) {
+      it = left[k];
+      for (i = 0; i < steps.length; i++) {
+        if (taken[i] || stepRank(steps[i]) !== KIT_STAGE_RANK[it.st]) continue;
+        push(it, i);
+        taken[i] = true;
+        left.splice(k, 1);
+        break;
+      }
     }
+    /* 3) 기본 줄 — 내 제품이 차지한 단계의 나머지 기본 줄은 겹치지 않게 뺍니다 */
+    for (i = 0; i < steps.length; i++) {
+      if (taken[i]) continue;
+      r = stepRank(steps[i]);
+      if (rankTaken[r]) continue;
+      out.push({ t: steps[i], r: r, i: i });
+    }
+    /* 4) 자리를 못 찾은 내 제품은 제 단계 순서에 붙입니다 */
+    for (k = 0; k < left.length; k++) push(left[k], steps.length + k);
     out.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    return out;
+  }
+
+  /* 같은 단계 내 제품이 여럿이면 한꺼번에 다 바르지 않도록 한 줄로 묶습니다 (2026-12-12)
+     — 연고·토너처럼 강한 단계는 2종부터, 수분 세럼은 3종부터 1종 고르기로 접습니다. */
+  var KIT_FOLD_AT = { cleanse: 2, exfol: 2, hyd: 3, eye: 2, moist: 2, oint: 2, oil: 2, sun: 2 };
+  var KIT_FOLD_TITLE = {
+    cleanse: '세안 N종 · 하루 1종만',
+    exfol: '토너·각질 N종 · 한 번에 1종만',
+    hyd: '수분 N종 · 1~2종만',
+    eye: '눈가 N종 · 1종만',
+    moist: '보습 크림 N종 · 1종만',
+    oint: '연고 N종 · 필요한 곳에 1종만',
+    oil: '오일 N종 · 1종만',
+    sun: '자외선 차단 N종 · 1종만'
+  };
+
+  var KIT_FOLD_TITLE_EN = {
+    cleanse: 'N cleansers · one a day',
+    exfol: 'N toners/exfoliants · one at a time',
+    hyd: 'N serums · one or two',
+    eye: 'N eye products · pick one',
+    moist: 'N creams · pick one',
+    oint: 'N treatments · one where it is needed',
+    oil: 'N oils · pick one',
+    sun: 'N sunscreens · pick one'
+  };
+
+  function kitFoldTitle(st, n) {
+    var en = (typeof LANG !== 'undefined' && LANG === 'en');
+    var tpl = (en ? (KIT_FOLD_TITLE_EN[st] || 'N products · pick one')
+                  : (KIT_FOLD_TITLE[st] || (KIT_STAGE_LABEL[st] + ' N종 · 1종만')));
+    return tpl.replace('N', n);
+  }
+
+  function kitStepHits(it, racts) {
+    var a = (it && it.a) || [], i;
+    for (i = 0; i < a.length; i++) if (racts && racts[a[i]]) return true;
+    return false;
+  }
+
+  function kitFoldLine(line, racts) {
+    if (!line || line.length < 2) return line;
+    var i, k, bySt = {}, order = [];
+    for (i = 0; i < line.length; i++) {
+      var s = line[i];
+      if (!s || typeof s === 'string' || !s.kit || s.fold || !s.st) continue;
+      if (!bySt[s.st]) { bySt[s.st] = []; order.push(s.st); }
+      bySt[s.st].push(i);
+    }
+    for (k = 0; k < order.length; k++) {
+      var st = order[k], idx = bySt[st], at = KIT_FOLD_AT[st] || 2;
+      if (idx.length < at) continue;
+      var hits = [], rest = [];
+      for (i = 0; i < idx.length; i++) {
+        var it = line[idx[i]];
+        if (kitStepHits(it, racts)) hits.push(it.t); else rest.push(it.t);
+      }
+      var names = hits.concat(rest);
+      line[idx[0]] = {
+        kit: true, fold: true, st: st, r: KIT_STAGE_RANK[st], i: line[idx[0]].i,
+        t: kitFoldTitle(st, idx.length),
+        why: (hits.length ? ((typeof LANG !== 'undefined' && LANG === 'en' ? "For today's concern: " : '오늘 고민엔 ') + hits[0] + ' — ') : '') + names.join(' · ')
+      };
+      for (i = 1; i < idx.length; i++) line[idx[i]] = null;
+    }
+    var out = [];
+    for (i = 0; i < line.length; i++) if (line[i]) out.push(line[i]);
     return out;
   }
 
@@ -2585,8 +2690,8 @@
         if (amOk) amIt.push(it);
         if (pmOk) pmIt.push(it);
       }
-      rowObj.am = kitMixLine(rowObj.am, amIt);
-      rowObj.pm = kitMixLine(rowObj.pm, pmIt);
+      rowObj.am = kitFoldLine(kitMixLine(rowObj.am, amIt), racts);
+      rowObj.pm = kitFoldLine(kitMixLine(rowObj.pm, pmIt), racts);
     }
     var parts = [];
     for (i = 0; i < order.length; i++) {
@@ -2852,6 +2957,17 @@
 
   /* 얼굴 — 세안 → (각질·수분 토너) → 수분 → 보습 → 연고 → 오일 → 선크림
      기본 뼈대(수분 → 보습 → 아침 선크림)는 어떤 조합에서도 빠지지 않습니다. */
+  /* 결과 루틴에 이미 물세안이 있으면('미온수 세안'·'약산성 폼' 등) 기본 세안을 또 붙이지 않습니다.
+     오일 세안은 앞 단계라 따로 봅니다. (2026-12-12 — '미지근한 물 세안 + 미온수 세안' 중복) */
+  function hasWaterCleanse(steps) {
+    for (var i = 0; i < steps.length; i++) {
+      var t = steps[i];
+      if (/오일|oil/i.test(t)) continue;
+      if (/세안|클렌징|클렌저|폼|cleans|foam/i.test(t)) return true;
+    }
+    return false;
+  }
+
   function faceLine(isAm, steps, hint) {
     var seq = orderSteps(steps.slice());
     /* 2026-12-10 — 고른 고민에 맞는 제형을 단계 이름에 함께 적습니다
@@ -2864,8 +2980,8 @@
     for (i = 0; i < seq.length; i++) if (!/^(선크림|sunscreen)/i.test(seq[i])) out.push(seq[i]);
     if (isAm) {
       if (!hasSunscreen(out)) out.push('선크림 SPF50+ PA++++');
-      out.unshift('미지근한 물 세안');
-    } else {
+      if (!hasWaterCleanse(out)) out.unshift('미지근한 물 세안');
+    } else if (!hasWaterCleanse(out)) {
       out.unshift('세안');
     }
     return orderSteps(out);
@@ -3120,9 +3236,9 @@
     return '<p class="foot-note foot-med">' + esc(UI.medNotice) + '</p>';
   }
 
-  /* 검은망고 등록 배지 (2026-12-11) — 한국어 첫 화면 푸터 맨 아래(이용약관·개인정보 줄 다음)에만
-     작게 달고, 영어 화면에서는 감춥니다. 링크의 ?ref=skin-guide 와 로고 이미지는
-     검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. */
+  /* 검은망고 · 드림보트 등록 배지 (2026-12-11 / 2026-12-12) — 한국어 첫 화면 푸터 맨 아래
+     (이용약관·개인정보 줄 다음)에만 작게 달고, 영어 화면에서는 감춥니다. 링크의 ?ref=skin-guide 와
+     로고 이미지는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. */
   function mangoBadgeHtml() {
     if (LANG === 'en') return '';
     return '<div class="mango-badge-wrap">' +
@@ -3133,6 +3249,11 @@
       '<span class="mango-txt"><span class="mango-k">FEATURED ON</span>' +
       '<span class="mango-n">검은망고</span></span>' +
       '<span class="mango-app">ISOL SKIN GUIDE</span>' +
+      '</a>' +
+      '<a class="mango-badge mango-badge-boat" href="https://dreamboat.kr/discover/isol-skin-guide-acne-ointment"' +
+      ' target="_blank" rel="noopener noreferrer">' +
+      '<span class="mango-txt"><span class="mango-k">FEATURED ON</span>' +
+      '<span class="mango-n">드림보트</span></span>' +
       '</a></div>';
   }
 
@@ -6405,6 +6526,10 @@
       stage: kitStageOf,
       why: kitWhy,
       part: kitPartOf,
+      when: kitWhenOf,
+      rank: stepRank,
+      stageRank: KIT_STAGE_RANK,
+      foldAt: KIT_FOLD_AT,
       stageSet: function (id, st) { return (KIT_STAGE_LABEL[st] ? safeSet(KIT_STAGE_KEY + id, st) : false); },
       stageClear: function (id) { return safeRemove(KIT_STAGE_KEY + id); },
       routine: function (rt) { return kitRoutine(rt); },

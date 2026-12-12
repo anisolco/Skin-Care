@@ -5072,7 +5072,7 @@ body.is-pro .tab-lock { display: none; }
    푸터 맨 아래에 놓는 작은 배지로 줄였습니다 — 그림자 없는 은은한 테두리 + 톤 다운한 글자색이라
    라이트 3색·다크 테마 어디에 놓여도 배경에 잠깁니다. */
 
-.mango-badge-wrap { display: flex; margin: 13px 0 0; min-width: 0; }
+.mango-badge-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 0; min-width: 0; }
 
 .mango-badge {
   display: inline-flex;
@@ -5091,6 +5091,9 @@ body.is-pro .tab-lock { display: none; }
 }
 
 .mango-badge:active { transform: translateY(1px); opacity: .95; }
+
+/* 드림보트 — 로고 없이 같은 톤의 글자 배지로만 (2026-12-12) */
+.mango-badge-boat { padding-left: 11px; padding-right: 11px; }
 
 .mango-mark {
   display: block;
