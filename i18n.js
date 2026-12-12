@@ -155,7 +155,7 @@ var ISG_UI = {
       terms: [
         { h: '1. What this service is', p: [
           'ISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by Anisol, and enquiries go to parkpureun419@gmail.com.',
-          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 57 concern questions, My Shelf and My Log (calendar).'
+          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 58 concern questions, My Shelf and My Log (calendar).'
         ] },
         { h: '2. The pass (3 months · US$9.99)', p: [
           'The PRO pass lasts 3 months (90 days) and costs US$9.99. It opens for 90 days from the moment you register the code, in that one browser.',
@@ -462,7 +462,7 @@ var ISG_EN_DICT = {
   '심화 피부 고민 질문': 'Advanced skin concerns',
   '심화 피부·두피·바디 고민 질문': 'Advanced skin, scalp and body concerns',
   '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스, 추천 화장품까지 58가지 고민을 함께 골라 볼 수 있어요.':
-    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants, scars and cleansers — 57 concerns you can pick together.',
+    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants, scars and cleansers — 58 concerns you can pick together.',
   '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.':
     'Add the creams you already own, and each concern result points to what to use first.',
   '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.':
