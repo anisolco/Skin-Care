@@ -2457,6 +2457,16 @@
     return label + ' · ' + form;
   }
 
+  /* 제품함 안내 문구(use)에 적힌 시간 규칙을 그대로 따릅니다 — 새 규칙을 만들지 않고
+     기본 제품의 '밤에만'(레티놀·AHA) · '아침'(비타민C) 표기를 읽습니다. */
+  function kitWhenOf(p) {
+    var u = String(p.use || '');
+    if (/밤에만|밤만|저녁에만|night|pm only/i.test(u)) return 'pm';
+    if (/아침에만|아침만|morning|am only/i.test(u)) return 'am';
+    if (/아침/.test(u) && !/밤|저녁/.test(u)) return 'am';
+    return '';
+  }
+
   /* 어느 부위 제품인지 — 얼굴 줄에 섞으면 안 되는 이름만 갈라 둡니다 */
   function kitPartOf(p) {
     var n = p.name || '';
@@ -2525,7 +2535,7 @@
       if (!st) { out.ask.push(p); continue; }
       /* 흉터·자국 전용 제품은 아문 뒤(scar) 결과에서만 — 진행 중 염증·열린 상처 루틴에는 넣지 않습니다 */
       if (isScarName(p) && !racts.scar) continue;
-      pool[kitPartOf(p)].push({ p: p, st: st, why: kitWhy(p, st) });
+      pool[kitPartOf(p)].push({ p: p, st: st, why: kitWhy(p, st), when: kitWhenOf(p) });
       out.used++;
     }
     var byKey = {}, order = [];
@@ -2554,10 +2564,14 @@
       k = order[i];
       var rowObj = byKey[k], items = pool[k] || [], amIt = [], pmIt = [], n;
       for (n = 0; n < items.length; n++) {
-        var it = items[n];
-        amIt.push(it);
+        var it = items[n], amOk = true, pmOk = true;
         /* 선크림은 아침 단계 — 저녁 줄에는 넣지 않습니다 */
-        if (it.st !== 'sun') pmIt.push(it);
+        if (it.st === 'sun') pmOk = false;
+        /* 제품 안내의 시간 규칙 — '밤에만'은 아침 줄에 넣지 않고, '아침'은 저녁 줄에 넣지 않습니다 */
+        if (it.when === 'pm') amOk = false;
+        if (it.when === 'am') pmOk = false;
+        if (amOk) amIt.push(it);
+        if (pmOk) pmIt.push(it);
       }
       rowObj.am = kitMixLine(rowObj.am, amIt);
       rowObj.pm = kitMixLine(rowObj.pm, pmIt);
