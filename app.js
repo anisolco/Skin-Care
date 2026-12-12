@@ -894,7 +894,8 @@
     var map = logsMap(allLogs());
     var td = todayISO(), rec = map[td];
     var t = lvOf(rec), y = lvOf(map[dayBefore(td, 1)]);
-    var hasT = lvAny(t), hasY = lvAny(y), out = [], i;
+    var hasT = lvAny(t), hasY = lvAny(y), anyLog = false, out = [], i;
+    for (var dk in map) if (map.hasOwnProperty(dk)) { anyLog = true; break; }
     out.push('<section class="rc-cmp" aria-label="' + esc(rc('cmpTitle')) + '">');
     out.push('<div class="rc-cmp-h"><h2>' + esc(rc('cmpTitle')) + '</h2>' +
       (hasT && savedLabel(rec) ? '<span class="rc-saved">' + esc(savedLabel(rec)) + '</span>' : '') +
@@ -907,7 +908,7 @@
     var note = obsText(t, y, map);
     if (note) out.push('<div class="rc-note"><b>' + esc(rc('obsK')) + '</b><span>' + esc(note) + '</span></div>');
     if (!hasT || !hasY) {
-      out.push('<p class="rc-guide">' + esc(hasY ? rc('cmpNoToday') : (hasT ? rc('cmpNoYest') : rc('cmpNoBoth'))) + '</p>');
+      out.push('<p class="rc-guide">' + esc(hasY ? rc('cmpNoToday') : (hasT ? rc('cmpNoYest') : (anyLog ? rc('cmpNoRecent') : rc('cmpNoBoth')))) + '</p>');
     }
     if (hasT || hasY) out.push('<p class="rc-scale">' + esc(rc('cmpScale')) + '</p>');
     out.push('</section>');
