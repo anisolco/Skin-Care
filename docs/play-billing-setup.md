@@ -31,7 +31,7 @@
    - 개인 개발자 계정은 프로덕션 출시 전 12명 테스터 14일 조건이 있습니다. 처음엔 **내부 테스트**(최대 100명)로 결제만 확인하세요.
 2. **결제 프로필(판매자 계정)** — Play Console › 설정 › 결제 프로필. 이게 없으면 인앱 상품 가격을 저장할 수 없습니다.
 3. **앱 등록** — TWA로 만든 AAB.
-   - `applicationId` 예: `com.anisolco.anisolkinguide`
+   - `applicationId` 예: `io.github.anisolco.skinguide`
    - `startUrl`: `https://anisolco.github.io/Skin-Care/`
    - Digital Asset Links(`assetlinks.json`)를 `https://anisolco.github.io/.well-known/assetlinks.json`에 올려야 TWA로 인정됩니다.
 4. **개인정보처리방침 URL** — 앱 안 `개인정보 처리방침` 시트 내용을 페이지로도 올려 Play Console 앱 콘텐츠에 입력합니다.
