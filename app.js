@@ -2156,7 +2156,9 @@
     return '<div class="shop-cmp' + (compact ? ' shop-cmp-sm' : '') + '">' + head + lead +
       sorted.map(function (o, i) {
         /* 판매처가 하나뿐이면 '최저가'를 붙이지 않습니다 (2026-12-12) */
-        return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)), !compact);
+        /* 영어 아마존은 가격·용량·사은품이 없어 한 줄이 비므로, 제품명을 그 줄에 널습니다 */
+        return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)),
+          !compact || LANG === 'en');
       }).join('') + '</div>';
   }
 
@@ -2549,9 +2551,10 @@
   function shopAnchorShort(l, hideName) {
     if (!l) return '';
     if (isTemu(l)) return shopOfferRow(offersOf(l)[0], false, false) + temuCodeHtml(l);
-    /* 카드 안에서도 판매처가 두 곳 이상이면 단가 순 비교 행으로 */
+    /* 카드 안에서도 판매처가 두 곳 이상이면 단가 순 비교 행으로
+       (영어는 제품명을 줄 안에 넣으므로 묶음 머리의 이름 줄은 빼 중복을 막습니다) */
     var offs = offersOf(l);
-    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, true, hideName);
+    if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, true, hideName || LANG === 'en');
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
     var co = '<a class="shop-a shop-a-sm' + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored"' +
       ' aria-label="' + esc((l.short || l.product) + shopAria(l)) + '">' +
@@ -2573,11 +2576,22 @@
     return '<p class="shop-desc">' + esc(l.desc) + '</p>';
   }
 
+  /* 고민 카드 안의 한 줄 상품 — 비교 자료가 있으면 '제품 비교' 접기를 함께 붙입니다 (2026-12-13)
+     고민 카드마다 캐러셀을 펼쳐 두면 카드가 너무 길어져, 여기서는 접어 두고 누를 때만 보입니다. */
+  function prcMoreHtml(l) {
+    var c = cmpOf(l);
+    if (!c) return '';
+    var n = c.products.length;
+    return '<details class="prc-more"><summary class="prc-more-sum">' +
+      esc(lvFill(UI.shop.cmpOpen, ['n', n])) + '</summary>' +
+      cmpCarouselHtml(l) + '</details>';
+  }
+
   /* 상품 하나 = 버튼(쿠팡 + 네이버) + 바로 아래 설명 */
   function shopItemHtml(l) {
     var anchor = shopAnchorShort(l);
     if (!anchor) return '';
-    return '<div class="shop-row">' + anchor + shopDescHtml(l) + '</div>';
+    return '<div class="shop-row">' + anchor + shopDescHtml(l) + prcMoreHtml(l) + '</div>';
   }
 
 

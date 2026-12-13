@@ -31,7 +31,8 @@
 - **화면**: 추천 제품(`picks`) 블록과 성분 상세(성분표 PART 1~7 아코디언을 펼쳤을 때)에서 성분마다 **가로 스크롤 캐러셀**(카드 84% 폭 · scroll-snap · 다음 카드가 살짝 보임)로 2~3제품을 보여 줍니다. 카드마다 브랜드 · 제품명 · `INCI No.6 of 26` · `Disclosed 5%`(모르면 `not disclosed` + 괄호 설명) · `Texture` · `Per 100 ml`(크림은 100 g, 패드는 1매) · `Price $13.01 · 40 ml` · `Avoid` · `Pick` · `View on Amazon`(`/dp/{ASIN}?tag=anisolskin-20`). 카드를 누르면 그 제품의 아마존 판매 페이지가 열립니다.
 - **용량 6건 확인**: 별표(*)로 표시돼 있던 6건을 2026-12-13 `amazon.com/dp/{ASIN}`에서 다시 확인했습니다. 3건은 페이지 표기가 달라 바로잡고 100ml당 단가를 다시 계산했습니다 — SKIN1004 병풀 앰플 **100 → 55 ml**($25.91/100 ml) · 일리윤 아토 집중크림 **200 → 75 ml**($21.59/100 ml) · 이니스프리 PHA 토너 **200 → 150 ml**($15.20/100 ml). 미니멀리스트 PHA 150 ml · 디오디너리 글리콜릭 7% 240 ml · 아로마티카 샴푸 400 ml는 페이지 표기와 같습니다. 용량이 바뀐 3건은 '최저가'라고 적혀 있던 고르는 기준도 사실에 맞게 고쳤습니다.
 - **`No gift` 제거**: 영어 화면의 아마존(과 테무) 판매처 줄에서 `No gift`/`Gift not checked`를 그리지 않습니다(`app.js` `shopOfferRow`). 한국어 쿠팡·네이버·올리브영의 `사은품 없음` 줄은 그대로입니다.
-- **검사**: `run_tests.py` PASS 1,219 · `lang_check.py` PASS 73(영어 화면 한글 0) · `web_check.py`(390·320 라이트·다크) · `click_check.py` PASS 19 · 새 검사 `work/skin-guide-cmp/cmp_check.py` — 영어 결과 147개 전수(캐러셀 64개 화면 · 카드 292장, 아마존 `/dp/`+태그 링크만, `No gift` 0건, 콘솔 오류 0)와 성분 탭 17개 성분, 한국어 캐러셀 0건. 캐시 `20261213e` → `20261213f` → `20261213g`.
+- **검사**: `run_tests.py` PASS 1,219 · `lang_check.py` PASS 73(영어 화면 한글 0) · `web_check.py`(390·320 라이트·다크) · `click_check.py` PASS 19 · 새 검사 `work/skin-guide-cmp/cmp_check.py` — 영어 결과 147개 전수(캐러셀 64개 화면 · 카드 292장, 아마존 `/dp/`+태그 링크만, `No gift` 0건, 콘솔 오류 0)와 성분 탭 17개 성분, 한국어 캐러셀 0건. 캐시 `20261213e` → `20261213g` → `20261213h`.
+- **고민 카드(복합)**: 카드가 길어지지 않도록 상품 줄 아래 `Compare 3 products` 접기를 두고, 누르면 같은 캐러셀이 열립니다. 홈 `TODAY'S INGREDIENT`의 `See details`에도 같은 캐러셀이 붙습니다.
 - **비교 3제품에 앱의 기존 대표 상품이 없는 성분 5곳**(Vitamin C · Caffeine eye · Alpha-arbutin · Retinol · Peptide): 영어 링크의 ASIN이 새 비교 3제품에 없어, 그 자리는 새 3제품 비교로 바뀝니다(단일 상품 줄은 사라짐).
 
 ## 상표권 대응 — 이름을 `ANISOL SKIN GUIDE`로 (2026-12-13)

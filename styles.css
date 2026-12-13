@@ -3426,6 +3426,25 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   color: var(--muted);
 }
 
+/* 고민 카드(복합) 안의 '제품 비교' 접기 — 기본은 접힘, 누르면 캐러셀 */
+.prc-more { margin-top: 6px; }
+.prc-more-sum {
+  display: inline-block;
+  padding: 4px 10px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: calc(10px * var(--fs));
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.prc-more-sum::-webkit-details-marker { display: none; }
+.prc-more[open] .prc-more-sum { background: var(--accent-soft); }
+.prc-more .prc { margin-top: 7px; }
+
 /* 테무 할인코드 — 링크 아래 한 줄, 코드는 크게 두고 길게 눌러 복사 */
 .shop-code-box {
   margin-top: 6px;
