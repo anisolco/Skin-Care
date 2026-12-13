@@ -4112,6 +4112,26 @@
     return null;
   }
 
+  /* 대체 가능 약국 연고 — 같은 성분·함량으로 허가된 일반의약품 (2026-12-13)
+     o.altOint: [{ same: '같은 함량 · …', names: ['제품', …] }], o.altOintNote: '…' */
+  function altOintHtml(o) {
+    var a = (o && o.altOint) ? o.altOint : null;
+    if (!a || !a.length) return '';
+    var rows = '';
+    for (var i = 0; i < a.length; i++) {
+      var names = (a[i].names || []).join(' · ');
+      if (!names) continue;
+      rows += '<span class="oa-row">' +
+        (a[i].same ? '<span class="oa-same">' + esc(a[i].same) + '</span>' : '') +
+        '<span class="oa-names">' + esc(names) + '</span></span>';
+    }
+    if (!rows) return '';
+    return '<div class="oint-alt" role="note" aria-label="대체 가능 약국 연고">' +
+      '<b class="oa-h">대체 가능 연고</b>' + rows +
+      (o.altOintNote ? '<span class="oa-note">' + esc(o.altOintNote) + '</span>' : '') +
+      '</div>';
+  }
+
   /* 결과 카드 — 추천 연고의 분류·부위·기간·주의를 한 블록으로 */
   function ointSafetyHtml(r) {
     var o = (r && r.oint) ? ointById(r.oint) : null;
@@ -4229,6 +4249,7 @@
       '<div class="rx-k"><i>2</i>' + esc(r.prodK || (r.cat ? '대표 스킨케어' : '대표 약국 연고')) + '</div>' +
       '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b><span class="dose">' + esc(r.dose) + '</span></div>' +
       (r.alt ? '<p class="rx-alt">' + esc(r.alt) + '</p>' : '') +
+      altOintHtml(r) +
       '</div>' +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>3</i>사용법</div>' +
@@ -4890,6 +4911,7 @@
       (o.term ? '<div><span class="ong-k">사용 기간</span><span class="ong-v">' + esc(o.term) + '</span></div>' : '') +
       '</div>' +
       (o.warn ? '<p class="ong-warn"><b>!</b>' + esc(o.warn) + '</p>' : '') +
+      altOintHtml(o) +
       (o.ban !== '—' ? '<p class="ong-ban"><i>✕</i>' + esc(o.ban) + '</p>' : '') +
       '</article>';
   }

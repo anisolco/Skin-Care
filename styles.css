@@ -464,6 +464,45 @@ button.pick-x:focus-visible .pick-xm { opacity: .95; }
   color: var(--muted);
 }
 
+/* 대체 가능 약국 연고 (2026-12-13) — 결과 카드·연고·성분표 공통 */
+.oint-alt {
+  margin: 10px 0 0;
+  padding: 9px 11px 10px;
+  border-radius: 12px;
+  background: var(--accent-wash);
+}
+.oa-h {
+  display: block;
+  font-size: calc(10px * var(--fs));
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.oa-row {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.oa-same {
+  display: block;
+  font-size: calc(10px * var(--fs));
+  color: var(--muted);
+  word-break: keep-all;
+}
+.oa-names {
+  display: block;
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.oa-note {
+  display: block;
+  margin-top: 6px;
+  font-size: calc(10px * var(--fs));
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .rx.alert { border-color: var(--red-line); }
 .rx.alert .rx-badge { background: var(--red-soft); color: var(--red); }
 .rx.alert .rx-k i { background: var(--red); }
