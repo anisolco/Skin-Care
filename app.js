@@ -2220,10 +2220,11 @@
     var storeLine = (!p.asin && p.store)
       ? '<span class="prc-where">' + esc(p.store + (p.checked ? ' · ' + p.checked + UI.shop.cmpCheckedOn : '')) + '</span>'
       : '';
-    var goTxt = p.asin ? UI.shop.viewOn : (p.store ? lvFill(UI.shop.cmpViewStore, ['s', p.store]) : UI.shop.viewOn);
+    var toStore = p.linkStore || p.store;
+    var goTxt = p.asin ? UI.shop.viewOn : (toStore ? lvFill(UI.shop.cmpViewStore, ['s', toStore]) : UI.shop.viewOn);
     var open = url
       ? '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
-        ' aria-label="' + esc(p.brand + ' ' + p.name + UI.shop.ariaSuffix) + '">'
+        ' aria-label="' + esc(p.brand + ' ' + p.name + (p.linkStore ? ' ' + p.linkStore + '에서 보기' : UI.shop.ariaSuffix)) + '">'
       : '<div class="prc-card">';
     return open +
       '<span class="prc-card-top">' +
