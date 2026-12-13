@@ -7566,7 +7566,7 @@ var RESULTS = [
     wrId: 'retinol', act: 'bakuchiol',
     shopIds: ['retinol'],
     ing: 'Retinol', ingNote: "A vitamin A derivative that speeds turnover, softening lines and texture",
-    prod: 'The Ordinary Retinol 0.3% in Squalane or Differin Gel (adapalene)', dose: 'Night · 2–3 times a week',
+    prod: 'The Ordinary Retinol 0.3% Emulsion or Differin Gel (adapalene)', dose: 'Night · 2–3 times a week',
     how: ['Apply a thin moisturizer first after cleansing', 'A pea-sized amount on top, spread thin'],
     bans: ['Layering with AHA or BHA on the same day', 'Daytime use before going out'],
     tip: 'If it stings or peels, rest a week and restart at twice a week.',
@@ -9438,9 +9438,11 @@ var CONFLICT_WARN = [
 ];
 
 /* ---------------- Amazon picks (Ingredients tab, My Shelf, result cards) ----------------
-   Every entry is a real Amazon.com search. The Associates tag is added automatically
-   by amzUrl() in app.js once AMAZON_TAG is filled in.
-   q: search query · ing: ingredient label · product: product line shown to the reader
+   `amz` holds the Amazon.com ASIN of the named product (checked on amazon.com 2026-12-13);
+   app.js turns it into https://www.amazon.com/dp/{ASIN} and adds the Associates tag.
+   Entries without `amz` are general categories with no single product, so they keep a
+   tagged Amazon.com search built from `q`.
+   q: search query · amz: ASIN · ing: ingredient label · product: product line shown to the reader
    acts: same family as the result card · care/kit/…: ids on the tabs that link here */
 
 var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Temu links are affiliate links and may earn a commission. Product links are for ingredient reference only, not medical advice.';
@@ -9448,7 +9450,7 @@ var NAVER_NOTE = '';
 
 var SHOP_LINKS = [
   {
-    id: 'panthenol', ing: 'Panthenol',
+    id: 'panthenol', amz: 'B0060OUV5Y', ing: 'Panthenol',
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
     desc: '5% panthenol with shea in a thick balm that seals cracked, flaky skin and calms redness — it can look faintly white, so keep it thin on oily skin.',
     vs: { 'ceramide': "The panthenol 5% balm is for small, raw patches; the ceramide cream comes in 230 ml for daily face and body — balm for stinging days, ceramide for everyday moisture.", 'madecassoside': "The 5% panthenol balm (Cicaplast) seals cracked, flaky skin; Madeca is lighter for red, oily days — dryness calls for the balm, redness for Madeca." },
@@ -9456,7 +9458,7 @@ var SHOP_LINKS = [
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
-    id: 'madecassoside', ing: 'Centella · madecassoside',
+    id: 'madecassoside', amz: 'B07ZKHPV9Y', ing: 'Centella · madecassoside',
     head: 'Centella',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     desc: 'Centella ampoule — madecassic acid and asiaticoside in a watery base. Light and calming for redness, and easy to layer under a cream.',
@@ -9465,14 +9467,14 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
-    id: 'ceramide', ing: 'Ceramides',
+    id: 'ceramide', amz: 'B00TTD9BRC', ing: 'Ceramides',
     short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
     desc: 'Three ceramides with hyaluronic acid in a fragrance-free cream that is thick yet absorbs well — a daily face-and-body barrier pick.',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide'], bar: ['ceramide']
   },
   {
-    id: 'niacinamide', ing: 'Niacinamide',
+    id: 'niacinamide', amz: 'B01MDTVZTZ', ing: 'Niacinamide',
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
     desc: '10% niacinamide with 1% zinc in a watery serum. It targets oil and uneven tone but can sting — start with a small amount once a day.',
     vs: { 'alpha-arbutin': "Niacinamide for broad tone and oil, alpha-arbutin for isolated dark patches on folds — niacinamide all over, arbutin spot by spot." },
@@ -9480,7 +9482,7 @@ var SHOP_LINKS = [
     acts: ['niacinamide'], care: [], kit: ['niacinamide'], bri: ['niacinamide']
   },
   {
-    id: 'bha', ing: 'BHA (salicylic acid)',
+    id: 'bha', amz: 'B00949CTQQ', ing: 'BHA (salicylic acid)',
     short: 'Paula\'s Choice 2% BHA', feel: 'liquid exfoliant for pores and oil',
     desc: 'A 2% salicylic liquid that clears pore oil and blackheads fast but stings on sensitive skin — two or three nights a week, with panthenol after.',
     vs: { 'scalp-scaler': "Paula's Choice is a daily pore-clearing liquid; Labo-H's scaler is a once-or-twice-a-week scrub for buildup and smell — liquid daily, scaler weekly.", 'lha-pad': "Paula's Choice is the strong 2% liquid, Abib's LHA pads are the gentle daily wipe — stubborn buildup calls for BHA, daily low-irritation for pads." },
@@ -9504,7 +9506,7 @@ var SHOP_LINKS = [
     acts: ['bakuchiol'], care: ['bakuchiol'], kit: ['retinol'], wr: ['bakuchiol']
   },
   {
-    id: 'oatmeal', ing: 'Colloidal oatmeal',
+    id: 'oatmeal', amz: 'B07GC88JBC', ing: 'Colloidal oatmeal',
     short: 'Aveeno Skin Relief Lotion', feel: 'colloidal oatmeal lotion for itchy dry skin',
     desc: 'A colloidal oatmeal lotion for itchy, tight, very dry skin — fragrance-free, and generous layers absorb without much stickiness.',
     vs: { 'ceramide': "Aveeno oat lotion is for itchy, tight body skin and you can layer it generously; the ceramide cream is a light daily layer for face and body — dry all over including the face, ceramide; itchy body only, oat." },
@@ -9513,7 +9515,7 @@ var SHOP_LINKS = [
     acts: [], care: ['oatmeal'], kit: ['oat']
   },
   {
-    id: 'azelaic', ing: 'Azelaic acid',
+    id: 'azelaic', amz: 'B06WD5J8KY', ing: 'Azelaic acid',
     short: 'The Ordinary Azelaic 10%', feel: 'cream for redness and bumps',
     desc: 'A 10% azelaic acid suspension for redness and bumps. It can tingle and pills if you overdo it — a thin layer at night is enough.',
     vs: { 'madecassoside': "Azelaic cream treats red bumps and marks; Madeca is soothing moisture — azelaic when bumps come with redness, Madeca when skin only feels hot." },
@@ -9530,14 +9532,14 @@ var SHOP_LINKS = [
     acts: [], care: ['aloe'], kit: ['aloe']
   },
   {
-    id: 'patch', ing: 'Hydrocolloid spot patches',
+    id: 'patch', amz: 'B074PVTPBW', ing: 'Hydrocolloid spot patches',
     short: 'Mighty Patch', feel: 'hydrocolloid spot patch',
     desc: 'Hydrocolloid spot patches that absorb a weeping pimple and keep your hands off it — 36 patches to a pack.',
     product: 'Mighty Patch Original (Hero Cosmetics)', q: 'Mighty Patch Original hydrocolloid',
     acts: ['patch'], care: [], kit: []
   },
   {
-    id: 'urea-lotion', ing: 'Urea 10% body lotion',
+    id: 'urea-lotion', amz: 'B07H14726J', ing: 'Urea 10% body lotion',
     short: 'Eucerin Roughness Relief', feel: 'urea body lotion for rough skin',
     desc: 'A 10% urea body lotion for rough arms and legs. Daily use softens flakes; never on the face, and thick within three minutes of a shower.',
     vs: { 'lactic-body': "Urea 10% is the gentle daily lotion; AmLactin's 12% lifts old flakes faster but can sting — urea for steady daily care, AmLactin three or four times a week." },
@@ -9545,7 +9547,7 @@ var SHOP_LINKS = [
     acts: ['urea'], care: ['urea'], kit: [], hyd: ['urea']
   },
   {
-    id: 'urea-foot', ing: 'Urea 10–20% foot cream',
+    id: 'urea-foot', amz: 'B08TQMNSJ6', ing: 'Urea 10–20% foot cream',
     head: 'Urea foot cream',
     short: 'Kerasal Foot Repair', feel: 'urea foot cream for cracked heels',
     desc: 'A 10% urea foot cream for cracked heels. A thick layer under socks softens callus overnight, and it stays cheap per use.',
@@ -9554,7 +9556,7 @@ var SHOP_LINKS = [
     acts: ['urea'], care: ['urea'], kit: []
   },
   {
-    id: 'vaseline', ing: 'Petrolatum (occlusive)',
+    id: 'vaseline', amz: 'B007E62538', ing: 'Petrolatum (occlusive)',
     short: 'Vaseline Healing Jelly', feel: 'occlusive jelly that seals moisture in',
     desc: '100% petrolatum jelly. A thin layer over cream seals water in; for cracked heels and lips only, since it feels heavy all over the face.',
     product: 'Vaseline Healing Jelly', q: 'Vaseline Healing Jelly original',
@@ -9569,7 +9571,7 @@ var SHOP_LINKS = [
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
-    id: 'ha-serum', ing: 'Hyaluronic acid serum',
+    id: 'ha-serum', amz: 'B01MYEZPC8', ing: 'Hyaluronic acid serum',
     short: 'The Ordinary HA 2% + B5', feel: 'water-light hyaluronic serum',
     desc: 'Hyaluronic acid 2% with B5 — watery and light. It needs a cream on top or the water evaporates again.',
     product: 'The Ordinary Hyaluronic Acid 2% + B5', q: 'The Ordinary Hyaluronic Acid 2% B5',
@@ -9584,7 +9586,7 @@ var SHOP_LINKS = [
     acts: [], care: ['egf'], kit: []
   },
   {
-    id: 'squalane', ing: 'Squalane',
+    id: 'squalane', amz: 'B0719WNNK4', ing: 'Squalane',
     short: 'The Ordinary Squalane', feel: 'light plant squalane oil',
     desc: '100% plant squalane, close to skin\'s own oil and barely sticky. Two or three drops as the last step over cream hold dryness back.',
     product: 'The Ordinary 100% Plant-Derived Squalane', q: 'The Ordinary 100% Plant Derived Squalane',
@@ -9599,14 +9601,14 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['allantoin'], kit: []
   },
   {
-    id: 'vitaminc', ing: 'High-strength vitamin C serum',
+    id: 'vitaminc', amz: 'B0FWQGLTQV', ing: 'High-strength vitamin C serum',
     short: 'COSRX Vitamin C 23', feel: 'brightening antioxidant serum',
     desc: 'A 23% vitamin C serum, strong on tone and oxidation. Start with a little at night, expect some sting, and keep it cold once opened.',
     product: 'COSRX The Vitamin C 23 Serum', q: 'COSRX Vitamin C 23 serum',
     acts: ['vitaminc'], care: [], kit: ['vitc'], bri: ['vitaminc']
   },
   {
-    id: 'aha-toner', ing: 'AHA toner',
+    id: 'aha-toner', amz: 'B071914GGL', ing: 'AHA toner',
     short: 'The Ordinary Glycolic Toner', feel: 'glycolic exfoliating toner',
     desc: 'A 7% glycolic toner that clears dull buildup but dries skin out — start twice a week, and sunscreen the next day is non-negotiable.',
     vs: { 'lactic': "Glycolic 7% works fast on texture and glow but dries skin; lactic 5% with HA is softer and more hydrating — oily, thick buildup for glycolic, dry or sensitive for lactic." },
@@ -9624,7 +9626,7 @@ var SHOP_LINKS = [
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
   },
   {
-    id: 'lha-pad', ing: 'LHA pore pads',
+    id: 'lha-pad', amz: 'B0H2KYRV17', ing: 'LHA pore pads',
     head: 'LHA',
     short: 'Abib LHA pore pads', feel: 'pore pads for bumpy texture',
     desc: 'Fragrance- and alcohol-free pads with 0.45% salicylic acid and LHA — wipe daily, or leave on five to ten minutes around the pores.',
@@ -9633,7 +9635,7 @@ var SHOP_LINKS = [
     acts: [], care: ['lha'], kit: []
   },
   {
-    id: 'cleansing-oil', ing: 'Cleansing oil for pores',
+    id: 'cleansing-oil', amz: 'B0BN2PX8V3', ing: 'Cleansing oil for pores',
     head: 'Cleansing oil',
     short: 'Anua Heartleaf cleansing oil', feel: 'pore cleansing oil',
     desc: 'A heartleaf cleansing oil — it melts sunscreen and sebum and rinses clean, so work it 30 seconds into a blackhead-prone nose and chin.',
@@ -9641,7 +9643,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'sun-cream', ing: 'Gentle sunscreen SPF 50',
+    id: 'sun-cream', amz: 'B002CML1VG', ing: 'Gentle sunscreen SPF 50',
     head: 'Sunscreen',
     short: 'Anthelios SPF 60', feel: 'daily sunscreen',
     desc: 'A lightweight SPF 60 milk that leaves little white cast — easy daily wear, but reapply every two hours outdoors.',
@@ -9649,7 +9651,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'dandruff-shampoo', ing: 'Seborrheic scalp shampoo',
+    id: 'dandruff-shampoo', amz: 'B00AINMFAC', ing: 'Seborrheic scalp shampoo',
     head: 'Dandruff shampoo',
     short: 'Nizoral A-D', feel: 'ketoconazole shampoo for flaky scalp',
     desc: 'Ketoconazole 1% anti-dandruff shampoo — used twice a week, lathered and left three to five minutes before rinsing.',
@@ -9657,7 +9659,7 @@ var SHOP_LINKS = [
     acts: [], care: ['zincpyrithione', 'ketoconazole'], kit: []
   },
   {
-    id: 'cleanser-acne', ing: 'Low-pH gel cleanser for oily skin',
+    id: 'cleanser-acne', amz: 'B01N1LL62W', ing: 'Low-pH gel cleanser for oily skin',
     head: 'Gel cleanser',
     short: 'CeraVe Foaming Cleanser', feel: 'foaming gel cleanser',
     desc: 'A foaming gel cleanser with ceramides and niacinamide — it lifts oil without the tight after-feel. Rinse within 30 seconds.',
@@ -9665,7 +9667,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'cleanser-dry', ing: 'Gentle milk or cream cleanser',
+    id: 'cleanser-dry', amz: 'B07RL88DD2', ing: 'Gentle milk or cream cleanser',
     head: 'Milk cleanser',
     short: 'CeraVe Hydrating Cleanser', feel: 'gentle cream cleanser',
     desc: 'A cream cleanser with no foam and no tight feeling — good for dry, sensitive skin in the morning or when water stings.',
@@ -9673,7 +9675,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'body-wash', ing: 'SA body wash for body acne and KP',
+    id: 'body-wash', amz: 'B077TWXCQV', ing: 'SA body wash for body acne and KP',
     head: 'SA body wash',
     short: 'CeraVe SA Body Wash', feel: 'SA body wash for bumpy skin',
     desc: 'An SA body wash for back and chest oil and bumpy arms — leave it a minute or two before rinsing so flakes build up less.',
@@ -9682,7 +9684,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-warm-mask', ing: 'Warm eye compress',
+    id: 'eye-warm-mask', amz: 'B01N303YPU', ing: 'Warm eye compress',
     head: 'Warm eye mask',
     short: 'Bruder warm compress', feel: 'warm compress for the eyelids',
     desc: 'A microwaveable moist heat compress. Ten minutes once or twice a day loosens meibomian oil when eyes feel gritty.',
@@ -9690,7 +9692,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-lid-cleanser', ing: 'Eyelid cleansing wipes',
+    id: 'eye-lid-cleanser', amz: 'B00NMPJR90', ing: 'Eyelid cleansing wipes',
     head: 'Lid cleanser',
     short: 'Ocusoft lid wipes', feel: 'eyelid cleansing wipes',
     desc: 'Eyelid wipes for the crust and makeup at the lash line, cutting stye and lid irritation. Never in the eye itself.',
@@ -9698,14 +9700,14 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-caffeine-cream', ing: 'Caffeine · niacinamide',
+    id: 'eye-caffeine-cream', amz: 'B09V8WYM88', ing: 'Caffeine · niacinamide',
     short: 'Laneige Water Bank eye cream', feel: 'morning de-puff and tone',
     desc: 'Caffeine with niacinamide, glutathione and low-molecular hyaluronic acid in a light cream, tested for under-eye puffiness and dark circles. Fragrance sits 39th on the ingredient list, so patch-test on the inner arm first if fragrance bothers you.',
     product: 'Laneige Water Bank Blue Hyaluronic Eye Cream', q: 'Laneige Water Bank Blue Hyaluronic Eye Cream',
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-retinal-cream', ing: 'Retinal · ginseng',
+    id: 'eye-retinal-cream', amz: 'B0B45LL4DD', ing: 'Retinal · ginseng',
     short: 'Beauty of Joseon retinal eye cream', feel: 'evening lines and firmness',
     desc: 'Retinal with ginseng in a soft cream for fine lines around the eyes — evening only, and start two or three nights a week.',
     product: 'Beauty of Joseon Revive Eye Serum Ginseng + Retinal', q: 'Beauty of Joseon Revive Eye Serum Ginseng Retinal',
@@ -9746,7 +9748,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'shave-gel', ing: 'Gentle shaving gel', tag: 'Shaving gel', home: true,
+    id: 'shave-gel', amz: 'B00NERPNYE', ing: 'Gentle shaving gel', tag: 'Shaving gel', home: true,
     head: 'Shaving gel',
     short: 'Gillette sensitive shave gel', feel: 'gentle shaving gel',
     desc: 'A sensitive-skin shave gel — it cushions the blade and cuts dragging and redness. Follow with a fragrance-free moisturizer.',
@@ -9770,7 +9772,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'sodium-pca', ing: 'Sodium PCA lotion', hyd: ['sodiumpca'],
+    id: 'sodium-pca', amz: 'B01MG4PSK4', ing: 'Sodium PCA lotion', hyd: ['sodiumpca'],
     short: 'Cetaphil Hydrating Lotion', feel: 'sodium PCA hydrating lotion',
     desc: 'A sodium PCA lotion close to skin\'s own moisturizing factor — it absorbs fast and stays light for oily or combination skin.',
     product: 'Cetaphil Daily Hydrating Lotion', q: 'Cetaphil Daily Hydrating Lotion',
@@ -9784,7 +9786,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'butylene-glycol', ing: 'Butylene glycol toner', hyd: ['butyleneglycol'],
+    id: 'butylene-glycol', amz: 'B08FM5BTF6', ing: 'Butylene glycol toner', hyd: ['butyleneglycol'],
     short: 'Round Lab Dokdo Toner', feel: 'light hydrating toner',
     desc: 'A light butylene-glycol hydrating toner that sinks in fast; the big bottle suits layering or cotton-pad packs.',
     product: 'Round Lab 1025 Dokdo Toner', q: 'Round Lab 1025 Dokdo Toner',
@@ -9814,7 +9816,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'shea-butter', ing: 'Shea butter', bar: ['shea'],
+    id: 'shea-butter', amz: 'B001A7DUOU', ing: 'Shea butter', bar: ['shea'],
     short: 'Shea Body Butter', feel: 'rich body butter for very dry skin',
     desc: 'A shea body butter for very dry elbows and shins — thick enough to seal. It is rich, so a little goes far in summer.',
     product: 'The Body Shop Shea Body Butter', q: 'The Body Shop Shea Body Butter',
@@ -9829,7 +9831,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'mineral-oil', ing: 'Mineral oil', bar: ['mineraloil'],
+    id: 'mineral-oil', amz: 'B00J51Q1IA', ing: 'Mineral oil', bar: ['mineraloil'],
     head: 'Mineral oil',
     short: 'Johnson\'s Baby Oil', feel: 'gentle mineral oil film',
     desc: 'Baby oil — apply to damp skin after a bath to seal water in. Better for the body and baby skin than the face.',
@@ -9837,7 +9839,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'dimethicone', ing: 'Dimethicone', bar: ['dimethicone'],
+    id: 'dimethicone', amz: 'B00BMJTOZK', ing: 'Dimethicone', bar: ['dimethicone'],
     short: 'Cetaphil Moisturizing Cream', feel: 'smooth protective cream',
     desc: 'A dimethicone moisturizing cream — smooth to spread and low on tightness, a safe daily pick for dry, sensitive skin.',
     product: 'Cetaphil Moisturizing Cream', q: 'Cetaphil Moisturizing Cream',
@@ -9852,7 +9854,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'alpha-arbutin', ing: 'Alpha-arbutin', bri: ['arbutin'],
+    id: 'alpha-arbutin', amz: 'B0DGG3MMJX', ing: 'Alpha-arbutin', bri: ['arbutin'],
     short: 'COSRX Alpha-Arbutin 2', feel: 'arbutin serum for uneven tone',
     desc: 'A 2% alpha-arbutin serum. Layer it thin on dark patches; with niacinamide it also evens overall tone.',
     product: 'COSRX Alpha-Arbutin 2 Discoloration Care Serum', q: 'COSRX Alpha Arbutin 2 Discoloration Care Serum',
@@ -9874,10 +9876,10 @@ var SHOP_LINKS = [
   },
   /* ---- wrinkle ingredients ---- */
   {
-    id: 'retinol', ing: 'Retinol', wr: ['retinol'],
+    id: 'retinol', amz: 'B0GZXBLNPW', ing: 'Retinol', wr: ['retinol'],
     short: 'The Ordinary Retinol 0.3%', feel: 'retinol emulsion for texture and lines',
-    desc: 'A 0.3% retinol in squalane — a gentle starting point. Twice or three times a week at night, a small amount at first.',
-    product: 'The Ordinary Retinol 0.3% in Squalane', q: 'The Ordinary Retinol 0.3% in Squalane',
+    desc: 'A 0.3% retinol emulsion — a gentle starting point. Twice or three times a week at night, a small amount at first.',
+    product: 'The Ordinary Retinol 0.3% Emulsion', q: 'The Ordinary Retinol 0.3% in Squalane',
     acts: [], care: [], kit: []
   },
   {
@@ -9888,7 +9890,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'peptide', ing: 'Peptide', wr: ['peptide'],
+    id: 'peptide', amz: 'B0CCJ3SRB9', ing: 'Peptide', wr: ['peptide'],
     short: 'COSRX 6 Peptide Serum', feel: 'peptide booster serum',
     desc: 'A six-peptide booster, water-light as a first step after washing — pour it on and cover with cream.',
     product: 'COSRX The 6 Peptide Skin Booster Serum', q: 'COSRX The 6 Peptide Skin Booster Serum',
@@ -9910,7 +9912,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'ferulic', ing: 'Ferulic acid', wr: ['ferulic'],
+    id: 'ferulic', amz: 'B0036BI56G', ing: 'Ferulic acid', wr: ['ferulic'],
     short: 'Timeless C + E Ferulic', feel: 'vitamin C + E ferulic serum',
     desc: '20% vitamin C with E and ferulic — the three antioxidants for daytime defence. It is acidic, so expect a sting; use it up quickly.',
     product: 'Timeless 20% Vitamin C + E Ferulic', q: 'Timeless 20% Vitamin C E Ferulic Acid Serum',
@@ -9918,14 +9920,14 @@ var SHOP_LINKS = [
   },
   /* ---- exfoliating ingredients ---- */
   {
-    id: 'lactic', ing: 'Lactic acid', ex: ['lactic'],
+    id: 'lactic', amz: 'B01NA0F3FB', ing: 'Lactic acid', ex: ['lactic'],
     short: 'The Ordinary Lactic 5%', feel: 'lactic acid serum with HA',
     desc: 'A 5% lactic acid serum with hyaluronic acid. It softens flakes while hydrating — two or three nights a week for dry, rough texture.',
     product: 'The Ordinary Lactic Acid 5% + HA', q: 'The Ordinary Lactic Acid 5% HA',
     acts: [], care: ['lactic'], kit: []
   },
   {
-    id: 'mandelic', ing: 'Mandelic acid', ex: ['mandelic'],
+    id: 'mandelic', amz: 'B07BGJMNYL', ing: 'Mandelic acid', ex: ['mandelic'],
     short: 'The Ordinary Mandelic 10%', feel: 'mandelic acid serum, slow and gentle',
     desc: 'A 10% mandelic acid serum. Larger molecules mean a slower, gentler peel — sensitive skin can start once or twice a week.',
     product: 'The Ordinary Mandelic Acid 10% + HA', q: 'The Ordinary Mandelic Acid 10% HA',
@@ -9933,7 +9935,7 @@ var SHOP_LINKS = [
   },
   /* ---- soothing ingredients ---- */
   {
-    id: 'green-tea', ing: 'Green tea extract', so: ['greentea'],
+    id: 'green-tea', amz: 'B09CQHJB4M', ing: 'Green tea extract', so: ['greentea'],
     short: 'Innisfree Green Tea Serum', feel: 'green tea hydrating serum',
     desc: 'Green tea seed and hyaluronic serum — light hydration with antioxidants, a gentle morning serum.',
     product: 'Innisfree Green Tea Seed Hyaluronic Serum', q: 'Innisfree Green Tea Seed Hyaluronic Serum',
@@ -9962,7 +9964,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'resveratrol', ing: 'Resveratrol', ao: ['resveratrol'],
+    id: 'resveratrol', amz: 'B07662VTLX', ing: 'Resveratrol', ao: ['resveratrol'],
     short: 'The Ordinary Resveratrol', feel: 'resveratrol antioxidant serum',
     desc: 'A 3% resveratrol with 3% ferulic — thin, slightly oily. Mix two or three drops into cream or press on last.',
     product: 'The Ordinary Resveratrol 3% + Ferulic Acid 3%', q: 'The Ordinary Resveratrol 3% Ferulic Acid 3%',
@@ -9993,7 +9995,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'scalp-tonic-teatree', ing: 'Tea tree tonic for oily scalp',
+    id: 'scalp-tonic-teatree', amz: 'B01N5O0RUK', ing: 'Tea tree tonic for oily scalp',
     head: 'Tea tree scalp tonic',
     short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
     desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish. Ethanol is the first ingredient, so dry or sensitive scalps should be careful.',
@@ -10009,7 +10011,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'lactic-body', ing: '12% lactic acid body lotion',
+    id: 'lactic-body', amz: 'B07BRDVQ4B', ing: '12% lactic acid body lotion',
     head: 'Lactic acid lotion',
     short: 'AmLactin 12% Lotion', feel: 'lactic acid for bumpy arms and legs',
     desc: 'A 12% lactic acid lotion. It smooths bumpy arms and thighs faster than urea but can sting — start three or four times a week.',
@@ -10025,7 +10027,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'bio-oil', ing: 'Body oil for stretch marks',
+    id: 'bio-oil', amz: 'B00AREGVUM', ing: 'Body oil for stretch marks',
     head: 'Body oil',
     short: 'Bio-Oil', feel: 'massage oil for new stretch marks',
     desc: 'A massage oil for new red stretch marks — vitamins A and E in plant oils, twice a day. In pregnancy, check the ingredients first.',
@@ -10062,7 +10064,7 @@ var SHOP_LINKS = [
   },
   /* ---- two deo products for the body concerns (2026-12-10 night) ---- */
   {
-    id: 'deo-stick', ing: 'Fragrance-free mineral deodorant stick',
+    id: 'deo-stick', amz: 'B00GMPEVRK', ing: 'Fragrance-free mineral deodorant stick',
     head: 'Deodorant',
     short: 'Crystal Deodorant Stick', feel: 'unscented mineral stick for underarms',
     desc: 'An unscented mineral salt deodorant stick — glide it on clean, dry underarms to keep odour down without fragrance or aluminium.',
@@ -10088,24 +10090,24 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'heat-essence', ing: 'Heat-protect hair essence',
+    id: 'heat-essence', amz: 'B081JHTPKP', ing: 'Heat-protect hair essence',
     head: 'Heat-protect essence',
     short: 'Mise-en-scène Heat Essence', feel: 'a light essence before hot tools',
     desc: 'A heat-protect essence and mist — spread a little on the hair before straightening or blow-drying, and never use hot tools on soaking wet hair.',
-    product: 'Mise-en-scène Heat Protect Hair Essence, 200ml', q: 'Mise en scene heat protect hair essence',
+    product: 'Mise-en-scène Perfect Serum Original (heat-protect hair essence)', q: 'Mise en scene heat protect hair essence',
     acts: [], care: [], kit: []
   },
   {
-    id: 'silk-gloss-oil', ing: 'Silk protein gloss oil',
+    id: 'silk-gloss-oil', amz: 'B001797W40', ing: 'Silk protein gloss oil',
     head: 'Silk gloss oil',
     short: 'Silk Therapy Original', feel: 'one pump of shine on dry ends',
     desc: 'A silk protein gloss essence — one or two pumps on dry ends coat the cuticle and smooth a dull surface into shine without weighing hair down.',
-    product: 'Silk Therapy Original Hair Essence, 130ml', q: 'Silk Therapy original hair essence',
+    product: 'Silk Therapy Original Hair Essence', q: 'Silk Therapy original hair essence',
     vs: { 'argan-oil': "Silk Therapy coats with silk protein for a longer-lasting gloss; the Haraz argan oil sinks in lighter with less tack — silk for a big day, argan for everyday." },
     acts: [], care: [], kit: []
   },
   {
-    id: 'purple-shampoo', ing: 'Purple (toning) shampoo',
+    id: 'purple-shampoo', amz: 'B00CGPMEAQ', ing: 'Purple (toning) shampoo',
     head: 'Purple shampoo',
     short: 'Fanola No Yellow', feel: 'violet shampoo that cancels brass',
     desc: 'A violet toning shampoo — the purple pigment neutralises yellow in bleached hair; leave it 3–5 minutes and use it two or three times a week, not daily.',
@@ -10295,14 +10297,14 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'azulene', ing: 'Azulene calming ampoule',
+    id: 'azulene', amz: 'B0FSRJVF9P', ing: 'Azulene calming ampoule',
     short: 'Mamonde azulene ampoule', feel: 'watery calming ampoule',
     desc: 'An azulene ampoule with centella and panthenol — it adds water and calms heat and redness, thin and easy to layer under a cream.',
     product: 'Mamonde Calming Shot Azulene Ampoule', q: 'Mamonde Calming Shot Azulene Ampoule',
     acts: [], care: [], kit: []
   },
   {
-    id: 'soothing', ing: 'Fragrance-free soothing cream',
+    id: 'soothing', amz: 'B0GVPMNJD6', ing: 'Fragrance-free soothing cream',
     head: 'Soothing cream',
     short: 'Aestura Hydro Soothing Cream', feel: 'fragrance-free soothing cream',
     desc: 'A fragrance-free soothing cream with ceramides and panthenol — thin enough for red, easily irritated days and light under sunscreen.',
@@ -11037,7 +11039,7 @@ HOME['cos-cleanser'] = ['First cleanse 30 seconds', 'Second cleanse within 30 se
 
 var COSMETIC_PICKS = [
   {
-    id: 'aou-toneup', ing: 'Tone-up cream (no SPF)', head: 'AOU',
+    id: 'aou-toneup', amz: 'B0HVPFW4WF', ing: 'Tone-up cream (no SPF)', head: 'AOU',
     product: 'AOU Tone-up Cream 01 White',
     brief: 'AOU Tone-up Cream',
     desc: 'A tone-up cream that evens out colour but has no UV filter — wear a sunscreen underneath.',
@@ -11102,7 +11104,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'cosnori-toneup', ing: 'Tone-up base', head: 'Cosnori',
+    id: 'cosnori-toneup', amz: 'B0B4S8J5DL', ing: 'Tone-up base', head: 'Cosnori',
     product: 'Cosnori Your Skin Dress Vegan Tone-up Base 50 ml, Porcelain',
     brief: 'Cosnori Tone-up Base',
     desc: 'A vegan tone-up base in porcelain that knocks back redness and helps makeup sit.',
@@ -11158,7 +11160,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'bioderma-micellar', ing: 'Step 1 micellar water', head: 'Bioderma',
+    id: 'bioderma-micellar', amz: 'B002XZLAWM', ing: 'Step 1 micellar water', head: 'Bioderma',
     product: 'Bioderma Sensibio H2O 500 ml',
     brief: 'Bioderma Sensibio H2O',
     desc: 'A micellar water that lifts sunscreen and grime in one 30-second pass.',
@@ -11182,7 +11184,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'ragom-gel', ing: 'Step 2 gel cleanser', head: 'Ragom',
+    id: 'ragom-gel', amz: 'B08DFR5Y57', ing: 'Step 2 gel cleanser', head: 'Ragom',
     product: 'Ragom Celeb Gel to Water Cleanser 170 ml',
     brief: 'Ragom Gel to Water',
     desc: 'A gel that turns watery, best rinsed within 30 seconds and followed by moisturiser.',
@@ -11198,7 +11200,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'estra-atobarrier', ing: 'Step 2 low-pH foam', head: 'Estra',
+    id: 'estra-atobarrier', amz: 'B09BHQPYN4', ing: 'Step 2 low-pH foam', head: 'Estra',
     product: 'Estra Atobarrier365 Gentle Foaming Cleanser 150 ml',
     brief: 'Estra Atobarrier365',
     desc: 'A fragrance-free low-pH foam for red, reactive days: lather, leave 20 seconds, rinse.',
@@ -11206,7 +11208,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'zeroid-foam', ing: 'Step 2 squeaky-clean foam', head: 'Zeroid',
+    id: 'zeroid-foam', amz: 'B0793KTZS7', ing: 'Step 2 squeaky-clean foam', head: 'Zeroid',
     product: 'Zeroid Foaming Cleanser 240 ml',
     brief: 'Zeroid Foaming Cleanser',
     desc: 'A foam that lifts oil and grime clean for oily days, rinsed within 30 seconds.',
@@ -11214,7 +11216,7 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'roundlab-birch', ing: 'Step 2 hydrating cleanser', head: 'Round Lab',
+    id: 'roundlab-birch', amz: 'B093W78YWZ', ing: 'Step 2 hydrating cleanser', head: 'Round Lab',
     product: 'Round Lab Birch Juice Moisturizing Cleanser 150 ml',
     brief: 'Round Lab Birch',
     desc: 'A birch-sap cleanser that leaves little tightness, good for dry days.',

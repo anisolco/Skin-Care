@@ -1960,7 +1960,7 @@
   function shopHref(l) {
     if (!l) return '';
     if (isTemu(l)) return l.url || '';
-    if (LANG === 'en') return amzUrl(l.q || l.product || '');
+    if (LANG === 'en') return amzUrl(l.amz ? 'https://www.amazon.com/dp/' + l.amz : (l.q || l.product || ''));
     return l.url || '';
   }
 
@@ -2045,7 +2045,7 @@
         sizeText: l.sizeText, gift: l.gift === undefined ? '' : l.gift });
       return out;
     }
-    if (l.url || l.q) {
+    if (l.url || l.q || l.amz) {
       out.push({ market: 'coupang', url: shopHref(l), product: l.product, price: l.price,
         size: l.size, su: l.su, pk: l.pk, pu: l.pu, unit: l.unit, sizeText: l.sizeText,
         gift: l.gift === undefined ? '' : l.gift });
@@ -2230,7 +2230,7 @@
     /* 올리브영에만 있는 상품은 쿠팡 버튼 대신 판매처 행으로 (2026-12-12) */
     if (offs.length > 1 || (!l.url && offs.length === 1)) return shopCompareHtml(l, offs, false);
     var price = l.price ? ' <b>(' + won(l.price) + ')</b>' : '';
-    var co = (l.url || l.q) ? '<a class="' + cls + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
+    var co = (l.url || l.q || l.amz) ? '<a class="' + cls + (isTemu(l) ? ' shop-a-temu' : '') + '" href="' + esc(shopHref(l)) + '" target="_blank" rel="noopener sponsored">' +
       '<span class="shop-top"><span class="shop-k">' + shopK(l) + '</span>' +
       '<span class="shop-ing">' + esc(l.ing) + '</span></span>' +
       '<span class="shop-t">· ' + esc(l.product) + price + '</span>' +
