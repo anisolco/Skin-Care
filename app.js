@@ -865,6 +865,8 @@
       out.push('<p class="rc-desc">' + esc(it.desc) + '</p>');
       if (pairs) out.push('<p class="rc-pair"><b>' + esc(rc('ingPairs')) + '</b>' + esc(pairs) + '</p>');
       if (it.note) out.push('<p class="rc-pair"><b>' + esc(rc('ingNote')) + '</b>' + esc(it.note) + '</p>');
+      /* 오늘의 성분이 3제품 비교 자료와 이어져 있으면 여기서도 캐러셀로 (2026-12-13) */
+      out.push(it.shop ? cmpCarouselHtml(shopById(it.shop)) : '');
       out.push('</div>');
     }
     out.push('<button type="button" class="rc-toggle" data-act="ing-more" aria-expanded="' + (open ? 'true' : 'false') + '">' +
