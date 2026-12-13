@@ -2327,9 +2327,17 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
    접히지 않게 줄바꿈을 막고, 320~379px에서는 한 단계 줄여 한 줄을 지킵니다. */
 .wm { white-space: nowrap; }
 
+@media (max-width: 419px) {
+  .wm { letter-spacing: .1em; }
+  .mast-top { gap: 6px; }
+}
+
 @media (max-width: 379px) {
   .wm { font-size: 11.5px; letter-spacing: .1em; }
 }
+
+/* 이름이 한 자 길어져 390px대에서 머리 배지('피부 고민 질문')가 두 줄로 접히지 않게 합니다 */
+.mast-sub { white-space: nowrap; }
 
 .mast-sub {
   font-family: var(--pixel);

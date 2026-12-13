@@ -30,8 +30,8 @@
 - **바꾼 곳**: 화면 워드마크(머리·약관·개인정보)·문서 제목·OG/트위터 메타·JSON-LD(`WebSite`·`Person`·`SoftwareApplication`·`FAQPage`)·`manifest.json`(name·short_name)·이용약관·개인정보 처리방침·`llms.txt`·`robots.txt`·`en/index.html`·이 README·`og-image.png`(픽셀 폰트 Galmuri11 28px·자간 3.92px, 원래 자리에서 다시 그림)·`docs/play-billing-setup.md`.
 - **한글도 영문 이름으로 통일**: `이솔 스킨 가이드` → `ANISOL 스킨 가이드`, 운영자·상호 표기 `이솔스`·`안이솔`·`Isolseu` → `ANISOL`.
 - **그대로 둔 것**: 저장소·주소(`anisolco.github.io/Skin-Care/`), 아마존 태그 `anisolskin-20`, 검은망고 배지 링크(`?ref=skin-guide`)·드림보트 링크, 인스타 주소(`instagram.com/isol.skin` — 외부 계정), GoatCounter(`anisol.goatcounter.com`), 문의 이메일.
-- **좁은 화면 손질**: 이름이 한 자 길어져 `.wm`은 줄바꿈을 막고 379px 이하에서 11.5px·자간 `.1em`으로 줄였습니다. 검은망고 배지는 379px 이하에서 `FEATURED ON` 라벨을 숨겨 두 배지가 한 줄에 남고, 앱 이름 말줄임은 '글자 아주 크게'에서만 생깁니다.
-- **검사**: `run_tests.py` 1,219 · `lang_check.py` 73 · `geo_check.py` · `web_check.py`(390·320 라이트·다크) · `click_check.py` 19 모두 통과, 콘솔 오류 0. 캐시 `20261213c` → `20261213d`.
+- **좁은 화면 손질**: 이름이 한 자 길어져 `.wm`은 줄바꿈을 막고 419px 이하에서 자간 `.1em`·머리 간격 6px, 379px 이하에서 11.5px로 줄였습니다(390px에서 '피부 고민 질문' 배지가 한 줄). 검은망고 배지는 379px 이하에서 `FEATURED ON` 라벨을 숨겨 두 배지가 한 줄에 남고, 앱 이름 말줄임은 '글자 아주 크게'에서만 생깁니다.
+- **검사**: `run_tests.py` 1,219 · `lang_check.py` 73 · `geo_check.py` · `web_check.py`(390·320 라이트·다크) · `click_check.py` 19 모두 통과, 콘솔 오류 0. 캐시 `20261213c` → `20261213e`.
 - **외부에 남은 곳**(이 저장소에서 바꿀 수 없음): 인스타 `@isol.skin`, 유튜브 `@ISOLS`, 크몽 닉네임 `안이솔`·심사 중 상품명, 홈택스 사업자등록 상호 `이솔스`, Google Play 개발자 이름 `안이솔`.
 
 ## 영어 아마존 상품 링크 전수 점검 — ASIN 56개 · 한국어 올리브영 5/7 (2026-12-13)
