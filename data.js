@@ -67,7 +67,7 @@ var FLOW = {
          2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
-        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash'], badge: '무료 3종 포함' },
+        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash'] },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['kp', 'callus', 'underarm', 'cellulite', 'stretchred', 'stretchwhite',
           'body-bacne', 'body-elbows', 'body-dry', 'body-odor', 'body-ingrown'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -334,7 +334,7 @@ var FLOW = {
         { id: 'niacinamide', label: '잡티 미백은 물론 피지 조절과 피부 장벽까지 한 번에 관리하고 싶어요', short: '나이아신아마이드', icon: 'mark', hint: "멜라닌 이동을 막고 피지·장벽까지 함께 챙겨요", result: 'bright-niacinamide' },
         { id: 'arbutin', label: '눈에 띄는 잡티와 기미를 자극 적은 미백 성분으로 집중 관리하고 싶어요', short: '알파알부틴', icon: 'mark', hint: "티로시나아제를 억제해 잡티·기미를 옅게 해요", result: 'bright-arbutin' },
         { id: 'tranexamic', label: '기미랑 트러블 지나간 뒤 남은 색소침착이 잘 안 옅어져요', short: '트라넥사믹', icon: 'line', hint: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요", result: 'bright-tranexamic' },
-        { id: 'azelaic', label: '여드름이 올라오면서 붉은 자국과 색소침착이 같이 남아요', short: '아젤라익애씨드', icon: 'bump', hint: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요", result: 'bright-azelaic' },
+        { id: 'azelaic', label: '여드름이 올라오면서 붉은 자국과 색소침착이 같이 남아요', short: '여드름 자국·톤', icon: 'bump', hint: "붉은 자국은 나이아신아마이드, 색소는 트라넥삼산·알파알부틴이 나눠 맡아요", result: 'bright-azelaic' },
         { id: 'kojic', label: '전반적으로 칙칙한 피부톤과 잡티·색소침착을 맑게 개선하고 싶어요', short: '코직애씨드', icon: 'dry', hint: "멜라닌을 만드는 효소를 억제해 칙칙한 톤을 밝혀요", result: 'bright-kojic' },
         { id: 'glutathione', label: '피부가 쉽게 칙칙해지고 피로해 보여 항산화 톤 케어가 필요해요', short: '글루타티온', icon: 'ring', hint: "체내 항산화 물질로 산화 스트레스에서 피부를 지켜요", result: 'bright-glutathione' },
         { id: 'bisabolol', label: '피부가 민감해서 자극 없는 성분으로 진정과 피부톤 관리를 같이 하고 싶어요', short: '비사보롤', icon: 'blush', hint: "카모마일 유래 진정 성분으로 민감한 피부 톤을 가라앉혀요", result: 'bright-bisabolol' },
@@ -589,7 +589,6 @@ var RESULTS = [
     flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
     act: 'azelaic',
     oint: 'azelia',
-    shopIds: ['azelaic'],
     ing: '아젤라산 20%',
     ingNote: "각질을 고르게 정리하고 염증·붉은기를 함께 줄여요",
     prod: '아젤리아 크림', dose: '하루 2번',
@@ -780,14 +779,14 @@ var RESULTS = [
   {
     id: 'flush', name: '열감 오르는 홍조', short: '열감 홍조', badge: '홍조 케어', status: 'sensitive', cat: 'sensitive',
     flag: '번지는 홍조 · 부기 · 물집 · 38도 이상 발열이면 아무것도 바르지 말고 오늘 진료받으세요.',
-    act: 'azelaic',
-    shopIds: ['azelaic', 'madecassoside'],
-    ing: '아젤라산 10~20% + 병풀',
-    ingNote: "아젤라산이 붉은기를, 병풀이 열감을 가라앉혀요",
-    prod: '아젤라산 크림 + 병풀 세럼', dose: '하루 1~2번',
+    act: 'panthenol',
+    shopIds: ['panthenol', 'madecassoside'],
+    ing: '판테놀 + 병풀',
+    ingNote: "판테놀이 수분 장벽을, 병풀이 열감을 가라앉혀요",
+    prod: '판테놀 크림 + 병풀 세럼', dose: '하루 1~2번',
     how: ['붉어지는 부위에 얇게', '처음엔 하루 1번부터'],
     bans: ['뜨거운 물 세안 + 홍조', '고함량 AHA·BHA + 홍조'],
-    am: ['아젤라산 (얇게)'], pm: ['병풀 세럼']
+    am: ['판테놀 크림 (얇게)'], pm: ['병풀 세럼']
   },
   {
     id: 'barrier', name: '무너진 장벽 (따갑고 붉음)', short: '장벽 손상', badge: '장벽 회복', status: 'worse', cat: 'sensitive',
@@ -1108,15 +1107,15 @@ var RESULTS = [
   },
   {
     id: 'comedo-white', name: '닫힌 화이트헤드', short: '화이트헤드', badge: '닫힌 좁쌀 케어', status: 'sensitive', cat: 'comedo',
-    act: 'pha', acts: ['pha', 'azelaic'],
-    shopIds: ['pha-toner', 'azelaic'],
-    ing: 'PHA + 아젤라산',
-    ingNote: "PHA가 묵은 각질을 풀고 아젤라산이 좁쌀 붉은기를 가라앉혀요",
-    prod: 'PHA 토너 · 아젤라산 크림', dose: 'PHA 주 2회 · 아젤라는 밤',
-    how: ['턱·볼 좁쌀에 부드럽게 펴 바르기', '따가우면 아젤라는 하루 1번부터'],
+    act: 'pha', acts: ['pha', 'niacinamide'],
+    shopIds: ['pha-toner', 'niacinamide'],
+    ing: 'PHA + 나이아신아마이드',
+    ingNote: "PHA가 묵은 각질을 풀고 나이아신아마이드가 좁쌀·피지를 케어해요",
+    prod: 'PHA 토너 · 나이아신아마이드 세럼', dose: 'PHA 주 2회 · 나이아신은 매일',
+    how: ['턱·볼 좁쌀에 부드럽게 펴 바르기', '따가우면 나이아신은 하루 1번부터'],
     bans: ['바늘로 찔러 짜기', 'PHA + AHA 같은 날'],
     tip: '좁쌀은 짜면 흉터·모낭염이 되기 쉬워 손대지 마세요.',
-    am: ['아젤라산 (얇게)'], pm: ['PHA 토너 (주 2회)']
+    am: ['나이아신아마이드 세럼 (얇게)'], pm: ['PHA 토너 (주 2회)']
   },
   {
     id: 'wrinkle-dry', name: '건조한 잔주름', short: '건조 잔주름', badge: '보습·탄력', status: 'ok', cat: 'wrinkle',
@@ -1930,15 +1929,16 @@ var RESULTS = [
     am: ['토닝 앰플', '보습 크림'], pm: ['토닝 앰플', '보습 크림']
   },
   {
-    id: 'bright-azelaic', name: '아젤라익애씨드 여드름 자국', short: '아젤라익애씨드', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
-    briId: 'azelaic', act: 'azelaic',
-    shopIds: ['azelaic'],
-    ing: '아젤라익애씨드', ingNote: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요",
-    prod: '함익병 아제라인산 크림', dose: '하루 1~2번',
-    how: ['자국 부위에 얇게만 바르기', '처음엔 이틀에 1번부터'],
+    id: 'bright-azelaic', name: '나이아신아마이드 · 트라넥삼산 · 알파알부틴 (여드름 자국 · 붉은기)', short: '여드름 자국', badge: '미백·색소침착 성분', status: 'sensitive', kind: 'bri', cat: 'mark',
+    briId: 'azelaic', act: 'niacinamide',
+    shopIds: ['niacinamide', 'tranexamic', 'alpha-arbutin'],
+    ing: '나이아신아마이드 + 트라넥삼산 + 알파알부틴',
+    ingNote: "붉은 자국은 나이아신아마이드, 색소는 트라넥삼산·알파알부틴이 나눠 맡아요",
+    prod: '더마팩토리 나이아신 20% · 코스드바하 트라넥삼산 10% · 코스알엑스 알파알부틴 2%', dose: '하루 1~2번',
+    how: ['자국 부위에 얇게 펴 바르기', '처음엔 하나씩, 주 2~3번부터'],
     bans: ['따가울 때 양을 늘리기', 'AHA·BHA와 같은 날 겹치기'],
-    tip: '따가우면 보습제를 먼저 바르고 그 위에 얇게요.',
-    am: ['보습 크림'], pm: ['아젤라산 크림', '보습 크림']
+    tip: '아젤라익애씨드는 국내 화장품 사용 금지 원료라, 국내에서는 이 세 성분 조합으로 관리해요.',
+    am: ['나이아신아마이드 세럼'], pm: ['트라넥삼산·알파알부틴 세럼', '보습 크림']
   },
   {
     id: 'bright-kojic', name: '코직애씨드 톤 개선', short: '코직애씨드', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
@@ -2753,9 +2753,9 @@ var MIX_RULES = [
   {
     id: 'acne-red',
     test: function (c) { return c.has('sensitive') && c.has('up'); },
-    title: '아젤라산 하나로 두 가지',
-    body: ['여드름과 붉은기를 같이 잡을 땐 아젤라산.', '연고를 겹쳐 바르지 말고 하나만 골라요.'],
-    short: '여드름 + 붉은기는 아젤라산 하나로'
+    title: '여드름 자국은 세 성분으로 나눠서',
+    body: ['여드름과 붉은 자국을 같이 볼 땐 나이아신아마이드·트라넥삼산·알파알부틴 조합.', '연고를 겹쳐 바르지 말고 하나만 골라요.'],
+    short: '여드름 + 붉은 자국은 세 성분 조합으로'
   },
   {
     id: 'contact-stop',
@@ -3444,13 +3444,13 @@ var BRIGHT = [
     shop: 'tranexamic'
   },
   {
-    id: 'azelaic', name: '아젤라익애씨드', en: 'Azelaic Acid',
-    role: "각질을 고르게 정돈해 붉은 자국 톤을 옅게 케어해요",
-    for: '여드름 · 홍조 · 색소침착 피부',
-    desc: '각질 정돈과 티로시나아제 억제 작용으로 여드름성 피부의 붉은 자국·색소침착 부위 톤 케어에 활용됩니다.',
-    pairs: ['나이아신아마이드', '판테놀'],
-    note: '처음엔 이틀에 1번, 소량부터',
-    shop: 'azelaic'
+    id: 'azelaic', name: '나이아신아마이드 · 트라넥삼산 · 알파알부틴', en: 'Niacinamide · Tranexamic Acid · Alpha-Arbutin',
+    role: "붉은 자국은 나이아신아마이드, 색소는 트라넥삼산·알파알부틴이 나눠 맡아요",
+    for: '여드름 자국 · 붉은기 · 톤 불균일 피부',
+    desc: '붉은 자국은 나이아신아마이드가 피지·톤을, 색소 침착은 트라넥삼산과 알파알부틴이 나눠 케어하는 조합입니다.',
+    pairs: ['판테놀', '병풀'],
+    note: '아젤라익애씨드는 국내 화장품 사용 금지 원료라, 국내에서는 나이아신아마이드·트라넥삼산·알파알부틴 조합으로 관리해요.',
+    shop: 'niacinamide'
   },
   {
     id: 'kojic', name: '코직애씨드', en: 'Kojic Acid',
@@ -4016,7 +4016,7 @@ var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발�
 
 var SHOP_LINKS = [
   {
-    id: 'panthenol', ing: '판테놀',
+    id: 'panthenol', cmp: 'panthenol', ing: '판테놀',
     short: '에이시카365 크림', feel: '무향 약산성 재생 크림',
     brief: '에스트라 에이시카365 리페어 크림',
     desc: '판테놀에 마데카소사이드·아시아티코사이드, 나이아신아마이드·PHA까지. 무향·무알코올 pH4.5 약산성이라 지성·여드름 피부도 가볍게 바르는 재생 크림.',
@@ -4035,7 +4035,7 @@ var SHOP_LINKS = [
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
-    id: 'madecassoside', ing: '병풀·마데카소사이드',
+    id: 'madecassoside', cmp: 'centella', ing: '병풀·마데카소사이드',
     head: '병풀',
     short: '닥터지 시카 수딩크림', feel: '병풀 40.4% 진정 크림',
     brief: '닥터지 레드 블레미쉬 시카 수딩 크림',
@@ -4055,7 +4055,7 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
-    id: 'ceramide', ing: '세라마이드',
+    id: 'ceramide', cmp: 'ceramide', ing: '세라마이드',
     short: '세라마이드 크림', feel: '매일 바르는 장벽 크림',
     brief: '일리윤 세라마이드 아토 크림',
     desc: '세라마이드 CPP-40 7,622ppm에 세라마이드엔피를 더한 무향·무에탄올 크림. 끈적임이 적어 얼굴·몸에 매일 바르기 좋아요.',
@@ -4078,7 +4078,7 @@ var SHOP_LINKS = [
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide']
   },
   {
-    id: 'niacinamide', ing: '나이아신아마이드',
+    id: 'niacinamide', cmp: 'niacinamide', ing: '나이아신아마이드',
     short: '더마팩토리 나이아신 20%', feel: '고함량 무향 세럼',
     brief: '더마팩토리 나이아신아마이드 20% 세럼',
     desc: '나이아신아마이드 20%가 2번째, 성분은 10개뿐인 무향·무알코올 세럼이에요. 20%는 따가울 수 있어 하루 1번 소량부터, 장미꽃수 베이스라 향이 거의 없어요.',
@@ -4097,7 +4097,7 @@ var SHOP_LINKS = [
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
   },
   {
-    id: 'bha', ing: 'BHA (살리실산)',
+    id: 'bha', cmp: 'bha', ing: 'BHA (살리실산)',
     short: '폴라초이스 BHA 각질제거액', feel: '모공 각질·피지를 닦는 액',
     brief: '폴라초이스 BHA 각질제거액',
     desc: '살리실산 0.5% 액상 토너(국내 표기). 모공 피지·블랙헤드를 비우지만 민감하면 따가워 주 2~3회부터, 판테놀로 진정.',
@@ -4118,7 +4118,7 @@ var SHOP_LINKS = [
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
-    id: 'bakuchiol', ing: '바쿠치올',
+    id: 'bakuchiol', cmp: 'bakuchiol', ing: '바쿠치올',
     head: '바쿠치올',
     short: '바쿠치올 5% 앰플', feel: '순한 탄력 앰플',
     brief: '더마팩토리 바쿠치올 5% 앰플',
@@ -4146,25 +4146,6 @@ var SHOP_LINKS = [
     price: 16920, url: 'https://link.coupang.com/a/jfYnt1hrOu',
     so: ['oatmeal'],
     acts: [], care: ['oatmeal'], kit: ['oat']
-  },
-  {
-    id: 'azelaic', ing: '아젤라산',
-    short: '아젤라산 크림', feel: '붉은기·좁쌀 크림',
-    brief: '함익병 아젤라산 크림',
-    desc: '아젤라산 크림. 붉은기와 좁쌀 여드름을 함께 겨냥하며 바르면 살짝 따끔할 수 있어 소량부터, 자국엔 저녁에 얇게.',
-    size: 20, su: 'g',
-    vs: { 'madecassoside': "아젤라산 크림은 붉은 뾰루지·자국을 케어하는 크림, 닥터지 시카 수딩크림은 병풀 40.4% 진정 크림 — 뾰루지가 같이 올라오면 아젤라산, 화끈거리기만 하면 시카 수딩." },
-    diff: [
-      '함익병 아제라인산 크림은 전성분 표기를 확인하지 못했어요. 아젤라산 함량을 지금은 단정할 수 없어요.',
-      '아누아는 아젤라산 10%에 병풀 7종·판테놀·나이아신을 더한 묽은 세럼이에요.',
-      '디오디너리는 아젤라산 10%를 크림(서스펜션) 형태로 만든 제품이라 국소에 콕 찍어 바르는 방식이에요.',
-      '아젤라산은 15~20%부터 일반의약품(아젤리아크림)이라, 화장품은 10%가 사실상 상한이에요.',
-      '100ml 값은 아누아 약 9만 2천원, 디오디너리 약 14만 5천원으로 둘 다 비싼 편이에요.',
-      '얼굴 전체 붉은기·좁쌀이면 아누아, 특정 부위만이면 디오디너리 크림이에요. 함익병 제품은 성분 확인 뒤에 판단해요.'
-    ],
-    product: '함익병 아제라인산 붉은기 여드름 크림, 20g, 1개',
-    price: 10660, url: 'https://link.coupang.com/a/jfYprHNR1g',
-    acts: ['azelaic'], care: [], kit: []
   },
   {
     id: 'aloe', ing: '알로에·수분 진정 젤',
@@ -4234,7 +4215,7 @@ var SHOP_LINKS = [
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
-    id: 'ha-serum', ing: '히알루론산 수분 세럼',
+    id: 'ha-serum', cmp: 'hyaluronic-acid', ing: '히알루론산 수분 세럼',
     short: '웰라쥬 히알루론 앰플', feel: '대용량 수분 앰플',
     brief: '웰라쥬 리얼 히알루로닉 블루 앰플',
     desc: '히알루론산 7종에 판테놀 6번째, 아데노신(주름개선 기능성)까지 담은 무향 앰플이에요. 100ml라 펌프로 듬뿍 쓰기 좋고, 위에 크림을 덮어야 오래가요.',
@@ -4262,7 +4243,7 @@ var SHOP_LINKS = [
     acts: [], care: ['egf'], kit: []
   },
   {
-    id: 'squalane', ing: '스쿠알란 보습',
+    id: 'squalane', cmp: 'squalane', ing: '스쿠알란 보습',
     short: '스쿠알란 세럼', feel: '가벼운 유분 세럼',
     brief: '에스네이처 스쿠알란 세럼',
     desc: '스쿠알란 세럼. 피부 유분과 비슷해 끈적임이 적고, 크림 뒤 마지막 단계에 2~3방울 덮으면 건조가 덜해요.',
@@ -4284,7 +4265,7 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['allantoin'], kit: []
   },
   {
-    id: 'vitaminc', ing: '고함량 비타민C 세럼',
+    id: 'vitaminc', cmp: 'vitamin-c', ing: '고함량 비타민C 세럼',
     short: '비타민C 23 세럼', feel: '톤·산화 방어 세럼',
     brief: '코스알엑스 비타민C 23 세럼',
     desc: '비타민C 23% 세럼. 톤과 산화 방어에 강하지만 자극이 있을 수 있어 저녁 소량부터, 개봉 뒤엔 냉장 보관하세요.',
@@ -4296,7 +4277,7 @@ var SHOP_LINKS = [
     acts: ['vitaminc'], care: [], kit: ['vitc']
   },
   {
-    id: 'aha-toner', ing: 'AHA 토너',
+    id: 'aha-toner', cmp: 'aha', ing: 'AHA 토너',
     short: '글리콜릭 토너', feel: '결 정돈 각질 토너',
     brief: '디오디너리 글리콜릭 토너',
     desc: '글리콜릭애씨드 7% 토너. 묵은 각질과 결을 정돈하지만 건조해지기 쉬워 주 2회부터, 다음 날 선크림은 필수예요.',
@@ -4318,7 +4299,7 @@ var SHOP_LINKS = [
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
   },
   {
-    id: 'pha-toner', ing: 'PHA 토너',
+    id: 'pha-toner', cmp: 'pha', ing: 'PHA 토너',
     short: 'PHA 토너', feel: '자극 적은 각질 토너',
     brief: '이니스프리 PHA 토너',
     desc: 'PHA 토너. 분자가 커 자극이 적어 민감·건조 피부도 매일 닦아 쓰기 좋고, 표면 각질만 부드럽게 정돈해요.',
@@ -4338,7 +4319,7 @@ var SHOP_LINKS = [
     acts: ['pha'], care: ['pha'], kit: ['pha-toner']
   },
   {
-    id: 'lha-pad', ing: 'LHA 모공 패드',
+    id: 'lha-pad', cmp: 'lha', ing: 'LHA 모공 패드',
     short: 'LHA 모공 패드', feel: '모공 주변 닦는 패드',
     brief: '아비브 LHA 모공 패드',
     desc: '살리실산 0.45%+LHA 10ppm 무향·무알코올 패드. 닦거나 5~10분 붙여 매일 순하게 모공 주변을 정돈해요.',
@@ -4477,7 +4458,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-caffeine-cream', ing: '카페인·나이아신아마이드',
+    id: 'eye-caffeine-cream', cmp: 'caffeine', ing: '카페인·나이아신아마이드',
     short: '라네즈 아이크림', feel: '아침 붓기·톤 크림',
     brief: '라네즈 워터뱅크 아이크림',
     desc: '카페인·나이아신아마이드·글루타치온에 저분자 히알루론산을 담았어요. 눈가 붓기와 다크서클 완화를 인체적용시험으로 확인한 크림이에요. 다만 전성분 39번째에 향료가 있어 향에 예민하면 눈가에 바르기 전에 팔 안쪽에 먼저 테스트하세요.',
@@ -4684,7 +4665,7 @@ var SHOP_LINKS = [
   }
 ,
   {
-    id: 'tranexamic', ing: '트라넥사믹애씨드',
+    id: 'tranexamic', cmp: 'tranexamic-acid', ing: '트라넥사믹애씨드',
     short: '트라넥삼산 세럼', feel: '기미·자국 집중 세럼',
     brief: '코스드바하 트라넥삼산 세럼',
     desc: '트라넥삼산 10% 앰플. 기미·자국이 신경 쓰이는 부위에 하루 2번 얇게 바르고, 자외선 차단을 함께 해야 유지돼요.',
@@ -4694,7 +4675,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'alpha-arbutin', ing: '알파알부틴',
+    id: 'alpha-arbutin', cmp: 'alpha-arbutin', ing: '알파알부틴',
     short: '알파알부틴 세럼', feel: '잡티 톤 집중 세럼',
     brief: '코스알엑스 알파알부틴 세럼',
     desc: '알파알부틴 2% 세럼. 색소 침착 부위에 집중해 얇게 바르고, 나이아신아마이드와 함께 쓰면 톤 정리에 좋아요.',
@@ -4728,7 +4709,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'retinol', ing: '레티놀',
+    id: 'retinol', cmp: 'retinol', ing: '레티놀',
     short: '이니스프리 레티놀 시카 앰플', feel: '순한 레티놀 앰플',
     brief: '이니스프리 레티놀 시카 모공 흔적 앰플',
     desc: '레티놀 0.03%(1,000IU/g)에 레티날·HPR을 조금씩 더한 3종 구성이고, 나이아신 2%·병풀잎수로 자극을 눌렀어요. 무향, 저녁에만, 다음 날 자외선 차단은 필수예요.',
@@ -4758,7 +4739,7 @@ var SHOP_LINKS = [
     wr: ['retinal']
   },
   {
-    id: 'peptide', ing: '펩타이드',
+    id: 'peptide', cmp: 'peptides', ing: '펩타이드',
     short: '6 펩타이드 세럼', feel: '피부 결 탄력 올리는 세럼',
     brief: '코스알엑스 6 펩타이드 세럼',
     desc: '6종 펩타이드 부스터. 물처럼 가벼워 세안 뒤 첫 단계로 붓고, 크림으로 덮어 결·탄력을 관리하세요.',
@@ -4917,7 +4898,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'scalp-tonic-teatree', ing: '지성 두피 티트리 토닉',
+    id: 'scalp-tonic-teatree', cmp: 'tea-tree', ing: '지성 두피 티트리 토닉',
     head: '티트리 두피 토닉',
     short: '아로마티카 티트리 토닉', feel: '지성·비듬 두피 가볍게',
     brief: '아로마티카 티트리 토닉',
@@ -5133,7 +5114,7 @@ var SHOP_LINKS = [
   },
   /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
   {
-    id: 'tea-tree-shampoo', ing: '티트리 퓨리파잉 샴푸',
+    id: 'tea-tree-shampoo', cmp: 'tea-tree', ing: '티트리 퓨리파잉 샴푸',
     head: '티트리 샴푸',
     short: '아로마티카 티트리 샴푸', feel: '지성·냄새 두피 매일 세정',
     brief: '아로마티카 티트리 샴푸',
@@ -5543,6 +5524,177 @@ var SHOP_LINKS = [
   },
 ];
 
+/* 한국어판 3제품 실측 비교 (2026-12-12·13 확인) — 성분마다 3~4제품.
+   전성분 순서·공개 함량·제형·100ml(100g)당 단가·피할 피부·고르는 기준은
+   downloads/전성분_한국어_최소3제품_비교분석_20261213.json 의 확인값 그대로입니다.
+   상품 링크(url)는 이미 발급된 쿠팡 파트너스 링크가 있는 제품에만 넣었습니다.
+   아젤라익애씨드는 국내 화장품 사용 금지 원료라 빼고 나이아신아마이드·트라넥삼산·알파알부틴으로 안내합니다. */
+var COMPARE = [
+  {
+    key: 'squalane', name: '스쿠알란',
+    lead: '이름이 같아도 공개 함량이 1%·15%·100%로 100배 차이 — \'스쿠알란\'이 아니라 공개 함량과 제형을 보고 고른다.',
+    products: [
+      { brand: '에스네이처', name: '에스네이처 아쿠아 스쿠알란 세럼', size: '70ml', price: '19,360원', store: '쿠팡', checked: '2026-12-13', per100: '27,657원', unit: 'ml', posText: '전성분 17번째 / 총 30개', disclosed: '미공개', note: '리뉴얼 전 28개 표기 판매처도 있음', texture: '워터베이스 수분 세럼(정제수 1번째)', avoid: '유분막이 목적이면 부적합', pick: '유분 부담 없이 수분 마무리, 100ml당 가장 쌈', url: 'https://link.coupang.com/a/jgBo8Ak8Mm' },
+      { brand: '에스네이처', name: '에스네이처 아쿠아 스쿠알란 수분크림', size: '60ml', price: '18,900원', store: '올리브영', checked: '2026-12-13', per100: '31,500원', unit: 'ml', posText: '전성분 2번째 / 총 27개', disclosed: '15%', note: '150,000ppm, 제조사 공개', texture: '수분 크림(젤크림 성격)', avoid: '지성 T존 단독은 답답할 수 있음', pick: '속건조+유분 균형, 아데노신 주름 개선 기능성', url: '' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 100% 플랜트-디라이브드 스쿠알란', size: '30ml', price: '15,800원', store: '올리브영·29CM', checked: '2026-12-13', per100: '52,667원', unit: 'ml', posText: '전성분 1번째 / 총 1개', disclosed: '100%', note: '', texture: '순수 오일(워터프리)', avoid: '오일 트러블이 잘 나는 피부·다중 도포', pick: '갈라지는 극건성의 마무리 유분막', url: '' },
+      { brand: '더페이스샵', name: '더페이스샵 올티밋 히알루로닉 스쿠알란 1% 크림', size: '50ml', price: '14,400원', store: '공식몰', checked: '2026-12-13', per100: '28,800원', unit: 'ml', posText: '전성분 10번째 / 총 31개', disclosed: '1%', note: '라벨 표기 · 폴리메틸실세스퀴옥세인·탄화수소 오일 포함', texture: '가벼운 수분 크림(젤크림처럼 발림)', avoid: '실리콘·탄화수소 오일 회피, 극건조', pick: '가볍고 저렴한 데일리 크림', url: '' },
+    ]
+  },
+  {
+    key: 'centella', name: '병풀·마데카소사이드',
+    lead: '셋 다 \'병풀\'이지만 닥터지 시카 수딩만 병풀추출물이 물보다 앞(40.4%)이고, 나머지 둘은 병풀이 뒤쪽이거나 유효성분이 30번째 이후다.',
+    products: [
+      { brand: '닥터지', name: '닥터지 레드 블레미쉬 시카 수딩 크림', size: '50ml×2 (100ml)', price: '27,600원', store: '쿠팡', checked: '2026-12-13', per100: '27,600원', unit: 'ml', posText: '전성분 1번째 / 총 34개', disclosed: '병풀추출물 40.4%', note: '병풀잎 7.76%·병풀뿌리 7.76% · 마데카소사이드 91ppm(28번째), 판테놀 17번째', texture: '젤크림', avoid: '건성 단독, 실리콘 프리 원할 때(실리콘 4종)', pick: '붉은기·열감 중심, 병풀이 물보다 앞', url: 'https://link.coupang.com/a/jp6zP91exw' },
+      { brand: '닥터지', name: '닥터지 레드 블레미쉬 클리어 수딩 크림', size: '70ml+30ml (100ml)', price: '20,900원', store: '앱·판매처', checked: '2026-12-13', per100: '20,900원', unit: 'ml', posText: '전성분 병풀잎 22번째·병풀 34번째 / 총 37개', disclosed: '미공개', note: '마데카소사이드 32번째(2세대 표기)', texture: '수분 젤', avoid: '병풀 함량을 기대할 때, 극건조', pick: '나이아신 5번째·판테놀 13번째의 가벼운 진정', url: '' },
+      { brand: '센텔리안24', name: '센텔리안24 마데카 파워 부스팅 어드밴스드 크림', size: '50ml', price: '8,480원', store: '쿠팡', checked: '2026-12-13', per100: '16,960원', unit: 'ml', posText: '전성분 1번째(병풀잎수) / 총 68개', disclosed: '미공개', note: '아시아티코사이드 30·마데카식애씨드 31·아시아틱애씨드 33번째', texture: '시어버터·올리브오일 베이스 크림', avoid: '향 예민(제라늄·라벤더·오렌지·두송 오일 4종), 지성의 여름', pick: '가격 우선, 아데노신 주름 기능성', url: '' },
+    ]
+  },
+  {
+    key: 'panthenol', name: '판테놀',
+    lead: '판테놀은 라벨 %가 공개되는 성분 — 10%(아토팜 2번째) / 6번째(라로슈) / 12번째(에이시카)로 갈리고, 제형이 밤이면 지성엔 답답하다.',
+    products: [
+      { brand: '에스트라', name: '에스트라 에이시카365 리페어 크림 pH4.5', size: '60ml', price: '18,800원', store: '쿠팡', checked: '2026-12-13', per100: '31,333원', unit: 'ml', posText: '전성분 12번째 / 총 36개', disclosed: '미공개', note: '', texture: '물 베이스 크림(무향·무알코올, pH4.5 표방)', avoid: '각질·극건조 단독, 밤 타입 원할 때', pick: '붉고 예민한 지성의 데일리 크림', url: 'https://link.coupang.com/a/jo4NVJ5GYC' },
+      { brand: '라로슈포제', name: '라로슈포제 뉴 시카플라스트 밤 B5+', size: '40ml', price: '23,760원', store: '쿠팡', checked: '2026-12-13', per100: '59,400원', unit: 'ml', posText: '전성분 6번째 / 총 33개', disclosed: '미공개', note: '시어버터 5번째, 병풀잎 12번째', texture: '밤(오인트먼트)', avoid: '지성·여드름(시어버터·왁스가 답답), ml당 부담', pick: '건조·각질·시술 후 재생용 막', url: '' },
+      { brand: '아토팜', name: '아토팜 판테놀 크림', size: '100ml', price: '21,970원', store: '쿠팡', checked: '2026-12-13', per100: '21,970원', unit: 'ml', posText: '전성분 2번째 / 총 43개', disclosed: '10%', note: '향 오일: 살비아 29·소두구씨 30·광곽향 31·멕시칸주니퍼 32·두송열매 36·캐모마일꽃 37번째. 올리브영 80ml 28,500원(정가 38,000)이면 100ml당 35,625원', texture: '세테아릴알코올·시어버터·호호바씨오일의 되직한 크림(밤에 가까움)', avoid: '향 예민(향 오일 6종)', pick: '판테놀 10%를 2만원대에, 대신 향 오일 감수', url: '' },
+    ]
+  },
+  {
+    key: 'ceramide', name: '세라마이드',
+    lead: '공개 함량이 0.76%(일리윤) vs 0.51%(아누아) vs 미공개(에스트라) — \'몇 종\'보다 실제 NP 함량과 100ml당 값으로 고른다.',
+    products: [
+      { brand: '일리윤', name: '일리윤 세라마이드 아토 집중크림', size: '230ml', price: '13,300원', store: '쿠팡', checked: '2026-12-13', per100: '5,783원', unit: 'ml', posText: '전성분 16번째 / 총 개수 미기재', disclosed: '세라마이드엔피 0.76%', note: 'CPP-40 7,622ppm · 판테놀 18번째, 피토스핑고신 41·마데카소사이드 42번째; 출처가 45개·49개를 함께 적어 총 개수는 미기재', texture: '되직한 크림, 무향', avoid: '산뜻한 젤 원할 때, 향 있는 제품 원할 때', pick: '가성비·무향 최저 단가', url: 'https://link.coupang.com/a/jfYgMDYXnw' },
+      { brand: '에스트라', name: '에스트라 아토베리어365 크림', size: '80ml', price: '28,500원', store: '쿠팡', checked: '2026-12-13', per100: '35,625원', unit: 'ml', posText: '전성분 25번째 / 총 42개', disclosed: '미공개', note: '유사 세라마이드 2종 11·17번째, 콜레스테롤 19번째, 스쿠알란 6번째', texture: '오일·실리콘 다수 크림, 무향', avoid: '지성·여름, 가격', pick: '세라마이드 4종+콜레스테롤을 한 번에', url: '' },
+      { brand: '아누아', name: '아누아 3 세라마이드 판테놀 모이스처 베리어 크림', size: '100ml', price: '29,000원', store: '공식몰', checked: '2026-12-13', per100: '29,000원', unit: 'ml', posText: '전성분 22번째 / 총 67개', disclosed: '세라마이드엔피 0.51%', note: 'G마켓 25,670원이면 100ml당 25,670원', texture: '물 베이스 크림, 무향, 실리콘 3종', avoid: '세라마이드 3종 고함량 기대(AP·EOP는 0.01ppb)', pick: '판테놀 5%(2번째)까지 같이 챙기기', url: '' },
+    ]
+  },
+  {
+    key: 'hyaluronic-acid', name: '히알루론산',
+    lead: '웰라쥬·토리든은 둘 다 HA 1,000ppm만 공개(구성이 사실상 같음) — 싸이닉만 HA 5종을 각각 ppm으로 밝힌다.',
+    products: [
+      { brand: '웰라쥬', name: '웰라쥬 리얼 히알루로닉 블루 앰플', size: '100ml', price: '18,600원', store: '쿠팡', checked: '2026-12-13', per100: '18,600원', unit: 'ml', posText: '전성분 14번째(소듐하이알루로네이트) / 총 개수 미기재', disclosed: '1,000ppm', note: 'HA 7종 · 판테놀 6번째, 아데노신 19번째', texture: '펌프 대용량 앰플, 무향', avoid: '히알루론산 고농도 기대(0.1%)', pick: '매일 듬뿍 바르는 대용량, 아데노신 주름 기능성', url: 'https://link.coupang.com/a/jp6DkYJTnE' },
+      { brand: '토리든', name: '토리든 다이브인 저분자 히알루론산 세럼', size: '50ml', price: '14,890원', store: '쿠팡', checked: '2026-12-13', per100: '29,780원', unit: 'ml', posText: '전성분 8번째(저분자 HA) / 총 개수 미기재', disclosed: '1,000ppm', note: 'HA 5종 · 판테놀 6번째, 세라마이드엔피 23번째', texture: '소용량 세럼', avoid: '대용량·가성비 우선, 매일 듬뿍', pick: '두세 방울만 얇게, 세라마이드·마데카소사이드 소량 추가', url: '' },
+      { brand: '싸이닉', name: '싸이닉 히아루론산 앰플 세럼', size: '50ml', price: '23,000원', store: '공식몰', checked: '2026-12-13', per100: '46,000원', unit: 'ml', posText: '전성분 7·8·10·20·21번째 / 총 27~28개', disclosed: 'HA 5종 각각 공개: 600.25ppm·301.5ppm·0.005ppm·5ppm·3ppm', note: '하이알루로닉애씨드 0.005ppm(10번째)까지 공개 — 이름만 있는 성분이 섞여 있음을 보여 주는 사례', texture: '묽은 수분 앰플, 무향, 미백·주름 2중 기능성', avoid: '고농도 기대', pick: '함량을 눈으로 확인, 최저가 12,900원이면 100ml당 25,800원', url: '' },
+    ]
+  },
+  {
+    key: 'niacinamide', name: '나이아신아마이드',
+    lead: '20%(더마팩토리) / 15%(코스알엑스) / 10%+징크(디오디너리) — 세기가 아니라 견딜 수 있는 농도로 고른다.',
+    products: [
+      { brand: '더마팩토리', name: '더마팩토리 나이아신아마이드 20% 세럼', size: '80ml', price: '10,300원', store: '쿠팡', checked: '2026-12-13', per100: '12,875원', unit: 'ml', posText: '전성분 2번째 / 총 10개', disclosed: '20%', note: '', texture: '장미꽃수 베이스, 무향·무알코올', avoid: '20%가 처음(따끔할 수 있음), 피지 컨트롤(징크 없음)', pick: '가성비·고함량', url: 'https://link.coupang.com/a/jp6BMMGIzk' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 나이아신아마이드 10% + 징크 1%', size: '60ml', price: '14,000원', store: '쿠팡', checked: '2026-12-13', per100: '23,333원', unit: 'ml', posText: '전성분 2번째 / 총 개수 미기재', disclosed: '나이아신 10%·징크피씨에이 1%', note: '징크피씨에이 4번째', texture: '물 세럼', avoid: '건조·민감(징크가 뻑뻑함)', pick: '피지·번들거림까지 같이', url: '' },
+      { brand: '코스알엑스', name: '코스알엑스 더 나이아신아마이드 15 세럼', size: '20ml', price: '19,500원', store: '올리브영', checked: '2026-12-13', per100: '97,500원', unit: 'ml', posText: '전성분 3번째 / 총 15개', disclosed: '15%', note: '쿠팡 15,180원이면 100ml당 75,900원', texture: '묽은 물 세럼, 무향·무알코올', avoid: '가격·대용량', pick: '20%가 따가웠던 사람의 중간 세기, 아세틸글루코사민 5·징크 7번째', url: '' },
+    ]
+  },
+  {
+    key: 'retinol', name: '레티놀',
+    lead: '세기와 100ml당 값이 반대로 움직인다 — 0.03%(64,200원) / 0.3%(50,000원) / 0.5%(47,333원).',
+    products: [
+      { brand: '이니스프리', name: '이니스프리 레티놀 시카 모공 흔적 앰플', size: '30ml', price: '19,260원', store: '쿠팡', checked: '2026-12-13', per100: '64,200원', unit: 'ml', posText: '전성분 22번째 / 총 개수 미기재', disclosed: '레티놀 0.03%(1,000IU/g)+레티날 0.005%+HPR 0.005%', note: '나이아신 2%가 4번째, 병풀잎수 5번째', texture: '무향 앰플', avoid: '빠른 효과 기대, 매일 고강도', pick: '처음 쓰는 레티놀(진정 성분 함께, 리뷰 1.4만)', url: 'https://link.coupang.com/a/jp6E2Qbuwf' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 레티놀 0.3% 에멀전', size: '30ml', price: '15,000원', store: '올리브영·쿠팡', checked: '2026-12-13', per100: '50,000원', unit: 'ml', posText: '전성분 6번째 / 총 개수 미기재', disclosed: '0.3%', note: '비사보롤 7번째', texture: '캡슐화 에멀전, 무향·무알코올', avoid: '레티놀 첫 사용, 임신·수유 중', pick: '입문에서 중간으로 넘어가는 단계', url: '' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 레티놀 0.5% 인 스쿠알란', size: '30ml', price: '14,200원', store: '쿠팡', checked: '2026-12-13', per100: '47,333원', unit: 'ml', posText: '전성분 4번째 / 총 8개', disclosed: '0.5%', note: 'BHT 함유', texture: '스쿠알란 오일 베이스', avoid: '레티놀 입문자, 지성·오일 부담', pick: '이미 적응한 사람의 마무리', url: '' },
+    ]
+  },
+  {
+    key: 'bha', name: 'BHA(살리실릭애씨드)',
+    lead: '국내 상한이 0.5%라 셋 다 0.5% 이하 — 값이 6분의 1인 제품은 살리실산이 15번째이고 변성알코올이 2번째다.',
+    products: [
+      { brand: '폴라초이스', name: '폴라초이스 스킨 퍼펙팅 바하 리퀴드', size: '118ml', price: '29,380원', store: '쿠팡', checked: '2026-12-13', per100: '24,898원', unit: 'ml', posText: '전성분 6번째 / 총 21개', disclosed: '살리실릭애씨드 0.5%', note: '흰버드나무껍질추출물 0.5%(7번째)', texture: '무향 물 타입', avoid: '아스피린(살리실산) 알레르기, 건조·민감', pick: '모공·피지를 확실히, 나이아신 약 3%(3번째)', url: 'https://link.coupang.com/a/jfYkdpbJ7I' },
+      { brand: '이니스프리', name: '이니스프리 비자 바하 트러블 스킨', size: '170ml', price: '6,420원', store: '쿠팡', checked: '2026-12-13', per100: '3,776원', unit: 'ml', posText: '전성분 15번째 / 총 개수 미기재', disclosed: '미공개', note: '0.5% 이하', texture: '닦아 쓰는 워터 토너', avoid: '알코올·향 예민, 건조 피부', pick: '매일 싸게 닦아 쓰기(변성알코올 2번째·향 오일 10여 종)', url: '' },
+      { brand: '시드물', name: '시드물 바하 블랙헤드 클리어 토너', size: '200ml', price: '14,800원', store: '공식몰', checked: '2026-12-13', per100: '7,400원', unit: 'ml', posText: '전성분 11번째 / 총 11개', disclosed: '살리실릭애씨드 0.5%', note: '편백수·녹차·쇠비름·황금·모란 추출물, 알지닌으로 pH 조정', texture: '약산성 워터 토너(pH 3.4~3.8 표시), 향료 없음', avoid: '보습·진정 기대(성분 11개)', pick: '성분표 최소·0.5% 라벨 확인, 100ml당 7,400원', url: '' },
+    ]
+  },
+  {
+    key: 'pha', name: 'PHA(글루코노락톤)',
+    lead: '1%(이니스프리)와 10%(더마팩토리)가 같은 값대 — PHA를 \'순한 각질\'로 넉넉히 쓰려면 10% 쪽이 100ml당 6,000원이다.',
+    products: [
+      { brand: '이니스프리', name: '이니스프리 화산송이 파하 모공 매끈결 토너', size: '170ml', price: '9,070원', store: '쿠팡', checked: '2026-12-13', per100: '5,335원', unit: 'ml', posText: '전성분 5번째 / 총 15개', disclosed: '글루코노락톤 1%', note: '10,000ppm', texture: '2층 제형(흔들어 사용), 무향·무알코올', avoid: '흔들기 번거로움, 건성 단독', pick: '모공·피지 데일리 토너', url: 'https://link.coupang.com/a/jgBvCsyyC4' },
+      { brand: '나드', name: '나드 약산성 필링 토너 패드', size: '140ml·70매', price: '9,900원', store: '쿠팡', checked: '2026-12-13', per100: '7,071원', unit: 'ml', posText: '전성분 19번째 / 총 48개', disclosed: '미공개', note: '판테놀 16·시트릭애씨드 21·세라마이드 3종 43·47·48번째', texture: '무향 패드형', avoid: '문지르는 마찰이 싫을 때, PHA 고함량 기대', pick: '건조 없이 손 안 대고 닦아 쓰기', url: '' },
+      { brand: '더마팩토리', name: '더마팩토리 글루코노락톤 10% 트리트먼트', size: '150ml', price: '9,000원', store: '글로우픽', checked: '2026-12-13', per100: '6,000원', unit: 'ml', posText: '전성분 2번째 / 총 13개', disclosed: '글루코노락톤 10%', note: '자작나무수액 1번째', texture: '물 타입 트리트먼트(토너처럼 사용), 무향', avoid: '10%가 처음(주 2~3회부터)', pick: 'PHA를 넉넉히, 100ml당 6,000원', url: '' },
+    ]
+  },
+  {
+    key: 'aha', name: 'AHA(글라이콜릭애씨드)',
+    lead: '7%가 2~4번째, 8.05%가 2번째 — 값은 11,300원·12,600원·48,000원으로 4배 차이인데 농도 차이는 1%p다.',
+    products: [
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 글리콜릭애씨드 7% 토너', size: '100ml', price: '11,300원', store: '쿠팡', checked: '2026-12-13', per100: '11,300원', unit: 'ml', posText: '전성분 2번째 / 총 개수 미기재', disclosed: '7%', note: '', texture: '무향 물 토너', avoid: '민감·건조, 자외선 차단 못 하는 시기', pick: '가성비 입문', url: 'https://link.coupang.com/a/jgBt6OME6S' },
+      { brand: '폴라초이스', name: '폴라초이스 8% 아하 젤 각질제거제', size: '100ml', price: '48,000원', store: '올리브영', checked: '2026-12-13', per100: '48,000원', unit: 'ml', posText: '전성분 2번째 / 총 15개', disclosed: '글라이콜릭애씨드 8.05%', note: '판테놀 8번째, 알로에·녹차', texture: '무향 젤, 씻어내지 않는 타입', avoid: '가격(디오디너리의 4배), 민감 피부', pick: '젤 타입 8%', url: '' },
+      { brand: '코스알엑스', name: '코스알엑스 아하 7 화이트헤드 파워 리퀴드', size: '100ml', price: '15,600원', store: '아모레몰·무신사', checked: '2026-12-13', per100: '15,600원', unit: 'ml', posText: '전성분 4번째 / 총 11개', disclosed: '글라이콜릭애씨드 7%', note: '사과수 78% · 에누리 12,600원(배송비 3,000 별도)이면 100ml당 12,600원. 무신사 35% 할인 10,200원(12-13). 일부 해외 표기는 정제수를 빼고 10개로 적음', texture: '액상 에센스 토너, 무향·무알코올', avoid: '매일 사용(주 2~3회 권장), 민감 피부', pick: '사과수 베이스·나이아신 2%·판테놀 함께', url: '' },
+    ]
+  },
+  {
+    key: 'vitamin-c', name: '비타민C(아스코빅애씨드)',
+    lead: '이름은 같아도 23% 원액 / 8%+알부틴 / 유도체 소량(62개 중 37번째) — %가 적힌 두 제품만 \'몇 %\'로 말할 수 있다.',
+    products: [
+      { brand: '코스알엑스', name: '코스알엑스 어드밴스드 더 비타민C 23 세럼', size: '20g', price: '22,500원', store: '공식몰', checked: '2026-12-13', per100: '112,500원', unit: 'g', posText: '전성분 2번째 / 총 30개', disclosed: '아스코빅애씨드 23%', note: '다이메티콘 4번째', texture: '묽은 수분 세럼(판테놀 5·스쿠알란 7·카페인 9번째)', avoid: '장벽이 무너진 날, 각질제거·레티놀과 같은 날', pick: '확실한 고함량(미백·주름 2중)', url: 'https://link.coupang.com/a/jgBsv4xhls' },
+      { brand: '구달', name: '구달 청귤 비타C 잡티케어 세럼 알파', size: '30ml', price: '22,400원', store: '클럽클리오', checked: '2026-12-13', per100: '74,667원', unit: 'ml', posText: '전성분 31·37·42번째(유도체 3종) / 총 62개', disclosed: '미표기', note: '유도체 3종 · 에센셜오일 5종(베르가모트 29·라벤더 36·레몬 38·오렌지 39·일랑일랑 41번째)', texture: '62개 성분의 물 토너형 세럼(탄제린추출물 2번째)', avoid: '향·에센셜오일 예민, 고함량 기대', pick: '매일 순한 톤 케어(미백 기능성)', url: '' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 아스코빅애씨드 8% + 알파알부틴 2%', size: '30ml', price: '15,200원', store: '정가', checked: '2026-12-13', per100: '50,667원', unit: 'ml', posText: '전성분 2번째 / 총 3개', disclosed: '아스코빅애씨드 8%·알파알부틴 2%', note: '', texture: '워터프리 프로판다이올 베이스', avoid: '번들거림·오일감이 싫은 지성, 따가움을 못 견디는 피부', pick: '성분 최소(3개)·알부틴까지', url: '' },
+    ]
+  },
+  {
+    key: 'tranexamic-acid', name: '트라넥사믹애씨드',
+    lead: '10% 단일(코스드바하) / 4% 배합(넘버즈인) / 합계 13%(더마팩토리) — \'몇 %\'만 보고 고르면 안 된다.',
+    products: [
+      { brand: '코스드바하', name: '코스드바하 TT 트라넥삼산 10% 앰플 세럼', size: '30ml', price: '13,820원', store: '쿠팡', checked: '2026-12-13', per100: '46,067원', unit: 'ml', posText: '전성분 2번째 / 총 30개', disclosed: '트라넥사믹애씨드 10%', note: '무향, 세테아릴알코올 24·다이메티콘 28번째(자극 성분 아님)', texture: '로션처럼 되직한 세럼', avoid: '10% 단일 산이 처음인 민감 피부, 보습을 이것 하나로', pick: '10%를 저렴하게', url: 'https://link.coupang.com/a/jjtZIZGZPw' },
+      { brand: '넘버즈인', name: '넘버즈인 5번 글루타치온C 흔적 앰플', size: '30ml', price: '21,000원', store: '공식몰', checked: '2026-12-13', per100: '70,000원', unit: 'ml', posText: '전성분 5번째 / 총 47개', disclosed: '나이아신 5%·판테놀 5%·TXA 4%·3-O-에틸아스코빅애씨드 0.2%·글루타티온 0.01%', note: '알파-알부틴 14·비피다발효용해물 15·세라마이드엔피 33번째', texture: '유분감 있는 세럼(시어버터 12번째)', avoid: '유분감이 부담인 지성·여름, 5% 나이아신이 따가운 피부', pick: '함량이 전부 적힌 배합(미백 기능성)', url: 'https://link.coupang.com/a/jjt2eEq5YG' },
+      { brand: '더마팩토리', name: '더마팩토리 나이아신 트라넥삼산 13% 세럼', size: '30ml', price: '7,600원', store: '올리브영', checked: '2026-12-13', per100: '25,333원', unit: 'ml', posText: '전성분 6번째 / 총 25개', disclosed: '제품명 합계 13%(나이아신+TXA), 개별 함량 미확인', note: '비타민C 유도체(에칠아스코빌에텔) 9·글루타티온 24번째', texture: '비타민나무열매수 1번째의 산뜻한 세럼', avoid: '13% 고농도 나이아신이 붉어짐으로 이어지는 민감 피부', pick: '최저가·짧은 성분표(개별 함량은 확인 전)', url: '' },
+    ]
+  },
+  {
+    key: 'alpha-arbutin', name: '알파알부틴',
+    lead: '2%(코스알엑스·디오디너리)와 5%(코스드바하) — 농도가 2.5배인데 100ml당 값은 코스드바하가 더 싸다.',
+    products: [
+      { brand: '코스알엑스', name: '코스알엑스 더 알파-알부틴 2 디스컬러레이션 케어 세럼', size: '50ml', price: '19,500원', store: '올리브영', checked: '2026-12-13', per100: '39,000원', unit: 'ml', posText: '전성분 7번째 / 총 38개', disclosed: '알파-알부틴 2%', note: '글루타티온 38·페룰릭애씨드 31·마데카소사이드 23번째', texture: '물 베이스 세럼', avoid: '에탄올 예민(14번째), 건조해서 알코올 세럼이 따가운 피부', pick: '자국·톤을 여러 각도로(나이아신 4·TXA 5·글루코사민 6번째)', url: 'https://link.coupang.com/a/jjt0yfPpvM' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 알파 알부틴 2% + HA', size: '30ml', price: '17,500원', store: '공식·29CM·무신사', checked: '2026-12-13', per100: '58,333원', unit: 'ml', posText: '전성분 2번째 / 총 15개', disclosed: '알파-알부틴 2%', note: '에르고티오네인·하이드롤라이즈드소듐하이알루로네이트', texture: '물 베이스 묽은 세럼, 무향·무에탄올·무실리콘', avoid: '보존제 예민, 보습은 얇음', pick: '알코올 없이 알부틴만', url: '' },
+      { brand: '코스드바하', name: '코스드바하 알파 알부틴 5% 세럼', size: '30ml', price: '11,200원', store: '에누리', checked: '2026-12-13', per100: '37,333원', unit: 'ml', posText: '전성분 3번째 / 총 32개', disclosed: '알파-알부틴 5%', note: '배송비 포함 14,200원이면 100ml당 47,333원', texture: '약간 유연한 세럼(아이소노닐아이소노나노에이트 4번째)', avoid: '5%가 처음(격일부터)', pick: '농도 2.5배·100ml당 가장 쌈, 판테놀·병풀·세라마이드 함께', url: '' },
+    ]
+  },
+  {
+    key: 'bakuchiol', name: '바쿠치올',
+    lead: '5%(더마팩토리) / 2,000ppm=0.2%(닥터지) / 0.25%(코스알엑스) — 20배 차이라 \'바쿠치올 세럼\'으로 묶으면 안 된다.',
+    products: [
+      { brand: '더마팩토리', name: '더마팩토리 바쿠치올 5% 앰플', size: '20ml', price: '15,000원', store: '정가', checked: '2026-12-13', per100: '75,000원', unit: 'ml', posText: '전성분 4번째 / 총 33개', disclosed: '바쿠치올 5%', note: '20ml에 1g · 정제수 15번째, 아데노신 24번째(주름), 실리콘 2종', texture: '비피다발효용해물 베이스 로션 타입 튜브', avoid: '5% 고함량이 따갑거나 붉어지는 피부, 실리콘 없는 제형', pick: '바쿠치올 자체를 보기', url: 'https://link.coupang.com/a/jjvPiNMulg' },
+      { brand: '코스알엑스', name: '코스알엑스 더 블루 펩타이드 바쿠치올 플럼프 글로우 세럼', size: '50ml', price: '28,000원', store: '정가', checked: '2026-12-13', per100: '56,000원', unit: 'ml', posText: '전성분 14번째 / 총 39개', disclosed: '바쿠치올 0.25%·카퍼트라이펩타이드-1 0.5%', note: '펩타이드 6종, 나이아신 5번째(약 2%), HA 6종', texture: '펩타이드 베이스 묽은 세럼', avoid: '알코올 예민(변성알코올 16번째), 바쿠치올 고함량 기대', pick: '펩타이드·수분까지 한 병에(주름 기능성 보고)', url: '' },
+      { brand: '닥터지', name: '닥터지 바쿠치올 포어젯 세럼', size: '30ml', price: '19,900원', store: '올리브영', checked: '2026-12-13', per100: '66,333원', unit: 'ml', posText: '전성분 17번째 / 총 53개', disclosed: '바쿠치올 2,000ppm', note: '0.2% · 나이아신 3·판테놀 11·아데노신 31번째; W컨셉 고시는 54개·순서 일부 다름', texture: '유화 크림 타입 세럼(메틸트라이메티콘·스쿠알란), 미백·주름 2중', avoid: '바쿠치올 고함량 기대(더마팩토리 5%)', pick: '모공·피부결까지 함께', url: '' },
+    ]
+  },
+  {
+    key: 'lha', name: 'LHA(카프릴로일살리실릭애씨드)',
+    lead: '10ppm(아비브) / 500ppm(몰바니) / 미표기 5번째(제로이드) — ppm이 적힌 둘만 양을 말할 수 있다.',
+    products: [
+      { brand: '아비브', name: '아비브 그린 LHA 모공 패드 클리어 터치', size: '230ml·70매', price: '24,000원', store: '정가', checked: '2026-12-13', per100: '10,435원', unit: 'ml', posText: '전성분 34번째 / 총 35개', disclosed: 'LHA 10ppm(0.001%)·살리실릭애씨드 0.45%', note: '', texture: '7cm 엠보 패드(닦거나 5~10분 붙임), 무향·무에탄올·무실리콘', avoid: '패드 마찰이 부담인 민감 피부, 살리실산 알레르기, 임신·수유 중', pick: '매일 닦아 쓰는 모공 정돈(미백·주름 2중)', url: 'https://link.coupang.com/a/jgBxmqs8OW' },
+      { brand: '제로이드', name: '제로이드 핌프로브 토너', size: '200ml', price: '29,700원', store: '올리브영', checked: '2026-12-13', per100: '14,850원', unit: 'ml', posText: '전성분 5번째 / 총 15개', disclosed: '미공개', note: '글라이콜릭 6·락틱 7·시트릭 8번째, 징크피씨에이 12번째', texture: '물 토너, 산 4종(LHA+글라이콜릭·락틱·시트릭)', avoid: '산 4종이 부담인 건성·민감(매일 쓰면 당김), 살리실산 알레르기', pick: '짧은 성분표 토너', url: '' },
+      { brand: '몰바니', name: '몰바니 저자극 LHA 율피 젤 클렌저', size: '200ml', price: '28,000원', store: '정가', checked: '2026-12-13', per100: '14,000원', unit: 'ml', posText: '전성분 19번째 / 총 44개', disclosed: '카프릴로일살리실릭애씨드 0.05%', note: '500ppm', texture: '씻어내는 젤 클렌저(밤껍질가루 각질)', avoid: '향 예민(향료 44번째), 문지르는 제형이 부담인 피부', pick: '세안 단계에서 LHA', url: '' },
+    ]
+  },
+  {
+    key: 'peptides', name: '펩타이드',
+    lead: '\'6종·13종\'보다 총량 — 코스알엑스는 5ppm대 2종, 디오디너리는 0.04%대 1종, 네오젠은 16,500ppb 1종+25ppb 12종이다.',
+    products: [
+      { brand: '코스알엑스', name: '코스알엑스 더 6 펩타이드 스킨 부스터 세럼', size: '150ml', price: '23,000원', store: '정가', checked: '2026-12-13', per100: '15,333원', unit: 'ml', posText: '전성분 7~12번째 / 총 44개', disclosed: '아세틸헥사펩타이드-8 5ppm·카퍼트라이펩타이드-1 5ppm·sh-폴리펩타이드-121 1.98ppm·그 외 0.3~0.02ppm', note: '나이아신 6번째, 아미노산 8종 15~21번째', texture: '물처럼 가벼운 첫 단계 부스터', avoid: '펩타이드 고함량 기대(ppm 단위)', pick: '매일 첫 단계, 대용량·최저 단가(미백·주름 2중)', url: 'https://link.coupang.com/a/jjvP3ACE1s' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 멀티-펩타이드 + HA 세럼', size: '30ml', price: '30,200원', store: '정가', checked: '2026-12-13', per100: '100,667원', unit: 'ml', posText: '전성분 4~10번째 / 총 51개', disclosed: '아세틸헥사펩타이드-8 0.0028%·펜타펩타이드-18 0.0014%·팔미토일트라이펩타이드-38 0.0008%·다이펩타이드 0.04%·그 외 0.0002~0.0003%', note: '무향, 피이지-40하이드로제네이티드캐스터오일(향료 아님·유화제)', texture: '살짝 끈적한 세럼(HA 2종 0.101%·0.05%)', avoid: '끈적임·겹겹 바르기를 싫어하는 지성', pick: '펩타이드+HA를 한 병에', url: '' },
+      { brand: '네오젠', name: '네오젠 리얼 펩타이드 세럼', size: '30ml', price: '25,900원', store: '공식몰', checked: '2026-12-13', per100: '86,333원', unit: 'ml', posText: '전성분 23번째 외 33~44번째 / 총 44개', disclosed: '팔미토일트라이펩타이드-5 16,500ppb', note: '0.0016%), 아세틸헥사펩타이드-8 등 12종 각 25ppb(0.0000025% · 나이아신 5번째, 하이드록시에틸우레아·다이에톡시에틸석시네이트 등 44개', texture: '쫀쫀한 수분 세럼, 무향(향료 표기 없음)', avoid: '펩타이드 고함량 기대, 종 수만 보는 경우', pick: '13종 표기·미백·주름 기능성, 최저 14,200원이면 100ml당 47,333원', url: '' },
+    ]
+  },
+  {
+    key: 'caffeine', name: '카페인',
+    lead: '카페인이 19번째(라네즈 크림) / 2번째·5%(디오디너리) / 7번째·20,000ppm(아이오페) — 눈가 크림인지 세럼인지가 먼저다.',
+    products: [
+      { brand: '라네즈', name: '라네즈 워터뱅크 블루 히알루로닉 아이크림', size: '25ml', price: '25,200원', store: '에누리', checked: '2026-12-13', per100: '100,800원', unit: 'ml', posText: '전성분 19번째 / 총 53개', disclosed: '미공개', note: '나이아신 13번째, 향료 39번째(리모넨·시트랄·리날룰 등), 글루타치온 51번째', texture: '실리콘·오일이 많은 크림(다이메티콘 3·메틸트라이메티콘 7·페닐트라이메티콘 9번째)', avoid: '향료·실리콘 예민, 눈가가 얇고 예민해 크림이 무거운 사람', pick: '붓기·톤을 크림으로 함께(미백 기능성)', url: 'https://link.coupang.com/a/jm6WhgtMJg' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 카페인 솔루션 5% + EGCG 아이 세럼', size: '30ml', price: '14,000원', store: '올리브영·29CM', checked: '2026-12-13', per100: '46,667원', unit: 'ml', posText: '전성분 2번째 / 총 25개', disclosed: '카페인 5%', note: '', texture: '물처럼 묽은 아이 세럼, 무향', avoid: '눈가 건조가 심한 사람(크림막 없음), 보존제 예민', pick: '카페인 5%만 얇게', url: '' },
+      { brand: '아이오페', name: '아이오페 PDRN 카페인샷', size: '30ml', price: '50,000원', store: '글로우픽·파우더룸', checked: '2026-12-13', per100: '166,667원', unit: 'ml', posText: '전성분 7번째 / 총 29개', disclosed: '카페인 20,000ppm', note: '2% · PDRN 38% 표방(전성분에 PDRN 명칭은 확인 안 됨), 나이아신 5·아데노신 15번째. 50ml 55,200원이면 100ml당 110,400원', texture: '수분 앰플, 무향·무에탄올·무실리콘', avoid: '가격(소용량)', pick: '고함량 카페인+미백·주름 기능성', url: '' },
+    ]
+  },
+  {
+    key: 'tea-tree', name: '티트리(두피)',
+    lead: '티트리잎오일이 2,000ppm(토닉)·2,860ppm(아로마티카 샴푸)·10ppm(케라시스) — 200~286배 차이고, 토닉은 에탄올이 1번째다.',
+    products: [
+      { brand: '아로마티카', name: '아로마티카 티트리 퓨리파잉 토닉', size: '100ml', price: '20,000원', store: '정가', checked: '2026-12-13', per100: '20,000원', unit: 'ml', posText: '전성분 4번째 / 총 33개', disclosed: '티트리잎오일 2,000ppm·티트리잎추출물 26ppm', note: '살리실릭애씨드 8번째, 리모넨·시트랄·리날룰', texture: '뿌리는 워터 토닉(에탄올 1번째, 멘톨 13·페퍼민트오일 3번째)', avoid: '두피가 건조·민감(에탄올 1번째), 얼굴에 뿌리면 따가움', pick: '하루 종일 산뜻하게(탈모 증상 완화 기능성)', url: 'https://link.coupang.com/a/jlyjaT6qNo' },
+      { brand: '아로마티카', name: '아로마티카 티트리 퓨리파잉 샴푸', size: '180ml', price: '16,000원', store: '정가', checked: '2026-12-13', per100: '8,889원', unit: 'ml', posText: '전성분 11번째 / 총 41개', disclosed: '티트리잎오일 2,860ppm·티트리잎추출물 31.3ppm', note: '살리실릭애씨드 21번째, 리모넨·에탄올·아이소프로필알코올', texture: '샴푸(소듐C14-16올레핀설포네이트 2번째)', avoid: '두피 건조·염증 있는 날(세정력 강함), 향 예민', pick: '세정까지(탈모 증상 완화 기능성)', url: 'https://link.coupang.com/a/jmPyKARmoK' },
+      { brand: '케라시스(애경)', name: '케라시스 티트리 오일 샴푸', size: '1L×2 (2L)', price: '17,580원', store: '에누리', checked: '2026-12-13', per100: '879원', unit: 'ml', posText: '전성분 26번째 / 총 33개', disclosed: '티트리잎오일 10ppm', note: '티트리잎오일 10ppm은 아로마티카 토닉의 200분의 1. 1L 단품 최저 12,240원(에누리)·쿠팡 로켓 1L 8,900원(12-13, 100ml당 890원)', texture: '샴푸(약산성 pH6.5 표방, 멘톨 19번째)', avoid: '향 예민(향료 23번째), 두피 건조', pick: '대용량 가성비(2L 17,580원, 100ml당 879원)', url: '' },
+    ]
+  },
+];
+
 /* 고민 질문 기록이 없는 날의 기본 루틴 */
 var ROUTINE_BASE = {
   am: ['미지근한 물 세안', '보습 크림', '선크림 SPF50+ PA++++'],
@@ -5851,7 +6003,7 @@ var COSMETIC_PICKS = [
   }
 ];
 /* ISG-DATA:KO:END */
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 

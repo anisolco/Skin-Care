@@ -96,7 +96,8 @@ var ISG_UI = {
       cmpCount: '{n}개 제품', cmpInciFmt: '전성분 {p}번째 / 총 {c}개', cmpDisclosed: '공개 함량', cmpTexture: '제형',
       cmpPer: '100ml당', cmpPerG: '100g당', cmpPerPad: '1매당', cmpPerPadUnit: '매',
       cmpPrice: '판매가', cmpAvoid: '피할 피부', cmpPick: '고를 때',
-      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-13',
+      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-12·13',
+      cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
       cmpOpen: '{n}개 제품 비교',
       /* 테무 할인코드 (2026-12-11 사용자 요청) */
       codeK: '테무 할인코드', codeHint: '길게 눌러 복사',
@@ -218,6 +219,7 @@ var ISG_UI = {
       cmpPer: 'Per 100 ml', cmpPerG: 'Per 100 g', cmpPerPad: 'Per pad', cmpPerPadUnit: 'pad',
       cmpPrice: 'Price', cmpAvoid: 'Avoid', cmpPick: 'Pick',
       cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-13',
+      cmpCheckedOn: ' checked', cmpViewStore: 'View on {s}',
       cmpOpen: 'Compare {n} products',
       codeK: 'Temu discount code', codeHint: 'press and hold to copy',
       codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',

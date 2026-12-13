@@ -866,7 +866,7 @@
       if (pairs) out.push('<p class="rc-pair"><b>' + esc(rc('ingPairs')) + '</b>' + esc(pairs) + '</p>');
       if (it.note) out.push('<p class="rc-pair"><b>' + esc(rc('ingNote')) + '</b>' + esc(it.note) + '</p>');
       /* 오늘의 성분이 3제품 비교 자료와 이어져 있으면 여기서도 캐러셀로 (2026-12-13) */
-      out.push(it.shop ? cmpCarouselHtml(shopById(it.shop)) : '');
+      out.push(it.shop ? prcCarouselHtml(shopById(it.shop)) : '');
       out.push('</div>');
     }
     out.push('<button type="button" class="rc-toggle" data-act="ing-more" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -894,7 +894,7 @@
       '<span class="rc-arrow" aria-hidden="true">→</span><b>' + esc(num(t[k])) + '</b>' + sign + '</span></div>';
   }
 
-  function cmpCardHtml() {
+  function rcCmpCardHtml() {
     var map = logsMap(allLogs());
     var td = todayISO(), rec = map[td];
     var t = lvOf(rec), y = lvOf(map[dayBefore(td, 1)]);
@@ -960,7 +960,7 @@
 
   /* 홈에서 모아 보여 주는 네 가지 — 고민 질문 위에 놓습니다 */
   function recapHtml() {
-    return '<div class="rc-wrap">' + streakStripHtml(allLogs()) + ingCardHtml() + cmpCardHtml() + recCtaHtml() + '</div>';
+    return '<div class="rc-wrap">' + streakStripHtml(allLogs()) + ingCardHtml() + rcCmpCardHtml() + recCtaHtml() + '</div>';
   }
 
   /* ---------------- icons ---------------- */
@@ -2170,85 +2170,99 @@
      한국어판에서도 그대로 그려집니다. 비교 자료가 없으면 예전 한 줄 상품 링크를 그대로 씁니다. */
   var CMP_INDEX = null;
 
-  function cmpIndex() {
+  function prcIndex() {
     if (CMP_INDEX) return CMP_INDEX;
     CMP_INDEX = {};
     for (var i = 0; i < (COMPARE || []).length; i++) CMP_INDEX[COMPARE[i].key] = COMPARE[i];
     return CMP_INDEX;
   }
 
-  function cmpOf(l) {
+  function prcOf(l) {
     if (!l || !l.cmp) return null;
-    var idx = cmpIndex();
+    var idx = prcIndex();
     return idx[l.cmp] || null;
   }
 
   /* 100ml(100g·1매)당 단가 — 자료에 적힌 확인값을 그대로 씁니다 */
-  function cmpPerText(p) {
+  function prcPerText(p) {
     if (!p || !p.per100) return '';
     if (p.unit === 'pad') return p.per100 + ' / ' + UI.shop.cmpPerPadUnit;
+    /* 한국어판은 자료에 '12,875원'처럼 통화까지 적혀 있어 단위를 덧붙이지 않습니다 */
+    if (/원$/.test(p.per100)) return p.per100;
     return p.per100 + ' / 100 ' + (p.unit === 'g' ? 'g' : 'ml');
   }
 
-  function cmpPerLabel(p) {
+  function prcPerLabel(p) {
     if (p && p.unit === 'pad') return UI.shop.cmpPerPad;
     if (p && p.unit === 'g') return UI.shop.cmpPerG;
     return UI.shop.cmpPer;
   }
 
-  function cmpFact(k, v, cls) {
+  function prcFact(k, v, cls) {
     if (!v) return '';
     return '<span class="prc-fact">' +
       '<span class="prc-k">' + esc(k) + '</span>' +
       '<b class="prc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></span>';
   }
 
-  /* 제품 카드 하나 — 누르면 그 제품의 아마존 판매 페이지 (태그 anisolskin-20) */
-  function cmpCardHtml(p) {
+  /* 제품 카드 하나 — 영어는 아마존(태그 anisolskin-20), 한국어는 이미 발급된 쿠팡 링크.
+     링크가 없는 제품(다른 판매처 조사값만 있는 경우)은 카드만 보여 주고 링크 줄을 뺍니다. */
+  function prcCardHtml(p) {
     if (!p) return '';
-    var url = 'https://www.amazon.com/dp/' + encodeURIComponent(p.asin) +
-      (AMAZON_TAG ? '?tag=' + encodeURIComponent(AMAZON_TAG) : '');
-    var nd = p.disclosed === 'not disclosed';
+    var url = p.asin
+      ? 'https://www.amazon.com/dp/' + encodeURIComponent(p.asin) +
+        (AMAZON_TAG ? '?tag=' + encodeURIComponent(AMAZON_TAG) : '')
+      : (p.url || '');
+    var nd = p.disclosed === 'not disclosed' || p.disclosed === '미공개';
     var content = '<b class="prc-v' + (nd ? ' prc-nd' : '') + '">' + esc(p.disclosed) + '</b>' +
       (p.note ? '<i class="prc-note">' + esc(p.note) + '</i>' : '');
-    return '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
-      ' aria-label="' + esc(p.brand + ' ' + p.name + UI.shop.ariaSuffix) + '">' +
+    var posTxt = p.posText || lvFill(UI.shop.cmpInciFmt, ['p', p.pos, 'c', p.count]);
+    var storeLine = (!p.asin && p.store)
+      ? '<span class="prc-where">' + esc(p.store + (p.checked ? ' · ' + p.checked + UI.shop.cmpCheckedOn : '')) + '</span>'
+      : '';
+    var goTxt = p.asin ? UI.shop.viewOn : (p.store ? lvFill(UI.shop.cmpViewStore, ['s', p.store]) : UI.shop.viewOn);
+    var open = url
+      ? '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+        ' aria-label="' + esc(p.brand + ' ' + p.name + UI.shop.ariaSuffix) + '">'
+      : '<div class="prc-card">';
+    return open +
       '<span class="prc-card-top">' +
       '<span class="prc-brand">' + esc(p.brand) + '</span>' +
-      '<span class="prc-pos">' + esc(lvFill(UI.shop.cmpInciFmt, ['p', p.pos, 'c', p.count])) + '</span>' +
+      '<span class="prc-pos">' + esc(posTxt) + '</span>' +
       '</span>' +
       '<b class="prc-name">' + esc(p.name) + '</b>' +
+      storeLine +
       '<span class="prc-facts">' +
       '<span class="prc-fact"><span class="prc-k">' + esc(UI.shop.cmpDisclosed) + '</span>' + content + '</span>' +
-      cmpFact(UI.shop.cmpTexture, esc(p.texture)) +
-      cmpFact(cmpPerLabel(p), esc(cmpPerText(p))) +
-      cmpFact(UI.shop.cmpPrice, esc(p.price + (p.size ? ' · ' + p.size : ''))) +
+      prcFact(UI.shop.cmpTexture, esc(p.texture)) +
+      prcFact(prcPerLabel(p), esc(prcPerText(p))) +
+      prcFact(UI.shop.cmpPrice, esc(p.price + (p.size ? ' · ' + p.size : ''))) +
       '</span>' +
       (p.avoid ? '<span class="prc-line prc-avoid"><b>' + esc(UI.shop.cmpAvoid) + '</b>' + esc(p.avoid) + '</span>' : '') +
       (p.pick ? '<span class="prc-line prc-pick"><b>' + esc(UI.shop.cmpPick) + '</b>' + esc(p.pick) + '</span>' : '') +
-      '<span class="prc-go">' + esc(UI.shop.viewOn) + ' →</span>' +
-      '</a>';
+      (url ? '<span class="prc-go">' + esc(goTxt) + ' →</span>' : '') +
+      (url ? '</a>' : '</div>');
   }
 
   /* 성분 하나의 비교 블록 — 가로로 넘겨 2~3제품을 한눈에 (카드가 살짝 겹쳐 보여 넘길 곳을 알립니다) */
-  function cmpCarouselHtml(l) {
-    var c = cmpOf(l);
+  function prcCarouselHtml(l) {
+    var c = prcOf(l);
     if (!c || !c.products || !c.products.length) return '';
     var n = c.products.length;
     return '<div class="prc" role="group" aria-label="' + esc(c.name + ' — ' + lvFill(UI.shop.cmpCount, ['n', n])) + '">' +
       '<div class="prc-head"><b class="prc-h">' + esc(c.name) + '</b>' +
       '<span class="prc-count">' + esc(lvFill(UI.shop.cmpCount, ['n', n])) + '</span></div>' +
       (c.lead ? '<p class="prc-lead">' + esc(c.lead) + '</p>' : '') +
-      '<div class="prc-track">' + c.products.map(cmpCardHtml).join('') + '</div>' +
+      '<div class="prc-track">' + c.products.map(prcCardHtml).join('') + '</div>' +
       '<p class="prc-foot"><span>' + esc(UI.shop.cmpSwipe) + '</span>' +
       '<span>' + esc(UI.shop.cmpChecked) + '</span></p>' +
       '</div>';
   }
 
   /* 성분 상세·추천 제품 카드의 상품 자리 — 비교 자료가 있으면 캐러셀, 없으면 예전 한 줄 링크 */
-  function cmpOrAnchorHtml(l) {
+  function prcOrAnchorHtml(l) {
     if (!l) return '';
-    var c = cmpCarouselHtml(l);
+    var c = prcCarouselHtml(l);
     if (c) return c;
     return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l);
   }
@@ -2499,12 +2513,12 @@
     var cmpSeen = {}, cmpOn = false;
     var body = isRank ? rankBlock(r, links)
       : links.map(function (l) {
-        var c = cmpOf(l);
+        var c = prcOf(l);
         if (!c) return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l);
         if (cmpSeen[c.key]) return '';   /* 한 블록에 같은 성분이 두 번 나오면 캐러셀은 한 번만 */
         cmpSeen[c.key] = true;
         cmpOn = true;
-        return cmpCarouselHtml(l);
+        return prcCarouselHtml(l);
       }).join('');
     return '<section class="shop" aria-label="' + esc(head) + '">' +
       '<div class="shop-head">' +
@@ -2579,12 +2593,12 @@
   /* 고민 카드 안의 한 줄 상품 — 비교 자료가 있으면 '제품 비교' 접기를 함께 붙입니다 (2026-12-13)
      고민 카드마다 캐러셀을 펼쳐 두면 카드가 너무 길어져, 여기서는 접어 두고 누를 때만 보입니다. */
   function prcMoreHtml(l) {
-    var c = cmpOf(l);
+    var c = prcOf(l);
     if (!c) return '';
     var n = c.products.length;
     return '<details class="prc-more"><summary class="prc-more-sum">' +
       esc(lvFill(UI.shop.cmpOpen, ['n', n])) + '</summary>' +
-      cmpCarouselHtml(l) + '</details>';
+      prcCarouselHtml(l) + '</details>';
   }
 
   /* 상품 하나 = 버튼(쿠팡 + 네이버) + 바로 아래 설명 */
@@ -4870,7 +4884,7 @@
           '<div><span class="hyd-gk">함께 쓰면 좋은 성분</span><span class="hyd-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="hyd-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="hyd-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
+          (l ? '<div class="hyd-shop">' + prcOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4910,7 +4924,7 @@
           '<div><span class="bar-gk">함께 쓰면 좋은 성분</span><span class="bar-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bar-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bar-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
+          (l ? '<div class="bar-shop">' + prcOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4950,7 +4964,7 @@
           '<div><span class="bri-gk">함께 쓰면 좋은 성분</span><span class="bri-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bri-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bri-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
+          (l ? '<div class="bri-shop">' + prcOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4992,7 +5006,7 @@
           '<div><span class="ing-gk">함께 쓰면 좋은 성분</span><span class="ing-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="ing-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="ing-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
+          (l ? '<div class="ing-shop">' + prcOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -6510,7 +6524,7 @@
 
     /* 오늘 네 항목 입력 → 어제와 비교 → 달력 순서 (2026-12-12) */
     out.push(recCardHtml());
-    out.push(cmpCardHtml());
+    out.push(rcCmpCardHtml());
 
     /* 달력은 지난 기록을 한눈에 보는 자리 — 그 아래로 내 고민과 케어 순서가 이어집니다 */
     out.push(calHtml(logs));
@@ -7138,7 +7152,7 @@
       text: rc,
       strip: function () { return streakStripHtml(allLogs()); },
       card: function () { return recCardHtml(); },
-      cmp: function () { return cmpCardHtml(); },
+      cmp: function () { return rcCmpCardHtml(); },
       streak: function () { return streakInfo(allLogs()); },
       week: function () { return streakWeek(allLogs()); },
       levels: function (date) { return lvOf(logRecordAt(date || todayISO())); },
