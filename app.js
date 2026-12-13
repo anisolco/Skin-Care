@@ -23,7 +23,7 @@
   var FLOW = null, RESULTS = [], RED_FLAGS = {}, LOG_STATES = [], HOME = {}, HOMECARE_BASE = [],
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
-      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [], COSMETIC_PICKS = [],
+      BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [], COSMETIC_PICKS = [], COMPARE = [],
       ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] };
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
@@ -251,7 +251,8 @@
     HYDRATION = d.HYDRATION; BARRIER = d.BARRIER; BRIGHT = d.BRIGHT; WRINKLE = d.WRINKLE;
     EXFOL = d.EXFOL; SOOTHE = d.SOOTHE; ANTIOX = d.ANTIOX; BANS = d.BANS; PRODUCTS = d.PRODUCTS;
     ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
-    SHOP_LINKS = d.SHOP_LINKS; COSMETIC_PICKS = d.COSMETIC_PICKS || []; ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY;
+    SHOP_LINKS = d.SHOP_LINKS; COSMETIC_PICKS = d.COSMETIC_PICKS || []; COMPARE = d.COMPARE || [];
+    ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY; CMP_INDEX = null;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
     refreshExposed();
@@ -267,6 +268,7 @@
     d.CONFLICTS = CONFLICTS; d.MIX_RULES = MIX_RULES; d.HOME = HOME; d.HOMECARE_BASE = HOMECARE_BASE;
     d.PRODUCTS = PRODUCTS; d.CONFLICT_WARN = CONFLICT_WARN; d.ROUTINE_BASE = ROUTINE_BASE;
     d.SHOP_LINKS = SHOP_LINKS; d.SHOP_NOTE = SHOP_NOTE; d.NAVER_NOTE = NAVER_NOTE; d.REVIEW_NOTE = REVIEW_NOTE;
+    d.COMPARE = COMPARE;
     d.SYNERGY = SYNERGY;
     d.OINT_RULES = OINT_RULES; d.OINT_TIPS = OINT_TIPS; d.RED_FLAGS = RED_FLAGS;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
@@ -2104,6 +2106,8 @@
     if (!o || !o.url) return '';
     var price = Number(o.price) || 0;
     var size = offerSizeText(o), unit = unitPrice(o);
+    /* 아마존(영어판 대표 판매처)에는 사은품 비교가 없습니다 — `No gift` 줄을 그리지 않습니다 (2026-12-13) */
+    var showGift = !(LANG === 'en' && (o.market === 'coupang' || o.market === 'temu'));
     var gift = (o.gift === undefined) ? UI.shop.giftUnknown
       : (o.gift ? '🎁 ' + UI.shop.gift + ': ' + o.gift : UI.shop.giftNone);
     return '<a class="shop-a shop-a-row' + (isBest ? ' shop-a-best' : '') +
@@ -2119,7 +2123,7 @@
       (withName && o.product ? '<span class="shop-pname">' + esc(o.product) + '</span>' : '') +
       '<span class="shop-row-sub">' +
       (unit ? '<span class="shop-u">' + esc(unit) + '</span>' : '') +
-      '<span class="shop-gift' + (o.gift ? ' shop-gift-y' : '') + '">' + esc(gift) + '</span>' +
+      (showGift ? '<span class="shop-gift' + (o.gift ? ' shop-gift-y' : '') + '">' + esc(gift) + '</span>' : '') +
       (o.note ? '<span class="shop-stock">' + esc(o.note) + '</span>' : '') +
       '</span>' +
       '</a>';
@@ -2152,6 +2156,97 @@
         /* 판매처가 하나뿐이면 '최저가'를 붙이지 않습니다 (2026-12-12) */
         return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)), !compact);
       }).join('') + '</div>';
+  }
+
+  /* ---------------- 아마존 3제품 캐러셀 비교 (2026-12-13 사용자 요청) ----------------
+     data.js의 `COMPARE`에는 성분마다 미국 아마존에서 실제 판매 중인 3제품(티트리는 2제품)의
+     전성분 순서·공개 함량·제형·100ml(100g·1매)당 단가·아마존 링크·피할 피부·고르는 기준이
+     들어 있습니다 (`downloads/amazon_en_3products_comparison_20261213.json` 실측).
+     상품 링크에 `cmp`(비교 키)가 있는 것만 그리므로, 같은 키·필드로 자료를 넣으면
+     한국어판에서도 그대로 그려집니다. 비교 자료가 없으면 예전 한 줄 상품 링크를 그대로 씁니다. */
+  var CMP_INDEX = null;
+
+  function cmpIndex() {
+    if (CMP_INDEX) return CMP_INDEX;
+    CMP_INDEX = {};
+    for (var i = 0; i < (COMPARE || []).length; i++) CMP_INDEX[COMPARE[i].key] = COMPARE[i];
+    return CMP_INDEX;
+  }
+
+  function cmpOf(l) {
+    if (!l || !l.cmp) return null;
+    var idx = cmpIndex();
+    return idx[l.cmp] || null;
+  }
+
+  /* 100ml(100g·1매)당 단가 — 자료에 적힌 확인값을 그대로 씁니다 */
+  function cmpPerText(p) {
+    if (!p || !p.per100) return '';
+    if (p.unit === 'pad') return p.per100 + ' / ' + UI.shop.cmpPerPadUnit;
+    return p.per100 + ' / 100 ' + (p.unit === 'g' ? 'g' : 'ml');
+  }
+
+  function cmpPerLabel(p) {
+    if (p && p.unit === 'pad') return UI.shop.cmpPerPad;
+    if (p && p.unit === 'g') return UI.shop.cmpPerG;
+    return UI.shop.cmpPer;
+  }
+
+  function cmpFact(k, v, cls) {
+    if (!v) return '';
+    return '<span class="prc-fact">' +
+      '<span class="prc-k">' + esc(k) + '</span>' +
+      '<b class="prc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></span>';
+  }
+
+  /* 제품 카드 하나 — 누르면 그 제품의 아마존 판매 페이지 (태그 anisolskin-20) */
+  function cmpCardHtml(p) {
+    if (!p) return '';
+    var url = 'https://www.amazon.com/dp/' + encodeURIComponent(p.asin) +
+      (AMAZON_TAG ? '?tag=' + encodeURIComponent(AMAZON_TAG) : '');
+    var nd = p.disclosed === 'not disclosed';
+    var content = '<b class="prc-v' + (nd ? ' prc-nd' : '') + '">' + esc(p.disclosed) + '</b>' +
+      (p.note ? '<i class="prc-note">' + esc(p.note) + '</i>' : '');
+    return '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+      ' aria-label="' + esc(p.brand + ' ' + p.name + UI.shop.ariaSuffix) + '">' +
+      '<span class="prc-card-top">' +
+      '<span class="prc-brand">' + esc(p.brand) + '</span>' +
+      '<span class="prc-pos">' + esc(lvFill(UI.shop.cmpInciFmt, ['p', p.pos, 'c', p.count])) + '</span>' +
+      '</span>' +
+      '<b class="prc-name">' + esc(p.name) + '</b>' +
+      '<span class="prc-facts">' +
+      '<span class="prc-fact"><span class="prc-k">' + esc(UI.shop.cmpDisclosed) + '</span>' + content + '</span>' +
+      cmpFact(UI.shop.cmpTexture, esc(p.texture)) +
+      cmpFact(cmpPerLabel(p), esc(cmpPerText(p))) +
+      cmpFact(UI.shop.cmpPrice, esc(p.price + (p.size ? ' · ' + p.size : ''))) +
+      '</span>' +
+      (p.avoid ? '<span class="prc-line prc-avoid"><b>' + esc(UI.shop.cmpAvoid) + '</b>' + esc(p.avoid) + '</span>' : '') +
+      (p.pick ? '<span class="prc-line prc-pick"><b>' + esc(UI.shop.cmpPick) + '</b>' + esc(p.pick) + '</span>' : '') +
+      '<span class="prc-go">' + esc(UI.shop.viewOn) + ' →</span>' +
+      '</a>';
+  }
+
+  /* 성분 하나의 비교 블록 — 가로로 넘겨 2~3제품을 한눈에 (카드가 살짝 겹쳐 보여 넘길 곳을 알립니다) */
+  function cmpCarouselHtml(l) {
+    var c = cmpOf(l);
+    if (!c || !c.products || !c.products.length) return '';
+    var n = c.products.length;
+    return '<div class="prc" role="group" aria-label="' + esc(c.name + ' — ' + lvFill(UI.shop.cmpCount, ['n', n])) + '">' +
+      '<div class="prc-head"><b class="prc-h">' + esc(c.name) + '</b>' +
+      '<span class="prc-count">' + esc(lvFill(UI.shop.cmpCount, ['n', n])) + '</span></div>' +
+      (c.lead ? '<p class="prc-lead">' + esc(c.lead) + '</p>' : '') +
+      '<div class="prc-track">' + c.products.map(cmpCardHtml).join('') + '</div>' +
+      '<p class="prc-foot"><span>' + esc(UI.shop.cmpSwipe) + '</span>' +
+      '<span>' + esc(UI.shop.cmpChecked) + '</span></p>' +
+      '</div>';
+  }
+
+  /* 성분 상세·추천 제품 카드의 상품 자리 — 비교 자료가 있으면 캐러셀, 없으면 예전 한 줄 링크 */
+  function cmpOrAnchorHtml(l) {
+    if (!l) return '';
+    var c = cmpCarouselHtml(l);
+    if (c) return c;
+    return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l);
   }
 
   function unitHtml(l, cls) {
@@ -2394,14 +2489,24 @@
   function shopBlock(links, title, diffHtml, r) {
     if (!links || !links.length) return '';
     var head = title || UI.shop.titleFallback;
-    var body = (r && (r.kind === 'inner' || r.kind === 'tool'))
-      ? rankBlock(r, links)
-      : links.map(function (l) { return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l); }).join('');
+    var isRank = !!(r && (r.kind === 'inner' || r.kind === 'tool'));
+    /* 성분 비교 캐러셀이 들어가면 예전 두 제품 한 줄 차이(diffHtml)는 빼서 같은 말을 두 번 하지 않습니다.
+       (그 차이 문구는 두 제품 기준으로 쓰인 것이라 세 제품 비교와 나란히 두면 오해를 줍니다.) */
+    var cmpSeen = {}, cmpOn = false;
+    var body = isRank ? rankBlock(r, links)
+      : links.map(function (l) {
+        var c = cmpOf(l);
+        if (!c) return shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l);
+        if (cmpSeen[c.key]) return '';   /* 한 블록에 같은 성분이 두 번 나오면 캐러셀은 한 번만 */
+        cmpSeen[c.key] = true;
+        cmpOn = true;
+        return cmpCarouselHtml(l);
+      }).join('');
     return '<section class="shop" aria-label="' + esc(head) + '">' +
       '<div class="shop-head">' +
       '<h2 class="shop-h">' + esc(head) + '</h2></div>' +
       body +
-      (diffHtml || '') +
+      (cmpOn ? '' : (diffHtml || '')) +
       '</section>';
   }
 
@@ -4749,7 +4854,7 @@
           '<div><span class="hyd-gk">함께 쓰면 좋은 성분</span><span class="hyd-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="hyd-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="hyd-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
+          (l ? '<div class="hyd-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4789,7 +4894,7 @@
           '<div><span class="bar-gk">함께 쓰면 좋은 성분</span><span class="bar-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bar-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bar-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
+          (l ? '<div class="bar-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4829,7 +4934,7 @@
           '<div><span class="bri-gk">함께 쓰면 좋은 성분</span><span class="bri-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="bri-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="bri-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
+          (l ? '<div class="bri-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -4871,7 +4976,7 @@
           '<div><span class="ing-gk">함께 쓰면 좋은 성분</span><span class="ing-gv">' + esc(h.pairs.join(' · ')) + '</span></div>' +
           '</div>' +
           (h.note ? '<p class="ing-note"><b>!</b>' + esc(h.note) + '</p>' : '') +
-          (l ? '<div class="ing-shop">' + shopAnchor(l, 'shop-a') + shopDiffMoreHtml(l) + '</div>' : '') +
+          (l ? '<div class="ing-shop">' + cmpOrAnchorHtml(l) + '</div>' : '') +
           naverCards(h.naver) +
           '</div>');
       }
@@ -7059,6 +7164,7 @@
       CONFLICT_WARN: CONFLICT_WARN,
       ROUTINE_BASE: ROUTINE_BASE,
       SHOP_LINKS: SHOP_LINKS,
+      COMPARE: COMPARE,
       SHOP_NOTE: SHOP_NOTE,
       REVIEW_NOTE: REVIEW_NOTE,
       OINT_RULES: OINT_RULES,

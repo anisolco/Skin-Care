@@ -9508,7 +9508,7 @@ var NAVER_NOTE = '';
 
 var SHOP_LINKS = [
   {
-    id: 'panthenol', amz: 'B0060OUV5Y', ing: 'Panthenol',
+    id: 'panthenol', cmp: 'panthenol', amz: 'B0060OUV5Y', ing: 'Panthenol',
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
     desc: '5% panthenol with shea in a thick balm that seals cracked, flaky skin and calms redness — it can look faintly white, so keep it thin on oily skin.',
     vs: { 'ceramide': "The panthenol 5% balm is for small, raw patches; the ceramide cream comes in 230 ml for daily face and body — balm for stinging days, ceramide for everyday moisture.", 'madecassoside': "The 5% panthenol balm (Cicaplast) seals cracked, flaky skin; Madeca is lighter for red, oily days — dryness calls for the balm, redness for Madeca." },
@@ -9516,7 +9516,7 @@ var SHOP_LINKS = [
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
-    id: 'madecassoside', amz: 'B07ZKHPV9Y', ing: 'Centella · madecassoside',
+    id: 'madecassoside', cmp: 'centella', amz: 'B07ZKHPV9Y', ing: 'Centella · madecassoside',
     head: 'Centella',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     desc: 'Centella ampoule — madecassic acid and asiaticoside in a watery base. Light and calming for redness, and easy to layer under a cream.',
@@ -9525,14 +9525,14 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
   {
-    id: 'ceramide', amz: 'B00TTD9BRC', ing: 'Ceramides',
+    id: 'ceramide', cmp: 'ceramide', amz: 'B00TTD9BRC', ing: 'Ceramides',
     short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
     desc: 'Three ceramides with hyaluronic acid in a fragrance-free cream that is thick yet absorbs well — a daily face-and-body barrier pick.',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
     acts: ['barrier'], care: ['ceramide'], kit: ['ceramide'], bar: ['ceramide']
   },
   {
-    id: 'niacinamide', amz: 'B01MDTVZTZ', ing: 'Niacinamide',
+    id: 'niacinamide', cmp: 'niacinamide', amz: 'B01MDTVZTZ', ing: 'Niacinamide',
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
     desc: '10% niacinamide with 1% zinc in a watery serum. It targets oil and uneven tone but can sting — start with a small amount once a day.',
     vs: { 'alpha-arbutin': "Niacinamide for broad tone and oil, alpha-arbutin for isolated dark patches on folds — niacinamide all over, arbutin spot by spot." },
@@ -9540,7 +9540,7 @@ var SHOP_LINKS = [
     acts: ['niacinamide'], care: [], kit: ['niacinamide'], bri: ['niacinamide']
   },
   {
-    id: 'bha', amz: 'B00949CTQQ', ing: 'BHA (salicylic acid)',
+    id: 'bha', cmp: 'bha', amz: 'B00949CTQQ', ing: 'BHA (salicylic acid)',
     short: 'Paula\'s Choice 2% BHA', feel: 'liquid exfoliant for pores and oil',
     desc: 'A 2% salicylic liquid that clears pore oil and blackheads fast but stings on sensitive skin — two or three nights a week, with panthenol after.',
     vs: { 'scalp-scaler': "Paula's Choice is a daily pore-clearing liquid; Labo-H's scaler is a once-or-twice-a-week scrub for buildup and smell — liquid daily, scaler weekly.", 'lha-pad': "Paula's Choice is the strong 2% liquid, Abib's LHA pads are the gentle daily wipe — stubborn buildup calls for BHA, daily low-irritation for pads." },
@@ -9549,7 +9549,7 @@ var SHOP_LINKS = [
     acts: ['bha'], care: ['bha'], kit: ['bha-toner']
   },
   {
-    id: 'bakuchiol', ing: 'Bakuchiol',
+    id: 'bakuchiol', cmp: 'bakuchiol', ing: 'Bakuchiol',
     head: 'Bakuchiol',
     short: '5% bakuchiol ampoule', feel: 'gentle firming ampoule',
     desc: 'A 5% bakuchiol ampoule — 1g of bakuchiol in 20ml, listed 4th on the label. Fragrance-free, lotion-type tube; use it at night instead of retinol, or on nights retinol stings.',
@@ -9573,7 +9573,7 @@ var SHOP_LINKS = [
     acts: [], care: ['oatmeal'], kit: ['oat']
   },
   {
-    id: 'azelaic', amz: 'B06WD5J8KY', ing: 'Azelaic acid',
+    id: 'azelaic', cmp: 'azelaic-acid', amz: 'B06WD5J8KY', ing: 'Azelaic acid',
     short: 'The Ordinary Azelaic 10%', feel: 'cream for redness and bumps',
     desc: 'A 10% azelaic acid suspension for redness and bumps. It can tingle and pills if you overdo it — a thin layer at night is enough.',
     vs: { 'madecassoside': "Azelaic cream treats red bumps and marks; Madeca is soothing moisture — azelaic when bumps come with redness, Madeca when skin only feels hot." },
@@ -9629,7 +9629,7 @@ var SHOP_LINKS = [
     acts: ['scalpbarrier'], care: [], kit: []
   },
   {
-    id: 'ha-serum', amz: 'B01MYEZPC8', ing: 'Hyaluronic acid serum',
+    id: 'ha-serum', cmp: 'hyaluronic-acid', amz: 'B01MYEZPC8', ing: 'Hyaluronic acid serum',
     short: 'The Ordinary HA 2% + B5', feel: 'water-light hyaluronic serum',
     desc: 'Hyaluronic acid 2% with B5 — watery and light. It needs a cream on top or the water evaporates again.',
     product: 'The Ordinary Hyaluronic Acid 2% + B5', q: 'The Ordinary Hyaluronic Acid 2% B5',
@@ -9644,7 +9644,7 @@ var SHOP_LINKS = [
     acts: [], care: ['egf'], kit: []
   },
   {
-    id: 'squalane', amz: 'B0719WNNK4', ing: 'Squalane',
+    id: 'squalane', cmp: 'squalane', amz: 'B0719WNNK4', ing: 'Squalane',
     short: 'The Ordinary Squalane', feel: 'light plant squalane oil',
     desc: '100% plant squalane, close to skin\'s own oil and barely sticky. Two or three drops as the last step over cream hold dryness back.',
     product: 'The Ordinary 100% Plant-Derived Squalane', q: 'The Ordinary 100% Plant Derived Squalane',
@@ -9659,14 +9659,14 @@ var SHOP_LINKS = [
     acts: ['soothing'], care: ['allantoin'], kit: []
   },
   {
-    id: 'vitaminc', amz: 'B0FWQGLTQV', ing: 'High-strength vitamin C serum',
+    id: 'vitaminc', cmp: 'vitamin-c', amz: 'B0FWQGLTQV', ing: 'High-strength vitamin C serum',
     short: 'COSRX Vitamin C 23', feel: 'brightening antioxidant serum',
     desc: 'A 23% vitamin C serum, strong on tone and oxidation. Start with a little at night, expect some sting, and keep it cold once opened.',
     product: 'COSRX The Vitamin C 23 Serum', q: 'COSRX Vitamin C 23 serum',
     acts: ['vitaminc'], care: [], kit: ['vitc'], bri: ['vitaminc']
   },
   {
-    id: 'aha-toner', amz: 'B071914GGL', ing: 'AHA toner',
+    id: 'aha-toner', cmp: 'aha', amz: 'B071914GGL', ing: 'AHA toner',
     short: 'The Ordinary Glycolic Toner', feel: 'glycolic exfoliating toner',
     desc: 'A 7% glycolic toner that clears dull buildup but dries skin out — start twice a week, and sunscreen the next day is non-negotiable.',
     vs: { 'lactic': "Glycolic 7% works fast on texture and glow but dries skin; lactic 5% with HA is softer and more hydrating — oily, thick buildup for glycolic, dry or sensitive for lactic." },
@@ -9675,7 +9675,7 @@ var SHOP_LINKS = [
     acts: ['aha'], care: ['aha'], kit: ['aha-toner']
   },
   {
-    id: 'pha-toner', ing: 'PHA toner',
+    id: 'pha-toner', cmp: 'pha', ing: 'PHA toner',
     short: 'PHA toner', feel: 'gentle gluconolactone toner',
     desc: 'A PHA toner with larger molecules, gentle enough for sensitive, dry skin to wipe on daily. It only softens surface flakes.',
     vs: { 'lactic': "PHA smooths the surface daily; lactic 5% loosens flakes while hydrating — redness calls for PHA, thick tight flakes for lactic.", 'bha': "PHA is the gentle everyday option for dry, sensitive skin; Paula's Choice BHA clears oil inside pores — dry or sensitive for PHA, pores and blackheads for BHA." },
@@ -9758,7 +9758,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'eye-caffeine-cream', amz: 'B09V8WYM88', ing: 'Caffeine · niacinamide',
+    id: 'eye-caffeine-cream', cmp: 'caffeine', amz: 'B09V8WYM88', ing: 'Caffeine · niacinamide',
     short: 'Laneige Water Bank eye cream', feel: 'morning de-puff and tone',
     desc: 'Caffeine with niacinamide, glutathione and low-molecular hyaluronic acid in a light cream, tested for under-eye puffiness and dark circles. Fragrance sits 39th on the ingredient list, so patch-test on the inner arm first if fragrance bothers you.',
     product: 'Laneige Water Bank Blue Hyaluronic Eye Cream', q: 'Laneige Water Bank Blue Hyaluronic Eye Cream',
@@ -9905,14 +9905,14 @@ var SHOP_LINKS = [
   },
   /* ---- brightening ingredients ---- */
   {
-    id: 'tranexamic', ing: 'Tranexamic acid', bri: ['tranexamic'],
+    id: 'tranexamic', cmp: 'tranexamic-acid', ing: 'Tranexamic acid', bri: ['tranexamic'],
     short: 'tranexamic 5% serum', feel: 'serum focused on dark spots',
     desc: 'A 5% tranexamic acid serum for dark spots — thin layers twice a day, and it only holds with sunscreen alongside.',
     product: 'A 5% tranexamic acid serum', q: 'tranexamic acid 5% serum',
     acts: [], care: [], kit: []
   },
   {
-    id: 'alpha-arbutin', amz: 'B0DGG3MMJX', ing: 'Alpha-arbutin', bri: ['arbutin'],
+    id: 'alpha-arbutin', cmp: 'alpha-arbutin', amz: 'B0DGG3MMJX', ing: 'Alpha-arbutin', bri: ['arbutin'],
     short: 'COSRX Alpha-Arbutin 2', feel: 'arbutin serum for uneven tone',
     desc: 'A 2% alpha-arbutin serum. Layer it thin on dark patches; with niacinamide it also evens overall tone.',
     product: 'COSRX Alpha-Arbutin 2 Discoloration Care Serum', q: 'COSRX Alpha Arbutin 2 Discoloration Care Serum',
@@ -9934,7 +9934,7 @@ var SHOP_LINKS = [
   },
   /* ---- wrinkle ingredients ---- */
   {
-    id: 'retinol', amz: 'B0GZXBLNPW', ing: 'Retinol', wr: ['retinol'],
+    id: 'retinol', cmp: 'retinol', amz: 'B0GZXBLNPW', ing: 'Retinol', wr: ['retinol'],
     short: 'The Ordinary Retinol 0.3%', feel: 'retinol emulsion for texture and lines',
     desc: 'A 0.3% retinol emulsion — a gentle starting point. Twice or three times a week at night, a small amount at first.',
     product: 'The Ordinary Retinol 0.3% Emulsion', q: 'The Ordinary Retinol 0.3% in Squalane',
@@ -9948,7 +9948,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'peptide', amz: 'B0CCJ3SRB9', ing: 'Peptide', wr: ['peptide'],
+    id: 'peptide', cmp: 'peptides', amz: 'B0CCJ3SRB9', ing: 'Peptide', wr: ['peptide'],
     short: 'COSRX 6 Peptide Serum', feel: 'peptide booster serum',
     desc: 'A six-peptide booster, water-light as a first step after washing — pour it on and cover with cream.',
     product: 'COSRX The 6 Peptide Skin Booster Serum', q: 'COSRX The 6 Peptide Skin Booster Serum',
@@ -10053,7 +10053,7 @@ var SHOP_LINKS = [
     acts: [], care: [], kit: []
   },
   {
-    id: 'scalp-tonic-teatree', amz: 'B01N5O0RUK', ing: 'Tea tree tonic for oily scalp',
+    id: 'scalp-tonic-teatree', cmp: 'tea-tree', amz: 'B01N5O0RUK', ing: 'Tea tree tonic for oily scalp',
     head: 'Tea tree scalp tonic',
     short: 'Aromatica Tea Tree Tonic', feel: 'light tea tree tonic for an oily scalp',
     desc: 'A tea tree purifying tonic for oily, flaky scalps — light on smell and heat. Dry it in cool air for a fresher finish. Ethanol is the first ingredient, so dry or sensitive scalps should be careful.',
@@ -10216,7 +10216,7 @@ var SHOP_LINKS = [
   },
   /* ---- 2026-12-10 scalp concern picks (oily · dry · shedding · heat) ---- */
   {
-    id: 'tea-tree-shampoo', ing: 'Tea tree purifying shampoo',
+    id: 'tea-tree-shampoo', cmp: 'tea-tree', ing: 'Tea tree purifying shampoo',
     head: 'Tea tree shampoo',
     short: 'Tea tree shampoo', feel: 'a daily wash for an oily, odorous scalp',
     desc: 'A tea tree purifying shampoo for daily washing of an oily, odorous scalp — rinse in lukewarm water within a minute.',
@@ -10381,6 +10381,158 @@ var SHOP_LINKS = [
     code: 'rfa068198',
     url: 'https://temu.to/k/gyofyvykubo',
     acts: [], care: [], kit: []
+  }
+];
+
+/* 아마존 US 3제품 실측 비교 (2026-12-13) — 성분마다 최소 3제품(티트리는 확인된 2제품).
+   app.js가 영어 화면의 추천 제품(picks) 카드와 성분 상세에서 캐러셀로 보여 줍니다.
+   각 제품: 전성분 순서(pos/count) · 공개 함량(disclosed) · 제형(texture) ·
+   100ml(100g·1매)당 단가(per100) · 아마존 링크(asin, 태그 anisolskin-20) · 피할 피부(avoid) · 고르는 기준(pick).
+   가격·용량은 2026-12-13 amazon.com 상품 페이지 표시값. 용량은 페이지 표기를 확인해 적었습니다.
+   한국어판은 한국 조사가 끝난 뒤 같은 구조(키·필드)로 채웁니다. 링크의 `cmp` 값이 이 키를 가리킵니다. */
+var COMPARE = [
+  {
+    key: 'centella', name: 'Centella Asiatica (Cica)', lead: 'If centella is the point, read the % first: 72% cream, 49% serum, then a 4th-of-8 ampoule. Name-level \'centella\' says almost nothing.',
+    products: [
+      { brand: 'PURITO', name: 'Centella Unscented Serum', asin: 'B0CST174J1', size: '59 ml', price: '$11.89', per100: '$20.15', unit: 'ml', pos: 1, count: 31, disclosed: '49%', note: '', texture: 'Water-thin serum', avoid: 'needs a moisturizer on top; centella extract is water-based, not an occlusive', pick: 'Highest disclosed centella load — pick when redness/heat is the main concern and you want no fragrance' },
+      { brand: 'SKIN1004', name: 'Madagascar Centella Ampoule', asin: 'B07ZKHPV9Y', size: '55 ml', price: '$14.25', per100: '$25.91', unit: 'ml', pos: 4, count: 8, disclosed: 'not disclosed', note: '', texture: 'Water-thin ampoule', avoid: 'centella sits 4th of 8, so it is a water/glycerin ampoule with centella, not a concentrated extract', pick: 'Water/glycerin ampoule with centella 4th — pick for daily layering under sunscreen in oily, easily-flushed skin' },
+      { brand: 'SKIN1004', name: 'Centella Soothing Cream', asin: 'B09B221Q7K', size: '75 ml', price: '$15.40', per100: '$20.53', unit: 'ml', pos: 1, count: 39, disclosed: '72%', note: '', texture: 'Gel cream', avoid: 'contains silicones and peppermint extract; not enough alone for very dry skin', pick: 'Highest centella % (72%) in a cream base — pick when you want centella as the moisturizer, not a serum' },
+    ]
+  },
+  {
+    key: 'panthenol', name: 'Panthenol (Provitamin B5)', lead: 'Panthenol is one of the few actives where the label % is usually printed: 5% balm vs 10% cream changes texture more than the number suggests.',
+    products: [
+      { brand: 'La Roche-Posay', name: 'Cicaplast Balm B5+', asin: 'B0060OUV5Y', size: '40 ml', price: '$13.01', per100: '$32.52', unit: 'ml', pos: 6, count: 26, disclosed: '5%', note: '', texture: 'Ointment balm', avoid: 'shea/waxes feel heavy on oily or acne-prone skin; not a standalone moisturizer for large areas at this price', pick: 'The reference repair balm — pick for flaking, post-procedure or windburned skin, thin layer only' },
+      { brand: 'PURITO', name: 'Panthenol 10% Barrier Cream', asin: 'B0DQP5763M', size: '100 ml', price: '$15.30', per100: '$15.30', unit: 'ml', pos: 2, count: 24, disclosed: '10%', note: '', texture: 'Medium cream', avoid: '10% is a high load for very reactive skin — patch test first', pick: 'Best value for a true 10% panthenol cream — pick when you want barrier support without a balm texture' },
+      { brand: 'Anua', name: '3 Ceramide Panthenol Moisture Barrier Cream', asin: 'B0DCBPWGBS', size: '100 ml', price: '$19.00', per100: '$19.00', unit: 'ml', pos: 2, count: 68, disclosed: '5%', note: '', texture: 'Cushiony cream', avoid: 'contains silicones; ceramide AP/EOP are only 0.01 ppb', pick: 'Pick when you want panthenol plus ceramides in one daily cream at a mid price' },
+    ]
+  },
+  {
+    key: 'ceramide', name: 'Ceramides', lead: 'Ceramide position matters less than the pairings: a cream with cholesterol + fatty acids (Illiyoon) is a barrier formula, a ceramide-only lotion is maintenance.',
+    products: [
+      { brand: 'Illiyoon', name: 'Ceramide Ato Concentrate Cream', asin: 'B0CLD1T6MB', size: '75 ml', price: '$16.19', per100: '$21.59', unit: 'ml', pos: 14, count: 30, disclosed: 'Ceramide PC-104 6,310 ppm (0.631%)', note: '', texture: 'Rich cream', avoid: 'fragrance-free but not oil-free; heavy for daytime oily skin', pick: 'The only one here with a disclosed ceramide figure (6,310 ppm) — pick for face-and-body barrier care' },
+      { brand: 'CeraVe', name: 'Moisturizing Cream', asin: 'B00TTD9BRC', size: '538 g (19 oz)', price: '$17.06', per100: '$3.17', unit: 'g', pos: 7, count: 24, disclosed: 'not disclosed', note: 'ceramides NP 7th, AP 8th, EOP 9th', texture: 'Thick cream', avoid: 'contains silicones; 19 oz tub is body-sized, not travel-friendly', pick: 'Pick when you want the classic 3-ceramide (NP/AP/EOP) formula in the largest, cheapest tub' },
+      { brand: 'La Roche-Posay', name: 'Toleriane Double Repair Face Moisturizer', asin: 'B01N9SPQHQ', size: '75 ml', price: '$22.79', per100: '$30.39', unit: 'ml', pos: 9, count: 21, disclosed: 'not disclosed', note: '', texture: 'Lotion-cream', avoid: 'contains silicones; ceramide amount not disclosed', pick: 'Pick for a face-only ceramide moisturizer that layers well under makeup' },
+    ]
+  },
+  {
+    key: 'squalane', name: 'Squalane', lead: 'For squalane, the only real question is concentration: 100% oils behave the same; the difference is bottle size and price per ml.',
+    products: [
+      { brand: 'The Ordinary', name: '100% Plant-Derived Squalane', asin: 'B0719WNNK4', size: '30 ml', price: '$9.88', per100: '$32.93', unit: 'ml', pos: 1, count: 1, disclosed: '100%', note: '', texture: 'Pure oil', avoid: 'not for oil-averse or acne-prone skin in large amounts; no water, so not a moisturizer alone', pick: 'Pick for a single-ingredient oil to seal a routine — cheapest way to test pure squalane' },
+      { brand: 'Biossance', name: '100% Sugarcane Squalane', asin: 'B07658MRWW', size: '100 ml', price: '$28.90', per100: '$28.90', unit: 'ml', pos: 1, count: 4, disclosed: '100%', note: '', texture: 'Dry-touch oil', avoid: 'still a pure oil at a mid price; the 100 ml bottle is the largest here', pick: 'Pick when you want the lightest-finish pure squalane and a larger bottle' },
+      { brand: 'Good Molecules', name: 'Squalane Oil', asin: 'B09Q2XYMLM', size: '13 ml', price: '$7.60', per100: '$58.46', unit: 'ml', pos: 1, count: 1, disclosed: '100%', note: '', texture: 'Pure oil', avoid: '13 ml is small; per-100 ml cost is the highest of the three', pick: 'Pick for a first, low-cost bottle of pure squalane to test tolerance' },
+    ]
+  },
+  {
+    key: 'hyaluronic-acid', name: 'Hyaluronic Acid', lead: 'HA is 1,000 ppm territory in most serums: choose by number of molecular weights and by what sits around it, not by the word \'hyaluronic\'.',
+    products: [
+      { brand: 'The Ordinary', name: 'Hyaluronic Acid 2% + B5', asin: 'B01MYEZPC8', size: '30 ml', price: '$9.40', per100: '$31.33', unit: 'ml', pos: 2, count: 18, disclosed: '2% HA complex', note: '', texture: 'Tacky water serum', avoid: 'tackiness under makeup; HA is a humectant, so it needs a cream on top in dry air', pick: 'Pick when you want a disclosed 2% multi-weight HA plus B5 at low cost' },
+      { brand: 'Good Molecules', name: 'Hyaluronic Acid Serum', asin: 'B08TM8DLFJ', size: '30 ml', price: '$5.07', per100: '$16.90', unit: 'ml', pos: 10, count: 13, disclosed: 'not disclosed', note: '', texture: 'Water serum', avoid: 'single HA form listed 10th of 13; no % disclosed', pick: 'Cheapest per 100 ml — pick for a basic everyday hydrating layer' },
+      { brand: 'Torriden', name: 'DIVE IN Hyaluronic Acid Serum', asin: 'B07WZ2YTDP', size: '50 ml', price: '$15.30', per100: '$30.60', unit: 'ml', pos: 8, count: 34, disclosed: 'not disclosed', note: '5 HA forms 8th-12th', texture: 'Water serum', avoid: 'no % disclosed; not enough alone for dry skin', pick: 'Pick when you want several molecular weights of HA in one bottle and a K-beauty finish' },
+    ]
+  },
+  {
+    key: 'niacinamide', name: 'Niacinamide', lead: 'Niacinamide\'s useful range is 2-5%; 10% and 20% are for oil control and stubborn tone — the % on the front is the whole decision.',
+    products: [
+      { brand: 'The Ordinary', name: 'Niacinamide 10% + Zinc 1%', asin: 'B01MDTVZTZ', size: '30 ml', price: '$5.70', per100: '$19.00', unit: 'ml', pos: 2, count: 11, disclosed: '10% niacinamide + 1% zinc PCA', note: '', texture: 'Water serum', avoid: 'zinc can feel tight on dry skin; 10% stings for some', pick: 'Cheapest way to test 10% niacinamide with oil control (zinc PCA)' },
+      { brand: 'Anua', name: 'Niacinamide 10 + TXA 4 Serum', asin: 'B0CLLV2T1P', size: '30 ml', price: '$19.66', per100: '$65.53', unit: 'ml', pos: 3, count: 52, disclosed: '10% niacinamide, 4% tranexamic acid', note: '', texture: 'Water serum', avoid: 'long ingredient list; 4% TXA plus 10% niacinamide is a lot for reactive skin', pick: 'Pick when you want tone plus pigment in one step (10% niacinamide + 4% TXA)' },
+      { brand: 'Paula\'s Choice', name: 'CLINICAL 20% Niacinamide', asin: 'B083N1H6P7', size: '20 ml', price: '$42.48', per100: '$212.40', unit: 'ml', pos: 2, count: 25, disclosed: '20%', note: '', texture: 'Light serum', avoid: 'highest price per 100 ml; 20% is above the OTC brightening range', pick: 'Pick only when 10% has plateaued and you have tolerated it well' },
+    ]
+  },
+  {
+    key: 'retinol', name: 'Retinol', lead: 'Retinol is the one active where the % is printed on every credible product — start at 0.2-0.3%, and treat \'encapsulated, undisclosed\' as beginner-tier.',
+    products: [
+      { brand: 'The Ordinary', name: 'Retinol 1% in Squalane', asin: 'B0779YGB2G', size: '30 ml', price: '$9.40', per100: '$31.33', unit: 'ml', pos: 4, count: 8, disclosed: '1%', note: '', texture: 'Oil serum', avoid: '1% is high for beginners; oil base can feel heavy; use at night with SPF next day', pick: 'Pick only after 0.2-0.5% has been tolerated — strongest per dollar here' },
+      { brand: 'CeraVe', name: 'Retinol Serum (Resurfacing)', asin: 'B07XJ7XWLW', size: '30 ml', price: '$16.51', per100: '$55.03', unit: 'ml', pos: 19, count: 33, disclosed: 'not disclosed', note: '', texture: 'Lotion-serum', avoid: '% not disclosed; contains silicones', pick: 'Pick for a gentle, encapsulated retinol with ceramides for first-time users' },
+      { brand: 'Paula\'s Choice', name: 'CLINICAL 1% Retinol Treatment', asin: 'B00L5O2ZXK', size: '30 ml', price: '$40.95', per100: '$136.50', unit: 'ml', pos: 13, count: 52, disclosed: '1%', note: '', texture: 'Cream-serum', avoid: '1% plus peptides; expensive; not for sensitive or pregnant users', pick: 'Pick when you want 1% retinol in a buffered, peptide cream base' },
+    ]
+  },
+  {
+    key: 'bha', name: 'BHA (Salicylic Acid)', lead: 'Above 2% is not available OTC in the US; the choice is liquid vs pad and water vs anhydrous base, not strength.',
+    products: [
+      { brand: 'Paula\'s Choice', name: 'Skin Perfecting 2% BHA Liquid', asin: 'B00949CTQQ', size: '118 ml', price: '$23.31', per100: '$19.75', unit: 'ml', pos: 4, count: 10, disclosed: '2%', note: '', texture: 'Watery liquid', avoid: 'not for aspirin allergy; drying if used daily on dry skin', pick: 'The benchmark 2% BHA — pick for clogged pores and blackheads, 2-3x a week to start' },
+      { brand: 'The Ordinary', name: 'Salicylic Acid 2% Anhydrous Solution', asin: 'B09NGJ1PRP', size: '30 ml', price: '$7.12', per100: '$23.73', unit: 'ml', pos: 4, count: 9, disclosed: '2%', note: '', texture: 'Anhydrous oil', avoid: 'oil base is unusual for BHA; not for oily skin that dislikes residue', pick: 'Pick when water-based BHA stings — the anhydrous base is gentler on application' },
+      { brand: 'Stridex', name: 'Maximum Strength Medicated Pads', asin: 'B018RAH9O4', size: '55 pads × 2', price: '$12.99', per100: '$0.12', unit: 'pad', pos: 1, count: 11, disclosed: '2% salicylic acid', note: '', texture: 'Soaked pads', avoid: 'contains fragrance; pad friction; alcohol-free but not fragrance-free', pick: 'Pick for swipe-and-go body/back use — cheapest per use, but scented' },
+    ]
+  },
+  {
+    key: 'pha', name: 'PHA (Gluconolactone / Lactobionic Acid)', lead: 'PHA is the gentlest acid family, and most \'PHA\' toners hide the number: lactobionic acid 20th of 28 is not the same as a stated 3%.',
+    products: [
+      { brand: 'innisfree', name: 'Green Tea Enzyme PHA Toner', asin: 'B0CPR254RJ', size: '150 ml', price: '$22.80', per100: '$15.20', unit: 'ml', pos: 2, count: 21, disclosed: 'not disclosed', note: '', texture: 'Watery toner', avoid: 'PHA % not disclosed; green-tea base may not suit fragrance-sensitive users', pick: 'Pick for a green-tea daily PHA toner at a mid price if you want minimal exfoliation' },
+      { brand: 'SOME BY MI', name: 'AHA BHA PHA 30 Days Miracle Toner', asin: 'B07BYJF7L7', size: '150 ml', price: '$9.41', per100: '$6.27', unit: 'ml', pos: 20, count: 28, disclosed: 'not disclosed', note: 'PHA = lactobionic acid, 20th', texture: 'Watery toner', avoid: 'three acids plus peppermint oil; not a pure PHA; can sting on broken skin', pick: 'Cheapest per 100 ml — pick if you want a mild multi-acid toner rather than PHA alone' },
+      { brand: 'Minimalist', name: 'PHA 3% Toner', asin: 'B08S581RXJ', size: '150 ml', price: '$7.73', per100: '$5.15', unit: 'ml', pos: 2, count: 44, disclosed: '3%', note: '', texture: 'Watery toner', avoid: '3% is mild; 44 ingredients include several plant extracts', pick: 'Pick when you want a stated PHA % at the lowest price per 100 ml' },
+    ]
+  },
+  {
+    key: 'aha', name: 'AHA (Glycolic / Lactic)', lead: 'In AHA products the acid is usually 2nd on the list with the % in the name; if the acid sits past #20, it is a pH buffer, not an exfoliant.',
+    products: [
+      { brand: 'The Ordinary', name: 'Glycolic Acid 7% Toning Solution', asin: 'B071914GGL', size: '240 ml', price: '$12.82', per100: '$5.34', unit: 'ml', pos: 2, count: 44, disclosed: '7%', note: '', texture: 'Watery toner', avoid: 'glycolic is the smallest AHA and stings most; daily use needs SPF', pick: 'Pick for body and scalp use too — cheapest per 100 ml at a real 7%' },
+      { brand: 'The Ordinary', name: 'Lactic Acid 5% + HA 2%', asin: 'B01NA0F3FB', size: '30 ml', price: '$7.69', per100: '$25.63', unit: 'ml', pos: 2, count: 16, disclosed: '5% lactic acid', note: '', texture: 'Viscous serum', avoid: '5% is entry-level; not for those wanting a strong peel', pick: 'Pick for a first AHA if your skin stings easily' },
+      { brand: 'SOME BY MI', name: 'AHA BHA PHA 30 Days Miracle Toner', asin: 'B07BYJF7L7', size: '150 ml', price: '$9.41', per100: '$6.27', unit: 'ml', pos: 21, count: 28, disclosed: 'not disclosed', note: 'citric acid 21st', texture: 'Watery toner', avoid: 'AHA here is citric acid 21st of 28 — a pH adjuster level, not an exfoliation dose', pick: 'Only pick as a starter \'acid toner\'; do not count it as your AHA step' },
+    ]
+  },
+  {
+    key: 'azelaic-acid', name: 'Azelaic Acid', lead: 'All three are 10%; the split is texture (silicone cream vs water serum) and whether you want a standalone serum or a booster.',
+    products: [
+      { brand: 'The Ordinary', name: 'Azelaic Acid Suspension 10%', asin: 'B06WD5J8KY', size: '30 ml', price: '$11.59', per100: '$38.63', unit: 'ml', pos: 4, count: 17, disclosed: '10%', note: '', texture: 'Silicone cream', avoid: 'silicone base pills under some sunscreens; tingles on application', pick: 'Cheapest 10% azelaic — pick for redness and bumpy texture on a budget' },
+      { brand: 'Anua', name: 'Azelaic Acid 10 Hyaluron Redness Soothing Serum', asin: 'B0DG1DQ2S7', size: '30 ml', price: '$19.80', per100: '$66.00', unit: 'ml', pos: 2, count: 36, disclosed: '10%', note: '', texture: 'Water serum', avoid: '10% azelaic at pH-adjusted level still tingles; 36 ingredients', pick: 'Pick when you want azelaic in a light watery serum rather than a silicone cream' },
+      { brand: 'Paula\'s Choice', name: '10% Azelaic Acid Booster', asin: 'B00V4PNAI4', size: '30 ml', price: '$30.24', per100: '$100.80', unit: 'ml', pos: 2, count: 21, disclosed: '10%', note: '', texture: 'Cream-gel', avoid: 'most expensive per 100 ml; meant to be mixed, not used alone', pick: 'Pick when you want to add 10% azelaic to an existing moisturizer' },
+    ]
+  },
+  {
+    key: 'vitamin-c', name: 'Vitamin C', lead: 'Read which vitamin C it is: L-ascorbic acid at 10-20% is the studied form; \'20% vitamin C\' can be a derivative that never reaches that strength.',
+    products: [
+      { brand: 'The Ordinary', name: 'Vitamin C Suspension 23% + HA Spheres 2%', asin: 'B07Y556CPP', size: '30 ml', price: '$7.69', per100: '$25.63', unit: 'ml', pos: 1, count: 15, disclosed: '23% L-ascorbic acid', note: '', texture: 'Gritty paste', avoid: 'grit and tingling; not for sensitive skin; use at night', pick: 'Highest pure L-ascorbic acid per dollar — pick for tolerated skin only' },
+      { brand: 'Timeless', name: '20% Vitamin C + E Ferulic Serum', asin: 'B07NJ2ZNL1', size: '50 ml', price: '$29.97', per100: '$59.94', unit: 'ml', pos: 3, count: 11, disclosed: '20% L-ascorbic acid + vitamin E + ferulic', note: '', texture: 'Water serum', avoid: 'oxidises once opened; keep cool and use within 3 months', pick: 'Pick for the classic L-ascorbic + E + ferulic trio at a mid price' },
+      { brand: 'SeoulCeuticals', name: '20% Vitamin C Serum', asin: 'B072K1LNNY', size: '30 ml', price: '$13.58', per100: '$45.27', unit: 'ml', pos: 2, count: 21, disclosed: '20% vitamin C as sodium ascorbyl phosphate', note: '', texture: 'Water serum', avoid: 'the \'20% vitamin C\' is sodium ascorbyl phosphate (a derivative), not L-ascorbic acid; contains several plant oils/extracts', pick: 'Pick only if you want a non-stinging derivative — do not expect L-ascorbic results' },
+    ]
+  },
+  {
+    key: 'tranexamic-acid', name: 'Tranexamic Acid', lead: 'Tranexamic acid is often sold as a derivative (cetyl tranexamate mesylate) — if the INCI does not say \'Tranexamic Acid\' with a %, the % claim is marketing.',
+    products: [
+      { brand: 'Good Molecules', name: 'Discoloration Correcting Serum', asin: 'B08RJ4ZHXJ', size: '30 ml', price: '$10.17', per100: '$33.90', unit: 'ml', pos: 5, count: 10, disclosed: 'not disclosed', note: 'derivative form', texture: 'Water serum', avoid: 'the TXA form is cetyl tranexamate mesylate (a derivative), 5th of 10, with niacinamide 4th; % not disclosed', pick: 'Pick for a short, cheap brightening serum where niacinamide does the heavy lifting' },
+      { brand: 'Dear MY:DEW', name: '5% Tranexamic Acid Serum', asin: 'B0CRSMJCVB', size: '30 ml', price: '$8.48', per100: '$28.27', unit: 'ml', pos: 3, count: 26, disclosed: '50,000 ppm (5%)', note: '', texture: 'Water serum', avoid: 'brand is small; 5% TXA plus 5% niacinamide can sting', pick: 'Pick when you want a stated 5% tranexamic acid at a low price' },
+      { brand: 'Dr.Althea', name: 'Melaclear Cream', asin: 'B0GP648128', size: '20 ml', price: '$19.28', per100: '$96.40', unit: 'ml', pos: 5, count: 30, disclosed: 'not disclosed', note: '', texture: 'Light cream', avoid: '20 ml only; % of TXA not disclosed even though it is 5th', pick: 'Pick for a cream texture with TXA plus alpha-arbutin in the same bottle' },
+    ]
+  },
+  {
+    key: 'alpha-arbutin', name: 'Alpha-Arbutin', lead: 'Alpha-arbutin works at 2% and needs months; if the label has no %, compare by position — 2nd of 15 is a different product from 8th of 33.',
+    products: [
+      { brand: 'The Ordinary', name: 'Alpha Arbutin 2% + HA', asin: 'B06XCZFCFZ', size: '30 ml', price: '$10.92', per100: '$36.40', unit: 'ml', pos: 2, count: 15, disclosed: '2%', note: '', texture: 'Water serum', avoid: '2% is the studied level but results take 8-12 weeks; no exfoliants inside', pick: 'Cheapest stated 2% alpha-arbutin — pick as a first pigment serum' },
+      { brand: 'Beauty of Joseon', name: 'Glow Deep Serum (Rice + Alpha-Arbutin)', asin: 'B09DLFCB69', size: '30 ml', price: '$11.47', per100: '$38.23', unit: 'ml', pos: 8, count: 33, disclosed: '2%', note: '', texture: 'Water serum', avoid: 'arbutin 8th of 33 with rice bran water; gentler, slower', pick: 'Pick if The Ordinary\'s bare formula felt drying — this adds rice and niacinamide' },
+      { brand: 'Dr.Althea', name: 'Melaclear Cream', asin: 'B0GP648128', size: '20 ml', price: '$19.28', per100: '$96.40', unit: 'ml', pos: 7, count: 30, disclosed: 'not disclosed', note: '', texture: 'Light cream', avoid: 'arbutin 7th, % undisclosed, and TXA leads the formula', pick: 'Pick when you want arbutin in a cream with tranexamic acid, not a water serum' },
+    ]
+  },
+  {
+    key: 'bakuchiol', name: 'Bakuchiol', lead: 'Bakuchiol research used 0.5% cream; most products print ppm (5,000 ppm = 0.5%) — convert before comparing, and check for fragrance oils in \'clean\' brands.',
+    products: [
+      { brand: 'EQQUALBERRY', name: 'Bakuchiol Plumping Serum', asin: 'B0D8W2W8C2', size: '30 ml', price: '$14.96', per100: '$49.87', unit: 'ml', pos: 12, count: 78, disclosed: '5,000 ppm (0.5%)', note: '', texture: 'Milky lotion', avoid: 'contains lavender and bergamot oils (fragrance allergens)', pick: 'Highest stated bakuchiol here (0.5%) in a hydrating base — pick if fragrance oils are OK' },
+      { brand: 'Good Molecules', name: 'Bakuchiol Oil Blend', asin: 'B0BX3K2216', size: '12 ml', price: '$9.49', per100: '$79.08', unit: 'ml', pos: 3, count: 3, disclosed: '0.3%', note: '', texture: 'Oil blend', avoid: 'it is 85% rosehip oil with 0.3% bakuchiol — an oil, not a serum', pick: 'Pick for a simple 3-ingredient oil if you want bakuchiol without a long INCI' },
+      { brand: 'Herbivore', name: 'Bakuchiol Retinol Alternative Serum', asin: 'B07YZNT3RV', size: '30 ml', price: '$61.20', per100: '$204.00', unit: 'ml', pos: 4, count: 21, disclosed: 'not disclosed', note: '', texture: 'Light serum', avoid: 'most expensive per 100 ml; % not disclosed', pick: 'Pick only if you want the Herbivore formula specifically — the price is not justified by disclosed content' },
+    ]
+  },
+  {
+    key: 'peptides', name: 'Peptides', lead: 'Peptides are used at ppm levels: a product listing \'6 peptides\' can total under 0.01%. The number of peptides is not the dose.',
+    products: [
+      { brand: 'The Ordinary', name: 'Multi-Peptide + Copper Peptides 1%', asin: 'B0C9DXGXZ3', size: '30 ml', price: '$30.40', per100: '$101.33', unit: 'ml', pos: 4, count: 49, disclosed: '1% copper peptide complex', note: '', texture: 'Water serum', avoid: 'copper peptides conflict with strong acids/vitamin C in the same step; 1% total peptide complex, not 1% each', pick: 'Pick when you want the widest peptide mix with a stated 1% complex' },
+      { brand: 'Good Molecules', name: 'Super Peptide Serum', asin: 'B091MTKS35', size: '30 ml', price: '$10.20', per100: '$34.00', unit: 'ml', pos: 13, count: 16, disclosed: 'not disclosed', note: '', texture: 'Water serum', avoid: 'peptides at 13th-16th of 16; total amount undisclosed', pick: 'Cheapest peptide serum — pick for a simple, low-risk peptide layer' },
+      { brand: 'medicube', name: 'PDRN Pink Peptide Serum', asin: 'B0DBF65JYY', size: '30 ml', price: '$12.41', per100: '$41.37', unit: 'ml', pos: 7, count: 41, disclosed: 'not disclosed', note: '', texture: 'Milky serum', avoid: 'contains fragrance; PDRN content undisclosed', pick: 'Pick if you want peptides plus PDRN in a K-beauty serum and fragrance is acceptable' },
+    ]
+  },
+  {
+    key: 'caffeine', name: 'Caffeine', lead: 'For eyes, caffeine at 3-5% in a water serum is the depuffing product; when caffeine sits past #10 in a cream, you are buying the cream.',
+    products: [
+      { brand: 'The Ordinary', name: 'Caffeine Solution 5% + EGCG', asin: 'B01MUZVE1C', size: '30 ml', price: '$8.74', per100: '$29.13', unit: 'ml', pos: 2, count: 27, disclosed: '5%', note: '', texture: 'Water-thin serum', avoid: 'no oils, so it does not moisturise the eye area; 5% can tingle', pick: 'Pick for a stated 5% caffeine depuffing step at low cost' },
+      { brand: 'The Ordinary', name: 'Caffeine 3% + Escin 1%', asin: 'B0GFGNZ3N2', size: '30 ml', price: '$8.55', per100: '$28.50', unit: 'ml', pos: 4, count: 26, disclosed: '3%', note: '', texture: 'Water serum', avoid: '3% with escin; newer formula, less reviewed', pick: 'Pick when 5% felt too stimulating — same idea, lower dose plus escin' },
+      { brand: 'The INKEY List', name: 'Caffeine Eye Cream', asin: 'B07GLNN427', size: '15 ml', price: '$12.60', per100: '$84.00', unit: 'ml', pos: 13, count: 35, disclosed: 'not disclosed', note: '', texture: 'Eye cream', avoid: 'caffeine is 13th of 35, so the cream base dominates; % not disclosed', pick: 'Pick when the eye area is dry and you want a cream rather than a watery serum' },
+    ]
+  },
+  {
+    key: 'tea-tree', name: 'Tea Tree (Scalp)', lead: 'Scalp tea tree is about vehicle (tonic vs shampoo) and alcohol content; the leaf extract % on the tonic is the only disclosed figure found on Amazon US.',
+    products: [
+      { brand: 'AROMATICA', name: 'Tea Tree Purifying Tonic', asin: 'B01N5O0RUK', size: '100 ml', price: '$14.45', per100: '$14.45', unit: 'ml', pos: 3, count: 28, disclosed: '9.13% leaf extract + leaf oil 8th', note: '', texture: 'Scalp tonic', avoid: 'ethanol-based; drying on a dry or irritated scalp; not for the face', pick: 'Pick for oily scalp between washes — the only one here with a stated tea tree extract %' },
+      { brand: 'AROMATICA', name: 'Purifying Tea Tree Shampoo', asin: 'B01FU5JSMU', size: '400 ml', price: '$20.40', per100: '$5.10', unit: 'ml', pos: 2, count: 32, disclosed: 'leaf extract 2nd; oil 28th', note: '', texture: 'Shampoo', avoid: 'oil is 28th of 32; rinse-off, so contact time is short', pick: 'Pick when you want tea tree at the wash step, cheaply per 100 ml' },
+    ]
   }
 ];
 
@@ -11283,7 +11435,7 @@ var COSMETIC_PICKS = [
   }
 ];
 
-    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, ROUTINE_BASE: ROUTINE_BASE },
+    return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
   })();
 

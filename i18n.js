@@ -92,6 +92,11 @@ var ISG_UI = {
       market: { coupang: '쿠팡', naver: '네이버 스토어', oliveyoung: '올리브영', temu: '테무' },
       cmpK: '가격 비교', cmpBest: '최저가', gift: '사은품', giftNone: '사은품 없음',
       giftUnknown: '사은품 확인 전', ariaIn: '에서 보기',
+      /* 성분별 3제품 캐러셀 비교 (2026-12-13) — 자료가 들어오면 한국어판도 같은 카드로 그립니다 */
+      cmpCount: '{n}개 제품', cmpInciFmt: '전성분 {p}번째 / 총 {c}개', cmpDisclosed: '공개 함량', cmpTexture: '제형',
+      cmpPer: '100ml당', cmpPerG: '100g당', cmpPerPad: '1매당', cmpPerPadUnit: '매',
+      cmpPrice: '판매가', cmpAvoid: '피할 피부', cmpPick: '고를 때',
+      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-13',
       /* 테무 할인코드 (2026-12-11 사용자 요청) */
       codeK: '테무 할인코드', codeHint: '길게 눌러 복사',
       codeNote: '신규 앱 사용자 · 25,000원 이상 주문 시 최대 30,000원 할인. Temu 앱에서 상품을 담고 결제할 때 코드를 입력하세요.',
@@ -207,6 +212,11 @@ var ISG_UI = {
       market: { coupang: 'Amazon', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu' },
       cmpK: 'Price check', cmpBest: 'Lowest', gift: 'Gift', giftNone: 'No gift',
       giftUnknown: 'Gift not checked', ariaIn: ' on',
+      /* 성분별 3제품 캐러셀 비교 (2026-12-13) */
+      cmpCount: '{n} products', cmpInciFmt: 'INCI No.{p} of {c}', cmpDisclosed: 'Disclosed', cmpTexture: 'Texture',
+      cmpPer: 'Per 100 ml', cmpPerG: 'Per 100 g', cmpPerPad: 'Per pad', cmpPerPadUnit: 'pad',
+      cmpPrice: 'Price', cmpAvoid: 'Avoid', cmpPick: 'Pick',
+      cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-13',
       codeK: 'Temu discount code', codeHint: 'press and hold to copy',
       codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',
       naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
