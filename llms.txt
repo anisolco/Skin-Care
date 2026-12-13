@@ -1,8 +1,8 @@
-# ISOL SKIN GUIDE (이솔 스킨 가이드)
+# ANISOL SKIN GUIDE (ANISOL 스킨 가이드)
 
 > 피부 고민을 고르면 약국 연고·성분·홈케어·아침저녁 루틴을 한 번에 정리해 주는 한국어·영어 웹 가이드. 설치·로그인 없이 브라우저에서 바로 쓰고, 기록은 방문자 기기에만 저장됩니다. 의학적 진단·처방을 대신하지 않는 참고용 셀프케어 도구입니다.
 
-- 운영: 안이솔 (이솔스) · 문의: parkpureun419@gmail.com
+- 운영: ANISOL · 문의: parkpureun419@gmail.com
 - 한국어: https://anisolco.github.io/Skin-Care/
 - English: https://anisolco.github.io/Skin-Care/?lang=en
 - 언어: 한국어 · English (같은 주소에서 `?lang=` 또는 화면의 언어 칩으로 전환)

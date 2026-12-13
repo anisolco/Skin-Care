@@ -1,4 +1,4 @@
-# ISOL SKIN GUIDE — 웹 공개용 패키지
+# ANISOL SKIN GUIDE — 웹 공개용 패키지
 
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 61가지 · 결과 카드 151개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
@@ -23,6 +23,16 @@
 | `sitemap.xml` | 사이트맵 (홈 · 영어 · 개인정보 3개 · `lastmod` 2026-12-11) |
 | `llms.txt` | AI 검색용 요약 — 61가지 고민(흉터·이너뷰티·도구·추천 화장품 포함)·성분 54종·연고 20/17종·무료/PRO·가격·유의점 (2026-12-12) |
 | `.nojekyll` | GitHub Pages가 파일을 가공 없이 그대로 올리도록 |
+
+## 상표권 대응 — 이름을 `ANISOL SKIN GUIDE`로 (2026-12-13)
+
+- **배경**: `이솔`이 이미 상표등록되어 있어, 사용자가 2026-12-13 12:54 "지금 이솔/ISOL이라고 쓰고 있는 곳을 모두 ANISOL로 바꿔 달라"고 지시했습니다.
+- **바꾼 곳**: 화면 워드마크(머리·약관·개인정보)·문서 제목·OG/트위터 메타·JSON-LD(`WebSite`·`Person`·`SoftwareApplication`·`FAQPage`)·`manifest.json`(name·short_name)·이용약관·개인정보 처리방침·`llms.txt`·`robots.txt`·`en/index.html`·이 README·`og-image.png`(픽셀 폰트 Galmuri11 28px·자간 3.92px, 원래 자리에서 다시 그림)·`docs/play-billing-setup.md`.
+- **한글도 영문 이름으로 통일**: `이솔 스킨 가이드` → `ANISOL 스킨 가이드`, 운영자·상호 표기 `이솔스`·`안이솔`·`Isolseu` → `ANISOL`.
+- **그대로 둔 것**: 저장소·주소(`anisolco.github.io/Skin-Care/`), 아마존 태그 `anisolskin-20`, 검은망고 배지 링크(`?ref=skin-guide`)·드림보트 링크, 인스타 주소(`instagram.com/isol.skin` — 외부 계정), GoatCounter(`anisol.goatcounter.com`), 문의 이메일.
+- **좁은 화면 손질**: 이름이 한 자 길어져 `.wm`은 줄바꿈을 막고 379px 이하에서 11.5px·자간 `.1em`으로 줄였습니다. 검은망고 배지는 379px 이하에서 `FEATURED ON` 라벨을 숨겨 두 배지가 한 줄에 남고, 앱 이름 말줄임은 '글자 아주 크게'에서만 생깁니다.
+- **검사**: `run_tests.py` 1,219 · `lang_check.py` 73 · `geo_check.py` · `web_check.py`(390·320 라이트·다크) · `click_check.py` 19 모두 통과, 콘솔 오류 0. 캐시 `20261213c` → `20261213d`.
+- **외부에 남은 곳**(이 저장소에서 바꿀 수 없음): 인스타 `@isol.skin`, 유튜브 `@ISOLS`, 크몽 닉네임 `안이솔`·심사 중 상품명, 홈택스 사업자등록 상호 `이솔스`, Google Play 개발자 이름 `안이솔`.
 
 ## 영어 아마존 상품 링크 전수 점검 — ASIN 56개 · 한국어 올리브영 5/7 (2026-12-13)
 
@@ -79,7 +89,7 @@
 
 ### 4) 푸터 `FEATURED ON` 줄
 - 검은망고 배지 옆에 **드림보트**(`https://dreamboat.kr/discover/isol-skin-guide-acne-ointment`, 새 탭 · `rel="noopener noreferrer"`)를 같은 톤의 글자 배지로 추가했습니다.
-  검은망고 배지의 `?ref=skin-guide`·로고·`ISOL SKIN GUIDE` 표기는 그대로입니다. 피클 미니앱에는 이 줄 자체가 없어(외부 이미지·배지 미포함) 웹에만 들어갑니다.
+  검은망고 배지의 `?ref=skin-guide`·로고·`ANISOL SKIN GUIDE` 표기는 그대로입니다. 피클 미니앱에는 이 줄 자체가 없어(외부 이미지·배지 미포함) 웹에만 들어갑니다.
 
 ## 제품함 제품을 아침·저녁 루틴 순서표에 연결 (2026-12-12)
 
@@ -183,7 +193,7 @@
   - 첫 화면의 `고른 고민` 칩 옆 `모두 비우기`는 그대로 두었습니다(둘 다 선택을 비우고, `모두 비우기`는 첫 화면으로 돌아옵니다 — 이미 첫 화면이라 결과는 같음).
   - 안드로이드 스크롤 튐을 막으려고 고른 카드만 부분 갱신하는 `paintPick()`에도 `선택 초기화`를 붙였다 떼는 처리를 넣었습니다(전체 다시 그리기 없음).
 - **`맨 앞으로`** (영어 `Home`) — 첫 화면에서는 숨기고, 카테고리 안쪽·세부 질문·결과 화면의 상단 진행 바 **오른쪽**에 집 아이콘 + 이름의 알약 버튼으로 둡니다. 누르면 첫 화면(5대 카테고리)으로 가고 **고른 고민은 그대로 남습니다** — 홈의 `고른 고민` 칩으로 이어서 고르거나 `선택 초기화`로 지울 수 있습니다.
-  - 머리 로고·이름(`ISOL SKIN GUIDE`)도 눌러서 첫 화면으로 갈 수 있게 버튼(`.wmbtn`)으로 감쌌습니다.
+  - 머리 로고·이름(`ANISOL SKIN GUIDE`)도 눌러서 첫 화면으로 갈 수 있게 버튼(`.wmbtn`)으로 감쌌습니다.
   - 역할 구분: `맨 앞으로` = 화면만 첫 화면으로 · `선택 초기화` = 고른 것만 비움 · `처음부터 다시 하기`(결과 화면) = 전부 지움.
 - 390·320px에서 상단 바와 하단 바가 겹치거나 넘치지 않고, 두 버튼 사이 간격은 390px 기준 9px·320px 기준 14px입니다.
 - 검사: 새 `miniapps/skin-guide-checks/reset_check_20261211.py` (PASS 162) — 웹 한·영 390·320 + 미니앱 390·320(라이트·다크 별도 촬영)에서 ① 카테고리에서 2개 골랐을 때 두 버튼 표시·겹침 없음 ② 초기화 뒤 0개·체크 해제·버튼 숨김 ③ 맨 앞으로 → 첫 화면·선택 유지 ④ 로고 → 첫 화면 ⑤ 질문·결과 화면의 맨 앞으로 ⑥ 가로 넘침 0·콘솔 오류 0.
@@ -199,7 +209,7 @@
 - **`index.html`** — `<title>`·`meta[name="description"]`·`og:title`·`og:description`·`twitter:*`에 60가지 고민·성분 54종·연고 20종·무료 3가지를 넣었습니다.
   JSON-LD `SoftwareApplication.description`의 옛 `40가지 고민 질문`을 **60가지**로, `featureList` 둘째 항을 `약국 연고 20종 · 성분표 54종`으로 고쳤습니다.
   `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했고, 같은 주소가 한국어·영어를 함께 열므로 `WebSite`·`SoftwareApplication`의 `inLanguage`를 `["ko-KR", "en"]`로 적었습니다.
-- **`i18n.js`** — 화면이 언어에 따라 제목·설명을 바꾸는 `ISG_UI.ko.meta`·`ISG_UI.en.meta`도 같은 문구로 맞췄습니다(영어 제목은 검사 규칙에 맞춰 `ISOL SKIN GUIDE — Skin …`으로 시작).
+- **`i18n.js`** — 화면이 언어에 따라 제목·설명을 바꾸는 `ISG_UI.ko.meta`·`ISG_UI.en.meta`도 같은 문구로 맞췄습니다(영어 제목은 검사 규칙에 맞춰 `ANISOL SKIN GUIDE — Skin …`으로 시작).
 - **`en/index.html`** — `/?lang=en`으로 보내는 안내 페이지의 제목·설명·OG·트위터 미리보기도 새 영어 문구로 맞췄습니다(색인은 `noindex`, 원본은 `?lang=en`).
 - **`app.js`** — 이용약관 제1조의 `나머지 23가지` → **57가지**, 연고 주석 7종 → 20·17종, 영어 전면 무료 주석 정정.
 - **`data.js`** — 질문 흐름 주석의 `나머지 42개` → **48개**.
@@ -232,14 +242,14 @@
   (처음에는 진료(빨간 신호) 카드 아래·고지 위에 큰 흰 카드로 달았는데, 같은 날 저녁 사용자 요청으로 **훨씬 작은 미니 배지로 줄여 맨 아래로** 내렸습니다.)
 - 링크: `https://www.mangomarket.ai.kr/service/skin-guide?ref=skin-guide` (`target="_blank" rel="noopener"`).
   `?ref=skin-guide` 는 검은망고 쪽 '공유 유입' 집계용이라 그대로 둡니다. 로고 이미지도 검은망고 주소(`logo-mark-320.png?v=88`) 그대로.
-- 구성은 검은망고 코드 그대로(로고 · `FEATURED ON` · `검은망고` · `ISOL SKIN GUIDE`)이고, 클래스는
+- 구성은 검은망고 코드 그대로(로고 · `FEATURED ON` · `검은망고` · `ANISOL SKIN GUIDE`)이고, 클래스는
   `.mango-badge`·`.mango-mark`·`.mango-txt`·`.mango-k`·`.mango-n`·`.mango-app` 입니다.
 - **작게 · 은은하게 (2026-12-11 저녁)**: 로고 32→**18px**, 패딩 `11px 15px`→`6px 10px`, 모서리 13px→알약(999px),
   배경 투명 + `--line` 1px 테두리, 그림자 없음, 투명도 .82. 글자는 `FEATURED ON` 8.5px(자간 .13em·`--muted`) ·
-  `검은망고` 11px(`--ink`) · `ISOL SKIN GUIDE` 10px(`--muted`, 구분선). 390px에서 배지가 **284×56px → 265×32px** 로 줄었습니다.
+  `검은망고` 11px(`--ink`) · `ANISOL SKIN GUIDE` 10px(`--muted`, 구분선). 390px에서 배지가 **284×56px → 265×32px** 로 줄었습니다.
   라이트 3색(빈티지 핑크·크림·세이지)과 다크 모두에서 배경에 잠기고, 다크에서는 검은 로고가 종이에 묻히지 않도록
   로고 뒤에만 옅은 판(`rgba(255,253,252,.1)`)을 깝니다(테마 선택·기기 다크 둘 다).
-  320px + 글자 '아주 크게'에서는 앱 이름이 말줄임(`ISOL SKIN GUI…`)이 되고 가로 넘침은 없습니다.
+  320px + 글자 '아주 크게'에서는 앱 이름이 말줄임(`ANISOL SKIN GUI…`)이 되고 가로 넘침은 없습니다.
 - 영어 화면(`?lang=en`·`/en/`)에는 넣지 않습니다 — `mangoBadgeHtml()` 이 `LANG === 'en'` 이면 빈 문자열을 돌려줍니다.
 - 검사(2026-12-11 저녁, 미니 배지): `run_tests.py` 1,172 PASS · `web_check.py` 통과(콘솔 오류 0) · `lang_check.py` 73 ·
   `cat_split_check.py` 395 · `unit_check.py` 5 · `view_check.py`·`term_check.py`·`geo_check.py` 통과.
@@ -829,8 +839,8 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
   저장 방식(localStorage), 의학적 한계, 주요 주소를 한국어·영어로 적었습니다.
 - **`index.html` <head>** — `<link rel="canonical">`, `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`,
   Schema.org JSON-LD `@graph`:
-  - `WebSite` + `Person`(안이솔) — 발행자
-  - `SoftwareApplication` — 이름 `ISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(60가지 고민·약국 연고 20종·성분 54종·제품함 충돌·90일 달력 등),
+  - `WebSite` + `Person`(ANISOL) — 발행자
+  - `SoftwareApplication` — 이름 `ANISOL SKIN GUIDE`, `HealthApplication`, `Web`, `featureList` 6개(60가지 고민·약국 연고 20종·성분 54종·제품함 충돌·90일 달력 등),
     `offers` 2개 — 무료 0원 / PRO 3개월 **12,900원**
   - `FAQPage` 5문항 — 레티놀·BHA 병용, 무료 범위, 성분 54종, 제품함 충돌, 설치·기록 저장 위치
 - 가격을 바꿀 때 같이 맞출 곳: `app.js`의 `PRO_PRICE`, `i18n.js`의 `ISG_UI.ko.proPrice`·`ISG_UI.en.proPrice`, `index.html` JSON-LD `offers[1].price`·FAQ 답변 문구, `llms.txt`, 구글 폼·리틀리 안내 문구.
@@ -841,11 +851,11 @@ Q1의 `눈 · 눈가 케어` 독립 묶음에 `눈이 뻑뻑하고 건조해요 
 
 - `app.js`의 `LEGAL_BODY`(terms/privacy) + `viewLegal()`. 주소 해시 없이 `S.legal` 상태로만 열립니다.
 - 여는 곳: 모든 탭·결과 화면 아래 `legalLinksHtml()`(고민 질문·성분표·제품함·내 기록·결과) + PRO 잠금 화면 구매 버튼 아래. `돌아가기` 버튼으로 보던 화면으로 돌아갑니다(탭을 누르면 그 탭으로).
-- **이용약관·환불정책** — 운영 안이솔 · 문의 parkpureun419@gmail.com · 90일 12,900원 ·
+- **이용약관·환불정책** — 운영 ANISOL · 문의 parkpureun419@gmail.com · 90일 12,900원 ·
   코드 발송 전 전액 환불 · 코드 활성화 후 디지털 콘텐츠로 환불 제한(서비스 오류·미작동이면 남은 기간 비례 환불 또는 새 코드) ·
   의학적 진단·처방 아님 · 쿠팡 파트너스 대가성 고지 · 서비스 중단 시 남은 기간 보상.
 - **개인정보 처리방침** — 앱 기록은 `localStorage`에만 · 구매 시 구글 폼으로 이름·이메일·입금자명 수집 · 만료·안내 후 파기 ·
-  Google LLC(미국) 국외 이전 고지 · 쿠키 없음 · 방문 통계 GoatCounter(경로·단계 이벤트만, 개인 식별자 없음) · 보호책임자 안이솔.
+  Google LLC(미국) 국외 이전 고지 · 쿠키 없음 · 방문 통계 GoatCounter(경로·단계 이벤트만, 개인 식별자 없음) · 보호책임자 ANISOL.
 - 가격 문구는 `PRO_PRICE` 하나를 쓰므로, 가격을 바꿀 때 `PRO_PRICE`와 `ISG_UI.ko.proPrice`만 고치면 약관까지 함께 바뀝니다.
 
 ## 배포 (GitHub Pages)

@@ -1,4 +1,4 @@
-# Google Play 인앱결제 연결 가이드 — ISOL SKIN GUIDE (`isg_pro_90d`)
+# Google Play 인앱결제 연결 가이드 — ANISOL SKIN GUIDE (`isg_pro_90d`)
 
 앱 코드는 이미 **플레이 스토어에서 설치한 앱(TWA)에서만** 결제 버튼이 나타나도록 붙어 있습니다.
 일반 웹 브라우저(https://anisolco.github.io/Skin-Care/)에서는 지금처럼 구글 폼으로 코드를 사고
@@ -31,7 +31,7 @@
    - 개인 개발자 계정은 프로덕션 출시 전 12명 테스터 14일 조건이 있습니다. 처음엔 **내부 테스트**(최대 100명)로 결제만 확인하세요.
 2. **결제 프로필(판매자 계정)** — Play Console › 설정 › 결제 프로필. 이게 없으면 인앱 상품 가격을 저장할 수 없습니다.
 3. **앱 등록** — TWA로 만든 AAB.
-   - `applicationId` 예: `com.anisolco.isolskinguide`
+   - `applicationId` 예: `com.anisolco.anisolkinguide`
    - `startUrl`: `https://anisolco.github.io/Skin-Care/`
    - Digital Asset Links(`assetlinks.json`)를 `https://anisolco.github.io/.well-known/assetlinks.json`에 올려야 TWA로 인정됩니다.
 4. **개인정보처리방침 URL** — 앱 안 `개인정보 처리방침` 시트 내용을 페이지로도 올려 Play Console 앱 콘텐츠에 입력합니다.
@@ -42,7 +42,7 @@
 ## 2. Play Console에서 할 일 (순서대로)
 
 ### 2-1. 앱 만들기
-Play Console › **앱 만들기** → 앱 이름 `ISOL SKIN GUIDE`, 기본 언어 `한국어`, 앱/게임 `앱`, 무료.
+Play Console › **앱 만들기** → 앱 이름 `ANISOL SKIN GUIDE`, 기본 언어 `한국어`, 앱/게임 `앱`, 무료.
 패키지 이름은 AAB를 올릴 때 정해집니다.
 
 ### 2-2. 결제 프로필 연결
@@ -55,7 +55,7 @@ Play Console › 해당 앱 › **수익 창출 › 제품 › 인앱 상품** �
 | 항목 | 넣을 값 |
 | --- | --- |
 | 상품 ID | **`isg_pro_90d`** (만든 뒤 **변경 불가**) |
-| 이름 | `ISOL SKIN GUIDE PRO 90일 이용권` (최대 55자) |
+| 이름 | `ANISOL SKIN GUIDE PRO 90일 이용권` (최대 55자) |
 | 설명 | `심화 피부 고민 질문 58가지와 내 제품함, 90일 기록 달력을 90일 동안 이용합니다.` |
 | 가격 | **₩12,900** (2026-12-11 가격 변경 — 웹 구글 폼 판매가와 같게) · 미국 등 해외는 **US$9.99** |
 | 상태 | **활성** |

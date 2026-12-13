@@ -1,4 +1,4 @@
-/* ISOL SKIN GUIDE — 한·영 통합 UI 문구 (2026-12-09)
+/* ANISOL SKIN GUIDE — 한·영 통합 UI 문구 (2026-12-09)
 
    1) ISG_UI[언어]  : 화면 코드가 직접 쓰는 값 (탭 제목, 가격 표기, 잠금 배지 이름 등)
    2) ISG_I18N.en   : 한국어 화면 코드에 박힌 문구를 영어로 바꾸는 사전·규칙
@@ -116,7 +116,7 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
     meta: {
-      title: 'ISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
+      title: 'ANISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
       description: '여드름·건조·모공·두피·바디·이너뷰티까지 61가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
@@ -226,7 +226,7 @@ var ISG_UI = {
       start: 'Start 72-hour free trial', later: 'Later' },
     legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
     meta: {
-      title: 'ISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',
+      title: 'ANISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',
       description: 'Pick from 60 skin, body, scalp and hair concerns and get 17 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
       ogLocale: 'en_US',
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
@@ -236,7 +236,7 @@ var ISG_UI = {
     legal: {
       terms: [
         { h: '1. What this service is', p: [
-          'ISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by Anisol, and enquiries go to parkpureun419@gmail.com.',
+          'ANISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by ANISOL, and enquiries go to parkpureun419@gmail.com.',
           'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 58 concern questions, My Shelf and My Log (calendar).'
         ] },
         { h: '2. The pass (3 months · US$9.99)', p: [
@@ -245,7 +245,7 @@ var ISG_UI = {
           'One code per person. Codes may not be shared with or sold to anyone else.'
         ] },
         { h: '3. Payment and code delivery', p: [
-          'Payment is handled by Google Play in-app purchase inside the ISOL SKIN GUIDE app. The same pass can also be arranged by email: write to parkpureun419@gmail.com and we send the payment steps and, once payment is confirmed, the pass code.',
+          'Payment is handled by Google Play in-app purchase inside the ANISOL SKIN GUIDE app. The same pass can also be arranged by email: write to parkpureun419@gmail.com and we send the payment steps and, once payment is confirmed, the pass code.',
           'The pass code goes to the email address you give us. Google Play payments and refunds follow Google Play’s own terms.',
           'The price is shown in your local currency at checkout where Google Play handles the payment; US$9.99 is the reference price.'
         ] },
@@ -290,7 +290,7 @@ var ISG_UI = {
           'This site uses no cookies of its own and no visitor analytics. If you follow a product link to Amazon, that seller’s cookie policy applies.'
         ] },
         { h: '6. Privacy contact · Seller information', p: [
-          'Business name Isolseu · Representative Park Geonmin · parkpureun419@gmail.com · +82 10-4059-9485',
+          'Business name ANISOL · Representative Park Geonmin · parkpureun419@gmail.com · +82 10-4059-9485',
           'Business registration number: to be added once issued.'
         ] },
         { h: '7. Effect of this policy', p: [
@@ -757,7 +757,7 @@ var ISG_I18N = (function () {
     if ((m = s.match(/^‘(.+)’ 고민은$/))) return 'The “' + m[1] + '” concern';
     if ((m = s.match(/^(.+) 삭제$/))) return 'Delete ' + m[1];
     if ((m = s.match(/^시행일 ([\d-]+) · 운영 (.+) · 문의 (.+)$/))) {
-      return 'Effective ' + m[1] + ' · Operated by ' + (m[2] === '이솔스' ? 'Isolseu' : m[2]) + ' · Contact ' + m[3];
+      return 'Effective ' + m[1] + ' · Operated by ' + m[2] + ' · Contact ' + m[3];
     }
     return null;
   }

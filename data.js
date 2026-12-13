@@ -1,4 +1,4 @@
-/* ISOL SKIN GUIDE — 한·영 통합 데이터 (2026-12-09)
+/* ANISOL SKIN GUIDE — 한·영 통합 데이터 (2026-12-09)
    한국어판(쿠팡 파트너스 + 올리브영)과 영어판(아마존 어소시에이츠)을 한 파일에 담았습니다.
    app.js가 고른 언어의 자료만 꺼내 씁니다. 자료 구조는 두 언어가 같고,
    상품 링크·가격·통화 표기만 언어마다 다릅니다.
@@ -12,7 +12,7 @@ var ISG_DATA = (function () {
 
   var ko = (function () {
 /* ISG-DATA:KO:BEGIN */
-/* ISOL SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
+/* ANISOL SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
    Q1에서 고민을 여러 개 고르면 세부 질문을 차례로 → 마지막에 복합 해결책.
    짧은 문장만 담습니다. 의학적 판단·처방을 대신하지 않습니다. */
 
@@ -5857,7 +5857,7 @@ var COSMETIC_PICKS = [
 
   var en = (function () {
 /* ISG-DATA:EN:BEGIN */
-/* ISOL SKIN GUIDE — skin concern questions (multi-select · combined routine)
+/* ANISOL SKIN GUIDE — skin concern questions (multi-select · combined routine)
    Pick one or more concerns in Q1 → answer the follow-ups for each → get a combined routine.
    Short lines only. Reference material, not medical advice. */
 

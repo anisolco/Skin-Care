@@ -1,4 +1,4 @@
-/* ISOL SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
+/* ANISOL SKIN GUIDE — 피부 고민 질문 (복수 선택 · 복합 해결책)
    Q1에서 1개 이상 고르고 → 고른 고민의 세부 질문 → 마지막에 복합 해결책. */
 
 (function () {
@@ -423,7 +423,7 @@
     var t = UI.tools || { homeAria: '첫 화면으로' };
     return '<div class="mast-top">' +
       '<button type="button" class="wmbtn" data-act="go-start" aria-label="' + esc(t.homeAria) + '">' +
-      headIcon() + '<span class="wm">ISOL SKIN GUIDE</span></button>' +
+      headIcon() + '<span class="wm">ANISOL SKIN GUIDE</span></button>' +
       '<span class="mast-sub">피부 고민 질문</span>' +
       viewSwitch() + langSwitch() + '</div>';
   }
@@ -993,7 +993,7 @@
 
   /* ---------------- 고민 썸네일 (2026-12-09) ---------------- */
 
-  /* ISOL SKIN GUIDE — 고민 선택 썸네일 (인라인 SVG, 오프라인 번들)
+  /* ANISOL SKIN GUIDE — 고민 선택 썸네일 (인라인 SVG, 오프라인 번들)
      "이 여드름·발진이 어떻게 생겼는지" 한눈에 구별하도록 그린 64×64 플랫 그림.
      사진 대신 단순한 면과 부드러운 명암으로만 그려 작은 크기에서도 형태가 읽히게 했습니다.
      색은 CSS 변수(--th-*)로 받아 라이트/다크 모드에서 각각 다르게 보입니다. */
@@ -1190,7 +1190,7 @@
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
   var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
 
-  /* 픽셀 캐릭터 (ISOL) — 헤더·시작 카드·완료 배너 */
+  /* 픽셀 캐릭터 (ANISOL) — 헤더·시작 카드·완료 배너 */
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
 
   function mascot(cls) {
@@ -3620,7 +3620,7 @@
       ' alt="" width="18" height="18" loading="lazy" decoding="async">' +
       '<span class="mango-txt"><span class="mango-k">FEATURED ON</span>' +
       '<span class="mango-n">검은망고</span></span>' +
-      '<span class="mango-app">ISOL SKIN GUIDE</span>' +
+      '<span class="mango-app">ANISOL SKIN GUIDE</span>' +
       '</a>' +
       '<a class="mango-badge mango-badge-boat" href="https://dreamboat.kr/discover/isol-skin-guide-acne-ointment"' +
       ' target="_blank" rel="noopener noreferrer">' +
@@ -3637,7 +3637,7 @@
 
   /* ---------------- 이용약관·환불정책 · 개인정보 처리방침 (2026-12-09 추가) ----------------
 
-     운영자: 안이솔 · 문의: parkpureun419@gmail.com
+     운영자: ANISOL · 문의: parkpureun419@gmail.com
      화면 아래 링크(footNote)와 PRO 구매 안내에서 열립니다. */
 
   var LEGAL_META = {
@@ -3650,7 +3650,7 @@
   var LEGAL_BODY = {
     terms: [
       { h: '제1조 서비스 내용', p: [
-        'ISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 안이솔이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
+        'ANISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 ANISOL이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
         '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 58가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
       ] },
       { h: '제2조 이용권 (3개월 · ' + PRO_PRICE + ')', p: [
@@ -3702,7 +3702,7 @@
         '이 사이트는 쿠키를 쓰지 않습니다. 방문 통계는 쿠키나 개인 식별자 없이 GoatCounter(goatcounter.com)로 페이지 경로와 단계별 이벤트만 익명 집계하며, 이름·이메일·IP 원문처럼 개인을 알아볼 수 있는 정보는 저장하지 않습니다. 제품 링크를 눌러 쿠팡·네이버·아마존으로 이동하면 그 판매처의 쿠키 정책이 적용됩니다.'
       ] },
       { h: '7. 개인정보 보호책임자 · 판매자 정보', p: [
-        '상호 이솔스 · 대표 박건민 · ' + LEGAL_CONTACT + ' · 010-4059-9485',
+        '상호 ANISOL · 대표 박건민 · ' + LEGAL_CONTACT + ' · 010-4059-9485',
         '사업자등록번호는 발급 확인 후 추가로 기재합니다.'
       ] },
       { h: '8. 방침의 효력', p: [
@@ -3728,10 +3728,10 @@
 
     out.push('<header class="mast small">' +
       '<div class="mast-top">' + headIcon() +
-      '<span class="wm">ISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span>' +
+      '<span class="wm">ANISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span>' +
       viewSwitch() + '</div>' +
       '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +
-      '<p class="mast-p">시행일 2026-12-10 · 운영 이솔스 · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
+      '<p class="mast-p">시행일 2026-12-10 · 운영 ANISOL · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
       '</header>');
 
     out.push('<section class="legal" aria-label="' + esc(meta.h) + '">');
