@@ -322,7 +322,6 @@ var ISG_EN_DICT = {
   '카테고리': 'Categories',
   '먼저 카테고리를 골라 주세요': 'Pick a category first',
   '고른 고민': 'Picked',
-  '무료 3종 포함': 'Includes 3 free',
 
   /* ---- 머리 · 공통 ---- */
   '피부 고민 질문': 'Skin concerns',
