@@ -2486,9 +2486,9 @@
       '</div>';
   }
 
-  /* ---------------- 증상별 시너지 기본 기초 (2026-12-10) ----------------
-     결과 카드에 `그 증상·성분과 함께 쓰면 시너지가 나는` 수분 세럼 + 보습 크림을
-     한 쌍으로 붙이고, 왜 함께 쓰면 좋은지 두 줄로 설명합니다.
+  /* ---------------- 증상별 시너지 기본 기초 (2026-12-10, 2026-12-13 세안제 추가) ----------------
+     결과 카드에 `그 증상·성분과 함께 쓰면 시너지가 나는` 세안제 + 수분 세럼 + 보습 크림을
+     한 벌로 붙이고, 왜 함께 쓰면 좋은지 두 줄로 설명합니다.
      카드에 이미 보여 준 대표 상품(`taken`)과 같은 제품은 건너뛰고 다음 후보를 씁니다 —
      같은 제품이 한 화면에 두 번 나오지 않게 하기 위해서입니다. */
 
@@ -2510,10 +2510,26 @@
 
   function synergiesFor(r) { return r ? synergyGroupsOf([r.id]) : []; }
 
-  /* 묶음 하나의 제품 두 개 — taken 에 없는 첫 후보만 (없으면 그 자리는 비웁니다) */
-  function synergyItems(group, taken) {
-    var out = [], slots = ['serum', 'cream'], s, i, cands, link;
+  /* 세안제 자리 제한 — 세안제는 얼굴 고민 카드에만 붙입니다.
+     세안제 자체를 고르는 결과(kind 'wash', 릴스 세안제 10종 'cos-cleanser')와 눈가 결과에는
+     같은 성격의 상품이 이미 대표 상품으로 있어 중복이 되므로 세안제 자리를 비웁니다.
+     바디·두피·헤어 고민은 얼굴 세안제가 맞지 않아 역시 붙이지 않습니다. */
+  function synCleanserAllow(results) {
+    for (var i = 0; i < (results || []).length; i++) {
+      var r = results[i];
+      if (!r) continue;
+      if (r.kind === 'wash' || r.kind === 'eye' || r.id === 'cos-cleanser') return { cleanser: false };
+      if (partOf(r) !== 'face') return { cleanser: false };
+    }
+    return null;
+  }
+
+  /* 묶음 하나의 제품 — 세안 → 수분 세럼 → 보습 크림 순서.
+     taken 에 없는 첫 후보만 (없으면 그 자리는 비웁니다). allow[slot] === false 면 그 자리는 건너뜁니다. */
+  function synergyItems(group, taken, allow) {
+    var out = [], slots = ['cleanser', 'serum', 'cream'], s, i, cands, link;
     for (s = 0; s < slots.length; s++) {
+      if (allow && allow[slots[s]] === false) continue;
       cands = group[slots[s]] || [];
       for (i = 0; i < cands.length; i++) {
         if (taken[cands[i].id]) continue;
@@ -2549,12 +2565,12 @@
       '<b class="syn-ing">' + esc(ing) + '</b></p>';
   }
 
-  /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 */
-  function synergyBlockHtml(groups, takenIds, limit) {
-    var taken = {}, rows = [], name, items, i, max = limit || 9;
+  /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 (opts.allow 는 자리별 on/off) */
+  function synergyBlockHtml(groups, takenIds, limit, opts) {
+    var taken = {}, rows = [], name, items, i, max = limit || 9, allow = (opts && opts.allow) || null;
     for (i = 0; i < (takenIds || []).length; i++) taken[takenIds[i]] = true;
     for (i = 0; i < (groups || []).length && rows.length < max; i++) {
-      items = synergyItems(groups[i], taken);
+      items = synergyItems(groups[i], taken, allow);
       if (!items.length) continue;
       rows.push({ g: groups[i], items: items });
     }
@@ -4314,9 +4330,9 @@
     var homeShop = !noShopScreen(r);
     var shops = shopLinksForResult(r);
     out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r));
-    /* 그 증상·성분과 함께 쓰면 시너지 나는 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
+    /* 그 증상·성분과 함께 쓰면 시너지 나는 세안제 + 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
     var synHtml = (r.status === 'alert') ? '' : synergyBlockHtml(synergiesFor(r),
-      shops.map(function (l) { return l.id; }));
+      shops.map(function (l) { return l.id; }), null, { allow: synCleanserAllow([r]) });
     out.push(synHtml);
     /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
     out.push(warnBadgeHtml([item]));
@@ -4418,17 +4434,20 @@
       '</section>');
 
     /* ③-1 함께 쓰면 시너지 나는 기본 기초 — 고른 얼굴 고민을 합쳐 한 번만 */
-    var faceIds = [], seenId = {}, cardIds = [], ci2, rr2, pp2;
+    var faceIds = [], faceResults = [], seenId = {}, cardIds = [], ci2, rr2, pp2;
     for (ci2 = 0; ci2 < list.length; ci2++) {
       rr2 = resultById(list[ci2].id);
       if (!rr2 || seenId[rr2.id] || partOf(rr2) !== 'face') continue;
       seenId[rr2.id] = true;
       faceIds.push(rr2.id);
+      faceResults.push(rr2);
       pp2 = shopPair(rr2);
       for (var pi2 = 0; pi2 < pp2.length; pi2++) cardIds.push(pp2[pi2].id);
     }
-    /* 복합은 카드마다 제품이 이미 있어, 앞의 두 묶음(세럼·크림 최대 네 개)만 붙입니다 */
-    var synHtml = faceIds.length ? synergyBlockHtml(synergyGroupsOf(faceIds), cardIds, 2) : '';
+    /* 복합은 카드마다 제품이 이미 있어, 앞의 두 묶음(세안·세럼·크림 최대 여섯 개)만 붙입니다 */
+    var synHtml = faceIds.length
+      ? synergyBlockHtml(synergyGroupsOf(faceIds), cardIds, 2, { allow: synCleanserAllow(faceResults) })
+      : '';
     out.push(synHtml);
 
     /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */

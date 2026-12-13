@@ -3748,11 +3748,13 @@ var ANTIOX = [
   }
 ];
 
-/* ---------------- 증상별 시너지 기본 기초 (2026-12-10) ----------------
-   결과 카드마다 `그 증상·성분과 함께 쓰면 시너지가 나는` 수분 세럼 + 보습 크림을 한 쌍으로
-   붙입니다. ids = 이 묶음을 쓰는 결과 id, serum/cream = 상품 id 후보(앞에서부터, 카드의
-   대표 상품과 같은 제품이면 다음 후보), why = 왜 함께 쓰면 시너지가 나는지 두 줄,
-   hydTxt/moTxt = 루틴의 `수분 세럼`·`보습 크림` 표기에 붙는 증상별 제형 힌트입니다. */
+/* ---------------- 증상별 시너지 기본 기초 (2026-12-10, 2026-12-13 세안제 추가) ----------------
+   결과 카드마다 `그 증상·성분과 함께 쓰면 시너지가 나는` 세안제 + 수분 세럼 + 보습 크림을
+   한 벌로 붙입니다. ids = 이 묶음을 쓰는 결과 id, cleanser/serum/cream = 상품 id 후보
+   (앞에서부터, 카드의 대표 상품과 같은 제품이면 다음 후보), why = 왜 함께 쓰면 시너지가
+   나는지 두 줄, hydTxt/moTxt = 루틴의 `수분 세럼`·`보습 크림` 표기에 붙는 증상별 제형
+   힌트입니다. cleanser 는 얼굴 고민 카드에만 붙고, 세안제 자체를 고르는 결과(kind 'wash')와
+   바디·두피·헤어·눈가 고민에는 붙지 않습니다(app.js synCleanserAllow). */
 var SYNERGY = {
   title: '함께 쓰면 시너지 나는 기본 기초',
   groups: [
@@ -3763,7 +3765,11 @@ var SYNERGY = {
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
         '살리실산·벤조일퍼옥사이드·아젤라산은 피지를 줄이는 대신 수분까지 빼앗아요.',
-        '그래서 수분 세럼으로 먼저 채우고 젤크림으로 얇게 덮어요.'
+        '약산성 폼으로 30초만 씻고 수분 세럼을 채운 뒤 젤크림으로 얇게 덮어요.'
+      ],
+      cleanser: [
+        { id: 'cleanser-beplain', role: '세안 · 여드름·지성 약산성 폼' },
+        { id: 'cleanser-acne', role: '세안 · 약산성 젤 클렌저' }
       ],
       serum: [
         { id: 'ha-serum', role: '수분 세럼 · 저분자 히알루론산' },
@@ -3788,7 +3794,11 @@ var SYNERGY = {
         'wr-retinol', 'wr-retinal', 'wr-retinylp'],
       why: [
         '건조하거나 레티놀·AHA·BHA를 쓸 땐 각질층이 얇아져 수분이 먼저 빠져요.',
-        '판테놀 세럼으로 진정하고 세라마이드 크림으로 막을 채워요.'
+        '밀크 클렌저로 당기지 않게 씻고 판테놀 세럼·세라마이드 크림으로 막을 채워요.'
+      ],
+      cleanser: [
+        { id: 'cleanser-dry', role: '세안 · 순한 밀크 클렌저' },
+        { id: 'cleanser-estra', role: '세안 · 무향 약산성 폼' }
       ],
       serum: [
         { id: 'betaglucan', role: '수분 세럼 · 베타글루칸' },
@@ -3807,7 +3817,11 @@ var SYNERGY = {
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
         '열감·붉은기는 장벽이 예민해져 아무것도 못 바르게 되기 쉬워요.',
-        '병풀·아줄렌 세럼으로 열을 내리고 무향 크림으로 수분만 잠가요.'
+        '무향 약산성 폼으로 20초만 씻고 병풀·아줄렌 세럼 뒤 무향 크림으로 덮어요.'
+      ],
+      cleanser: [
+        { id: 'cleanser-estra', role: '세안 · 무향 순한 약산성 폼' },
+        { id: 'cleanser-dry', role: '세안 · 순한 밀크 클렌저' }
       ],
       serum: [
         { id: 'azulene', role: '수분 세럼 · 아줄렌 진정' },
@@ -3829,7 +3843,11 @@ var SYNERGY = {
         'ao-q10', 'ao-resveratrol', 'ao-astaxanthin', 'ao-catechin'],
       why: [
         '나이아신아마이드·비타민C·레티놀은 톤은 고르게 하지만 건조하고 따가워요.',
-        '수분 세럼으로 흡수를 돕고 가벼운 장벽 크림으로 덮어 자극을 줄여요.'
+        '자극 적은 약산성 폼으로 씻고 세럼으로 흡수를 돕고 장벽 크림으로 덮어요.'
+      ],
+      cleanser: [
+        { id: 'cleanser-acne', role: '세안 · 약산성 젤 클렌저' },
+        { id: 'cleanser-beplain', role: '세안 · 약산성 폼' }
       ],
       serum: [
         { id: 'niacinamide', role: '수분 세럼 · 나이아신아마이드' },
@@ -9239,11 +9257,13 @@ var ANTIOX = [
     shop: 'catechin'
   }
 ];
-/* ---------------- Synergy base care by concern (2026-12-10) ----------------
-   Every result card gets the hydrating serum + moisturiser that work better together with
-   that concern or active. ids = result ids that use the group, serum/cream = product ids in
-   order (one already shown as the card's own pick is skipped), why = two lines on why the
-   pair helps, hydTxt/moTxt = the formulation hint added to the routine step names. */
+/* ---------------- Synergy base care by concern (2026-12-10, cleanser added 2026-12-13) ----------------
+   Every result card gets the cleanser, hydrating serum and moisturiser that work better together
+   with that concern or active. ids = result ids that use the group, cleanser/serum/cream = product
+   ids in order (one already shown as the card's own pick is skipped), why = two lines on why the
+   set helps, hydTxt/moTxt = the formulation hint added to the routine step names. The cleanser
+   slot only appears on face concerns — never on the cleanser-picking cards (kind 'wash') or on
+   body, scalp, hair and eye concerns. */
 var SYNERGY = {
   title: 'Synergy Base Care',
   groups: [
@@ -9254,7 +9274,11 @@ var SYNERGY = {
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
         'Salicylic acid, benzoyl peroxide and azelaic acid cut oil — and take water with it.',
-        'A hydrating serum refills it first, then a gel cream seals it in.'
+        'Wash 30 seconds with a low-pH foam, refill with a hydrating serum, seal with a gel cream.'
+      ],
+      cleanser: [
+        { id: 'cleanser-acne', role: 'Cleanser · low-pH gel for oily skin' },
+        { id: 'cleanser-dry', role: 'Cleanser · gentle cream' }
       ],
       serum: [
         { id: 'ha-serum', role: 'Hydrating serum · low-molecular HA' },
@@ -9279,7 +9303,11 @@ var SYNERGY = {
         'wr-retinol', 'wr-retinal', 'wr-retinylp'],
       why: [
         'Dry skin, or retinol and acids, thins the outer layer so water escapes first.',
-        'A panthenol serum calms it and a ceramide cream rebuilds the barrier.'
+        'Wash with a milk cleanser so skin is not tight, then a panthenol serum and ceramide cream.'
+      ],
+      cleanser: [
+        { id: 'cleanser-dry', role: 'Cleanser · gentle milk' },
+        { id: 'cleanser-acne', role: 'Cleanser · low-pH gel' }
       ],
       serum: [
         { id: 'betaglucan', role: 'Hydrating serum · panthenol/beta-glucan' },
@@ -9298,7 +9326,11 @@ var SYNERGY = {
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
         'Heat and redness mean the barrier is already irritated.',
-        'A centella or azulene serum cools it and a fragrance-free cream locks in water.'
+        'Wash 20 seconds in a fragrance-free foam, cool with a centella serum, then a light cream.'
+      ],
+      cleanser: [
+        { id: 'cleanser-acne', role: 'Cleanser · fragrance-free low-pH gel' },
+        { id: 'cleanser-dry', role: 'Cleanser · gentle cream' }
       ],
       serum: [
         { id: 'azulene', role: 'Hydrating serum · azulene calming' },
@@ -9320,7 +9352,11 @@ var SYNERGY = {
         'ao-q10', 'ao-resveratrol', 'ao-astaxanthin', 'ao-catechin'],
       why: [
         'Niacinamide, vitamin C and retinol even out tone but dry and sting.',
-        'A hydrating serum helps them absorb and a light cream seals it in.'
+        'A mild low-pH wash, a serum to help it absorb, then a light barrier cream.'
+      ],
+      cleanser: [
+        { id: 'cleanser-acne', role: 'Cleanser · low-pH gel' },
+        { id: 'cleanser-dry', role: 'Cleanser · gentle cream' }
       ],
       serum: [
         { id: 'niacinamide', role: 'Hydrating serum · niacinamide' },
