@@ -1,6 +1,6 @@
 /* ANISOL SKIN GUIDE — 한·영 통합 UI 문구 (2026-12-09)
 
-   1) ISG_UI[언어]  : 화면 코드가 직접 쓰는 값 (탭 제목, 가격 표기, 잠금 배지 이름 등)
+   1) ISG_UI[언어]  : 화면 코드가 직접 쓰는 값 (탭 제목, 가격 표기, 버튼 이름 등)
    2) ISG_I18N.en   : 한국어 화면 코드에 박힌 문구를 영어로 바꾸는 사전·규칙
                       - dict : 완전히 같은 문구(공백 제외) → 영어
                       - fmt  : 숫자가 섞인 문구(날짜·개수·가격) → 영어 (맞지 않으면 null)
@@ -14,13 +14,10 @@ var ISG_UI = {
     /* 쿠팡에서 약사 상담이 필요한 일반의약품은 링크를 붙이지 않습니다 */
     noShopBadges: ['일반의약품', '약국 샴푸', '진료 필요', '진료 권장', '연고 중단'],
     otcBadge: '일반의약품',
-    proTitles: { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: '고른 고민', remove: '빼기', clear: '모두 비우기', clearAria: '고른 고민 모두 비우기' },
     /* 고민 선택 화면 도구 — 선택 초기화 · 맨 앞으로 (2026-12-11) */
     tools: { reset: '선택 초기화', resetAria: '고른 고민 모두 초기화', home: '맨 앞으로', homeAria: '첫 화면으로' },
-    proPrice: '12,900원',
-    proTerm: '3개월(90일)',
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
     part: { face: '얼굴', scalp: '두피', hair: '헤어', body: '바디' },
@@ -110,21 +107,12 @@ var ISG_UI = {
       titleFallback: '대표 상품', nameJoin: '·',
       titleMany: '추천 성분 대표 상품', titleInner: '추천 영양제', titleManyInner: '추천 성분 영양제',
       titleTool: '추천 도구', titleManyTool: '추천 도구·용품' },
-    proRequiredSuffix: ' — PRO 이용권 필요',
-    /* 72시간 무료 체험 배너 (2026-12-11 사용자 지시) — 체험 중에는 머리 위에 남은 시간을 보여 줍니다 */
-    free: { preview: '전체 기능 2분 맛보기 중', previewLeft: '남은 시간 {m}분 {s}초',
-      badge: '72시간 무료 체험 중', left: '남은 시간 {h}시간 {m}분', cta: '이용권 코드 등록',
-      start: '72시간 무료 시작하기', offer: '72시간 무료 체험 · 모든 고민 열기',
-      ended: '무료 체험 종료 · PRO 이용권 {price}으로 전체 열기', endedCta: 'PRO 이용권 보기', close: '배너 닫기' },
-    trialAsk: { title: '지금부터 72시간 무료 사용을 시작하시겠습니까?',
-      note: '72시간 무료 사용 이후에는 유료로 전환됩니다.',
-      start: '72시간 무료 시작하기', later: '나중에' },
     /* 의료법·약사법 안전선 — 결과 화면 하단 고지 영역에 한 번만 표시 */
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
-    legalMeta: { terms: '이용약관 · 환불정책', privacy: '개인정보 처리방침' },
+    legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
     meta: {
       title: 'ANISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
-      description: '여드름·건조·모공·두피·바디·이너뷰티까지 61가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 여드름·흔적 3가지와 성분표는 무료, 기록은 내 기기(브라우저)에만 저장됩니다.',
+      description: '여드름·건조·모공·두피·바디·이너뷰티까지 61가지 피부 고민을 고르면 약국 연고 20종·성분 54종·홈케어·아침저녁 루틴을 3분 만에 정리해 주는 가이드. 모든 고민과 성분표·제품함·내 기록을 무료로 쓰고, 기록은 내 기기(브라우저)에만 저장됩니다.',
       ogLocale: 'ko_KR',
       tabbar: ['고민 질문', '연고·성분표', '제품함', '내 기록'],
       navAria: '주요 메뉴'
@@ -136,16 +124,10 @@ var ISG_UI = {
     /* 미국판은 일반의약품 성분도 아마존에서 살 수 있어 링크를 그대로 둡니다 */
     noShopBadges: ['See a doctor today', 'Doctor recommended', 'Pharmacy shampoo', 'Stop the treatment'],
     otcBadge: '',
-    proTitles: { quiz: 'Advanced skin concerns', kit: 'My Shelf', log: 'My Log' },
     /* 홈 `고른 고민` 칩 — 탭해 하나씩 빼기·모두 비우기 (2026-12-11) */
     chips: { title: 'Picked', remove: 'Remove', clear: 'Clear all', clearAria: 'Clear all picked concerns' },
     /* 고민 선택 화면 도구 — 선택 초기화 · 맨 앞으로 (2026-12-11) */
     tools: { reset: 'Reset', resetAria: 'Reset all picked concerns', home: 'Home', homeAria: 'Back to the first screen' },
-    /* 2026-12-11 — 영어판도 무료 3개 + 나머지 48개 PRO, 3개월 $9.99 */
-    proPrice: '$9.99',
-    proTerm: '3 months (90 days)',
-    proBuyTitle: 'How to buy',
-    proBuyNote: 'Payment is handled by Google Play in-app purchase, which opens with the Google Play release. If you already have a pass code, enter it above. Questions, or want to buy before then? Email',
     summary: { am: 'Morning', pm: 'Evening', part: '{name} {n}/{t}', done: '{name} done', all: 'Morning & evening done', home: 'Home care {n}/{t}' },
     part: { face: 'Face', scalp: 'Scalp', hair: 'Hair', body: 'Body' },
     mycare: {
@@ -230,54 +212,31 @@ var ISG_UI = {
       titleMany: 'Top ingredient picks', titleInner: 'supplement picks', titleManyInner: 'Top supplement picks',
       titleTool: 'tool picks', titleManyTool: 'tool and product picks' },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
-    proRequiredSuffix: ' — PRO pass needed',
-    free: { preview: '2-minute full preview', previewLeft: '{m}m {s}s left',
-      badge: '72-hour free trial', left: '{h}h {m}m left', cta: 'Register a pass code',
-      start: 'Start 72-hour free trial', offer: '72-hour free trial · unlock everything',
-      ended: 'Free trial ended · Unlock everything with a PRO pass ({price})', endedCta: 'See the PRO pass', close: 'Dismiss banner' },
-    trialAsk: { title: 'Start your 72-hour free trial now?',
-      note: 'Paid PRO access ($9.99 / 90 days) is required after the 72-hour trial.',
-      start: 'Start 72-hour free trial', later: 'Later' },
-    legalMeta: { terms: 'Terms · Refunds', privacy: 'Privacy Policy' },
+    legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },
     meta: {
       title: 'ANISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',
-      description: 'Pick from 60 skin, body, scalp and hair concerns and get 17 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Three acne concerns and the ingredient reference are free.',
+      description: 'Pick from 61 skin, body, scalp and hair concerns and get 17 OTC ointments, 54 ingredients, home care and a morning/evening routine in one 3-minute guide. Every concern, the ingredient reference, My Shelf and My Log are free.',
       ogLocale: 'en_US',
       tabbar: ['Concerns', 'Ingredients', 'My Shelf', 'My Log'],
       navAria: 'Main menu'
     },
-    /* 영어판 이용약관·개인정보 처리방침 — 2026-12-11부터 영어판도 무료 3개 + PRO 이용권($9.99)입니다. */
+    /* 영어판 이용약관·개인정보 처리방침 — 2026-12-14 전면 무료 반영 */
     legal: {
       terms: [
         { h: '1. What this service is', p: [
           'ANISOL SKIN GUIDE (https://anisolco.github.io/Skin-Care/?lang=en) is a reference web guide that gathers ointments, ingredients, home care and a morning/evening routine for the skin concern you pick. It is run by ANISOL, and enquiries go to parkpureun419@gmail.com.',
-          'Free of charge you can use the three acne and mark concerns and the ointment and ingredient reference (54 ingredients). With a PRO pass you also get the other 58 concern questions, My Shelf and My Log (calendar).'
+          'Every screen — the 61 concern questions, the ointment and ingredient reference, My Shelf and My Log — is free, with no login and no feature limits.'
         ] },
-        { h: '2. The pass (3 months · US$9.99)', p: [
-          'The PRO pass lasts 3 months (90 days) and costs US$9.99. It opens for 90 days from the moment you register the code, in that one browser.',
-          'If you change device or clear your browser data you have to register the code again. A code you have already used cannot be registered twice on the same device, and an extension needs a new code.',
-          'One code per person. Codes may not be shared with or sold to anyone else.'
-        ] },
-        { h: '3. Payment and code delivery', p: [
-          'Payment is handled by Google Play in-app purchase inside the ANISOL SKIN GUIDE app. The same pass can also be arranged by email: write to parkpureun419@gmail.com and we send the payment steps and, once payment is confirmed, the pass code.',
-          'The pass code goes to the email address you give us. Google Play payments and refunds follow Google Play’s own terms.',
-          'The price is shown in your local currency at checkout where Google Play handles the payment; US$9.99 is the reference price.'
-        ] },
-        { h: '4. Withdrawal and refunds', p: [
-          'You can cancel for a full refund at any time before we send the pass code.',
-          'After you register and activate a code, the digital content counts as used and refunds are limited. If the service fails to open or cannot be used normally, we refund pro rata for the remaining period or issue a new code.',
-          'A purchase made through Google Play is refunded through Google Play support. For anything else, email parkpureun419@gmail.com with the email address, the name you paid under and the payment date.'
-        ] },
-        { h: '5. Nature and limits of the service', p: [
+        { h: '2. Nature and limits of the service', p: [
           'This is a reference guide to ingredients and routines, not medical diagnosis or prescription. If a skin condition is suspected or symptoms are severe, see a doctor (dermatologist) first.',
           'Ingredient and product information and prices can change with the seller, and any purchase contract follows the seller’s terms.',
           'Product links may include paid or affiliate links such as Amazon Associates, for which the operator receives a small commission. The price you pay is the same.'
         ] },
-        { h: '6. Changes and suspension', p: [
-          'The operator may change or stop the service and will announce important changes on the site in advance. If the service has to stop, we refund or otherwise compensate the remaining period.'
+        { h: '3. Changes and suspension', p: [
+          'The operator may change or stop the service and will announce important changes on the site in advance.'
         ] },
-        { h: '7. Effect and changes of these terms', p: [
-          'These terms apply from 2026-12-11. Changes are posted on the site, and important changes are announced before they take effect.'
+        { h: '4. Effect and changes of these terms', p: [
+          'These terms apply from 2026-12-14. Changes are posted on the site, and important changes are announced before they take effect.'
         ] }
       ],
       privacy: [
@@ -285,30 +244,27 @@ var ISG_UI = {
           'Your concern choices, My Shelf, records and routine checks are never sent to a server; they are stored only in your device’s browser storage (localStorage). The operator cannot see them.',
           'They disappear if you clear your browser data or change device, and the operator cannot restore them.'
         ] },
-        { h: '2. Information collected when you buy a pass', p: [
-          'When you buy a PRO pass by email we collect your name (or nickname), email address, the name you paid under and the request date. We use it only to confirm the payment, issue the pass code and guide you on expiry and use.',
-          'A purchase made through Google Play is processed by Google; we receive only the purchase confirmation and the pass status, not your card details.'
+        { h: '2. Personal information we receive', p: [
+          'The app has no sign-up, so it does not collect your name, email address or phone number.',
+          'If you send an enquiry by email, the address and content are used only to answer it and are deleted without delay once the answer is sent.'
         ] },
-        { h: '3. Retention and deletion', p: [
-          'We delete it without delay once the pass has expired and no further guidance is needed. Electronic files are deleted in a way that cannot be recovered.'
-        ] },
-        { h: '4. Third parties and processors', p: [
+        { h: '3. Third parties and processors', p: [
           'We do not provide the information to third parties for marketing or any other purpose.',
-          'Payments made through Google Play are processed by Google LLC (USA) under its own policy. Our email is handled by Google LLC (USA). Overseas transfer: recipient Google LLC · country USA · purpose payment processing and correspondence · method transmission over the information network.',
+          'Enquiry email is handled by Google LLC (USA). Overseas transfer: recipient Google LLC · country USA · purpose answering enquiries · method transmission over the information network.',
           'The pages are served by GitHub Pages (GitHub, Inc., USA); the app itself sends no records to it.'
         ] },
-        { h: '5. Your rights', p: [
+        { h: '4. Your rights', p: [
           'You can ask to view, correct, delete or stop processing your information at any time at parkpureun419@gmail.com, and we act without delay after checking.'
         ] },
-        { h: '6. Cookies and tracking', p: [
+        { h: '5. Cookies and tracking', p: [
           'This site uses no cookies of its own and no visitor analytics. If you follow a product link to Amazon, that seller’s cookie policy applies.'
         ] },
-        { h: '6. Privacy contact · Seller information', p: [
+        { h: '6. Privacy contact · Operator information', p: [
           'Business name ANISOL · Representative Park Geonmin · parkpureun419@gmail.com · +82 10-4059-9485',
           'Business registration number: to be added once issued.'
         ] },
         { h: '7. Effect of this policy', p: [
-          'This policy applies from 2026-12-09. Changes are posted on the site.'
+          'This policy applies from 2026-12-14. Changes are posted on the site.'
         ] }
       ]
     }
@@ -541,60 +497,6 @@ var ISG_EN_DICT = {
   '금': 'Fri',
   '토': 'Sat',
 
-  /* ---- PRO 이용권 · 잠금 화면 (2026-12-11 — 영어판도 유료 전환) ---- */
-  'PRO 이용권': 'PRO pass',
-  'PRO 이용권 안내': 'About the PRO pass',
-  'PRO 이용권으로 열려요': 'Opens with a PRO pass',
-  'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 볼 수 있어요.':
-    'Opens with a PRO pass. For free you can use the three acne and mark concerns.',
-  '이 화면은 PRO 이용권으로 열려요.': 'This screen opens with a PRO pass.',
-  '이 고민은 PRO 이용권으로 열려요.': 'This concern opens with a PRO pass.',
-  '코드를 등록하면 이 기기에서 3개월(90일) 동안 열려 있어요.':
-    'Register a code and it opens on this device for 3 months (90 days).',
-  '이용 기간: 3개월(90일) · 코드 1개': 'Term: 3 months (90 days) · one code',
-  '이용권 코드': 'Pass code',
-  '확인': 'Check',
-  '확인 중': 'Checking',
-  '지금 누른 화면': 'The screen you came from',
-  '심화 피부 고민 질문': 'Advanced skin concerns',
-  '심화 피부·두피·바디 고민 질문': 'Advanced skin, scalp and body concerns',
-  '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스, 추천 화장품까지 58가지 고민을 함께 골라 볼 수 있어요.':
-    'Irritation and dryness, itching and heat, pores and firmness, scalp and body, eyes, hydration, barrier and oil, brightening, wrinkles, exfoliating, soothing, antioxidants, scars and cleansers — 58 concerns you can pick together.',
-  '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.':
-    'Add the creams you already own, and each concern result points to what to use first.',
-  '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.':
-    'Log a symptom emoji and what you applied each day and see the pattern on a monthly calendar.',
-  '여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.':
-    'The three acne and mark concerns and the ingredient reference are free. The code is stored only in this browser, so register it again if you change device or after 3 months (90 days).',
-  '고민 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.':
-    'Saving a result to My Log needs a PRO pass. Register a code and your saved records appear in the calendar.',
-  '무료 고민 질문으로 돌아가기': 'Back to the free concerns',
-  '이용권 코드를 입력해 주세요.': 'Enter your pass code.',
-  '코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.':
-    'That code does not match. Check the capitals and the hyphens (-) and try again.',
-  '이미 이 기기에서 사용한 코드예요. 기간이 끝난 뒤에는 새 이용권 코드로 등록해 주세요.':
-    'This code has already been used on this device. Once it ends, register a new pass code.',
-  '새 이용권을 입력해 주세요': 'Enter a new pass',
-  'PRO 이용권 코드를 확인하는 중이에요': 'Checking your PRO code',
-  '내 기록은 PRO 이용권으로 열려요': 'My Log opens with a PRO pass',
-  '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요': 'Your pass has expired · enter a new code',
-  '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.': 'Your 3-month pass has expired. Enter a new pass code.',
-  '코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.': 'We could not check the code. Please try again in a moment.',
-  '판매 페이지 준비 중': 'Sales page coming soon',
-  '코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램': 'If you have a code, enter it above. For pass questions, message',
-  ' DM으로 주세요.': ' on Instagram.',
-  '결제는 Google Play를 통해 처리되며, 환불은 Google Play 고객센터에서 요청할 수 있습니다':
-    'Payment is handled by Google Play; refunds can be requested from Google Play support.',
-  'Google Play로 결제': 'Pay with Google Play',
-  'Google Play 결제 완료 · 이 브라우저에는 저장하지 못했어요':
-    'Google Play payment complete · could not be saved in this browser',
-  'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요':
-    'Your 3-month PRO pass is open · could not be saved in this browser',
-  '결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.':
-    'Payment could not start. Please try again in a moment.',
-  '결제를 취소했어요. 필요할 때 다시 눌러 주세요.': 'Payment cancelled. Tap again whenever you like.',
-  '결제를 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.': 'Payment did not go through. Please try again in a moment.',
-
   /* ---- 내 기록·달력 ---- */
   '이 날의 증상': 'Symptoms that day',
   '기록 없음': 'No record',
@@ -640,12 +542,10 @@ var ISG_EN_DICT = {
   '같은 날 겹치지 말고 격일로 나눠 쓰세요.': 'Do not use both on the same day; alternate days.',
 
   /* ---- 이용약관 진입 ---- */
-  '으로 열려요.': '.',
   '고른 고민을 한 번에 정리했어요': 'All your concerns in one plan',
   '성분 충돌 경고': 'Ingredient conflict warning',
   '아침·저녁으로 시간을 나눠 바르세요.': 'Split them between morning and evening.',
-  '필요': 'needed',
-  '이용약관·환불정책': 'Terms · Refunds',
+  '이용약관': 'Terms',
   '개인정보 처리방침': 'Privacy Policy',
   '돌아가기': 'Back',
   '모든 기록과 제품함은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않습니다.':
@@ -733,28 +633,9 @@ var ISG_I18N = (function () {
     if ((m = s.match(/^고른 고민 (\d+)가지를 한 번에 정리했어요\.$/))) return 'All ' + m[1] + ' concerns in one plan.';
     if ((m = s.match(/^(\d{2})\.(\d{2}) 체크$/))) return m[1] + '.' + m[2] + ' checked';
     if ((m = s.match(/^외 (\d+)개 조합 더 주의$/))) return 'and ' + m[1] + ' more pairs to watch';
-    /* 가격 — 상품 가격(원)·이용권 구매 문구 */
+    /* 가격 — 상품 가격(원) */
     if ((m = s.match(/^([\d,]+)원$/))) return '₩' + m[1];
     if ((m = s.match(/^\(([\d,]+)원\)$/))) return '(₩' + m[1] + ')';
-    if ((m = s.match(/^PRO 이용권 구매 \(3개월 · (.+)\)$/))) return 'Buy a PRO pass (3 months · ' + m[1] + ')';
-    /* 이용권·잠금 */
-    if ((m = s.match(/^PRO 3개월 이용권이 열렸어요 · 남은 기간 D-(\d+)$/))) return 'Your 3-month PRO pass is open · D-' + m[1] + ' left';
-    if ((m = s.match(/^Google Play 결제 완료 · PRO 3개월 이용권 D-(\d+)$/))) return 'Google Play payment complete · PRO for ' + m[1] + ' days';
-    if ((m = s.match(/^PRO 이용권으로 열려요 · D-(\d+)$/))) return 'PRO pass · D-' + m[1];
-    if ((m = s.match(/^이용 중 \(남은 기간: D-(\d+)\)$/))) return 'active (D-' + m[1] + ' left)';
-    if ((m = s.match(/^이 브라우저에 저장해 둔 기록이 (\d+)일 있어요\. 코드를 등록하면 그대로 이어서 볼 수 있어요\.$/))) {
-      return 'You have ' + m[1] + ' day(s) of records in this browser. Register a code to pick them up where you left off.';
-    }
-    if ((m = s.match(/^이 브라우저 제품함에 담아 둔 제품이 (\d+)개 있어요\. 코드를 등록하면 그대로 이어서 쓸 수 있어요\.$/))) {
-      return 'You have ' + m[1] + ' product(s) in My Shelf in this browser. Register a code to keep using them.';
-    }
-    /* 잠금 화면 — “고민 이름”이 앞에 붙은 안내 문장 */
-    if ((m = s.match(/^‘(.+)’ 고민은 PRO 이용권으로 열려요\. 무료로는 여드름·흔적 \d+가지 고민을 볼 수 있어요\.$/))) {
-      return 'The “' + m[1] + '” concern opens with a PRO pass. For free you can use the three acne and mark concerns.';
-    }
-    if ((m = s.match(/^여드름·흔적 (\d+)가지는 무료로 볼 수 있어요\. 나머지 (\d+)가지 고민은$/))) {
-      return 'The ' + m[1] + ' acne and mark concerns are free. The other ' + m[2] + ' open with a ';
-    }
     /* 개수 */
     if ((m = s.match(/^보유 (\d+)개$/))) return m[1] + ' owned';
     if ((m = s.match(/^(\d+)개$/))) return m[1];
@@ -786,7 +667,6 @@ var ISG_I18N = (function () {
 
   /* 문장 안에 섞여 사전에 없는 조각 — 특수 치환 (긴 것부터) */
   var SUBS = [
-    [' — PRO 이용권 필요', ' — PRO pass needed'],
     [' 추천', ' — guidance'],
     [' 케어', ' — care'],
     [' · 기록 없음', ' · no record'],

@@ -27,8 +27,6 @@ var FLOW = {
       sub: '해당되는 고민을 모두 골라 주세요 (1개 이상)',
       multi: true,
       /* 목록이 길어져 열다섯 묶음으로 나눕니다 (id 순서는 그대로)
-         pro: true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-         무료는 여드름·흔적(acne) 3개뿐이고, 나머지 48개는 PRO입니다.
          '눈 · 눈가 케어'는 안구건조 항목 하나만 놓은 독립 묶음,
          '수분 · 보습 성분'은 수분 케어 성분 9종으로 들어가는 독립 묶음,
          '장벽 · 유분 보호 성분'은 장벽·유분 보호 성분 9종으로 들어가는 독립 묶음,
@@ -38,26 +36,26 @@ var FLOW = {
          맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
-        { id: 'rash', label: '발진 · 모낭 트러블', pro: true },
-        { id: 'scar', label: '흉터 · 자국 케어', pro: true },
-        { id: 'care', label: '자극 · 건조 · 민감', pro: true },
-        { id: 'itch', label: '가려움 · 열감', pro: true },
-        { id: 'pore', label: '모공 · 결 · 탄력', pro: true },
-        { id: 'body', label: '두피 · 바디 케어', pro: true },
-        { id: 'eye', label: '눈 · 눈가 케어', pro: true },
-        { id: 'eyeskin', label: '눈가 잔주름 · 다크서클', pro: true },
-        { id: 'hyd', label: '수분 · 보습 성분', pro: true },
-        { id: 'barrier', label: '장벽 · 유분 보호 성분', pro: true },
-        { id: 'brite', label: '미백 · 색소침착 관리 성분', pro: true },
-        { id: 'wr', label: '주름 · 탄력 관리 성분', pro: true },
-        { id: 'ex', label: '각질 · 모공 관리 성분', pro: true },
-        { id: 'so', label: '진정 · 민감 피부 성분', pro: true },
-        { id: 'ao', label: '항산화 · 보호 성분', pro: true },
+        { id: 'rash', label: '발진 · 모낭 트러블' },
+        { id: 'scar', label: '흉터 · 자국 케어' },
+        { id: 'care', label: '자극 · 건조 · 민감' },
+        { id: 'itch', label: '가려움 · 열감' },
+        { id: 'pore', label: '모공 · 결 · 탄력' },
+        { id: 'body', label: '두피 · 바디 케어' },
+        { id: 'eye', label: '눈 · 눈가 케어' },
+        { id: 'eyeskin', label: '눈가 잔주름 · 다크서클' },
+        { id: 'hyd', label: '수분 · 보습 성분' },
+        { id: 'barrier', label: '장벽 · 유분 보호 성분' },
+        { id: 'brite', label: '미백 · 색소침착 관리 성분' },
+        { id: 'wr', label: '주름 · 탄력 관리 성분' },
+        { id: 'ex', label: '각질 · 모공 관리 성분' },
+        { id: 'so', label: '진정 · 민감 피부 성분' },
+        { id: 'ao', label: '항산화 · 보호 성분' },
 
-        { id: 'inner', label: '이너뷰티 · 피부 영양제', pro: true },
+        { id: 'inner', label: '이너뷰티 · 피부 영양제' },
 
-        { id: 'wash', label: '세안제 · 클렌징', pro: true },
-        { id: 'tools', label: '뷰티 디바이스 · 도구', pro: true }
+        { id: 'wash', label: '세안제 · 클렌징' },
+        { id: 'tools', label: '뷰티 디바이스 · 도구' }
       ],
       /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
          카드를 누르면 그 카테고리의 고민 목록이 열리고, `← 카테고리`로 돌아옵니다.
@@ -5712,7 +5710,7 @@ var ROUTINE_BASE = {
    성분 제품)가 깨집니다. 세안제를 독립 묶음으로 둔 것과 같은 이유로, 홈 카테고리 하나와
    전용 배열 COSMETIC_PICKS로 둡니다. 링크는 모두 쿠팡 파트너스 단축 링크(2026-12-12 발급). */
 
-FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 추천 화장품', pro: true });
+FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 추천 화장품' });
 
 FLOW.steps.q1.categories.push({ id: 'cosmetic', label: '추천 화장품', emoji: '🧴', hint: '파데프리 · 톤업 선크림', options: ['cosmetic-pick'] });
 
@@ -6046,10 +6044,10 @@ var FLOW = {
         { id: 'so', label: 'Soothing & sensitive skin ingredients' },
         { id: 'ao', label: 'Antioxidant & protective ingredients' },
 
-        { id: 'inner', label: 'Inner beauty · supplements', pro: true },
+        { id: 'inner', label: 'Inner beauty · supplements' },
 
         { id: 'wash', label: 'Cleansers' },
-        { id: 'tools', label: 'Beauty devices & tools', pro: true }
+        { id: 'tools', label: 'Beauty devices & tools' }
       ],
       /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
          Care & Actives). Tapping a card opens that category's concerns and
@@ -10703,10 +10701,7 @@ var ROUTINE_BASE = {
    영어판이 만들어진 뒤(12/09 15:07) 한국어판에 더해진 접촉성 피부염 4 · 모낭염 3 ·
    결절·낭종 1, 고민 질문 2개(q2cd·q2fo), 복합 전략 1개, 기록 상태 4개를 같은 자리에 넣습니다. */
 
-FLOW.steps.q1.groups.splice(1, 0, { id: 'rash', label: 'Rash & follicle trouble', pro: true });
-
-/* 무료/PRO 구분은 언어와 무관하게 같아야 합니다 — 한국어판과 같이 여드름·흔적(acne)만 무료입니다. */
-FLOW.steps.q1.groups.forEach(function (g) { if (g.id !== 'acne') g.pro = true; });
+FLOW.steps.q1.groups.splice(1, 0, { id: 'rash', label: 'Rash & follicle trouble' });
 
 FLOW.steps.q1.options.splice(3, 0,
   { id: 'contactderm', label: 'Only where something touched is red and stinging', short: 'Contact dermatitis', icon: 'blush', thumb: 'cd', group: 'rash', next: 'q2cd' },
@@ -11219,7 +11214,7 @@ LOG_STATES.splice(LOG_STATES.indexOf('itch-follicle') + 1, 0, 'cd-face', 'foll-s
 FLOW.steps.q1.groups.splice((function () {
   for (var i = 0; i < FLOW.steps.q1.groups.length; i++) if (FLOW.steps.q1.groups[i].id === 'rash') return i + 1;
   return 0;
-})(), 0, { id: 'scar', label: 'Scars & marks care', pro: true });
+})(), 0, { id: 'scar', label: 'Scars & marks care' });
 
 FLOW.steps.q1.options.push({ id: 'scar-raised', label: 'A mark still red or raised after more than a week', short: 'Raised scar', icon: 'line', group: 'scar', hint: 'Scar after a week', result: 'scar-raised' });
 
@@ -11325,7 +11320,7 @@ Object.keys(EN_HOME_EXTRA).forEach(function (id) { HOME[id] = EN_HOME_EXTRA[id];
    The Korean app lists the actual Coupang products; the English app keeps the same
    structure with Amazon search links, like the rest of the English product list. */
 
-FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 Sunscreen picks', pro: true });
+FLOW.steps.q1.groups.push({ id: 'cosmetic', label: '🧴 Sunscreen picks' });
 FLOW.steps.q1.categories.push({ id: 'cosmetic', label: 'Sunscreen picks', emoji: '🧴', hint: 'Foundation-free · tone-up', options: ['cosmetic-pick'] });
 FLOW.steps.q1.options.push({ id: 'cosmetic-pick', label: 'Which foundation-free or tone-up sunscreen should I buy?', short: 'Sunscreen picks', icon: 'shield', group: 'cosmetic', hint: 'Fungal · bacterial · both · cleansers', next: 'q2cp' });
 

@@ -9,7 +9,6 @@
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
-  var PRO_PRICE = '12,900원';              /* 3개월(90일) 이용권 (2026-12-11 가격 변경) */
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
 
   /* ---------------- 언어 (한국어 · English 한 앱) ----------------
@@ -48,23 +47,6 @@
     ex: '',          /* 펼친 각질·모공 성분 id ('' = 모두 접힘) */
     so: '',          /* 펼친 진정·민감 성분 id ('' = 모두 접힘) */
     ao: '',          /* 펼친 항산화·보호 성분 id ('' = 모두 접힘) */
-    pro: false,      /* PRO 이용권 해제됨 (제품함·내 기록) */
-    proInfo: null,   /* 이용권 기록 { v, m:'term', a:시작시각, e:만료시각 } */
-    proNotice: '',   /* 이용권 만료 등 상태 안내 문구 */
-    proDraft: '',    /* 이용권 코드 입력 초안 */
-    proMsg: '',      /* 코드 확인 안내 문구 */
-    proMsgType: '',  /* 'err' | '' */
-    proBusy: false,  /* 코드 확인 중 */
-    playBusy: false, /* Google Play 결제 진행 중 */
-    playMsg: '',     /* Play 결제 안내 문구 */
-    lockHint: '',    /* 잠금 화면에 띄울 맥락 안내 ('save' | 'concern') */
-    lockConcern: '', /* 잠긴 고민을 눌렀을 때 잠금 화면에 보여 줄 고민 이름 */
-    lockConcernId: '', /* 그 고민 id — 코드를 열면 바로 골라 줍니다 */
-    lockQuiz: false, /* 고민 질문 잠금 화면을 보는 중 */
-    proPage: false,  /* 무료 체험 중에도 열 수 있는 PRO 이용권 안내(코드 등록·구매) 화면 */
-    prompt: false,   /* 2분 맘보기 뒤 72시간 시작 확인 시트 */
-    promptOff: false,/* 이번 화면에서 확인 시트를 닫았는지 */
-    freeState: '',   /* 배너 상태('preview' | 'trial' | 'idle' | 'ended' | 'pro') — 바뀔 때만 다시 그림 */
     legal: '',       /* 이용약관·개인정보 처리방침 화면 ('terms' | 'privacy' | '') */
     panel: false,    /* 맞춤 보기(글자 크기·컬러 테마) 시트를 연 상태 */
     mycKey: '',      /* 방금 담은 내 고민 조합 (같은 조합은 다시 저장하지 않음) */
@@ -107,10 +89,8 @@
 
   /* 지금 화면이 바뀔 때만 단계 이벤트를 보냅니다 (다시 그릴 때 중복 0). */
   function trackView() {
-    var lock = !proOpen() && (S.lockQuiz || S.tab === 'kit' || S.tab === 'log');
     var key;
     if (S.legal) key = 'legal';
-    else if (lock) key = 'lock';
     else if (S.tab === 'table') key = 'table';
     else if (S.stage === 'result') key = 'result';
     else if (S.stage === 'ask') key = 'ask';
@@ -483,8 +463,6 @@
     opts = opts || {};
     var changed = lang !== LANG;
     useLang(lang);
-    syncProBody();      /* 영어는 잠금이 없으니 탭 자물쇠도 함께 감춥니다 */
-    syncLangLocks();    /* 언어마다 다른 잠금을 그 언어의 방침에 맞춥니다 */
     if (!opts.keepSaved) {
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* 저장 못 해도 화면은 바뀝니다 */ }
     }
@@ -1214,103 +1192,6 @@
     return '<span class="spark s1">' + SPARK + '</span><span class="spark s2">' + SPARK + '</span>';
   }
 
-  /* ---------------- 무료 체험 배너 · 2분 확인 (2026-12-11 사용자 지시) ----------------
-     · 처음 2분: `🎁 전체 기능 2분 맘보기 중 · 남은 시간 M분 SS초`
-     · 72시간 체험 중: `🎁 72시간 무료 체험 중 · 남은 시간 XX시간 XX분` + 이용권 코드 등록 버튼
-     · 시작 전/닫은 뒤: `🎁 72시간 무료 체험` + `72시간 무료 시작하기` 버튼
-     · 체험 끝: `무료 체험 종료 · PRO 이용권(12,900원 / $9.99)` + 이용권 보기
-     2분이 지나면 확인 시트(`viewTrialAsk`)를 한 번 띄웁니다. */
-  function freeHidden() {
-    try { return sessionStorage.getItem(FREE_HIDE_KEY) === '1'; } catch (e) { return false; }
-  }
-
-  function trialAskDismissed() {
-    try { localStorage.setItem(PROMPT_KEY, '1'); } catch (e) { /* 저장 안 돼도 이번 화면만 닫습니다 */ }
-  }
-
-  /* 남은 시간 문구 — 체험은 시간·분, 맘보기는 분·초 */
-  function trialLeftText(left) {
-    var f = UI.free || {};
-    var hh = Math.floor(left / 3600000);
-    var mm = Math.floor((left % 3600000) / 60000);
-    return String(f.left || '남은 시간 {h}시간 {m}분')
-      .replace('{h}', hh).replace('{m}', (mm < 10 ? '0' + mm : String(mm)));
-  }
-
-  function previewLeftText(left) {
-    var f = UI.free || {};
-    var mm = Math.floor(left / 60000);
-    var ss = Math.floor((left % 60000) / 1000);
-    return String(f.previewLeft || '남은 시간 {m}분 {s}초')
-      .replace('{m}', mm).replace('{s}', (ss < 10 ? '0' + ss : String(ss)));
-  }
-
-  function freeBar() {
-    var f = UI.free || {};
-    if (isPro()) return '';
-    if (previewOpen()) {
-      return '<div class="freebar" role="status" aria-live="polite">' +
-        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.preview || '') + '</b>' +
-        '<span class="freebar-dot" aria-hidden="true">·</span>' +
-        '<span class="freebar-left" id="freeLeft" data-free-kind="preview">' + esc(previewLeftText(previewLeft())) + '</span></p>' +
-        '<button type="button" class="freebar-btn" data-act="trial-start">' + esc(f.start || '') + '</button>' +
-        '</div>';
-    }
-    if (trialOpen()) {
-      return '<div class="freebar" role="status" aria-live="polite">' +
-        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.badge || '') + '</b>' +
-        '<span class="freebar-dot" aria-hidden="true">·</span>' +
-        '<span class="freebar-left" id="freeLeft" data-free-kind="trial">' + esc(trialLeftText(trialLeft())) + '</span></p>' +
-        '<button type="button" class="freebar-btn" data-act="pro-page">' + esc(f.cta || '') + '</button>' +
-        '</div>';
-    }
-    if (trialOfferable()) {
-      return '<div class="freebar" role="status">' +
-        '<p class="freebar-t"><b class="freebar-b">🎁 ' + esc(f.offer || '') + '</b></p>' +
-        '<button type="button" class="freebar-btn" data-act="trial-start">' + esc(f.start || '') + '</button>' +
-        '</div>';
-    }
-    if (freeHidden()) return '';
-    return '<div class="freebar ended" role="status">' +
-      '<p class="freebar-t"><span class="freebar-b">' +
-      esc(String(f.ended || '').replace('{price}', UI.proPrice)) + '</span></p>' +
-      '<button type="button" class="freebar-btn" data-act="pro-page">' + esc(f.endedCta || '') + '</button>' +
-      '<button type="button" class="freebar-x" data-act="free-hide" aria-label="' + esc(f.close || '닫기') + '">×</button>' +
-      '</div>';
-  }
-
-  /* 2분 확인 시트 — 시작하면 72시간, `나중에`면 무료 3종만 */
-  function viewTrialAsk() {
-    var t = UI.trialAsk || {};
-    return '<div class="trial-ask" role="dialog" aria-modal="true" aria-labelledby="trialAskT">' +
-      '<div class="trial-ask-sheet">' +
-      '<span class="trial-ask-gift" aria-hidden="true">🎁</span>' +
-      '<h2 class="trial-ask-t" id="trialAskT">' + esc(t.title || '') + '</h2>' +
-      '<p class="trial-ask-n">' + esc(t.note || '') + '</p>' +
-      '<button type="button" class="trial-ask-go" data-act="trial-start">' + esc(t.start || '') + '</button>' +
-      '<button type="button" class="trial-ask-later" data-act="trial-later">' + esc(t.later || '') + '</button>' +
-      '</div></div>';
-  }
-
-  /* 30초마다 남은 시간만 다시 셈 — 상태가 바뀌면(2분 종료·체험 종료) 화면을 다시 그립니다. */
-  function tickFreeBar() {
-    if (typeof document === 'undefined' || !document.getElementById) return;
-    var state = freeState();
-    if (state !== S.freeState) { S.freeState = state; render(true); return; }
-    var el = document.getElementById('freeLeft');
-    if (!el) return;
-    if (state === 'preview') el.textContent = previewLeftText(previewLeft());
-    else if (state === 'trial') el.textContent = trialLeftText(trialLeft());
-  }
-
-  function freeState() {
-    if (isPro()) return 'pro';
-    if (previewOpen()) return 'preview';
-    if (trialOpen()) return 'trial';
-    if (trialEnded()) return 'ended';
-    return 'idle';
-  }
-
   function mast() {
     return '<header class="mast mini">' +
       mastTop() +
@@ -1351,102 +1232,6 @@
     return '';
   }
 
-  /* ---------------- Q1 잠금 (무료 3 · PRO 48, 한·영 동일) --------------
-
-     FLOW.steps.q1.groups[].pro 가 true 인 묶음은 PRO 이용권이 있어야 고를 수 있습니다.
-     두 언어 모두 여드름·흔적(acne) 3개만 무료, 나머지 48개는 PRO입니다.
-     (2026-12-11 사용자 지시 — 영어판도 3개월 $9.99 유료로 전환)
-     판정은 아래 proOpen() 하나만 봅니다. */
-
-  function groupIsPro(g) {
-    var gs = FLOW.steps.q1.groups || [];
-    for (var i = 0; i < gs.length; i++) if (gs[i].id === g) return !!gs[i].pro;
-    return false;
-  }
-
-  function concernLocked(id) {
-    var o = q1Option(id);
-    return !!(o && groupIsPro(o.group) && !proOpen());
-  }
-
-  /* 잠긴 고민을 눌렀을 때(또는 내부 경로로 들어왔을 때) PRO 안내 화면으로 */
-  function openConcernLock(id) {
-    var o = q1Option(id);
-    S.lockConcernId = o ? o.id : '';
-    S.lockConcern = o ? o.label : '';
-    S.lockHint = o ? 'concern' : '';
-    S.lockQuiz = true;
-    S.tab = 'pick';
-    render();
-  }
-
-  /* 진입 가드 — 비PRO 상태에서 주소 해시·내부 호출로 잠긴 고민/결과에
-     바로 들어오려 하면 PRO 안내로 보냅니다. */
-
-  function chainResultIds(start) {
-    var out = [], seen = {};
-    function walk(stepId) {
-      if (!stepId || !FLOW.steps[stepId] || seen[stepId]) return;
-      seen[stepId] = true;
-      var step = FLOW.steps[stepId];
-      for (var i = 0; i < step.options.length; i++) {
-        var o = step.options[i];
-        if (typeof o.result === 'string') out.push(o.result);
-        if (o.map && o.map.to) {
-          for (var k in o.map.to) { if (o.map.to[k]) out.push(o.map.to[k]); }
-        }
-        if (o.next) walk(o.next);
-      }
-    }
-    walk(start);
-    return unique(out);
-  }
-
-  function resultGroups() {
-    var map = {}, opts = q1Options();
-    for (var i = 0; i < opts.length; i++) {
-      /* 한 단계 없이 바로 결과로 가는 고민(예: 겨드랑이 착색·튼살)도 있습니다. */
-      var ids = opts[i].result ? [opts[i].result] : chainResultIds(opts[i].next);
-      for (var k = 0; k < ids.length; k++) {
-        if (!map[ids[k]]) map[ids[k]] = [];
-        if (map[ids[k]].indexOf(opts[i].group) === -1) map[ids[k]].push(opts[i].group);
-      }
-    }
-    return map;
-  }
-
-  function hashLockedTarget() {
-    var h = (typeof location !== 'undefined' && location.hash) ? String(location.hash) : '';
-    if (!h) return '';
-    var m = h.replace(/^#\/?/, '').match(/^(?:q1|q|concern|pick|result|r)\s*[=\/:]\s*([a-z0-9_-]+)/i);
-    if (!m) return '';
-    var key = String(m[1]).toLowerCase();
-    var o = q1Option(key);
-    if (o) return groupIsPro(o.group) ? key : '';
-    var groups = resultGroups()[key];
-    if (!groups || !groups.length) return '';
-    for (var i = 0; i < groups.length; i++) if (groupIsPro(groups[i])) return key;
-    return '';
-  }
-
-  function guardEntry() {
-    if (proOpen()) return false;
-    var key = hashLockedTarget();
-    if (!key) return false;
-    var o = q1Option(key);
-    S.lockConcernId = o ? o.id : '';
-    S.lockConcern = o ? o.label : '';
-    S.lockHint = o ? 'concern' : 'result';
-    S.lockQuiz = true;
-    S.tab = 'pick';
-    try {
-      if (typeof history !== 'undefined' && history.replaceState) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    } catch (e) { /* 주소를 못 바꿔도 잠금 화면은 그대로 */ }
-    return true;
-  }
-
   function orderPicks(list) {
     var order = [];
     var opts = q1Options();
@@ -1472,7 +1257,6 @@
   function queueFor(picked) {
     var out = [];
     for (var i = 0; i < picked.length; i++) {
-      if (concernLocked(picked[i])) continue;
       var o = q1Option(picked[i]);
       if (!o || !o.next) continue;
       var ch = chainOf(o.next);
@@ -1512,7 +1296,6 @@
 
   function togglePick(id) {
     if (!q1Option(id)) return;
-    if (concernLocked(id)) { openConcernLock(id); return; }
     var i = S.picked.indexOf(id);
     if (i > -1) S.picked.splice(i, 1);
     else { S.picked.push(id); track('skin-start', true); }   /* 진단 시작 — 첫 고민 선택 */
@@ -1570,12 +1353,7 @@
   }
 
   function goNext() {
-    var locked = '';
     S.q1cat = '';   /* 세부 질문에 들어가면 다시 다섯 카테고리 첫 화면부터 */
-    for (var li = 0; li < S.picked.length; li++) {
-      if (concernLocked(S.picked[li])) { locked = S.picked[li]; break; }
-    }
-    if (locked) { openConcernLock(locked); return; }
     var q = queue();
     if (!q.length) {
       /* 세부 질문 없이 바로 결과가 나오는 고민만 골랐을 때 */
@@ -1690,7 +1468,6 @@
 
   /* 고른 고민 하나가 도착하는 결과 id */
   function resolveItem(itemId) {
-    if (concernLocked(itemId)) return '';
     var o = q1Option(itemId);
     if (o && o.result && !o.next) return o.result;   /* 세부 질문 없는 한 단계 고민 */
     if (!o || !o.next) return '';
@@ -3771,13 +3548,13 @@
       legalLinksHtml();
   }
 
-  /* ---------------- 이용약관·환불정책 · 개인정보 처리방침 (2026-12-09 추가) ----------------
+  /* ---------------- 이용약관 · 개인정보 처리방침 (2026-12-09 추가 · 2026-12-14 전면 무료 반영) ----------------
 
      운영자: ANISOL · 문의: parkpureun419@gmail.com
-     화면 아래 링크(footNote)와 PRO 구매 안내에서 열립니다. */
+     화면 아래 링크(footNote)와 제품함·내 기록 아래에서 열립니다. */
 
   var LEGAL_META = {
-    terms: { k: 'TERMS · REFUND', h: '이용약관 · 환불정책' },
+    terms: { k: 'TERMS', h: '이용약관' },
     privacy: { k: 'PRIVACY', h: '개인정보 처리방침' }
   };
 
@@ -3787,32 +3564,18 @@
     terms: [
       { h: '제1조 서비스 내용', p: [
         'ANISOL SKIN GUIDE(https://anisolco.github.io/Skin-Care/)는 피부 고민을 고르면 연고·성분·홈케어·아침저녁 루틴을 정리해 주는 참고용 웹 가이드입니다. 운영은 ANISOL이 하며, 문의는 ' + LEGAL_CONTACT + ' 으로 받습니다.',
-        '무료로는 여드름·흔적 고민 3가지 질문과 연고·성분표(성분 54종)를 쓸 수 있습니다. PRO 이용권을 등록하면 나머지 58가지 고민 질문과 내 제품함, 내 기록(달력)을 쓸 수 있습니다.'
+        '앱의 모든 화면 — 61가지 고민 질문, 연고·성분표, 내 제품함, 내 기록(달력) — 을 로그인 없이 무료로 쓸 수 있고, 기능 제한은 없습니다.'
       ] },
-      { h: '제2조 이용권 (3개월 · ' + PRO_PRICE + ')', p: [
-        'PRO 이용권은 3개월(90일) ' + PRO_PRICE + '이며, 코드를 등록한 브라우저 1곳에서 등록한 때부터 90일 동안 열립니다.',
-        '기기를 바꾸거나 브라우저 기록을 지우면 코드를 다시 등록해야 합니다. 이미 사용한 코드는 같은 기기에서 다시 등록되지 않고, 연장은 새 코드로만 됩니다.',
-        '이용권 코드는 1인 1매 기준이며 제3자에게 공유하거나 판매할 수 없습니다.'
-      ] },
-      { h: '제3조 결제와 코드 발급', p: [
-        '구매는 신청서(구글 폼)에서 카카오페이로 ' + PRO_PRICE + '을 송금하고 송금자명과 받을 이메일을 적는 순서로 진행됩니다.',
-        '입금이 확인되면 신청서에 적어 주신 이메일로 이용권 코드를 보내 드립니다.'
-      ] },
-      { h: '제4조 청약철회 · 환불', p: [
-        '이용권 코드를 보내 드리기 전에는 언제든지 전액 환불해 드립니다.',
-        '코드를 입력해 활성화한 뒤에는 디지털 콘텐츠를 이미 사용한 것으로 보아 환불이 제한됩니다. 다만 서비스 오류로 열리지 않거나 정상적으로 쓸 수 없는 경우에는 남은 기간에 비례해 환불하거나 새 코드로 다시 안내해 드립니다.',
-        '환불을 원하시면 ' + LEGAL_CONTACT + ' 으로 신청하실 때 적은 이메일·입금자명·송금일을 적어 보내 주세요. 내용을 확인한 뒤 환불 절차를 안내해 드립니다.'
-      ] },
-      { h: '제5조 서비스의 성격과 한계', p: [
+      { h: '제2조 서비스의 성격과 한계', p: [
         '이 서비스는 의학적 진단·처방이 아닌 성분·루틴 참고 가이드입니다. 피부 질환이 의심되거나 증상이 심하면 의료기관(피부과) 진료를 먼저 받으세요.',
         '성분·제품 정보와 가격은 판매처 사정에 따라 달라질 수 있고, 제품 구매 계약은 판매처의 약관을 따릅니다.',
         '제품 링크에는 쿠팡 파트너스·네이버 쇼핑 커넥트 등 대가성 광고(제휴) 링크가 포함될 수 있으며, 이 경우 운영자가 일정 수수료를 받습니다. 구매 가격은 이용자에게 같습니다.'
       ] },
-      { h: '제6조 서비스 변경·중단', p: [
-        '운영자는 서비스 내용을 바꾸거나 중단할 수 있으며, 중요한 변경은 사이트에 미리 알립니다. 부득이하게 서비스를 중단하는 경우에는 남은 이용 기간에 대해 환불 등 상응하는 조치를 합니다.'
+      { h: '제3조 서비스 변경·중단', p: [
+        '운영자는 서비스 내용을 바꾸거나 중단할 수 있으며, 중요한 변경은 사이트에 미리 알립니다.'
       ] },
-      { h: '제7조 약관의 효력과 변경', p: [
-        '이 약관은 2026-12-09부터 적용됩니다. 내용이 바뀌면 사이트에 공지하며, 이용에 중요한 변경은 시행 전에 알립니다.'
+      { h: '제4조 약관의 효력과 변경', p: [
+        '이 약관은 2026-12-14부터 적용됩니다. 내용이 바뀌면 사이트에 공지하며, 이용에 중요한 변경은 시행 전에 알립니다.'
       ] }
     ],
     privacy: [
@@ -3820,36 +3583,34 @@
         '피부 고민 선택, 내 제품함, 기록과 루틴 체크는 서버로 전송되지 않고 이용자 기기 브라우저의 저장 공간(localStorage)에만 저장됩니다. 운영자는 그 내용을 볼 수 없습니다.',
         '브라우저 기록을 지우거나 기기를 바꾸면 함께 사라지며, 운영자가 복구해 드릴 수 없습니다.'
       ] },
-      { h: '2. 이용권 구매 때 받는 정보', p: [
-        'PRO 이용권을 신청하실 때 신청서(구글 폼)로 이름, 이메일(코드를 보내 드릴 주소), 연락처(휴대전화 번호), 입금자명을 받습니다.',
-        '수집·이용 목적은 이용권 발급(입금 확인·코드 발송)과 고객 응대이며, 그 밖의 목적으로는 쓰지 않습니다.'
+      { h: '2. 따로 받는 개인정보', p: [
+        '앱은 회원가입이 없어 이름·이메일·전화번호를 받지 않습니다.',
+        '문의 메일을 보내실 때 적어 주신 주소와 내용은 답변 목적으로만 쓰고, 답변이 끝나면 지체 없이 파기합니다.'
       ] },
-      { h: '3. 보유 기간과 파기', p: [
-        '받은 정보는 이용권 발급과 고객 응대가 끝나는 때(이용권 만료 시점)까지 보관하고, 그 뒤에는 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.'
-      ] },
-      { h: '4. 제3자 제공과 처리 위탁', p: [
+      { h: '3. 제3자 제공과 처리 위탁', p: [
         '받은 정보를 마케팅이나 다른 목적으로 제3자에게 제공하지 않습니다.',
-        '신청서는 Google Forms로 접수되어 Google LLC(미국) 서버에 저장됩니다. 국외 이전: 이전받는 자 Google LLC · 이전 국가 미국 · 이전 목적 신청서 접수와 보관 · 이전 방법 정보통신망을 통한 전송.'
+        '문의 메일은 Google LLC(미국) 서비스로 주고받습니다. 국외 이전: 이전받는 자 Google LLC · 이전 국가 미국 · 이전 목적 문의 응대 · 이전 방법 정보통신망을 통한 전송.',
+        '페이지는 GitHub Pages(GitHub, Inc., 미국)로 전송되며, 앱 자체는 기록을 서버로 보내지 않습니다.'
       ] },
-      { h: '5. 이용자의 권리', p: [
+      { h: '4. 이용자의 권리', p: [
         '언제든지 본인 정보의 열람·정정·삭제·처리 정지를 ' + LEGAL_CONTACT + ' 으로 요청할 수 있고, 확인한 뒤 지체 없이 처리합니다.'
       ] },
-      { h: '6. 쿠키와 추적 · 방문 통계', p: [
+      { h: '5. 쿠키와 추적 · 방문 통계', p: [
         '이 사이트는 쿠키를 쓰지 않습니다. 방문 통계는 쿠키나 개인 식별자 없이 GoatCounter(goatcounter.com)로 페이지 경로와 단계별 이벤트만 익명 집계하며, 이름·이메일·IP 원문처럼 개인을 알아볼 수 있는 정보는 저장하지 않습니다. 제품 링크를 눌러 쿠팡·네이버·아마존으로 이동하면 그 판매처의 쿠키 정책이 적용됩니다.'
       ] },
-      { h: '7. 개인정보 보호책임자 · 판매자 정보', p: [
+      { h: '6. 개인정보 보호책임자 · 운영자 정보', p: [
         '상호 ANISOL · 대표 박건민 · ' + LEGAL_CONTACT + ' · 010-4059-9485',
         '사업자등록번호는 발급 확인 후 추가로 기재합니다.'
       ] },
-      { h: '8. 방침의 효력', p: [
-        '이 방침은 2026-12-10부터 적용됩니다. 내용이 바뀌면 사이트에 공지합니다.'
+      { h: '7. 방침의 효력', p: [
+        '이 방침은 2026-12-14부터 적용됩니다. 내용이 바뀌면 사이트에 공지합니다.'
       ] }
     ]
   };
 
   function legalLinksHtml(cls) {
     return '<p class="legal-links' + (cls ? ' ' + cls : '') + '">' +
-      '<button type="button" class="legal-link" data-act="legal" data-val="terms">이용약관·환불정책</button>' +
+      '<button type="button" class="legal-link" data-act="legal" data-val="terms">이용약관</button>' +
       '<span class="legal-dot" aria-hidden="true">·</span>' +
       '<button type="button" class="legal-link" data-act="legal" data-val="privacy">개인정보 처리방침</button>' +
       '</p>';
@@ -3867,7 +3628,7 @@
       '<span class="wm">ANISOL SKIN GUIDE</span><span class="mast-sub">' + esc(meta.k) + '</span>' +
       viewSwitch() + '</div>' +
       '<h1 class="mast-h">' + esc(meta.h) + '</h1>' +
-      '<p class="mast-p">시행일 2026-12-10 · 운영 ANISOL · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
+      '<p class="mast-p">시행일 2026-12-14 · 운영 ANISOL · 문의 ' + esc(LEGAL_CONTACT) + '</p>' +
       '</header>');
 
     out.push('<section class="legal" aria-label="' + esc(meta.h) + '">');
@@ -3878,7 +3639,7 @@
     });
     out.push('</section>');
 
-    out.push('<button type="button" class="pro-back" data-act="legal-back">돌아가기</button>');
+    out.push('<button type="button" class="back-btn" data-act="legal-back">돌아가기</button>');
     return '<div class="view legal-view">' + out.join('') + '</div>';
   }
 
@@ -4036,19 +3797,10 @@
     return n;
   }
 
-  /* 카테고리 안의 고민이 모두 PRO 잠금이면 카드에 PRO 표시 (한국어 무료 사용자) */
-  function catAllLocked(cat) {
-    if (proOpen()) return false;
-    var list = catOptions(cat);
-    for (var i = 0; i < list.length; i++) if (!concernLocked(list[i].id)) return false;
-    return list.length > 0;
-  }
-
   function catCardHtml(cat) {
     var total = catOptions(cat).length, on = catPickedN(cat);
     var flag = '';
     if (on) flag = '<span class="cat-sel">' + on + '개 선택</span>';
-    else if (catAllLocked(cat)) flag = '<span class="cat-pro">' + LOCKV + ' PRO</span>';
     return '<button type="button" class="catcard' + (on ? ' on' : '') + '" data-act="q1cat" data-val="' + esc(cat.id) + '">' +
       flag +
       '<span class="cat-emoji" aria-hidden="true">' + esc(cat.emoji || '') + '</span>' +
@@ -4062,7 +3814,7 @@
   /* 고민 목록 — 한 카테고리 안에 묶음이 둘 이상일 때만 묶음 이름을 붙입니다
      (바디·두피·헤어는 '두피 · 바디 케어' 묶음을 나눈 것이라 이름이 겹칩니다). */
   function pickRowsHtml(list) {
-    var groups = [], seen = {}, i, o, on, locked;
+    var groups = [], seen = {}, i, o, on;
     for (i = 0; i < list.length; i++) {
       var g = list[i].group;
       if (g && !seen[g]) { seen[g] = 1; groups.push(g); }
@@ -4072,20 +3824,15 @@
       o = list[i];
       if (many && o.group && o.group !== lastGroup) {
         lastGroup = o.group;
-        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) +
-          (groupIsPro(o.group) && !proOpen() ? '<span class="grp-pro">' + LOCKV + ' PRO</span>' : '') + '</div>');
+        out.push('<div class="pick-group">' + esc(groupLabel(o.group)) + '</div>');
       }
       on = S.picked.indexOf(o.id) > -1;
-      locked = concernLocked(o.id);
-      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + (locked ? ' locked' : '') + '"' +
-        ' data-act="' + (locked ? 'pro-concern' : 'toggle') + '" data-val="' + esc(o.id) + '"' +
-        (locked ? ' aria-label="' + esc(o.label) + ' — PRO 이용권 필요"'
-               : ' aria-pressed="' + (on ? 'true' : 'false') + '"') + '>' +
+      out.push('<button type="button" class="opt pick-row' + (on ? ' on' : '') + '"' +
+        ' data-act="toggle" data-val="' + esc(o.id) + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
         thumbOrIco(o) +
         '<span class="opt-body"><span class="opt-label">' + esc(o.label) + '</span></span>' +
-        (locked
-          ? '<span class="pro-badge" aria-hidden="true">' + LOCKV + '<span>PRO</span></span>'
-          : '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>') +
+        '<span class="ckbox" aria-hidden="true">' + CHECKV + '</span>' +
         '</button>');
     }
     return '<div class="opts dense picklist">' + out.join('') + '</div>';
@@ -4121,24 +3868,15 @@
   }
 
   function viewQ1Home() {
-    var opts = q1Options(), cats = q1Cats(), cards = [];
-    var freeN = 0, proN = 0, i;
-    for (i = 0; i < opts.length; i++) {
-      if (groupIsPro(opts[i].group)) proN++; else freeN++;
-    }
+    var cats = q1Cats(), cards = [], i;
     var out = [];
     out.push(mast());
-    out.push(proBannerHtml());
     out.push(startCard());
     out.push(recapHtml());
     out.push('<div class="quiz">');
     out.push(barHtml());
     out.push('<h1 class="qh">' + esc(FLOW.steps.q1.q) + '</h1>');
     out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
-    if (!proOpen() && proN) {
-      out.push('<p class="pick-note">여드름·흔적 ' + freeN + '가지는 무료로 볼 수 있어요. 나머지 ' + proN +
-        '가지 고민은 <b>PRO 이용권</b>으로 열려요.</p>');
-    }
     out.push(homePicksHtml());
     for (i = 0; i < cats.length; i++) cards.push(catCardHtml(cats[i]));
     out.push('<p class="cat-lead">먼저 카테고리를 골라 주세요</p>');
@@ -5079,8 +4817,6 @@
       '<p class="mast-p">약국 연고와 성분을 한눈에.</p>' +
       '</header>');
 
-    out.push(proBannerHtml());
-
     /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
     var otcList = [], rxList = [], oi;
     for (oi = 0; oi < OINTMENTS.length; oi++) (OINTMENTS[oi].rx ? rxList : otcList).push(OINTMENTS[oi]);
@@ -5192,8 +4928,6 @@
       '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
       '</header>');
 
-    out.push(proBannerHtml());
-
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
       '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
 
@@ -5238,760 +4972,11 @@
     return '<div class="view">' + out.join('') + '</div>';
   }
 
-  /* ---------------- PRO 이용권 (고민 질문 일부 · 제품함 · 내 기록 잠금) ----------------
-
-     이용 기간은 3개월(90일)입니다. 코드를 등록한 시각을 activatedAt,
-     90일 뒤를 expiresAt으로 저장하고, expiresAt이 지나면 다시 잠급니다.
-     마스터 코드는 기간 제한 없이 계속 열려 있습니다.
-
-     공개 저장소(GitHub)에 코드 원문이 남지 않도록 이 파일에는 SHA-256 해시만 둡니다.
-     코드 원본은 저장소 밖(downloads/skin_guide_pro_codes.md)에서만 관리합니다.
-     입력한 코드는 공백 제거 + 대문자 변환 후 해시를 비교합니다. */
-
-  var PRO_KEY = 'sg_pro';                 /* 이 브라우저의 이용권 기록(JSON) */
-  var PRO_USED_KEY = 'sg_pro_used';       /* 이 브라우저에서 이미 쓴 코드 해시 */
-  var PRO_BUY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdKUp-lNpK5C1aID9OyNCUhElJXFdWHbr5l5f0JXuoeOWem3g/viewform';  /* PRO 이용권 신청 폼(구글 폼) — 비워 두면 '준비 중' 안내 */
-  var PRO_CONTACT_URL = 'https://instagram.com/minune_living';
-  var PRO_CONTACT_NAME = '@minune_living';
-  var PRO_CONTACT_MAIL = 'parkpureun419@gmail.com';   /* 영어권 이용권 문의 */
-  var PRO_TERM_DAYS = 90;                 /* 3개월 = 90일 */
-  var PRO_TERM_MS = PRO_TERM_DAYS * 24 * 60 * 60 * 1000;
-  var PRO_DAY_MS = 24 * 60 * 60 * 1000;
-
-  /* ---------------- 무료 체험 (2026-12-11 사용자 지시) ----------------
-     흐름: 처음 열면 2분 동안 전체를 그냥 보여 주고(firstSeenAt만 기록) → 2분이 지나면
-     `지금부터 72시간 무료 사용을 시작하시겠습니까?` 확인을 띄웁니다. 시작을 누른 순간을
-     trialStartedAt으로 저장해 그때부터 72시간 전체 무료, 72시간이 지나면 배포 없이
-     그대로 유료 잠금으로 돌아갑니다. 시작하지 않고 닫으면 기존 무료 3종만 열리고,
-     잠금 화면·배너에서 언제든 다시 시작할 수 있습니다. 이용권을 등록한 사람은 계속 PRO.
-     시각은 기기 시계를 쓰므로 기기 시계를 되돌리면 다시 열리지만, 서버 없이 도는 정적
-     사이트라 이 점은 감수합니다. */
-  var FIRST_KEY = 'isg_first_seen_at';      /* 처음 연 시각(ms) — 1회만 기록 */
-  var TRIAL_KEY = 'isg_trial_started_at';   /* 무료 체험을 시작한 시각(ms) — 시작 버튼을 누를 때 1회 */
-  var PROMPT_KEY = 'sg_trial_prompt';       /* 2분 뒤 확인을 `나중에`로 닫았는지(브라우저 단위) */
-  var PREVIEW_MS = 2 * 60 * 1000;           /* 처음 2분 맘보기 */
-  var TRIAL_MS = 72 * 60 * 60 * 1000;       /* 72시간 */
-  var FREE_HIDE_KEY = 'sg_free_hide';       /* 체험 종료 배너 접기(탭 단위) */
-
-  var PRO_MSG_EXPIRED = '3개월 이용권 기간이 만료되었습니다. 새 이용권을 입력해 주세요.';
-  var PRO_MSG_EXPIRED_SHORT = '이용권 기간이 만료되었어요 · 새 코드를 입력해 주세요';
-
-  /* 판매용 90일 이용권 코드 50개의 SHA-256 해시. 코드 원문은 이 저장소에 없습니다.
-     마스터 코드는 2026-12-09 폐지했습니다(공개 저장소 노출). */
-  var PRO_HASHES = [
-    '04f52a3db1a64f983a625f20f1edaa1e66015dbb079b56a16325357e37b26b88', '216a97ab3170b8318c4550908c1d99a079f61e2e01b1b82adf52f8ceb4fe1bbd', '2a4f7555eadce06fbb1712b320108c6926cb5325456b787ede6a3f40d0caf462', '41ee40513dceb7540a6ff09ef45a2757cb55636e40d027ea6ff6889cb445eda8',
-    '44009485b26bf94df5fb3220be752d97b23079deec07dc5e008af26983fa674b', '47df4e238ab301c5bc99198dfe29b5845cd4e5ad7984a760395e38e82e9af970', '5e2edb7f958e5e23136c16c0f2ad4abe73f0005e7777452f921fb66b9052c1ee', '7c03fce3b4f43db71f4ca8933a4aabae4517ec9913bbdc42b920908866a2c8c6',
-    '82377a0d47336c3a8b513f955aec1208084c32e4affdc28c0c1d169dfc6d33cc', '827b7d8aad12bfcf950cb57635fa4ff0a75e0f7dcaed9be5bb6f4e2e7a47834a', '837ee9ab3b03c55546e703c99321a3b9251d906479c56e8395172f98797a13fc', '886cc34b6d16482fafcf29e4f6cbadad7c5d5e8e5e43a1023a6b647ea748fb5a',
-    '9b185060dcd5fade12c80ccd8fe513c5c4504a45631fa45b6ffc59f7f1ef495a', '9cd3fda7be844c7eda093ad25f55671e01a6521b13b73a20c290dddc1c1086fe', 'a81aa03db1f66b0aa0ec49567506091994a0c78b770dc7cb6495be0add8a2423', 'b3e438cde166d66c8a74a3e3f765ddbfa563696dccf78f43754f575ad99aa929',
-    'bdbf96f8bbc24cbc609116db940728f6ddbe827092110766e01290cf6c700b46', 'd6233d3df2a07699b947fbd7146c3def61ca3671c0ab2569cad5dce63e274451', 'dfcb092ec534213be437854200ff7853b212fc4d71c8dff9532cc1c67abf6a75', 'e1c8c5f09973dcf573c97e9c09ee07a27b23440903a1d468a2b0052cd1ee9fd9',
-    'b8dc7063d03b88ed64331a779a92f6031274c7a690ab541ea3442cd329d42567', 'a9b18d09d2df5084015a1b1b4b09c48cd97ae03c9a615f313cc57d08c3f89544', 'eb4ed135807166eb068233afe7e375bcc78b0fd14f2ef324b6434a535fbc70d2',
-    'f0bbed1844625324aa8e02e40c5fa2e11b2f91631ca05ebad363b01f8d9bc885', 'b1d9e8e763ea278938e12e64fd4f26a461c9dcfac0dc953fa2b6dc376b9be0c2', 'bfeb72893b7660aeacfb0d8d42f89968f82d1b91234c7ca59b378df657a320ae', 'a141602c5dd051a17d6c781354a954ef0c4a47ea78c4ddb8726e0d4afcbd8095',
-    '4e471c64a7441ccd612e4fe1e4795abd094e721eabb2bd86072949d3e6999c6e', '3ab6b8361ceff7ec12bc4565a9ebd0480335028a81bb011335d46c4cbf600ee0', '9da11c58c4204cd0745bb671f8ae297484b5f286a3c1e1b3ee306f4290c13c98', 'cbe7d12eea81a54c4ce753f76eccc213288a0782d1231082d140d1902e0472d5',
-    'e6c94f413d8109783a7fe6d65d3263de3670be8bfd4f80fa213f23e02cd04489', 'c7094342ceaa17fffc5d26b4abca18e47caaa17325fd0242627bfc963ba6221e', '81d59dc508f60aab4b2108ca59ef3e49c6bacd28f0590ecb710cc1113387eac9', '05468980051b4715792e3841fc11044b4222b26a5c80aa1f2c0bd1e2e2fdd649',
-    '4605c61df9744874df12f3ecde387a23d81ca31fcfe1cff48295d3585ab0fbca', '354ebe7ccacd8469ee57904e62634de237c6708344cb89be405bceb174fe3d1c', 'a7d5c254fff94c57a9cfa2b150b7a3cbeba9a1f3c57932fa487ef3f81dbbd749', '42c303937a5414a1749da24061b48ed92abcc3e5d39955c8b098ea8305a81159',
-    'e13b13bf1756678f088683ac6a5706480da21cd1dd72ba05bef72e7e608260cd', '5e8d946587ad21d642bcde3c04b59229a36e6e0ad3e778599aa6eef488da1d63', '6f671a48c387410657c42c023d334f5a3c052686731c6f81a3f3b6cb67fa84a5', '0dd6d95d49c516dce8b39c1f338193f26d033fb59b95cc79f7c5c03cf7f13c6a',
-    'b23020af1c8d959ecec6960f7fa160f54fdd9f60524382525c7efbc0e99eb172', 'b0d26fd6d1f142754b17d08dcd52219800f2c19584c3a48497adca90c57f978e', '561bf621cd9d111108407c6117c39fbfa303de777573bf620b7725a850e7569b', 'ce3335bdea564bb6536cfde37a410825de8f4c6b83c0bc3161aac72f81d7de79',
-    '3383d8bf9d2b443a3ded09ad08de4033bf63ab9a67d923dde35307784af04ac3', '5255c1976a579bd4659179e74207f025cf949a6a1f456c085b88b1c9f5c4f0c7', 'df4beb632bb7894890d216084629bc736fa2e77cd5a7684f810042e8410e7240', '11f6899d22944eeb144333cb856ccfb870fa1b543aed9ee3f2cf0cb1eb082de8',
-    'd4863c349155a1d4b84dfd5a0d0a0d703464c187254a14a06a958f77ebec60d1', '175b8fb243a8106a5d142729d506013463376ec8b9304405b7d10e1cbdeedb1d', '578fb9d76fce2126039c5a8c077198c4faad07d33a75e428fd8fce96ecf6edd2', 'f8fa99a0adbc07130e2bcf9efb4a906abe0a985a78acc963a10304a35e1ae632',
-    '37e76daf0ca20efaaeb0740fe162369b638767000ab5ab792510b03515b3fbf9', 'f0808450cb955f001627632bd56f34f051f40b6bcdbb1d64755a722a2dffc844', 'd7b42095a502c99cbdf63f805033dbcc4886afc7198e9117bf4d6711c47c2d2c', 'eb9dd46100e0ccdfe25b6c4c0e87d0db906d1db50aea0fa9659ab117a722d7ba',
-    'f9be60a5a829a76101ba55bdfa9b360131b119fe86b0cd16613c78b88c977e30', '7d25d96bfd94bd60924410fe117b8eda8ae7e7458c29956859ee6698e0b34d78', '9a2f80c8483ed8c31be8ef15e43112f5d87776f54876762ea10ab299b5ba617e', '159ef18214e5278039cc5dd436b5beb0e6d8aeb24abe0a9d8a8184bf2d84b277',
-    'ce6d81b6dffca4d354dc0274a4683a742662dd23ada0bc61665d8ac20a4a456f', 'd6240997dc6ef79d805808461f12375c879b4015ae69b4800ccccfcc516fdf7d', '4aec414c30b5f3bb100a2daa0ca3c619021d8701b904bcee8948b2ac66f9490c', 'e1c1fd56b82d7205ca292a7b14748ec950f8a8ec613d3daf111412b03feb4710',
-    '27930cf23d19e82d6936f46d242a994a615b4f61dbe69e307c477285ab1a1fd4', '6f3852eb67cbe6d338861f557f54c9fe4ac0d6b11cf21e0fee3f296c561f95ec', 'c84a2e0149a0ec22b0cc73cae4232b709572e93813a7f16fa059c6eb0de72dd2'
-  ];
-
-  var PRO_TITLES = { quiz: '심화 피부 고민 질문', kit: '내 제품함', log: '내 기록' };
-
-  /* ---------------- Google Play 인앱결제 (Digital Goods API + PaymentRequest) ----------------
-
-     일반 브라우저에서는 아무 것도 달라지지 않는다. 'getDigitalGoodsService'가 있는 환경
-     (플레이 스토어에서 설치한 앱 · TWA)에서만 잠금 화면에 「Google Play로 결제」가 나타난다.
-     상품은 소모성 90일 이용권 isg_pro_90d 하나. 가격은 Play Console이 정하므로 여기에 적지 않고
-     getDetails()가 돌려준 값을 Intl.NumberFormat으로 그때그때 보여 준다.
-     결제가 끝나면 코드 등록과 똑같은 sg_pro 키에 같은 모양({m:'term', a, e})으로 이용권을 남긴다.
-     소모 처리(consume)가 실패해도 이미 준 이용권은 회수하지 않고 토큰 앞자리와 시각을 남긴다. */
-
-  var PLAY_SKU = 'isg_pro_90d';
-  var PLAY_SERVICE_ID = 'https://play.google.com/billing';
-  var PLAY_METHOD = 'https://play.google.com/billing';
-  var PLAY_REFUND_NOTE = '결제는 Google Play를 통해 처리되며, 환불은 Google Play 고객센터에서 요청할 수 있습니다';
-
-  var play = { checked: false, supported: false, service: null, details: null };
-
-  function playReady() {
-    return !!(play.checked && play.supported && play.service);
-  }
-
-  function playPriceText() {
-    var price = play.details && play.details.price;
-    if (!price || price.value === null || price.value === undefined || price.value === '') return '';
-    var value = Number(price.value);
-    if (!isFinite(value)) return '';
-    var currency = price.currency || 'KRW';
-    try {
-      /* 결제 통화 그대로 표시 — 한국어 화면은 원, 영어 화면은 달러(센트까지) */
-      return new Intl.NumberFormat(LANG === 'en' ? 'en-US' : 'ko-KR',
-        { style: 'currency', currency: currency }).format(value);
-    } catch (e) {
-      return (currency === 'KRW') ? value.toLocaleString('ko-KR') + '원' : (String(price.value) + ' ' + currency);
-    }
-  }
-
-  /* 기능 감지 — 없거나 실패하면 supported=false로 두고 화면은 지금과 똑같이 둔다. */
-  function detectPlayBilling() {
-    if (typeof window === 'undefined' || !('getDigitalGoodsService' in window)) {
-      play.checked = true;
-      play.supported = false;
-      return;
-    }
-    var pending;
-    try {
-      pending = window.getDigitalGoodsService(PLAY_SERVICE_ID);
-    } catch (e) {
-      play.checked = true;
-      play.supported = false;
-      console.warn('[play-billing] getDigitalGoodsService 예외 — 웹 결제 흐름을 그대로 씁니다', e);
-      return;
-    }
-    if (!pending || typeof pending.then !== 'function') {
-      play.checked = true;
-      play.supported = false;
-      return;
-    }
-    pending.then(function (service) {
-      play.service = service || null;
-      play.supported = !!(service && typeof service.consume === 'function');
-      play.checked = true;
-      return loadPlayDetails();
-    }, function (err) {
-      play.service = null;
-      play.supported = false;
-      play.checked = true;
-      console.warn('[play-billing] 이 환경에서는 Play 결제를 쓸 수 없어요 — 웹 결제 흐름을 그대로 씁니다', err);
-    }).then(function () {
-      /* 잠금 화면을 열어 둔 채 감지가 끝나면 버튼만 다시 그린다(입력 중인 코드는 살린다). */
-      if (!S.pro && typeof document !== 'undefined' && document.activeElement && document.activeElement.id === 'proCode') return;
-      if (!S.pro) render(true);
-    }, function () {
-      if (!S.pro) render(true);
-    });
-  }
-
-  function loadPlayDetails() {
-    var service = play.service;
-    if (!service || typeof service.getDetails !== 'function') return;
-    var pending;
-    try {
-      pending = service.getDetails([PLAY_SKU]);
-    } catch (e) {
-      console.warn('[play-billing] getDetails 예외 — 가격 없이 버튼만 표시', e);
-      return;
-    }
-    if (!pending || typeof pending.then !== 'function') return;
-    return pending.then(function (list) {
-      play.details = (list && list.length) ? list[0] : null;
-    }, function (err) {
-      play.details = null;
-      console.warn('[play-billing] 상품 정보를 가져오지 못했어요 — 가격 없이 버튼만 표시', err);
-    });
-  }
-
-  /* 코드 등록·인앱결제가 같은 마무리 단계를 타도록 한 곳에 모았다. */
-  function applyUnlocked(rec, kept, toastText) {
-    S.proBusy = false;
-    S.pro = true;
-    S.proInfo = rec;
-    S.proNotice = '';
-    S.proDraft = '';
-    S.proMsg = '';
-    S.proMsgType = '';
-    S.lockHint = '';
-    S.proPage = false;
-    var pending = S.lockConcernId;
-    S.lockConcern = '';
-    S.lockConcernId = '';
-    S.lockQuiz = false;
-    if (pending) {
-      S.picked = [pending];
-      S.answers = {};
-      S.idx = 0;
-      S.stage = 'q1';
-      S.q1cat = '';
-      S.tab = 'pick';
-    }
-    syncProBody();
-    render();
-    showToast(toastText);
-  }
-
-  /* 결제 성공 → 1) 이 기기에 먼저 90일 지급(만료일은 max(기존 만료일, 오늘+90일)) */
-  function playGrantPro(token) {
-    var t = nowMs();
-    var base = 0;
-    var cur = readProRecord();
-    if (cur && cur.m === 'term' && cur.e > t) base = cur.e;
-    var end = Math.max(base, t + PRO_TERM_MS);
-    var rec = { v: 1, m: 'term', a: t, e: end, s: 'play', sku: PLAY_SKU, t: token ? String(token).slice(0, 12) : '', c: false };
-    var kept = safeSet(PRO_KEY, JSON.stringify(rec));
-    return { rec: rec, kept: kept };
-  }
-
-  /* 2) 그다음 consume. 실패해도 지급한 이용권은 회수하지 않고 기록만 남긴다. */
-  function playConsumeToken(token, rec, response) {
-    var head = token ? String(token).slice(0, 12) : '';
-    function completePayment() {
-      if (!response || typeof response.complete !== 'function') return;
-      try { response.complete('success'); } catch (e) { /* 결제 창 정리는 실패해도 넘어간다 */ }
-    }
-    function done(ok, err) {
-      var cur = readProRecord();
-      if (cur && cur.m === 'term' && cur.e === rec.e && cur.a === rec.a) {
-        cur.c = !!ok;
-        if (head) cur.t = head;
-        if (!ok) {
-          cur.ce = new Date().toISOString() + ' ' +
-            (err && (err.name || err.message) ? String(err.name || err.message) : 'consume 실패');
-        }
-        safeSet(PRO_KEY, JSON.stringify(cur));
-        if (S.proInfo && S.proInfo.e === cur.e) S.proInfo = cur;
-      }
-      if (!ok) {
-        console.warn('[play-billing] consume 실패 — 이용권은 그대로 두고 기록만 남깁니다 · purchaseToken 앞자리 ' +
-          (head || '(없음)') + ' · ' + (err && err.message ? err.message : err), err);
-      }
-    }
-    if (!token) { done(false, new Error('purchaseToken 없음')); completePayment(); return; }
-    var pending;
-    try {
-      pending = play.service.consume(token);
-    } catch (e) {
-      done(false, e); completePayment(); return;
-    }
-    if (!pending || typeof pending.then !== 'function') { done(true, null); completePayment(); return; }
-    pending.then(function () {
-      done(true, null); completePayment();
-    }, function (err) {
-      done(false, err); completePayment();
-    });
-  }
-
-  /* 「Google Play로 결제」 — PaymentRequest.show() → 지급 → consume */
-  function playBuyPro() {
-    if (S.playBusy || !playReady()) return;
-    if (typeof window === 'undefined' || typeof window.PaymentRequest !== 'function') return;
-    S.playBusy = true;
-    S.playMsg = '';
-    render(true);
-    var request;
-    try {
-      request = new window.PaymentRequest(
-        [{ supportedMethods: PLAY_METHOD, data: { sku: PLAY_SKU } }],
-        { total: { label: 'Total', amount: { currency: 'KRW', value: '0' } } }
-      );
-    } catch (e) {
-      S.playBusy = false;
-      S.playMsg = '결제를 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
-      console.warn('[play-billing] PaymentRequest 생성 실패', e);
-      render(true);
-      return;
-    }
-    request.show().then(function (response) {
-      var token = (response && response.details && response.details.purchaseToken) ? String(response.details.purchaseToken) : '';
-      var granted = playGrantPro(token);
-      S.playBusy = false;
-      S.playMsg = '';
-      applyUnlocked(granted.rec, granted.kept,
-        granted.kept ? 'Google Play 결제 완료 · PRO 3개월 이용권 D-' + PRO_TERM_DAYS
-                     : 'Google Play 결제 완료 · 이 브라우저에는 저장하지 못했어요');
-      playConsumeToken(token, granted.rec, response);
-    }, function (err) {
-      S.playBusy = false;
-      var canceled = !!(err && (err.name === 'AbortError' || err.code === 2 || /cancel/i.test(String(err.message || ''))));
-      S.playMsg = canceled ? '결제를 취소했어요. 필요할 때 다시 눌러 주세요.'
-                           : '결제를 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.';
-      if (!canceled) console.warn('[play-billing] 결제 실패', err);
-      render(true);
-    });
-  }
-
-  var PRO_ICONS = {
-    quiz: '<circle cx="12" cy="12" r="8.2"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17v.1"/>',
-    kit: '<path d="M4.6 8.4h14.8v10.2H4.6z"/><path d="M4.6 8.4 6.6 4.4h10.8l2 4"/><path d="M10 12.2h4"/>',
-    log: '<rect x="4.4" y="5.6" width="15.2" height="14.4" rx="2.6"/><path d="M8.2 3.8v3.6M15.8 3.8v3.6M4.4 10.6h15.2"/><path d="M9 15l2 2 4-4"/>'
-  };
-
-  var PRO_FEATURES = [
-    { tab: 'quiz', title: '심화 피부·두피·바디 고민 질문',
-      body: '자극·건조·민감, 가려움·열감, 모공·결·탄력, 두피·바디, 눈·눈가, 흉터·자국, 수분·보습, 장벽·유분 보호, 미백·색소침착, 주름·탄력, 각질·모공, 진정·민감, 항산화·보호, 이너뷰티, 세안제, 디바이스, 추천 화장품까지 58가지 고민을 함께 골라 볼 수 있어요.' },
-    { tab: 'kit', title: '내 제품함',
-      body: '집에 있는 연고·크림을 등록해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.' },
-    { tab: 'log', title: '내 기록',
-      body: '월간 달력에 증상 이모티콘과 그날 쓴 제품을 남겨서 흐름을 볼 수 있어요.' }
-  ];
-
-  function isPro() { return !!S.pro; }
-
-  /* 처음 연 시각 — 없으면 지금을 1회 기록하고, 있으면 그대로 씁니다. */
-  function firstSeen() {
-    var v = Number(safeGet(FIRST_KEY));
-    if (v > 0 && isFinite(v)) return v;
-    var t = nowMs();
-    safeSet(FIRST_KEY, String(t));
-    return t;
-  }
-
-  /* 처음 2분 맘보기 — 아직 체험을 시작하지 않은 사람만 */
-  function previewLeft() { return firstSeen() + PREVIEW_MS - nowMs(); }
-  function previewOpen() { return !isPro() && !trialStarted() && previewLeft() > 0; }
-
-  /* 체험 시작 시각 — 시작 버튼을 누를 때만 기록합니다(0이면 아직 시작 안 함). */
-  function trialStarted() {
-    var v = Number(safeGet(TRIAL_KEY));
-    return (v > 0 && isFinite(v)) ? v : 0;
-  }
-
-  /* 체험 남은 시간(ms) — 시작하지 않았거나 끝났으면 0 이하 */
-  function trialLeft() { return trialStarted() ? trialStarted() + TRIAL_MS - nowMs() : 0; }
-
-  /* 무료 체험 중인가 — 이용권 등록자는 isPro()로 이미 열려 있어 체험과 무관합니다. */
-  function trialOpen() { return !isPro() && trialStarted() > 0 && trialLeft() > 0; }
-
-  /* 체험 기간이 끝난 상태(이용권 미등록) */
-  function trialEnded() { return !isPro() && trialStarted() > 0 && trialLeft() <= 0; }
-
-  /* 아직 체험을 시작할 수 있는 상태 — 맘보기 뒤 닫혔거나, 맘보기 중에도 */
-  function trialOfferable() { return !isPro() && !trialStarted(); }
-
-  function startTrial() {
-    if (trialStarted() || isPro()) return;
-    safeSet(TRIAL_KEY, String(nowMs()));
-    S.prompt = false;
-    render();
-  }
-
-  /* 2분 확인을 `나중에`로 닫았는지 */
-  function promptDismissed() {
-    try { return localStorage.getItem(PROMPT_KEY) === '1'; } catch (e) { return false; }
-  }
-
-  /* 2분이 지난 뒤 확인 팝업을 띄울 차례인가 */
-  function trialAskDue() {
-    if (typeof S === 'undefined') return false;
-    return !isPro() && !trialStarted() && previewLeft() <= 0 && !promptDismissed() && !S.promptOff;
-  }
-
-  /* 이 화면에서 PRO 잠금이 열려 있는지.
-     한국어·영어 모두 코드 등록이나 Google Play 인앱결제로 산 이용권(isPro) 하나로 판정하고,
-     이용권이 없어도 처음 2분 맘보기나 시작한 72시간 무료 체험(trialOpen)이면 엽니다.
-     잠금과 관계된 판정은 모두 이 함수를 거리게 해 두 언어가 서로 새지 않게 합니다. */
-  function proOpen() { return isPro() || previewOpen() || trialOpen(); }
-
-  /* 언어를 바꿀 때 잠금 상태를 새 방침에 맞춥니다.
-     두 언어의 잠금 규칙이 같아졌으므로, 이용권 없이 골라 둔 PRO 고민이 남아 있으면 걷어 내고
-     질문 첫 화면으로 돌려 놓습니다(잠금을 벗어나는 길을 만들지 않기 위해서입니다). */
-  function syncLangLocks() {
-    var kept = [], dropped = false;
-    for (var i = 0; i < S.picked.length; i++) {
-      if (concernLocked(S.picked[i])) { dropped = true; continue; }
-      kept.push(S.picked[i]);
-    }
-    if (!dropped) return;
-    S.picked = kept;
-    S.answers = {};
-    S.idx = 0;
-    S.stage = 'q1';
-    S.saved = [];
-    S.lockQuiz = false;
-    S.lockHint = '';
-    S.lockConcern = '';
-    S.lockConcernId = '';
-  }
-
-  function syncProBody() {
-    if (typeof document === 'undefined' || !document.body || !document.body.classList) return;
-    /* is-pro 는 탭의 자물쇠 표시를 감추는 데도 쓰입니다 — 영어는 잠금이 없으니 함께 감춥니다. */
-    if (proOpen()) document.body.classList.add('is-pro');
-    else document.body.classList.remove('is-pro');
-  }
-
-  function nowMs() {
-    return (typeof Date !== 'undefined' && Date.now) ? Date.now() : new Date().getTime();
-  }
-
-  function isNum(v) { return typeof v === 'number' && isFinite(v) && v > 0; }
-
-  /* 저장된 이용권 기록을 읽습니다.
-     · { v:1, m:'term', a, e }   — 3개월(90일) 이용권
-     · '1'                      — 기간 개념이 없던 예전 버전: 읽은 시점부터 90일로 옮깁니다.
-     · m:'master'               — 폐지된 마스터 기록: 읽은 시점부터 90일 이용권으로 옮깁니다. */
-  function readProRecord() {
-    var raw = safeGet(PRO_KEY);
-    if (!raw) return null;
-    if (raw === '1') {
-      var t0 = nowMs();
-      var migrated = { v: 1, m: 'term', a: t0, e: t0 + PRO_TERM_MS };
-      safeSet(PRO_KEY, JSON.stringify(migrated));
-      return migrated;
-    }
-    var o = null;
-    try { o = JSON.parse(raw); } catch (e) { o = null; }
-    if (!o || typeof o !== 'object') return null;
-    if (o.m === 'master') {
-      var t1 = nowMs();
-      var moved = { v: 1, m: 'term', a: t1, e: t1 + PRO_TERM_MS };
-      safeSet(PRO_KEY, JSON.stringify(moved));
-      return moved;
-    }
-    if (o.m === 'term' && isNum(o.e)) {
-      var rec = { v: 1, m: 'term', a: isNum(o.a) ? o.a : o.e - PRO_TERM_MS, e: o.e };
-      /* 인앱결제로 산 이용권이 남기는 표시 — 읽을 때도 그대로 살려 둔다. */
-      if (o.s === 'play') { rec.s = 'play'; if (typeof o.t === 'string') rec.t = o.t; rec.c = o.c === true; if (typeof o.ce === 'string') rec.ce = o.ce; }
-      return rec;
-    }
-    return null;
-  }
-
-  /* 남은 일수 — 오늘 포함해 올림(D-90 → D-1). 만료됐으면 0. */
-  function proDaysLeft(rec) {
-    if (!rec || rec.m !== 'term') return null;
-    var left = rec.e - nowMs();
-    return left > 0 ? Math.ceil(left / PRO_DAY_MS) : 0;
-  }
-
-  function proIsExpired(rec) {
-    return !!(rec && rec.m === 'term' && rec.e <= nowMs());
-  }
-
-  /* 기록을 상태에 반영합니다. 기간이 끝났으면 pro=false + 만료 안내로 돌아갑니다. */
-  function applyProRecord(rec) {
-    if (rec && rec.m === 'term' && !proIsExpired(rec)) {
-      S.pro = true;
-      S.proInfo = rec;
-      S.proNotice = '';
-    } else if (proIsExpired(rec)) {
-      S.pro = false;
-      S.proInfo = rec;
-      S.proNotice = PRO_MSG_EXPIRED;
-    } else {
-      S.pro = false;
-      S.proInfo = null;
-      S.proNotice = '';
-    }
-    syncProBody();
-  }
-
-  function loadPro() {
-    applyProRecord(readProRecord());
-  }
-
-  /* 기간이 화면을 켜 둔 사이에 끝날 수 있으니 그릴 때마다 확인합니다.
-     방금 만료됐으면 true 를 돌려 주어 바깥에서 안내를 띄울 수 있게 합니다. */
-  function proCheck() {
-    if (!S.pro || !S.proInfo || !proIsExpired(S.proInfo)) return false;
-    applyProRecord(S.proInfo);
-    return true;
-  }
-
-  /* 화면 맨 위 배너 — PRO면 남은 기간, 기간이 끝났으면 새 이용권 안내 */
-  function proBannerHtml() {
-    if (S.pro) return proStatusHtml();
-    if (S.proNotice) return '<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>';
-    return '';
-  }
-
-  /* 남은 기간 표시 — "PRO 이용 중 (남은 기간: D-90)" */
-  function proStatusHtml() {
-    if (!S.pro) return '';
-    var line = '<b>PRO</b> 이용 중 (남은 기간: D-' + proDaysLeft(S.proInfo) + ')';
-    return '<p class="pro-status" role="status">' + line + '</p>';
-  }
-
-  /* 코드 정규화 — 앞뒤·중간 공백 제거, 대문자 (예: " sg-abcd-efgh " → "SG-ABCD-EFGH") */
-  function normCode(v) {
-    return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toUpperCase();
-  }
-
-  /* 이 브라우저에서 이미 등록한 코드 해시 — 기간이 끝난 뒤 같은 코드를 다시 넣어
-     90일을 또 받는 일을 막습니다. 연장은 새 코드로만 됩니다. */
-  function usedCodes() {
-    var raw = safeGet(PRO_USED_KEY);
-    var o = null;
-    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
-    return (o && typeof o === 'object') ? o : {};
-  }
-
-  function codeAlreadyUsed(hex) {
-    return !!usedCodes()[hex];
-  }
-
-  function markCodeUsed(hex, at) {
-    var o = usedCodes();
-    if (o[hex]) return false;
-    o[hex] = at;
-    safeSet(PRO_USED_KEY, JSON.stringify(o));
-    return true;
-  }
-
-  function utf8Bytes(str) {
-    var out = [], i, c, c2, cp;
-    for (i = 0; i < str.length; i++) {
-      c = str.charCodeAt(i);
-      if (c < 0x80) out.push(c);
-      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
-      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length &&
-               (c2 = str.charCodeAt(i + 1)) >= 0xDC00 && c2 <= 0xDFFF) {
-        cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
-        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
-        i++;
-      } else {
-        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      }
-    }
-    return out;
-  }
-
-  /* crypto.subtle을 못 쓰는 환경(비보안 컨텍스트)을 위한 SHA-256 대체 구현 */
-  var K256 = [
-    0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
-    0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
-    0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
-    0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967,
-    0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85,
-    0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
-    0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
-    0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2
-  ];
-
-  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-  function sha256Fallback(bytes) {
-    var H = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19];
-    var msg = bytes.slice();
-    var len = msg.length;
-    msg.push(0x80);
-    while (msg.length % 64 !== 56) msg.push(0);
-    var bits = len * 8;
-    var hi = Math.floor(bits / 4294967296) >>> 0;
-    var lo = bits >>> 0;
-    msg.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
-    msg.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-
-    var w = new Array(64), i, t, a, b, c, d, e, f, g, h, s0, s1, t1, t2, ch, maj;
-    for (i = 0; i < msg.length; i += 64) {
-      for (t = 0; t < 16; t++) {
-        w[t] = (msg[i + t * 4] << 24) | (msg[i + t * 4 + 1] << 16) |
-               (msg[i + t * 4 + 2] << 8) | msg[i + t * 4 + 3];
-      }
-      for (t = 16; t < 64; t++) {
-        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
-        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
-        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-      }
-      a = H[0]; b = H[1]; c = H[2]; d = H[3];
-      e = H[4]; f = H[5]; g = H[6]; h = H[7];
-      for (t = 0; t < 64; t++) {
-        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-        ch = (e & f) ^ (~e & g);
-        t1 = (h + s1 + ch + K256[t] + w[t]) | 0;
-        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-        maj = (a & b) ^ (a & c) ^ (b & c);
-        t2 = (s0 + maj) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0;
-        d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0;
-      H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0;
-      H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-    }
-    var hex = '';
-    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
-    return hex;
-  }
-
-  function sha256Hex(str) {
-    var bytes = utf8Bytes(str);
-    var subtle = (typeof crypto !== 'undefined' && crypto && crypto.subtle) ? crypto.subtle : null;
-    if (subtle && typeof subtle.digest === 'function' && typeof Promise === 'function') {
-      try {
-        return subtle.digest('SHA-256', new Uint8Array(bytes)).then(function (buf) {
-          var arr = new Uint8Array(buf), out = '';
-          for (var i = 0; i < arr.length; i++) out += (arr[i] < 16 ? '0' : '') + arr[i].toString(16);
-          return out;
-        }, function () { return sha256Fallback(bytes); });
-      } catch (e) { /* 아래 대체 구현으로 */ }
-    }
-    if (typeof Promise === 'function') return Promise.resolve(sha256Fallback(bytes));
-    return { then: function (fn) { fn(sha256Fallback(bytes)); } };
-  }
-
-  function submitProCode() {
-    var el = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('proCode') : null;
-    var raw = (el && el.value !== undefined) ? el.value : S.proDraft;
-    var code = normCode(raw);
-    S.proDraft = raw || '';
-    if (!code) {
-      S.proMsg = '이용권 코드를 입력해 주세요.';
-      S.proMsgType = 'err';
-      render(true);
-      return;
-    }
-    if (S.proBusy) return;
-    S.proBusy = true;
-    S.proMsg = '';
-    S.proMsgType = '';
-    render(true);
-
-    function fail(msg) {
-      S.proBusy = false;
-      S.proMsg = msg;
-      S.proMsgType = 'err';
-      render(true);
-      var box = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('proCode') : null;
-      if (box && box.focus) { try { box.focus(); } catch (e) { /* ignore */ } }
-    }
-
-    sha256Hex(code).then(function (hex) {
-      if (PRO_HASHES.indexOf(hex) === -1) {
-        fail('코드가 맞지 않아요. 대소문자와 붙임표(-)를 확인하고 다시 입력해 주세요.');
-        return;
-      }
-      /* 판매용 코드는 등록 시점부터 90일. */
-      var startedAt = nowMs();
-      if (codeAlreadyUsed(hex)) {
-        fail('이미 이 기기에서 사용한 코드예요. 기간이 끝난 뒤에는 새 이용권 코드로 등록해 주세요.');
-        return;
-      }
-      var rec = { v: 1, m: 'term', a: startedAt, e: startedAt + PRO_TERM_MS };
-      var kept = safeSet(PRO_KEY, JSON.stringify(rec));
-      markCodeUsed(hex, startedAt);
-      applyUnlocked(rec, kept,
-        kept ? 'PRO 3개월 이용권이 열렸어요 · 남은 기간 D-' + PRO_TERM_DAYS
-             : 'PRO 3개월 이용권이 열렸어요 · 이 브라우저에는 저장하지 못했어요');
-    }, function () {
-      fail('코드를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
-    });
-  }
-
-  function proBenefitsHtml(tab) {
-    return '<ul class="pro-list">' + PRO_FEATURES.map(function (f) {
-      var on = f.tab === tab;
-      return '<li class="pro-li' + (on ? ' on' : '') + '">' +
-        '<span class="pro-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PRO_ICONS[f.tab] + '</svg></span>' +
-        '<span class="pro-tx"><b>' + esc(f.title) + '</b><span>' + esc(f.body) + '</span>' +
-        (on ? '<em>지금 누른 화면</em>' : '') + '</span></li>';
-    }).join('') + '</ul>';
-  }
-
-  /* 잠긴 탭을 누르면 열리는 PRO 이용권 안내 + 코드 입력 화면 */
-  function viewLock(tab) {
-    var title = (UI.proTitles && UI.proTitles[tab]) || 'PRO 이용권';
-    var isQuiz = tab === 'quiz';
-    var isPlans = tab === 'pro';   /* 무료 체험 중에 열리는 이용권 안내 — 잠금이 아니라 미리 등록 */
-    var out = [];
-
-    out.push('<header class="mast small">' +
-      mastTop() +
-      '<h1 class="mast-h">' + esc(title) + ' <span class="pro-chip">PRO</span></h1>' +
-      '<p class="mast-p">' + (isPlans
-        ? (trialOpen() ? '무료 체험 중에도 이용권 코드를 미리 등록해 둘 수 있어요.'
-          : (trialOfferable() ? '72시간 무료로 먼저 써 보고 결정해도 돼요.' : '이 화면은 PRO 이용권으로 열려요.'))
-        : (isQuiz ? '이 고민은 PRO 이용권으로 열려요.' : '이 화면은 PRO 이용권으로 열려요.')) + '</p>' +
-      '</header>');
-
-    if (S.proNotice) {
-      out.push('<p class="pro-notice" role="alert">' + esc(S.proNotice) + '</p>');
-    }
-
-    if (S.lockHint === 'save') {
-      out.push('<p class="lock-hint">고민 결과를 내 기록에 남기려면 PRO 이용권이 필요해요. 코드를 등록하면 저장한 기록을 달력에서 볼 수 있어요.</p>');
-    }
-    if (isQuiz) {
-      out.push('<p class="lock-hint">' +
-        (S.lockConcern ? '‘' + esc(S.lockConcern) + '’ 고민은 ' : '') +
-        'PRO 이용권으로 열려요. 무료로는 여드름·흔적 3가지 고민을 볼 수 있어요.</p>');
-    }
-    if (isPlans && trialOpen()) {
-      out.push('<p class="lock-hint">지금은 72시간 무료 체험이라 코드 없이도 모든 고민·기능이 열려 있어요. 체험이 끝난 뒤에도 이어서 쓰려면 코드를 등록해 두세요.</p>');
-    }
-
-    /* 이미 이 브라우저에 쌓아 둔 기록·제품이 있으면 이어서 볼 수 있다고 알려 줍니다 */
-    if (tab === 'log' && allLogs().length) {
-      out.push('<p class="lock-hint">이 브라우저에 저장해 둔 기록이 ' + allLogs().length +
-        '일 있어요. 코드를 등록하면 그대로 이어서 볼 수 있어요.</p>');
-    }
-    if (tab === 'kit' && kitOwned().length) {
-      out.push('<p class="lock-hint">이 브라우저 제품함에 담아 둔 제품이 ' + kitOwned().length +
-        '개 있어요. 코드를 등록하면 그대로 이어서 쓸 수 있어요.</p>');
-    }
-
-    out.push('<section class="lock" aria-label="PRO 이용권 안내">');
-    out.push('<span class="lock-badge">' + LOCKV + '</span>');
-    out.push('<span class="lock-k">PRO ACCESS</span>');
-    out.push('<h2 class="lock-h">' + (S.proNotice ? '새 이용권을 입력해 주세요' : (isPlans && trialOpen() ? '이용권 코드 미리 등록' : 'PRO 이용권으로 열려요')) + '</h2>');
-    out.push('<p class="lock-p">코드를 등록하면 이 기기에서 3개월(90일) 동안 열려 있어요.</p>');
-    /* 2026-12-11 — 아직 체험을 시작하지 않았다면 잠금 화면에서도 바로 72시간 시작 */
-    if (trialOfferable()) {
-      out.push('<button type="button" class="btn solid trial-cta" data-act="trial-start">🎁 ' +
-        esc((UI.free || {}).start || '') + '</button>');
-      out.push('<p class="trial-cta-n">' + esc((UI.trialAsk || {}).note || '') + '</p>');
-    }
-    out.push(proBenefitsHtml(tab));
-
-    out.push('<div class="pro-code">' +
-      '<label class="pro-code-k" for="proCode">이용권 코드</label>' +
-      '<div class="pro-code-row">' +
-      '<input id="proCode" class="pro-input" type="text" inputmode="text" autocapitalize="characters"' +
-      ' autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24"' +
-      ' placeholder="SG-XXXX-XXXX" aria-label="이용권 코드" value="' + esc(S.proDraft) + '">' +
-      '<button type="button" class="btn solid pro-submit" data-act="pro-unlock"' +
-      (S.proBusy ? ' disabled' : '') + '>' + (S.proBusy ? '확인 중' : '확인') + '</button>' +
-      '</div>' +
-      '<p class="pro-msg' + (S.proMsgType === 'err' ? ' err' : '') + '" id="proMsg" role="status">' +
-      esc(S.proMsg) + '</p>' +
-      '</div>');
-
-    out.push('<p class="pro-term">이용 기간: 3개월(90일) · 코드 1개</p>');
-
-    out.push('<div class="pro-buy">');
-    if (playReady()) {
-      /* Play 결제가 가능한 앱(TWA)에서만 — 구글 폼 링크는 아래로 내린다. */
-      var playPrice = playPriceText();
-      out.push('<p class="pro-price">' +
-        (playPrice ? '<b>' + esc(playPrice) + '</b>' : '') +
-        '<span>' + esc(UI.proTerm) + ' · Google Play</span></p>');
-      out.push('<button type="button" class="btn solid pro-buy-btn play-buy" data-act="play-buy"' +
-        (S.playBusy ? ' disabled aria-busy="true"' : '') + '>Google Play로 결제' +
-        (playPrice ? ' · ' + esc(playPrice) : '') + '</button>');
-      out.push('<p class="play-note">' + PLAY_REFUND_NOTE + '</p>');
-      if (S.playMsg) {
-        out.push('<p class="pro-msg err" role="status">' + esc(S.playMsg) + '</p>');
-      }
-      if (LANG !== 'en' && PRO_BUY_URL) {
-        out.push('<a class="btn solid pro-buy-btn pro-buy-alt" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
-      }
-    } else if (LANG === 'en') {
-      /* 영어판은 해외 송금 폼이 없어 Google Play 인앱결제와 코드 등록으로 안내합니다. */
-      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>' + esc(UI.proTerm) + '</span></p>');
-      out.push('<p class="pro-buy-t">' + esc(UI.proBuyTitle) + '</p>' +
-        '<p class="pro-buy-p">' + esc(UI.proBuyNote) + ' ' +
-        '<a class="pro-buy-a" href="mailto:' + esc(PRO_CONTACT_MAIL) + '">' + esc(PRO_CONTACT_MAIL) + '</a>.</p>');
-    } else if (PRO_BUY_URL) {
-      out.push('<p class="pro-price"><b>' + esc(UI.proPrice) + '</b><span>' + esc(UI.proTerm) + '</span></p>');
-      out.push('<a class="btn solid pro-buy-btn" data-act="buy" href="' + esc(PRO_BUY_URL) + '" target="_blank" rel="noopener">PRO 이용권 구매 (3개월 · ' + UI.proPrice + ')</a>');
-    } else {
-      out.push('<p class="pro-buy-t">판매 페이지 준비 중</p>' +
-        '<p class="pro-buy-p">코드가 있다면 위에 입력해 주세요. 이용권 문의는 인스타그램 ' +
-        '<a class="pro-buy-a" href="' + esc(PRO_CONTACT_URL) + '" target="_blank" rel="noopener">' +
-        esc(PRO_CONTACT_NAME) + '</a> DM으로 주세요.</p>');
-    }
-    out.push('</div>');
-
-    out.push('<button type="button" class="pro-back" data-act="go-free">' + (isPlans ? '돌아가기' : '무료 고민 질문으로 돌아가기') + '</button>');
-    out.push('<p class="foot-note">여드름·흔적 3가지 고민 질문과 연고·성분표는 무료로 쓸 수 있어요. 코드는 이 브라우저에만 저장되니 기기를 바꾸거나 3개월(90일)이 지나면 다시 입력해 주세요.</p>');
-    out.push(legalLinksHtml('pro-legal'));
-    out.push('</section>');
-    return '<div class="view">' + out.join('') + '</div>';
-  }
+  /* ---------------- 전면 무료 (2026-12-14 사용자 지시) ----------------
+
+     잠금·과금 관련 코드와 안내 문구를 모두 걷어냈습니다. 첫 화면부터 8개 카테고리·61가지 고민·
+     결과 카드·성분표·제품함·내 기록을 제한 없이 씁니다. 예전에 이 브라우저에 남은 저장값은
+     읽지도 지우지도 않고 그대로 둡니다 — 내 기록·제품함 키가 예전과 같아 이어서 보입니다. */
 
   /* ---------------- my log tab ---------------- */
 
@@ -6521,8 +5506,6 @@
       '<p class="mast-p">' + dateWithDay(todayISO()) + '</p>' +
       '</header>');
 
-    out.push(proBannerHtml());
-
     /* 오늘 네 항목 입력 → 어제와 비교 → 달력 순서 (2026-12-12) */
     out.push(recCardHtml());
     out.push(rcCmpCardHtml());
@@ -6542,11 +5525,9 @@
 
   function viewHtml() {
     if (S.legal) return viewLegal(S.legal);
-    if (S.proPage) return viewLock('pro');
     if (S.tab === 'table') return viewTable();
-    if (S.lockQuiz && !proOpen()) return viewLock('quiz');
-    if (S.tab === 'kit') return proOpen() ? viewKit() : viewLock('kit');
-    if (S.tab === 'log') return proOpen() ? viewLog() : viewLock('log');
+    if (S.tab === 'kit') return viewKit();
+    if (S.tab === 'log') return viewLog();
     if (S.stage === 'result') return viewResult();
     if (S.stage === 'ask') return viewAsk();
     return viewQ1();
@@ -6559,18 +5540,13 @@
   function render(keepScroll) {
     var app = appEl();
     if (!app) return;
-    var justExpired = proCheck();
     var y = 0;
     if (keepScroll && typeof window !== 'undefined') y = window.scrollY || 0;
     trackView();
-    S.freeState = freeState();
-    syncProBody();   /* 체험 시작·종료 때도 탭의 자물쇠 표시를 함께 맞춥니다 */
-    S.prompt = trialAskDue();
     var miss = [];
-    app.innerHTML = freeBar() + trHtml(viewHtml() + (S.panel ? viewPanel() : '') + (S.prompt ? viewTrialAsk() : ''), miss);
+    app.innerHTML = trHtml(viewHtml() + (S.panel ? viewPanel() : ''), miss);
     for (var mi = 0; mi < miss.length; mi++) TR_MISSING[miss[mi]] = true;
     syncNav();
-    if (justExpired) showToast(PRO_MSG_EXPIRED_SHORT);
     if (typeof window === 'undefined' || !window.scrollTo) return;
     if (keepScroll && y) window.scrollTo(0, y);
     else if (!keepScroll) window.scrollTo(0, 0);
@@ -6583,11 +5559,6 @@
       var t = tabs[i].getAttribute('data-tab');
       if (t === S.tab) tabs[i].setAttribute('aria-current', 'page');
       else tabs[i].removeAttribute('aria-current');
-      /* 잠긴 탭은 화면 읽기 프로그램에도 PRO 이용권이 필요하다고 알립니다 */
-      if (t === 'kit' || t === 'log') {
-        var label = (UI.proTitles && UI.proTitles[t]) || t;
-        tabs[i].setAttribute('aria-label', proOpen() ? label : label + (UI.proRequiredSuffix || ''));
-      }
     }
   }
 
@@ -6605,10 +5576,6 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
-    S.proPage = false;
-    S.lockConcern = '';
-    S.lockConcernId = '';
-    S.lockQuiz = false;
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
     render();
   }
@@ -6640,31 +5607,6 @@
       return;
     }
     if (act === 'panel-keep') return;
-    if (act === 'pro-page') {
-      /* 무료 체험 배너 — 체험 중에도 코드 등록·구매 안내를 열 수 있게 */
-      S.legal = '';
-      S.lockQuiz = false;
-      S.lockHint = '';
-      S.proPage = true;
-      render();
-      return;
-    }
-    if (act === 'free-hide') {
-      try { sessionStorage.setItem(FREE_HIDE_KEY, '1'); } catch (e) { /* 저장 안 돼도 이번 화면만 감춥니다 */ }
-      render(true);
-      return;
-    }
-    if (act === 'trial-start') {
-      startTrial();
-      return;
-    }
-    if (act === 'trial-later') {
-      S.prompt = false;
-      S.promptOff = true;
-      trialAskDismissed();
-      render(true);
-      return;
-    }
     if (act === 'fs') {
       setViewFont(val);
       return;
@@ -6704,10 +5646,6 @@
       togglePick(val);
       return;
     }
-    if (act === 'pro-concern') {
-      openConcernLock(val);
-      return;
-    }
     if (act === 'next') {
       goNext();
       return;
@@ -6736,33 +5674,7 @@
       clearPicksHere();
       return;
     }
-    if (act === 'pro-unlock') {
-      submitProCode();
-      return;
-    }
-    if (act === 'play-buy') {
-      track('skin-pay-click');
-      playBuyPro();
-      return;
-    }
-    if (act === 'buy') {
-      track('skin-pay-click');     /* 이용권 구매(구글 폼) — 링크는 그대로 열립니다 */
-      return;
-    }
-    if (act === 'go-free') {
-      S.lockHint = '';
-      S.proPage = false;
-      goTab('pick');
-      return;
-    }
     if (act === 'save') {
-      /* 무료 사용자는 내 기록(PRO)으로 안내 — 2026-12-11부터 두 언어 모두 무료 3 · PRO 48 */
-      if (!proOpen()) {
-        S.lockHint = 'save';
-        goTab('log');
-        showToast('내 기록은 PRO 이용권으로 열려요');
-        return;
-      }
       var ids = String(val || '').split(',').filter(function (x) { return !!x; });
       if (!ids.length) return;
       if (!saveToday({ states: ids })) { showToast('저장하지 못했어요'); return; }
@@ -6777,7 +5689,6 @@
       return;
     }
     if (act === 'go-log') {
-      if (!proOpen()) S.lockHint = 'save';
       goTab('log');
       return;
     }
@@ -6935,7 +5846,6 @@
   function onInput(e) {
     var t = e && e.target;
     if (t && t.id === 'kitNew') S.kitDraft = t.value || '';
-    if (t && t.id === 'proCode') S.proDraft = t.value || '';
   }
 
   function onKey(e) {
@@ -6943,7 +5853,6 @@
     if (!t) return;
     if (e.key === 'Enter' || e.keyCode === 13) {
       if (t.id === 'kitNew') addFromInput();
-      else if (t.id === 'proCode') submitProCode();
     }
   }
 
@@ -6965,7 +5874,6 @@
     }
     useLang(pickLang());
     applyChrome();
-    firstSeen();   /* 처음 연 시각을 1회 기록 — 이때부터 2분 맘보기 */
     VIEW_FONT = readPref(FONT_KEY, FONT_LEVELS) || 'md';
     VIEW_THEME = readPref(THEME_KEY, THEME_LEVELS);
     applyView();
@@ -6982,47 +5890,9 @@
     } else if (typeof setTimeout === 'function') {
       setTimeout(flushTrack, 1200);
     }
-    loadPro();
-    /* Play 결제 감지 — 일반 브라우저에서는 아무 것도 바뀌지 않는다. */
-    detectPlayBilling();
     var saved = null;
     try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
     if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
-    /* 잠금 우회 진입(주소 해시) 가드 */
-    guardEntry();
-    if (typeof window !== 'undefined' && window.addEventListener) {
-      window.addEventListener('hashchange', function () {
-        if (guardEntry()) { render(); return; }
-        /* 잠금 화면을 띄워 둔 채 무료 해시로 옮겨 가면 원래 화면으로 */
-        if (S.lockQuiz && S.lockHint !== 'save' && !hashLockedTarget()) {
-          S.lockQuiz = false;
-          S.lockConcern = '';
-          S.lockConcernId = '';
-          S.lockHint = '';
-          render();
-        }
-      });
-    }
-    /* 3개월 이용권은 화면을 켜 둔 사이에도 만료될 수 있어 주기적으로 다시 확인합니다. */
-    if (typeof window !== 'undefined') {
-      if (window.setInterval) {
-        window.setInterval(function () {
-          if (S.pro && proCheck()) render(true);
-        }, 30000);
-        /* 무료 체험 남은 시간 — 30초마다 다시 세고, 상태가 바뀌면 다시 그림 */
-        window.setInterval(tickFreeBar, 30000);
-        /* 2분 맘보기가 끝나는 순간 72시간 시작 확인을 띄웁니다 */
-        if (!trialStarted() && !isPro() && previewLeft() > 0) {
-          window.setTimeout(function () { if (!trialStarted() && !isPro()) render(true); }, previewLeft() + 80);
-        }
-      }
-      if (typeof document !== 'undefined' && document.addEventListener) {
-        document.addEventListener('visibilitychange', function () {
-          if (!document.hidden && S.pro && proCheck()) render(true);
-          if (!document.hidden && !S.pro) tickFreeBar();
-        });
-      }
-    }
     render();
   }
 
@@ -7038,20 +5908,6 @@
       hasData: function (lang) { return !!(ISG && ISG[lang]); }
     },
     render: render,
-    trial: {
-      firstKey: FIRST_KEY,
-      key: TRIAL_KEY,
-      previewMs: PREVIEW_MS,
-      trialMs: TRIAL_MS,
-      firstSeen: firstSeen,
-      startedAt: trialStarted,
-      leftMs: trialLeft,
-      previewOpen: previewOpen,
-      open: trialOpen,
-      ended: trialEnded,
-      offerable: trialOfferable,
-      start: startTrial
-    },
     goTab: goTab,
     viewHtml: viewHtml,
     toggle: togglePick,
@@ -7101,33 +5957,6 @@
       html: function (rt) { return routineHtml(rt); },
     },
     warnings: conflictWarnings,
-    pro: {
-      isPro: isPro,
-      unlock: submitProCode,
-      hashes: PRO_HASHES,
-      norm: normCode,
-      sha: sha256Hex,
-      fallbackSha: function (s) { return sha256Fallback(utf8Bytes(s)); },
-      buyUrl: PRO_BUY_URL,
-      key: PRO_KEY,
-      termDays: PRO_TERM_DAYS,
-      msgExpired: PRO_MSG_EXPIRED,
-      record: readProRecord,
-      daysLeft: function () { return proDaysLeft(S.proInfo); },
-      check: proCheck,
-      status: proStatusHtml,
-      lock: viewLock,
-      /* Google Play 인앱결제 — 검증용 창구 */
-      play: {
-        sku: PLAY_SKU,
-        state: function () {
-          return { checked: play.checked, supported: play.supported, hasService: !!play.service,
-                   busy: S.playBusy, price: playPriceText(), details: play.details };
-        },
-        grant: playGrantPro,
-        buy: playBuyPro
-      }
-    },
     shop: shopLinksForResult,
     /* 검수용 — 고민 카드의 인기 제품 2개 + 차이 (2026-12-10) */
     pair: shopPair,
