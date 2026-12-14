@@ -91,7 +91,7 @@ var ISG_UI = {
       giftUnknown: '사은품 확인 전', ariaIn: '에서 보기',
       /* 성분별 3제품 캐러셀 비교 (2026-12-13) — 자료가 들어오면 한국어판도 같은 카드로 그립니다 */
       cmpCount: '{n}개 제품', cmpInciFmt: '전성분 {p}번째 / 총 {c}개', cmpDisclosed: '공개 함량', cmpTexture: '제형',
-      cmpPer: '100ml당', cmpPerG: '100g당', cmpPerPad: '1매당', cmpPerPadUnit: '매',
+      cmpPer: '10ml당', cmpPerG: '10g당', cmpPerPad: '1매당', cmpPerPadUnit: '매',
       cmpPrice: '판매가', cmpAvoid: '피할 피부', cmpPick: '고를 때',
       cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-13·14',
       cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
@@ -198,7 +198,7 @@ var ISG_UI = {
       giftUnknown: 'Gift not checked', ariaIn: ' on',
       /* 성분별 3제품 캐러셀 비교 (2026-12-13) */
       cmpCount: '{n} products', cmpInciFmt: 'INCI No.{p} of {c}', cmpDisclosed: 'Disclosed', cmpTexture: 'Texture',
-      cmpPer: 'Per 100 ml', cmpPerG: 'Per 100 g', cmpPerPad: 'Per pad', cmpPerPadUnit: 'pad',
+      cmpPer: 'Per 10 ml', cmpPerG: 'Per 10 g', cmpPerPad: 'Per pad', cmpPerPadUnit: 'pad',
       cmpPrice: 'Price', cmpAvoid: 'Avoid', cmpPick: 'Pick',
       cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-13',
       cmpCheckedOn: ' checked', cmpViewStore: 'View on {s}',

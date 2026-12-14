@@ -843,8 +843,11 @@
       out.push('<p class="rc-desc">' + esc(it.desc) + '</p>');
       if (pairs) out.push('<p class="rc-pair"><b>' + esc(rc('ingPairs')) + '</b>' + esc(pairs) + '</p>');
       if (it.note) out.push('<p class="rc-pair"><b>' + esc(rc('ingNote')) + '</b>' + esc(it.note) + '</p>');
-      /* 오늘의 성분이 3제품 비교 자료와 이어져 있으면 여기서도 캐러셀로 (2026-12-13) */
-      out.push(it.shop ? prcCarouselHtml(shopById(it.shop)) : '');
+      /* 오늘의 성분도 '자세히 보기'에서 그 성분의 제품을 보여 줍니다 (2026-12-14 사용자 지적).
+         3제품 비교 자료가 있으면 캐러셀, 단일 대표 상품만 있으면 그 상품 링크 카드,
+         쿠팡 상품이 없는 성분(비사보롤)은 네이버 상품 카드가 나옵니다. */
+      out.push(prcOrAnchorHtml(shopById(it.shop)));
+      out.push(naverCards(it.naver));
       out.push('</div>');
     }
     out.push('<button type="button" class="rc-toggle" data-act="ing-more" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -1941,7 +1944,7 @@
 
   /* ---------------- 아마존 3제품 캐러셀 비교 (2026-12-13 사용자 요청) ----------------
      data.js의 `COMPARE`에는 성분마다 미국 아마존에서 실제 판매 중인 3제품(티트리는 2제품)의
-     전성분 순서·공개 함량·제형·100ml(100g·1매)당 단가·아마존 링크·피할 피부·고르는 기준이
+     전성분 순서·공개 함량·제형·10ml(10g·1매)당 단가·아마존 링크·피할 피부·고르는 기준이
      들어 있습니다 (`downloads/amazon_en_3products_comparison_20261213.json` 실측).
      상품 링크에 `cmp`(비교 키)가 있는 것만 그리므로, 같은 키·필드로 자료를 넣으면
      한국어판에서도 그대로 그려집니다. 비교 자료가 없으면 예전 한 줄 상품 링크를 그대로 씁니다. */
@@ -1960,13 +1963,13 @@
     return idx[l.cmp] || null;
   }
 
-  /* 100ml(100g·1매)당 단가 — 자료에 적힌 확인값을 그대로 씁니다 */
+  /* 10ml(10g·1매)당 단가 — 자료에 적힌 확인값(판매가 ÷ 용량 × 10)을 그대로 씁니다.
+     2026-12-14 사용자 지시: 위쪽 쇼핑몰별 비교가 10ml당이라, 카드도 예전 100ml 기준에서 10ml당으로 통일했습니다. */
   function prcPerText(p) {
-    if (!p || !p.per100) return '';
-    if (p.unit === 'pad') return p.per100 + ' / ' + UI.shop.cmpPerPadUnit;
-    /* 한국어판은 자료에 '12,875원'처럼 통화까지 적혀 있어 단위를 덧붙이지 않습니다 */
-    if (/원$/.test(p.per100)) return p.per100;
-    return p.per100 + ' / 100 ' + (p.unit === 'g' ? 'g' : 'ml');
+    if (!p || !p.per10) return '';
+    /* 단위는 라벨(`10ml당`·`10g당`·`1매당` / `Per 10 ml`)에 있으므로 값만 적습니다.
+       (2026-12-14: 영어 카드가 `Per 10 ml · $3.29 / 10 ml`처럼 단위를 두 번 쓰던 것을 고쳤습니다) */
+    return p.per10;
   }
 
   function prcPerLabel(p) {
@@ -5931,6 +5934,10 @@
       var list = [];
       for (var i = 0; i < (ids || []).length; i++) list.push({ id: ids[i] });
       return buildRoutine(list);
+    },
+    /* 검수용 — 성분 하나의 제품 블록(오늘의 성분 '자세히 보기'와 같은 HTML)을 그려 봅니다 (2026-12-14) */
+    ingProduct: function (ing) {
+      return prcOrAnchorHtml(shopById(ing && ing.shop)) + naverCards(ing && ing.naver);
     },
     partOf: function (id) { return partOf(resultById(id)); },
     conflicts: function () { return conflictTags(resolvedList()); },
