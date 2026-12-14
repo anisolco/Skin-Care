@@ -4802,6 +4802,23 @@ html[data-theme="dark"] .mango-mark { background: rgba(255, 253, 252, 0.1); }
 
 .legal-view .foot-note { margin-top: 14px; }
 
+/* 이용약관·개인정보 화면의 `돌아가기` 버튼 (2026-12-14 전면 무료 — 옛 .pro-back 자리) */
+.back-btn {
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--round);
+  font-size: calc(13.5px * var(--fs));
+  cursor: pointer;
+}
+
+.back-btn:active { background: var(--accent-soft); }
+
+
 .legal {
   margin: 14px 0 0;
   padding: 16px 15px 6px;
