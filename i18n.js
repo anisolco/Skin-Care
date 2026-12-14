@@ -96,7 +96,7 @@ var ISG_UI = {
       cmpCount: '{n}개 제품', cmpInciFmt: '전성분 {p}번째 / 총 {c}개', cmpDisclosed: '공개 함량', cmpTexture: '제형',
       cmpPer: '100ml당', cmpPerG: '100g당', cmpPerPad: '1매당', cmpPerPadUnit: '매',
       cmpPrice: '판매가', cmpAvoid: '피할 피부', cmpPick: '고를 때',
-      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-12·13',
+      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-13·14',
       cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
       cmpOpen: '{n}개 제품 비교',
       /* 테무 할인코드 (2026-12-11 사용자 요청) */
