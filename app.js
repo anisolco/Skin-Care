@@ -4007,6 +4007,10 @@
   function altOintHtml(o) {
     var a = (o && o.altOint) ? o.altOint : null;
     if (!a || !a.length) return '';
+    /* 카드마다 제목을 바꿉니다 (2026-12-14 — 열린 상처·모낭염의 무피로신처럼 '대체'가 아니라
+       '이럴 때만' 안내인 경우). 제목이 없으면 예전 문구 그대로입니다. */
+    var head = (o && o.altOintHead) ? o.altOintHead
+      : (LANG === 'en' ? 'Same-ingredient alternatives' : '대체 가능 연고');
     var rows = '';
     for (var i = 0; i < a.length; i++) {
       var names = (a[i].names || []).join(' · ');
@@ -4016,8 +4020,8 @@
         '<span class="oa-names">' + esc(names) + '</span></span>';
     }
     if (!rows) return '';
-    return '<div class="oint-alt" role="note" aria-label="대체 가능 약국 연고">' +
-      '<b class="oa-h">대체 가능 연고</b>' + rows +
+    return '<div class="oint-alt" role="note" aria-label="' + esc(head) + '">' +
+      '<b class="oa-h">' + esc(head) + '</b>' + rows +
       (o.altOintNote ? '<span class="oa-note">' + esc(o.altOintNote) + '</span>' : '') +
       '</div>';
   }

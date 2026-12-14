@@ -603,9 +603,13 @@ var RESULTS = [
     ing: '하이드로콜로이드 패치',
     ingNote: "진물을 흡수하고 세균·자극을 막아 아물게 해요",
     prod: '여드름 패치', dose: '진물 샐 때만 교체',
+    /* 2026-12-14 — 진물·2차 세균 감염이 의심될 때만 무피로신을 단기로 (패치로 덮으면 균이 갇힘) */
+    altOintHead: '진물·2차 세균 감염이 의심될 때 · 단기',
+    altOint: [{ same: '무피로신 2% · 10일까지', names: ['에스로반연고', '베아로반연고', '박트란연고'] }],
+    altOintNote: '고름·노란 딱지가 끼고 붉은기가 번지면 패치로 덮지 말고, 씻어낸 뒤 얇게 하루 2~3번 — 10일을 넘기지 마세요. 열이 나거나 붓기가 번지면 진료가 먼저예요.',
     how: ['진물 새면 바로 교체 · 기본 2~3일 붙여 두기', '이 부위엔 여드름 연고 금지!'],
     bans: ['열린 상처 + 여드름 연고 전부', '손 + 짜기·딱지 떼기'],
-    tip: '열린 상처엔 스테로이드 연고를 바르지 마세요 — 감염을 가려 더 번질 수 있어요.',
+    tip: '열린 상처엔 스테로이드 연고를 바르지 마세요 — 감염을 가려 더 번질 수 있어요. 세균 2차 감염이 의심되면 무피로신 2%(에스로반연고)를 10일 이내로만.',
     am: ['터진 곳에 패치'], pm: ['패치 교체']
   },
   {
@@ -942,9 +946,13 @@ var RESULTS = [
     ing: '나이아신아마이드 + 판테놀',
     ingNote: "나이아신아마이드가 붉은기를, 판테놀이 자극을 가라앉혀요",
     prod: '진정 젤 + 무향 보습', dose: '하루 2번',
+    /* 2026-12-14 — 세균성 모낭염·2차 감염일 때만 무피로신 단기 (내성 때문에 10일 이내) */
+    altOintHead: '세균성으로 곪을 때 · 단기',
+    altOint: [{ same: '무피로신 2% · 10일까지', names: ['에스로반연고', '베아로반연고', '박트란연고'] }],
+    altOintNote: '모낭마다 노란 고름이 잡히고 붉게 번질 때만 하루 2~3번 얇게, 10일 이내로. 넓게 바르면 내성·자극이 생겨요.',
     how: ['면도·왁싱은 3~5일 쉬기', '재개하면 한 방향으로 한 번만'],
     bans: ['왁싱·털 뽑기 + 지금', '면도 + 각질 제거 같은 날'],
-    tip: '면도 자리 뾰루지가 3일 넘게 커지거나 곪으면 약국 연고보다 피부과 상담이 먼저예요.',
+    tip: '면도 자리 뾰루지가 곪으면 무피로신(에스로반)을 10일 이내로만 쓰세요. 3일 넘게 커지거나 번지면 피부과 상담이 먼저예요.',
     am: [], pm: ['진정 젤'],
     cmp: {
       head: '여드름과 이렇게 달라요',
@@ -963,6 +971,10 @@ var RESULTS = [
     ing: '약산성 바디 클렌저 + 나이아신아마이드',
     ingNote: "약산성 클렌저가 순하게 씻고 나이아신아마이드가 붉은기를 눌러요",
     prod: '약산성 바디워시', dose: '하루 1번',
+    /* 2026-12-14 — 세균성 모낭염·2차 감염일 때만 무피로신 단기 (등·가슴은 넓어서 더 조심) */
+    altOintHead: '세균성으로 곪을 때 · 단기',
+    altOint: [{ same: '무피로신 2% · 10일까지', names: ['에스로반연고', '베아로반연고', '박트란연고'] }],
+    altOintNote: '모낭마다 노란 고름이 잡힐 때만 하루 2~3번 얇게, 10일 이내로. 등·가슴처럼 넓은 부위엔 바르지 말고 진료를 받으세요.',
     how: ['운동 뒤 30분 안에 샤워', '통기성 옷, 꽉 끼는 옷 피하기'],
     bans: ['때수건·거친 스크럽', '기름진 로션 + 등·가슴'],
     tip: '땀과 마찰이 원인이면 씻는 습관만 바꿔도 좋아져요. 2주 넘게 반복되면 피부과 상담을 권해요.',
@@ -2656,7 +2668,7 @@ var CONFLICTS = [
   { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '바쿠치올 × 각질 제거', line: '바쿠치올과 각질 제거는 같은 날 피하고 격일로 나누세요.' },
   { a: 'azelaic', b: ['bha', 'aha', 'bpo'], tag: '아젤라산 × 산·연고', line: '아젤라산과 산·연고는 아침·저녁으로 시간을 나눠 바르세요.' },
   { a: 'nsaid', b: ['bpo'], tag: '애크논 × 파티마겔', line: '애크논과 파티마겔은 한 부위에 겹쳐 바르지 마세요.' },
-  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: '패치 × 연고', line: '열린 상처엔 어떤 연고도 바르지 말고 패치만 붙이세요.' }
+  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: '패치 × 연고', line: '열린 상처엔 여드름 연고를 바르지 말고 패치로 덮으세요. 세균 감염이 의심될 때만 무피로신을 10일 이내로.' }
 ];
 
 /* ---------------- 복합 전략 규칙 (위에서부터 우선) ----------------
@@ -2674,8 +2686,8 @@ var MIX_RULES = [
     id: 'open-wound',
     test: function (c) { return c.hasRes('open') && c.otherThan('open'); },
     title: '터진 곳은 패치로만 막으세요',
-    body: ['진물 나는 부위엔 어떤 연고도 바르지 마세요.', '안 터진 부위에만 연고를 톡톡 발라 주세요.'],
-    short: '열린 상처엔 연고 금지, 패치만'
+    body: ['진물 나는 부위엔 여드름 연고를 바르지 마세요. 세균 감염이 의심될 때만 무피로신(에스로반)을 10일 이내로.', '안 터진 부위에만 연고를 톡톡 발라 주세요.'],
+    short: '열린 상처엔 여드름 연고 금지, 패치로'
   },
   {
     id: 'scalp-separate',
@@ -6546,9 +6558,13 @@ var RESULTS = [
     ingNote: "The patch absorbs fluid and keeps bacteria and rubbing out while it heals",
     prod: 'Mighty Patch Original (COSRX or Hero)',
     dose: 'Change only when it leaks',
+    /* 2026-12-14 — mupirocin only when a secondary bacterial infection is likely (mupirocin is Rx-only in the US) */
+    altOintHead: 'Only if a bacterial infection is likely · short course',
+    altOint: [{ same: 'Mupirocin 2% — Rx only in the US · 10 days max', names: ['Mupirocin 2% (Bactroban)'] }],
+    altOintNote: 'Pus, a yellow crust or redness that spreads means do not seal it with a patch: rinse, then a thin layer 2–3 times a day for no more than 10 days. A fever or swelling that spreads needs a doctor first.',
     how: ['Leave it on 2–3 days unless fluid leaks', 'No acne treatment on this spot'],
     bans: ['Any acne treatment on an open wound', 'Hands: squeezing or picking the scab'],
-    tip: 'Do not put a steroid cream on an open wound — it can hide an infection and let it spread.',
+    tip: 'Do not put a steroid cream on an open wound — it can hide an infection and let it spread. If a bacterial infection is likely, mupirocin 2% (prescription-only in the US) for up to 10 days.',
     am: ['Patch on the popped spot'], pm: ['Change the patch']
   },
   {
@@ -8409,7 +8425,7 @@ var CONFLICTS = [
   { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: 'Retinoid/bakuchiol × exfoliation', line: 'Keep retinoids and exfoliation on different days.' },
   { a: 'azelaic', b: ['bha', 'aha', 'bpo'], tag: 'Azelaic × acids and peroxide', line: 'Split azelaic acid and acids or peroxide between morning and evening.' },
   { a: 'nsaid', b: ['bpo'], tag: 'Spot treatment × benzoyl peroxide', line: 'Do not layer two spot treatments on the same spot.' },
-  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: 'Patch × any treatment', line: 'Put nothing but a patch on an open wound.' }
+  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: 'Patch × any treatment', line: 'Put no acne treatment on an open wound — cover it with a patch. If infection is likely, mupirocin only, 10 days max.' }
 ];
 
 /* ---------------- combined-plan rules (top to bottom, first match wins) ----------------
@@ -8427,8 +8443,8 @@ var MIX_RULES = [
     id: 'open-wound',
     test: function (c) { return c.hasRes('open') && c.otherThan('open'); },
     title: 'Cover the popped area with a patch only',
-    body: ['Put no treatment of any kind on the weeping spot.', 'Apply treatment only to the spots that have not popped.'],
-    short: 'No treatment on open wounds — patch only'
+    body: ['Put no acne treatment on the weeping spot. Mupirocin (Rx in the US) only if infection is likely — 10 days max.', 'Apply treatment only to the spots that have not popped.'],
+    short: 'No acne treatment on open wounds — patch'
   },
   {
     id: 'scalp-separate',
@@ -10994,6 +11010,16 @@ RESULTS.push.apply(RESULTS, [
     "ingNote": "Niacinamide calms redness, panthenol eases the irritation",
     "prod": "Calming gel + fragrance-free moisturiser",
     "dose": "Twice a day",
+    "altOintHead": "If it turns bacterial · short course",
+    "altOint": [
+      {
+        "same": "Mupirocin 2% — Rx only in the US · 10 days max",
+        "names": [
+          "Mupirocin 2% (Bactroban)"
+        ]
+      }
+    ],
+    "altOintNote": "Only when each follicle fills with yellow pus or the redness spreads: a thin layer 2–3 times a day for no more than 10 days. Prescription-only in the US — ask a pharmacist or doctor.",
     "how": [
       "Take 3–5 days off shaving and waxing",
       "When you restart, one pass in one direction only"
@@ -11002,7 +11028,7 @@ RESULTS.push.apply(RESULTS, [
       "Waxing or plucking + right now",
       "Shaving + exfoliating on the same day"
     ],
-    "tip": "If a post-shave bump grows or fills with pus for more than three days, see a dermatologist before reaching for a pharmacy ointment.",
+    "tip": "If a post-shave bump fills with pus, mupirocin (prescription-only in the US) is the short option — 10 days max. If it keeps growing or spreads past three days, see a dermatologist.",
     "am": [],
     "pm": [
       "Calming gel"
@@ -11046,6 +11072,16 @@ RESULTS.push.apply(RESULTS, [
     "ingNote": "A low-pH wash cleans gently, niacinamide presses the redness down",
     "prod": "pH-balanced body wash",
     "dose": "Once a day",
+    "altOintHead": "If it turns bacterial · short course",
+    "altOint": [
+      {
+        "same": "Mupirocin 2% — Rx only in the US · 10 days max",
+        "names": [
+          "Mupirocin 2% (Bactroban)"
+        ]
+      }
+    ],
+    "altOintNote": "Only when each follicle has a yellow pus head: a thin layer 2–3 times a day for no more than 10 days. Do not spread it over a wide area like the back — see a doctor instead. Prescription-only in the US.",
     "how": [
       "Shower within 30 minutes of exercise",
       "Wear breathable clothes, skip anything tight"
