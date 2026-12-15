@@ -3204,7 +3204,7 @@ var CARE = [
   {
     id: 'bakuchiol', name: '바쿠치올', for: '주름·탄력',
     key: '레티놀보다 순한 식물 유래 성분으로 탄력을 도와요',
-    note: '밤에만 · 레티놀·산 성분과 같은 날 금지'
+    note: '밤에만 · 레티놀·산 성분은 같은 날 피하기'
   },
   {
     id: 'egf', name: 'EGF', for: '보습·피부 회복',
@@ -8907,7 +8907,7 @@ var CARE = [
   {
     id: 'bakuchiol', name: 'Bakuchiol', for: 'Lines and firmness',
     key: 'A plant-based, gentler alternative to retinol for firmness',
-    note: 'Night only · not with retinol or acids on the same day'
+    note: 'Night only · keep retinol and acids on other days'
   },
   {
     id: 'egf', name: 'EGF', for: 'Moisture and recovery',
