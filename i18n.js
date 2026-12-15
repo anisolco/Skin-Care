@@ -96,6 +96,8 @@ var ISG_UI = {
       cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-13·14',
       cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
       cmpOpen: '{n}개 제품 비교',
+      /* 전성분 순위는 함량·효능이 아니라는 고지 (2026-12-15) */
+      cmpInciNote: '전성분은 1% 초과 성분을 먼저 적고 1% 이하 성분은 그 뒤에서 순서가 임의로 기재될 수 있어요. 순위가 곧 실제 함량이나 효능은 아니며, 함량이 공개되지 않은 제품은 참고용으로만 보세요.',
       /* 테무 할인코드 (2026-12-11 사용자 요청) */
       codeK: '테무 할인코드', codeHint: '길게 눌러 복사',
       codeNote: '신규 앱 사용자 · 25,000원 이상 주문 시 최대 30,000원 할인. Temu 앱에서 상품을 담고 결제할 때 코드를 입력하세요.',
@@ -109,6 +111,8 @@ var ISG_UI = {
       titleTool: '추천 도구', titleManyTool: '추천 도구·용품' },
     /* 의료법·약사법 안전선 — 결과 화면 하단 고지 영역에 한 번만 표시 */
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
+    /* 결과·가이드 공통 — 임신·수유·복용약·피부 질환 주의 (2026-12-15) */
+    medSafety: '임신·수유 중이거나 복용 중인 약이 있거나, 아토피·주사(로사시아) 같은 피부 질환이 있다면 사용 전 의사·약사와 상의하세요.',
     legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
     meta: {
       title: 'ANISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
@@ -203,6 +207,7 @@ var ISG_UI = {
       cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-13',
       cmpCheckedOn: ' checked', cmpViewStore: 'View on {s}',
       cmpOpen: 'Compare {n} products',
+      cmpInciNote: 'Ingredient lists name ingredients above 1% first; below 1% the order can be arbitrary. Rank is not the same as amount or effect, and products without a disclosed % are for reference only.',
       codeK: 'Temu discount code', codeHint: 'press and hold to copy',
       codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',
       naverK: 'Naver', naverMini: 'Naver', naverAria: ' on Naver',
@@ -212,6 +217,7 @@ var ISG_UI = {
       titleMany: 'Top ingredient picks', titleInner: 'supplement picks', titleManyInner: 'Top supplement picks',
       titleTool: 'tool picks', titleManyTool: 'tool and product picks' },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
+    medSafety: 'If you are pregnant or breastfeeding, taking medication, or have a skin condition such as atopic dermatitis or rosacea, talk to a doctor or pharmacist before use.',
     legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },
     meta: {
       title: 'ANISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',
@@ -449,6 +455,8 @@ var ISG_EN_DICT = {
   '핵심 복합 전략': 'Combined strategy',
   '고민별 추천': 'By concern',
   '같이 쓰면 안 됨': 'Do not combine',
+  '같은 날 겹치면 자극이 커질 수 있음': 'These can add irritation on the same day',
+  '자극·건조가 걱정되면 초보자는 격일이나 아침·저녁으로 나눠 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 의료진 처방 아래 함께 쓰는 조합도 있고, 트레티노인 등 일부 제형은 벤조일퍼옥사이드와 동시에 바르면 안정성이 떨어질 수 있어요.': 'If irritation or dryness is a worry, beginners should alternate days or split morning and evening. Some pairs, such as adapalene with benzoyl peroxide, are used together under a doctor\'s plan, and some formulas (tretinoin among them) can lose stability when applied at the same time as benzoyl peroxide.',
   '충돌 주의 · 같이 바르지 마세요': 'Conflict check · do not layer these',
   '충돌 주의': 'Conflict check',
   '외': 'and',

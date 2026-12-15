@@ -328,7 +328,7 @@ var FLOW = {
       q: '지금 피부에 필요한 미백·색소침착 케어는요?',
       sub: '성분 9가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
       options: [
-        { id: 'vitaminc', label: '피부톤이 칙칙하고 탄력도 떨어져서 항산화랑 미백을 같이 챙기고 싶어요', short: '비타민C', icon: 'spark', hint: "강한 항산화로 멜라닌 생성을 억제하고 톤을 밝혀요", result: 'bright-vitaminc' },
+        { id: 'vitaminc', label: '피부톤이 칙칙하고 탄력도 떨어져서 항산화랑 미백을 같이 챙기고 싶어요', short: '비타민C', icon: 'spark', hint: "항산화 보조 성분으로 멜라닌 생성과 톤을 돕고, 자외선 차단은 따로 챙겨요", result: 'bright-vitaminc' },
         { id: 'niacinamide', label: '잡티 미백은 물론 피지 조절과 피부 장벽까지 한 번에 관리하고 싶어요', short: '나이아신아마이드', icon: 'mark', hint: "멜라닌 이동을 막고 피지·장벽까지 함께 챙겨요", result: 'bright-niacinamide' },
         { id: 'arbutin', label: '눈에 띄는 잡티와 기미를 자극 적은 미백 성분으로 집중 관리하고 싶어요', short: '알파알부틴', icon: 'mark', hint: "티로시나아제를 억제해 잡티·기미를 옅게 해요", result: 'bright-arbutin' },
         { id: 'tranexamic', label: '기미랑 트러블 지나간 뒤 남은 색소침착이 잘 안 옅어져요', short: '트라넥사믹', icon: 'line', hint: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요", result: 'bright-tranexamic' },
@@ -348,8 +348,8 @@ var FLOW = {
       sub: '성분 8가지의 역할을 고민 문장으로 바꿨어요. 제일 가까운 하나를 골라 주세요.',
       options: [
         { id: 'retinol', label: '잔주름과 피부결을 정석대로 관리하고 싶어요', short: '레티놀', icon: 'line', hint: "비타민 A 유도체로 턴오버를 올려 주름·피부결을 개선해요", result: 'wr-retinol' },
-        { id: 'retinal', label: '주름과 광노화를 더 빠르게 잡고 싶어요', short: '레티날', icon: 'spark', hint: "활성형에 가까운 비타민 A로 주름·광노화에 더 빠르게 작용해요", result: 'wr-retinal' },
-        { id: 'retinylp', label: '처음이라 자극 적은 비타민 A로 시작하고 싶어요', short: '레티닐팔미테이트', icon: 'ring', hint: "순한 비타민 A 계열로 초기 안티에이징에 쓰기 좋아요", result: 'wr-retinylp' },
+        { id: 'retinal', label: '주름과 광노화를 더 빠르게 잡고 싶어요', short: '레티날', icon: 'spark', hint: "비타민 A 전환 단계가 짧은 레티노이드 — 실제 효과·자극은 농도와 제형에 따라 달라요", result: 'wr-retinal' },
+        { id: 'retinylp', label: '처음이라 자극 적은 비타민 A로 시작하고 싶어요', short: '레티닐팔미테이트', icon: 'ring', hint: "순한 비타민 A 에스터 — 주름 개선 근거는 제한적이에요", result: 'wr-retinylp' },
         { id: 'peptide', label: '탄력과 피부 컨디션을 함께 끌어올리고 싶어요', short: '펩타이드', icon: 'drop', hint: "아미노산 조각으로 탄력과 피부 컨디션을 채워요", result: 'wr-peptide' },
         { id: 'adenosine', label: '주름 개선 기능성 성분으로 확실하게 가고 싶어요', short: '아데노신', icon: 'shield', hint: "세포에 신호를 보내 주름 개선을 돕는 기능성 성분이에요", result: 'wr-adenosine' },
         { id: 'bakuchiol', label: '레티놀이 따가워서 순한 대안이 필요해요', short: '바쿠치올', icon: 'flake', hint: "자극 적은 식물 유래 레티놀 대안으로 탄력·결을 도와요", result: 'wr-bakuchiol' },
@@ -396,7 +396,7 @@ var FLOW = {
       options: [
         { id: 'q10', label: '노화와 탄력 저하를 세포 에너지부터 방어하고 싶어요', short: '코엔자임 Q10', icon: 'shield', hint: "세포 에너지 대사를 돕고 항산화로 노화·탄력 저하를 막아요", result: 'ao-q10' },
         { id: 'resveratrol', label: '산화 스트레스로 칙칙해진 피부를 관리하고 싶어요', short: '레스베라트롤', icon: 'ring', hint: "포도 폴리페놀로 산화 스트레스에서 피부를 지켜요", result: 'ao-resveratrol' },
-        { id: 'astaxanthin', label: '광노화와 자외선 자극을 강하게 방어하고 싶어요', short: '아스타잔틴', icon: 'heat', hint: "해양 카로티노이드로 광노화를 강하게 막아요", result: 'ao-astaxanthin' },
+        { id: 'astaxanthin', label: '광노화와 자외선 자극을 강하게 방어하고 싶어요', short: '아스타잔틴', icon: 'heat', hint: "항산화 보조 성분 — 자외선 차단을 대신하지 못해요", result: 'ao-astaxanthin' },
         { id: 'catechin', label: '외부 환경과 트러블을 폴리페놀로 방어하고 싶어요', short: '녹차 카테킨', icon: 'drop', hint: "녹차의 대표 폴리페놀로 외부 자극과 트러블을 막아요", result: 'ao-catechin' }
       ]
     },
@@ -606,10 +606,10 @@ var RESULTS = [
     /* 2026-12-14 — 진물·2차 세균 감염이 의심될 때만 무피로신을 단기로 (패치로 덮으면 균이 갇힘) */
     altOintHead: '진물·2차 세균 감염이 의심될 때 · 단기',
     altOint: [{ same: '무피로신 2% · 10일까지', names: ['에스로반연고', '베아로반연고', '박트란연고'] }],
-    altOintNote: '고름·노란 딱지가 끼고 붉은기가 번지면 패치로 덮지 말고, 씻어낸 뒤 얇게 하루 2~3번 — 10일을 넘기지 마세요. 열이 나거나 붓기가 번지면 진료가 먼저예요.',
-    how: ['진물 새면 바로 교체 · 기본 2~3일 붙여 두기', '이 부위엔 여드름 연고 금지!'],
+    altOintNote: '고름·노란 딱지가 끼고 붉은기가 번지면 약사·의사와 상의한 뒤, 패치로 덮지 말고 씻어낸 뒤 얇게 하루 2~3번 — 10일을 넘기지 마세요. 열이 나거나 붓기가 번지면 진료가 먼저예요.',
+    how: ['진물 새면 바로 교체 · 기본 2~3일 붙여 두기', '이 부위엔 여드름 연고를 바르지 않기'],
     bans: ['열린 상처 + 여드름 연고 전부', '손 + 짜기·딱지 떼기'],
-    tip: '열린 상처엔 스테로이드 연고를 바르지 마세요 — 감염을 가려 더 번질 수 있어요. 세균 2차 감염이 의심되면 무피로신 2%(에스로반연고)를 10일 이내로만.',
+    tip: '열린 상처엔 스테로이드 연고를 바르지 마세요 — 감염을 가려 더 번질 수 있어요. 세균 2차 감염(고름·노란 딱지·번지는 붉은기)이 의심되면 약사·의사와 상의해 무피로신 2%(에스로반연고)를 10일 이내로만 쓰세요. 일반 여드름에는 내성 위험 때문에 항생제 연고를 단독으로 쓰지 않아요.',
     am: ['터진 곳에 패치'], pm: ['패치 교체']
   },
   {
@@ -663,7 +663,7 @@ var RESULTS = [
     prod: '멜라토닝 크림', dose: '밤 1번 · 자국에만',
     how: ['밤에 자국에만 면봉으로 얇게', '낮엔 선크림 SPF50+, 2~3시간마다 덧바르기'],
     bans: ['멜라토닝 + 각질 제거', '자국 + 선크림 없이 외출'],
-    caution: '연속 2~3개월 넘게 바르지 마세요 — 오크로노시스(갈색 침착)·자극 위험 · 임신·수유 중 금지 · 의사·약사와 상담하세요',
+    caution: '제품 첨부문서의 사용 기간을 먼저 확인하세요 — 장기 사용 시 자극과 외인성 오크로노시스(영구 색소 침착) 위험이 있어 의사·약사 상담이 필요해요 · 임신·수유 중 사용 금지',
     am: [], pm: ['멜라토닝 (밤)']
   },
   {
@@ -708,7 +708,7 @@ var RESULTS = [
     ing: 'BHA(살리실산) · LHA',
     ingNote: "BHA가 모공 속 피지를, LHA가 묵은 각질을 녹여요",
     prod: 'BHA 토너·세럼', dose: '주 2~3회 · 저녁',
-    how: ['T존·코 주변에만 얇게', '레티놀·비타민C는 같은 날 금지'],
+    how: ['T존·코 주변에만 얇게', '레티놀·비타민C는 같은 날 피하기'],
     bans: ['BHA + 레티놀 같은 날', 'BHA + 스크럽 같은 날'],
     am: [], pm: ['T존 BHA (주 2~3회)']
   },
@@ -717,7 +717,7 @@ var RESULTS = [
     act: 'pha',
     shopIds: ['pha-toner', 'ceramide'],
     ing: 'PHA(글루코노락톤) + 세라마이드',
-    ingNote: "PHA가 자극 없이 각질을 풀고 세라마이드가 보습막을 채워요",
+    ingNote: "PHA는 상대적으로 순한 편이라 각질을 부드럽게 풀고, 세라마이드가 보습막을 채워요",
     prod: 'PHA 토너 + 세라마이드 크림', dose: '주 2~3회 · 밤',
     how: ['하얗게 뜬 부위에 부드럽게', '바른 뒤 보습 크림으로 덮기'],
     bans: ['스크럽 + PHA 같은 날', '고농도 AHA + 건조 각질'],
@@ -952,7 +952,7 @@ var RESULTS = [
     altOintNote: '모낭마다 노란 고름이 잡히고 붉게 번질 때만 하루 2~3번 얇게, 10일 이내로. 넓게 바르면 내성·자극이 생겨요.',
     how: ['면도·왁싱은 3~5일 쉬기', '재개하면 한 방향으로 한 번만'],
     bans: ['왁싱·털 뽑기 + 지금', '면도 + 각질 제거 같은 날'],
-    tip: '면도 자리 뾰루지가 곪으면 무피로신(에스로반)을 10일 이내로만 쓰세요. 3일 넘게 커지거나 번지면 피부과 상담이 먼저예요.',
+    tip: '면도 자리 뾰루지가 곪고 노란 고름이 잡히면 약사·의사와 상의해 무피로신(에스로반)을 10일 이내로만 쓰세요. 3일 넘게 커지거나 번지면 피부과 상담이 먼저예요.',
     am: [], pm: ['진정 젤'],
     cmp: {
       head: '여드름과 이렇게 달라요',
@@ -1464,8 +1464,8 @@ var RESULTS = [
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
-    ing: '카페인 크림(일시적) · 레티놀(장기) · 마사지',
-    ingNote: "카페인은 붓기를 잠깐 가라앉히고 레티놀은 오래 써야 결이 나아져요",
+    ing: '카페인 크림(일시적 결·보습) · 레티놀(제품에 따라, 근거 제한적) · 마사지',
+    ingNote: "카페인은 붓기와 결을 잠깐 가라앉히는 정도이고, 레티놀도 결을 크게 바꾸지는 못해요",
     prod: '카페인 바디 크림 또는 레티놀 바디 로션', prodK: '바디 케어', dose: '하루 1~2번 · 마사지 3분',
     how: ['샤워 후 허벅지·엉덩이를 위로 쓸어 올리듯 3분', '레티놀은 밤에 주 2~3회부터', '근력 운동과 체중 관리를 같이 하기'],
     bans: ['크림만 믿고 운동·식사를 그대로 두기', '강한 흡입·거친 마사지', '레티놀을 낮에 바르기'],
@@ -1477,12 +1477,12 @@ var RESULTS = [
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
     shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
-    ing: '레티노이드 + 센텔라·판테놀',
-    ingNote: "레티노이드가 콜라겐을 채우고 센텔라·판테놀이 붉은기를 진정해요",
+    ing: '화장품 레티놀 + 센텔라·판테놀',
+    ingNote: "화장품 레티놀은 결을 조금 돕는 정도이고, 센텔라·판테놀이 붉은기를 진정해요",
     prod: '레티놀 바디 로션 + 시카 크림', prodK: '바디 케어', dose: '레티놀 주 2~3회 · 보습 하루 3번',
-    how: ['붉은 튼살엔 레티놀을 밤에 얇게, 주 2~3회부터', '센텔라·판테놀 보습을 하루 2~3번 덧바르기', '생긴 뒤 3~6개월 안에 시작하기'],
+    how: ['붉은 튼살엔 레티놀을 밤에 얇게, 주 2~3회부터', '센텔라·판테놀 보습을 하루 2~3번 덧바르기', '생긴 뒤 빨리 시작할수록 낫지만, 화장품 효과는 제한적이에요'],
     bans: ['붉을 때 스크럽·거친 마사지', '레티놀을 낮에 바르기', '아직 붉은데 미용 시술부터 찾기'],
-    tip: '붉은 튼살은 생긴 뒤 3~6개월이 골든타임이에요. 6개월이 지나도 넓게 번지면 피부과 진료를 권해요.',
+    tip: '붉은(초기) 튼살이 흰(오래된) 튼살보다 반응이 나은 편이에요. 다만 레티놀 바디 로션 같은 국소 화장품의 개선 효과는 제한적이고, 의학적 치료 근거는 전문의 처방 트레티노인이나 시술 쪽이에요. 넓게 번지거나 고민되면 피부과 상담을 권해요.',
     am: [], pm: ['레티놀 로션 (주 2~3회) + 시카 크림']
   },
   {
@@ -1898,11 +1898,11 @@ var RESULTS = [
     id: 'bright-vitaminc', name: '비타민 C 항산화 미백', short: '비타민C', badge: '미백·색소침착 성분', status: 'ok', kind: 'bri', cat: 'mark',
     briId: 'vitaminc', act: 'vitaminc',
     shopIds: ['vitaminc'],
-    ing: '비타민C', ingNote: "강한 항산화로 멜라닌 생성을 억제하고 톤을 밝혀요",
+    ing: '비타민C', ingNote: "항산화 보조 성분으로 멜라닌 생성과 톤을 돕고, 자외선 차단은 따로 챙겨요",
     prod: '코스알엑스 비타민C 23 세럼', dose: '아침 · 2~3방울',
     how: ['세안 후 마른 피부에 2~3방울', '바른 뒤 선크림을 꼭 덮기'],
     bans: ['비타민C 위에 각질 제거 겹치기', '빛에 오래 둔 제품 쓰기'],
-    tip: '아침 비타민C는 선크림과 같이 써야 자국이 안 생겨요.',
+    tip: '자외선 차단은 기본 관리예요. 비타민 C는 항산화 보조로 쓰고, 낮엔 선크림을 꼭 덮으세요.',
     am: ['비타민C 세럼', '보습 크림'], pm: ['보습 크림']
   },
   {
@@ -1913,7 +1913,7 @@ var RESULTS = [
     prod: '더마팩토리 나이아신아마이드 20%', dose: '하루 1번 소량부터',
     how: ['볼·이마에 얇게 펴 바르기', '처음엔 하루 1번 소량부터'],
     bans: ['고농도 제품을 여러 개 겹치기', '따가운데 각질 제거까지 하기'],
-    tip: '20%는 처음에 따끔할 수 있어 하루 1번 소량부터 시작하세요.',
+    tip: '나이아신아마이드는 보통 2~5% 농도의 근거가 가장 잘 알려져 있어요. 20% 같은 고농도는 따끔할 수 있으니 하루 1번 소량부터 시작하세요.',
     am: ['나이아신아마이드 세럼', '보습 크림'], pm: ['나이아신아마이드 세럼', '보습 크림']
   },
   {
@@ -2015,11 +2015,11 @@ var RESULTS = [
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     wrId: 'retinal', act: 'bakuchiol',
     shopIds: ['retinal'],
-    ing: '레티날', ingNote: "활성형에 가까운 비타민 A로 주름·광노화에 더 빠르게 작용해요",
+    ing: '레티날', ingNote: "비타민 A 전환 단계가 짧은 레티노이드 — 실제 효과·자극은 농도와 제형에 따라 달라요",
     prod: '더마팩토리 레티날 시카 앰플', dose: '밤 · 주 1~2회',
     how: ['세안 후 완전히 마르면 소량만 바르기', '위에 보습 크림을 두껍게 덮기'],
     bans: ['첫날부터 매일 바르기', '각질 제거와 같은 날 쓰기'],
-    tip: '레티놀보다 빨리 오르는 만큼 주 1~2회로 시작하세요.',
+    tip: '전환 단계가 짧은 대신 자극이 빨리 올 수 있어 주 1~2회 소량으로 시작하세요.',
     am: ['보습 크림'], pm: ['레티날 앰플', '보습 크림']
   },
   {
@@ -2027,11 +2027,11 @@ var RESULTS = [
     caution: '임신·수유 중엔 쓰지 마세요 · 민감한 피부는 주 1~2회 소량부터',
     wrId: 'retinylp', act: 'bakuchiol',
     shopIds: [],
-    ing: '레티닐팔미테이트', ingNote: "순한 비타민 A 계열로 초기 안티에이징에 쓰기 좋아요",
-    prod: '레티닐팔미테이트 함유 안티에이징 크림', dose: '하루 1~2번',
+    ing: '레티닐팔미테이트', ingNote: "순한 비타민 A 에스터 — 주름 개선 근거는 제한적이에요",
+    prod: '레티닐팔미테이트 함유 안티에이징 크림', dose: '제품 표기대로(보통 하루 1~2회)',
     how: ['얼굴 전체에 얇게 펴 바르기', '눈가·입가는 한 번 더 덧바르기'],
     bans: ['고농도 레티놀 제품과 겹치기', '낮에 바르고 선크림 생략하기'],
-    tip: '레티닐팔미테이트는 단독 원료로도 팔려요. 전성분에 든 크림을 고르세요.',
+    tip: '레티닐팔미테이트는 단독 원료로도 팔려요. 전성분에 든 크림을 고르고, 주름 치료 성분처럼 기대하기보다 순한 보조 성분으로 보세요.',
     am: ['안티에이징 크림'], pm: ['안티에이징 크림']
   },
   {
@@ -2284,7 +2284,7 @@ var RESULTS = [
     id: 'ao-astaxanthin', name: '아스타잔틴 광노화 방어', short: '아스타잔틴', badge: '항산화·보호 성분', status: 'ok', kind: 'ao', cat: 'wrinkle',
     aoId: 'astaxanthin', act: 'astaxanthin', acts: ['astaxanthin'],
     shopIds: ['astaxanthin'],
-    ing: '아스타잔틴', ingNote: "해양 카로티노이드로 광노화를 강하게 막아요",
+    ing: '아스타잔틴', ingNote: "항산화 보조 성분 — 자외선 차단을 대신하지 못해요",
     prod: '성분에디터 액티브 마린 아스타잔틴 캡슐 세럼', dose: '하루 1~2번',
     how: ['아침에 2~3방울 바르기', '바른 뒤 선크림을 꼭 덮기'],
     bans: ['자외선 차단을 아스타잔틴에 맡기기', '색 진한 제품을 흰 옷에 묻히기'],
@@ -2315,6 +2315,7 @@ var RESULTS = [
     prod: '아연 15~30mg · 오메가3 · 판토텐산', prodK: '영양제', dose: '아연은 식후 1일 1회',
     how: ['아연은 공복에 먹으면 속이 쓰려요. 꼭 식후에', '비오틴·B12·유청단백질은 피지가 늘 수 있어요'],
     bans: ['아연을 공복에 고함량으로 먹기', '고함량 비오틴을 습관처럼 먹기'],
+    caution: '보조적인 건강정보 참고용이에요 · 판토텐산(B5) 고용량이 여드름을 개선한다는 근거는 제한적이고 개인차가 커요',
     tip: '영양제는 치료가 아니에요. 8주를 넘겨도 그대로면 피부과 상담이 먼저예요. 아연을 3개월 넘게 고함량으로 먹으면 구리가 부족해질 수 있어요.',
     am: [], pm: []
   },
@@ -2328,6 +2329,7 @@ var RESULTS = [
     prod: '피토세라마이드 · 저분자 히알루론산 · 오메가3', prodK: '영양제', dose: '세라마이드 1일 1회',
     how: ['세라마이드는 지용성이라 식후에 먹어요', '히알루론산은 물 한 컵과 함께 드세요'],
     bans: ['물 없이 마시기', '여러 제품을 한꺼번에 겹쳐 먹기'],
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 보습 성분의 근거는 제한적이고 개인차가 커요',
     tip: '먹는 보습은 바르는 보습을 대신하지 못해요. 당김이 심하면 보습 크림을 먼저 늘리세요.',
     am: [], pm: []
   },
@@ -2341,6 +2343,7 @@ var RESULTS = [
     prod: '비타민C + 비타민E · 글루타치온', prodK: '영양제', dose: '식후 1일 1회 · 2~3개월',
     how: ['비타민C는 속이 쓰리면 식후에 드세요', '비타민E는 지용성이라 식사와 함께'],
     bans: ['고함량 비타민C를 공복에 먹기', '자외선 차단 없이 영양제만 믿기'],
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 글루타치온의 미백 효과는 연구마다 결과가 달라 근거가 제한적이에요',
     tip: '기미는 자외선 차단이 먼저예요. 영양제는 보조이고 2~3개월은 꾸준히 먹어야 해요. 신장 질환이 있으면 고함량 비타민C는 의사와 상의하세요.',
     am: [], pm: []
   },
@@ -2354,7 +2357,8 @@ var RESULTS = [
     prod: '저분자 콜라겐 펩타이드 + 비타민C', prodK: '영양제', dose: '1일 2.5~5g · 8~12주',
     how: ['콜라겐은 시간보다 꾸준함이 중요해요', '비타민C와 같이 먹으면 도움이 돼요'],
     bans: ['콜라겐만 먹고 자외선 차단 빼기', '3개월 안에 효과 없다고 중단하기'],
-    tip: '먹는 콜라겐은 8~12주 꾸준히 먹을 때 탄력 수치가 조금 나아졌다는 연구가 있어요. 흡연과 자외선은 그 효과를 지워요.',
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 콜라겐의 주름·탄력 개선은 연구마다 결과가 갈려 개인차가 커요',
+    tip: '먹는 콜라겐은 8~12주 꾸준히 먹을 때 탄력 수치가 조금 나아졌다는 연구가 있어요. 다만 개인차가 크고, 흡연과 자외선은 그 효과를 지워요.',
     am: [], pm: []
   },
 
@@ -2576,7 +2580,7 @@ var HOME = {
   'barrier-petrolatum': ['얼굴 전체엔 얇게만 덮기', '갈라진 틈 손으로 뜯지 않기', '여드름 부위엔 덮지 않기'],
   'barrier-mineraloil': ['물기 있을 때 손으로 펴 바르기', '얼굴엔 소량, 몸엔 넉넉히', '향 있는 오일은 얼굴에 피하기'],
   'barrier-dimethicone': ['밤엔 미온수로 깨끗이 씻기', '산 성분과 같은 날 겹치지 않기', '얇게 펴 발라 흡수시키기'],
-  'bright-vitaminc': ['비타민C는 아침에, 선크림까지', '세럼은 냉장 보관하기', '개봉 후 3개월 안에 쓰기'],
+  'bright-vitaminc': ['비타민C는 아침 항산화 보조로', '낮 선크림이 자국 관리의 기본', '개봉 후 3개월 안에 쓰기'],
   'bright-niacinamide': ['처음엔 하루 1번 소량부터', '따가우면 5% 제품으로 바꾸기', '산 성분과 같은 날 겹치지 않기'],
   'bright-arbutin': ['잡티는 자외선 차단이 먼저', '알부틴은 8주는 꾸준히', '새 미백 제품은 하나만'],
   'bright-tranexamic': ['자국은 손대지 말고 바르기', '낮 선크림·모자 함께', '2개월 써도 그대로면 진료'],
@@ -2659,16 +2663,16 @@ function homeOf(id) {
    line: 루틴 아래에 붙는 한 줄 안내 (첫 번째로 걸린 것만 사용) */
 
 var CONFLICTS = [
-  { a: 'bha', b: ['bpo'], kind: 'schedule', tag: '살리실산 × 파티마겔', line: '살리실산과 파티마겔은 같은 날 쓰지 말고 격일로 나눠 쓰세요.' },
-  { a: 'aha', b: ['bha', 'pha'], kind: 'schedule', tag: 'AHA × BHA·PHA', line: 'AHA와 BHA·PHA는 같은 날 겹치지 말고 하루 하나만 쓰세요.' },
-  { a: 'bha', b: ['pha'], kind: 'schedule', tag: 'BHA × PHA', line: 'BHA와 PHA는 같은 날 겹치지 말고 하루 하나만 쓰세요.' },
-  { a: 'pha', b: ['bpo'], kind: 'schedule', tag: 'PHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 피하고 격일로 쓰세요.' },
-  { a: 'aha', b: ['bpo'], kind: 'schedule', tag: 'AHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 피하고 격일로 쓰세요.' },
-  { a: 'hydroquinone', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '멜라토닝 × 각질 제거', line: '멜라토닝과 각질 제거는 같은 날 금지, 밤에도 겹치지 마세요.' },
-  { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '바쿠치올 × 각질 제거', line: '바쿠치올과 각질 제거는 같은 날 피하고 격일로 나누세요.' },
+  { a: 'bha', b: ['bpo'], kind: 'schedule', tag: '살리실산 × 파티마겔', line: '살리실산과 파티마겔은 같은 날 겹치면 자극·건조가 커지기 쉬워요. 초보자는 격일로 나눠 쓰세요.' },
+  { a: 'aha', b: ['bha', 'pha'], kind: 'schedule', tag: 'AHA × BHA·PHA', line: 'AHA와 BHA·PHA는 같은 날 겹치면 자극이 커지기 쉬워요. 초보자는 하루 하나만, 격일로 나눠 쓰세요.' },
+  { a: 'bha', b: ['pha'], kind: 'schedule', tag: 'BHA × PHA', line: 'BHA와 PHA는 같은 날 겹치면 자극이 커지기 쉬워요. 하루 하나만 쓰는 게 편해요.' },
+  { a: 'pha', b: ['bpo'], kind: 'schedule', tag: 'PHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 겹치면 건조해지기 쉬워요. 초보자는 격일로 쓰세요.' },
+  { a: 'aha', b: ['bpo'], kind: 'schedule', tag: 'AHA × 파티마겔', line: '각질 토너와 파티마겔은 같은 날 겹치면 건조해지기 쉬워요. 초보자는 격일로 쓰세요.' },
+  { a: 'hydroquinone', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '멜라토닝 × 각질 제거', line: '멜라토닝과 각질 제거는 같은 날 겹치면 자극이 커져요. 밤에도 나눠 쓰세요.' },
+  { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: '바쿠치올 × 각질 제거', line: '바쿠치올과 각질 제거는 같은 날 겹치면 자극이 커지기 쉬워요. 격일로 나누세요.' },
   { a: 'azelaic', b: ['bha', 'aha', 'bpo'], tag: '아젤라산 × 산·연고', line: '아젤라산과 산·연고는 아침·저녁으로 시간을 나눠 바르세요.' },
   { a: 'nsaid', b: ['bpo'], tag: '애크논 × 파티마겔', line: '애크논과 파티마겔은 한 부위에 겹쳐 바르지 마세요.' },
-  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: '패치 × 연고', line: '열린 상처엔 여드름 연고를 바르지 말고 패치로 덮으세요. 세균 감염이 의심될 때만 무피로신을 10일 이내로.' }
+  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: '패치 × 연고', line: '열린 상처엔 여드름 연고를 바르지 말고 패치로 덮으세요. 세균 2차 감염이 의심되면 약사·의사와 상의해 무피로신을 10일 이내로만.' }
 ];
 
 /* ---------------- 복합 전략 규칙 (위에서부터 우선) ----------------
@@ -2686,7 +2690,7 @@ var MIX_RULES = [
     id: 'open-wound',
     test: function (c) { return c.hasRes('open') && c.otherThan('open'); },
     title: '터진 곳은 패치로만 막으세요',
-    body: ['진물 나는 부위엔 여드름 연고를 바르지 마세요. 세균 감염이 의심될 때만 무피로신(에스로반)을 10일 이내로.', '안 터진 부위에만 연고를 톡톡 발라 주세요.'],
+    body: ['진물 나는 부위엔 여드름 연고를 바르지 마세요. 세균 2차 감염이 의심되면 약사·의사와 상의해 무피로신(에스로반)을 10일 이내로만.', '안 터진 부위에만 연고를 톡톡 발라 주세요.'],
     short: '열린 상처엔 여드름 연고 금지, 패치로'
   },
   {
@@ -2750,7 +2754,7 @@ var MIX_RULES = [
     id: 'acid',
     test: function (c) { return c.actCount(['bha', 'aha', 'pha', 'bpo']) > 1; },
     title: '산·연고는 하루에 하나만',
-    body: ['AHA·BHA·여드름 연고는 같은 날 겹치지 마세요.', '저녁마다 하나씩, 나머지는 격일로 돌려 쓰세요.'],
+    body: ['AHA·BHA·여드름 연고를 같은 날 겹치면 자극·건조가 커지기 쉬워요.', '초보자는 하나씩 격일로 돌려 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 처방으로 함께 쓰는 조합도 있어요.'],
     short: '산 성분은 격일로 나눠서'
   },
   {
@@ -2917,36 +2921,36 @@ var OINTMENTS = [
     use: '밤 1번',
     key: '멜라닌 색소 생성 억제로 자국 완화',
     ban: '각질 제거·필링',
-    cls: '미백제(히드로퀴논) · 스테로이드 아님 · 일반의약품',
+    cls: '미백제(히드로퀴논) · 스테로이드 아님 · 국내 일반의약품(미국은 처방 전용)',
     area: '자국에만 · 눈가 X',
-    term: '2개월 써도 그대로면 중단 · 연속 2~3개월 넘기지 않기',
-    warn: '연속 2~3개월 넘는 장기 사용 금지(오크로노시스·자극 위험) · 임신·수유 중 사용 금지 · 의사·약사 상담 · 자외선차단 필수'
+    term: '2개월 써도 그대로면 중단 · 사용 기간은 제품 첨부문서 기준(제품마다 다름)',
+    warn: '장기 사용 시 자극·외인성 오크로노시스(영구 색소 침착) 위험 — 의사·약사 상담 · 사용 기간은 첨부문서 기준 · 임신·수유 중 사용 금지 · 자외선차단 필수'
   },
   {
     id: 'fucidin',
     name: '후시딘연고',
     ing: '퓨시드산나트륨 2%',
-    when: '상처·모낭염 2차 감염',
+    when: '상처·모낭염 2차 감염(약사·의사 확인 후)',
     use: '하루 1~2번',
     key: '포도상구균·연쇄구균을 억제해 상처 감염을 막아요',
     ban: '눈꺼풀 안쪽·안과용',
     cls: '국소 항생제 · 일반의약품',
     area: '상처·모낭염 부위 · 눈가 X',
     term: '1주까지만',
-    warn: '길게 쓰면 내성 · 넓게 바르지 않기 · 여드름 치료 임상 근거 없음'
+    warn: '길게 쓰면 내성 · 넓게 바르지 않기 · 일반 여드름엔 단독 사용하지 않기(임상 근거 없음)'
   },
   {
     id: 'esroban',
     name: '에스로반연고',
     ing: '무피로신 2%',
-    when: '진물·화상 2차 감염',
+    when: '진물·화상 2차 감염(약사·의사 확인 후)',
     use: '하루 2~3번',
     key: 'MRSA까지 넓게 잡는 국소 항생 연고',
     ban: '장기 도포·넓은 부위',
     cls: '국소 항생제 · 일반의약품',
     area: '상처 부위 · 눈가 X',
     term: '10일까지',
-    warn: '내성 주의 · 같은 성분은 미국에서 처방',
+    warn: '내성 주의 · 일반 여드름엔 단독 사용하지 않기 · 같은 성분은 미국에서 처방',
     altOint: [{ same: '무피로신 2%', names: ['베아로반연고', '박트란연고'] }]
   },
   {
@@ -3121,7 +3125,7 @@ var OINT_TIPS = [
   },
   {
     id: 'melatoning', name: '멜라토닝 크림',
-    tip: '밤에만 하루 1번. 갈색 자국에만 면봉으로 얇게 바르고 3분 흡수시킨 뒤 보습제를 올리세요. 낮에는 선크림 SPF50+ PA++++를 충분히 바르고 2~3시간마다 덧바르세요 — 자외선에 닿으면 다시 착색될 수 있어요. 연속 2~3개월을 넘기지 말고, 임신·수유 중에는 쓰지 마세요.'
+    tip: '밤에만 하루 1번. 갈색 자국에만 면봉으로 얇게 바르고 3분 흡수시킨 뒤 보습제를 올리세요. 낮에는 선크림 SPF50+ PA++++를 충분히 바르고 2~3시간마다 덧바르세요 — 자외선에 닿으면 다시 착색될 수 있어요. 제품 첨부문서의 사용 기간을 확인하고(제품마다 달라요), 장기 사용 시 자극·오크로노시스 위험이 있어 의사·약사와 상담하세요. 임신·수유 중에는 쓰지 마세요.'
   },
   {
     id: 'bepanthen', name: '비판텐연고',
@@ -3155,7 +3159,7 @@ var CARE = [
   {
     id: 'bha', name: 'BHA · 살리실산', for: 'T존·모공 각질',
     key: '모공 속 피지·묵은 각질을 녹여 정돈',
-    note: '주 2~3회 · 레티놀·비타민C 같은 날 금지'
+    note: '주 2~3회 · 레티놀·비타민C는 같은 날 피하기(자극)'
   },
   {
     id: 'lha', name: 'LHA', for: '민감한 모공 각질',
@@ -3164,7 +3168,7 @@ var CARE = [
   },
   {
     id: 'pha', name: 'PHA · 글루코노락톤', for: '하얀 건조 각질',
-    key: '자극 없이 표면 각질만 정돈',
+    key: '상대적으로 순하게 표면 각질을 정돈',
     note: '주 2~3회 · 스크럽은 같이 쓰지 않기'
   },
   {
@@ -3421,18 +3425,18 @@ var BARRIER = [
 var BRIGHT = [
   {
     id: 'vitaminc', name: '비타민 C', en: 'Vitamin C',
-    role: "강한 항산화로 멜라닌 생성을 억제하고 톤을 밝혀요",
+    role: "항산화 보조 성분으로 멜라닌 생성과 톤을 돕고, 자외선 차단은 따로 챙겨요",
     for: '잡티 · 칙칙함 · 탄력 저하 피부',
-    desc: '강력한 항산화 성분으로 멜라닌 생성 과정에 관여하고 콜라겐 합성에도 도움을 주어 칙칙한 피부톤·색소침착·노화 관리에 활용됩니다.',
+    desc: '항산화 보조 성분으로 멜라닌 생성 과정에 관여하고 콜라겐 합성도 돕는 것으로 알려져 있어, 칙칙한 톤·색소침착 관리에 함께 쓰입니다. 자외선 차단을 대신하지는 못해요.',
     pairs: ['비타민 E', '페룰릭애씨드'],
-    note: '아침에 바르고 선크림 꼭 덮기',
+    note: '아침엔 항산화 보조로, 자외선 차단은 기본 관리',
     shop: 'vitaminc'
   },
   {
     id: 'niacinamide', name: '나이아신아마이드', en: 'Niacinamide',
     role: "멜라닌 이동을 막고 피지·장벽까지 함께 챙겨요",
     for: '복합성 · 지성 · 잡티 피부',
-    desc: '비타민 B3의 한 형태로 멜라노좀의 각질형성세포 이동을 억제하고 피부 장벽 기능과 피지 관리에도 도움을 줍니다.',
+    desc: '비타민 B3의 한 형태로 멜라노좀의 각질형성세포 이동을 억제하고 피부 장벽 기능과 피지 관리에도 도움을 줍니다. 보통 2~5% 농도의 근거가 가장 잘 알려져 있고, 20% 같은 고농도는 자극 가능성이 있어 주의가 필요해요.',
     pairs: ['세라마이드', '비타민 C', '판테놀'],
     shop: 'niacinamide'
   },
@@ -3517,18 +3521,18 @@ var WRINKLE = [
   },
   {
     id: 'retinal', name: '레티날', en: 'Retinal',
-    role: "활성형에 가까운 비타민 A로 주름·광노화에 더 빠르게 작용해요",
+    role: "비타민 A 전환 단계가 짧은 레티노이드 — 실제 효과·자극은 농도와 제형에 따라 달라요",
     for: '탄력 저하 · 잔주름',
-    desc: '레티놀보다 한 단계 활성에 가까운 비타민 A로, 전환 단계가 짧아 주름·광노화 관리에 더 빠르게 작용해요. 대신 자극도 빨리 올 수 있어요.',
+    desc: '레티놀보다 활성형에 한 단계 가까운 비타민 A로, 전환 단계는 짧아요. 다만 실제 효과와 자극은 제품 농도·제형에 따라 달라서, 처음엔 자극이 빨리 올 수 있어 소량부터 써요.',
     pairs: ['세라마이드', '판테놀'],
     note: '처음엔 주 1~2회, 소량부터',
     shop: 'retinal'
   },
   {
     id: 'retinylp', name: '레티닐팔미테이트', en: 'Retinyl Palmitate',
-    role: "순한 비타민 A 계열로 초기 안티에이징에 쓰기 좋아요",
+    role: "순한 비타민 A 에스터 — 주름 개선 근거는 제한적이에요",
     for: '초기 안티에이징',
-    desc: '레티놀보다 순한 비타민 A 에스터로 초기 안티에이징 제품에 많이 들어가요. 효과는 완만하지만 자극이 적어 입문용으로 쓰여요.',
+    desc: '레티놀보다 순한 비타민 A 에스터로 안티에이징 제품에 많이 들어가요. 자극이 적은 대신 주름 개선 효과를 본 연구는 제한적이라, 순한 보조 성분으로 보고 제품별 차이를 확인하세요.',
     pairs: ['세라마이드', '글리세린'],
     note: '단독보다 크림·에센스 전성분으로'
   },
@@ -3740,9 +3744,9 @@ var ANTIOX = [
   },
   {
     id: 'astaxanthin', name: '아스타잔틴', en: 'Astaxanthin',
-    role: "해양 카로티노이드로 광노화를 강하게 막아요",
+    role: "항산화 보조 성분 — 자외선 차단을 대신하지 못해요",
     for: '노화 · 광노화',
-    desc: '해양 미세조류에서 얻는 카로티노이드로 자외선·산화 스트레스로부터 피부를 방어해요.',
+    desc: '해양 미세조류에서 얻는 카로티노이드로 산화 스트레스 완화를 돕는 항산화 보조 성분이에요. 자외선 차단제를 대신하지는 못해요.',
     pairs: ['비타민 E', '스쿠알란'],
     note: '주황빛이 강해 소량씩',
     shop: 'astaxanthin'
@@ -5562,7 +5566,7 @@ var COMPARE = [
   },
   {
     key: 'centella', name: '병풀·마데카소사이드',
-    lead: '셋 다 \'병풀\'이지만 닥터지 시카 수딩만 병풀추출물이 물보다 앞(40.4%)이고, 나머지 둘은 병풀이 뒤쪽이거나 유효성분이 30번째 이후다.',
+    lead: '셋 다 \'병풀\'이지만 닥터지 시카 수딩만 병풀추출물이 물보다 앞(40.4%)이고, 나머지 둘은 병풀이나 마데카소사이드가 전성분표 뒤쪽에 적혀 있다.',
     products: [
       { brand: '닥터지', name: '닥터지 레드 블레미쉬 시카 수딩 크림', size: '50ml×2 (100ml)', price: '27,600원', store: '쿠팡', checked: '2026-12-13', per10: '2,760원', unit: 'ml', posText: '전성분 1번째 / 총 34개', disclosed: '병풀추출물 40.4%', note: '병풀잎 7.76%·병풀뿌리 7.76% · 마데카소사이드 91ppm(28번째), 판테놀 17번째', texture: '젤크림', avoid: '건성 단독, 실리콘 프리 원할 때(실리콘 4종)', pick: '붉은기·열감 중심, 병풀이 물보다 앞', url: 'https://link.coupang.com/a/jp6zP91exw', linkStore: '쿠팡' },
       { brand: '닥터지', name: '닥터지 레드 블레미쉬 클리어 수딩 크림', size: '70ml+30ml (100ml)', price: '20,900원', store: '쿠팡', checked: '2026-12-14', per10: '2,090원', unit: 'ml', posText: '전성분 병풀잎 22번째·병풀 34번째 / 총 37개', disclosed: '미공개', note: '마데카소사이드 32번째(2세대 표기)', texture: '수분 젤', avoid: '병풀 함량을 기대할 때, 극건조', pick: '나이아신 5번째·판테놀 13번째의 가벼운 진정', url: 'https://link.coupang.com/a/js0fkprose', linkStore: '쿠팡' },
@@ -6294,7 +6298,7 @@ var FLOW = {
       q: 'What kind of brightening care does your skin need?',
       sub: 'The nine ingredients are written as skin concerns. Pick the closest one.',
       options: [
-        { id: 'vitaminc', label: 'Dull and less firm — I want antioxidant plus brightening', short: 'Vitamin C', icon: 'spark', hint: "A strong antioxidant that limits melanin and brightens tone", result: 'bright-vitaminc' },
+        { id: 'vitaminc', label: 'Dull and less firm — I want antioxidant plus brightening', short: 'Vitamin C', icon: 'spark', hint: "An antioxidant that supports brightening — sunscreen is the main protection", result: 'bright-vitaminc' },
         { id: 'niacinamide', label: 'Spots plus oil control and barrier in one step', short: 'Niacinamide', icon: 'mark', hint: "Blocks melanin transfer and handles oil and barrier too", result: 'bright-niacinamide' },
         { id: 'arbutin', label: 'Visible spots and melasma — I want a gentle brightener', short: 'Alpha-arbutin', icon: 'mark', hint: "Inhibits tyrosinase to fade spots and melasma", result: 'bright-arbutin' },
         { id: 'tranexamic', label: 'Melasma and the marks left after breakouts will not fade', short: 'Tranexamic acid', icon: 'line', hint: "Blocks inflammatory signals behind melasma and dark marks", result: 'bright-tranexamic' },
@@ -6312,8 +6316,8 @@ var FLOW = {
       sub: 'The eight ingredients are written as skin concerns. Pick the closest one.',
       options: [
         { id: 'retinol', label: 'I want to treat fine lines and texture the classic way', short: 'Retinol', icon: 'line', hint: "A vitamin A derivative that speeds turnover, softening lines and texture", result: 'wr-retinol' },
-        { id: 'retinal', label: 'I want to go after lines and photoaging faster', short: 'Retinal', icon: 'spark', hint: "One step from active vitamin A, acting faster on lines and sun damage", result: 'wr-retinal' },
-        { id: 'retinylp', label: 'I am new to this and want a gentle vitamin A', short: 'Retinyl palmitate', icon: 'ring', hint: "A mild vitamin A ester for early anti-aging", result: 'wr-retinylp' },
+        { id: 'retinal', label: 'I want to go after lines and photoaging faster', short: 'Retinal', icon: 'spark', hint: "A retinoid with a short conversion step — effect and irritation depend on strength and formula", result: 'wr-retinal' },
+        { id: 'retinylp', label: 'I am new to this and want a gentle vitamin A', short: 'Retinyl palmitate', icon: 'ring', hint: "A mild vitamin A ester — the evidence for wrinkle improvement is limited", result: 'wr-retinylp' },
         { id: 'peptide', label: 'I want firmness and overall skin condition up together', short: 'Peptide', icon: 'drop', hint: "Amino acid fragments that support firmness and skin condition", result: 'wr-peptide' },
         { id: 'adenosine', label: 'I want the proven wrinkle-functional ingredient', short: 'Adenosine', icon: 'shield', hint: "A signalling ingredient Korea lists for wrinkle care", result: 'wr-adenosine' },
         { id: 'bakuchiol', label: 'Retinol stings, so I need a gentler alternative', short: 'Bakuchiol', icon: 'flake', hint: "A plant retinol alternative, gentle on firmness and texture", result: 'wr-bakuchiol' },
@@ -6360,7 +6364,7 @@ var FLOW = {
       options: [
         { id: 'q10', label: 'I want to defend aging and firmness from the cell energy side', short: 'Coenzyme Q10', icon: 'shield', hint: "Supports cell energy and fights the oxidative stress that ages skin", result: 'ao-q10' },
         { id: 'resveratrol', label: 'Oxidative stress is making my skin look dull', short: 'Resveratrol', icon: 'ring', hint: "A grape polyphenol that defends against oxidative stress", result: 'ao-resveratrol' },
-        { id: 'astaxanthin', label: 'I want strong defense against sun damage and UV stress', short: 'Astaxanthin', icon: 'heat', hint: "A marine carotenoid with strong photoaging defence", result: 'ao-astaxanthin' },
+        { id: 'astaxanthin', label: 'I want strong defense against sun damage and UV stress', short: 'Astaxanthin', icon: 'heat', hint: "An antioxidant supporting ingredient — it does not replace sunscreen", result: 'ao-astaxanthin' },
         { id: 'catechin', label: 'I want polyphenols against environment stress and breakouts', short: 'Green tea catechin', icon: 'drop', hint: "Green tea's signature polyphenol against environment and breakouts", result: 'ao-catechin' }
       ]
     },
@@ -6566,10 +6570,10 @@ var RESULTS = [
     /* 2026-12-14 — mupirocin only when a secondary bacterial infection is likely (mupirocin is Rx-only in the US) */
     altOintHead: 'Only if a bacterial infection is likely · short course',
     altOint: [{ same: 'Mupirocin 2% — Rx only in the US · 10 days max', names: ['Mupirocin 2% (Bactroban)'] }],
-    altOintNote: 'Pus, a yellow crust or redness that spreads means do not seal it with a patch: rinse, then a thin layer 2–3 times a day for no more than 10 days. A fever or swelling that spreads needs a doctor first.',
+    altOintNote: 'Pus, a yellow crust or redness that spreads: check with a pharmacist or doctor first, do not seal it with a patch, rinse, then a thin layer 2–3 times a day for no more than 10 days. A fever or swelling that spreads needs a doctor first.',
     how: ['Leave it on 2–3 days unless fluid leaks', 'No acne treatment on this spot'],
     bans: ['Any acne treatment on an open wound', 'Hands: squeezing or picking the scab'],
-    tip: 'Do not put a steroid cream on an open wound — it can hide an infection and let it spread. If a bacterial infection is likely, mupirocin 2% (prescription-only in the US) for up to 10 days.',
+    tip: 'Do not put a steroid cream on an open wound — it can hide an infection and let it spread. If a bacterial infection is likely (pus, a yellow crust, spreading redness), check with a pharmacist or doctor and use mupirocin 2% (prescription-only in the US) for up to 10 days. For ordinary acne, topical antibiotics are not used on their own because of resistance.',
     am: ['Patch on the popped spot'], pm: ['Change the patch']
   },
   {
@@ -6613,7 +6617,7 @@ var RESULTS = [
     dose: 'Nightly · on the marks only',
     how: ['At night, a thin dab on the marks only', 'By day use SPF 50+ PA++++ generously and reapply every 2–3 hours'],
     bans: ['Hydroquinone + exfoliation', 'Going out with no sunscreen'],
-    caution: 'Do not use for more than 2–3 months in a row (ochronosis and irritation risk) · not while pregnant or breastfeeding · ask a doctor or pharmacist',
+    caution: 'Check the product label for its own course length · long-term use raises irritation and exogenous ochronosis (permanent pigmentation) risk, so ask a doctor or pharmacist · not while pregnant or breastfeeding',
     am: [], pm: ['Hydroquinone on the marks (night)']
   },
   {
@@ -6671,7 +6675,7 @@ var RESULTS = [
     act: 'pha',
     shopIds: ['pha-toner', 'ceramide'],
     ing: 'PHA (gluconolactone) + ceramides',
-    ingNote: "PHA smooths flakes without irritation; ceramides refill the moisture film",
+    ingNote: "PHA is comparatively gentle on flakes, though skin can still react; ceramides refill the moisture film",
     prod: 'A PHA toner plus CeraVe Moisturizing Cream',
     dose: '2–3 times a week · night',
     how: ['Press gently over the flaky area', 'Seal it with a moisturizer afterwards'],
@@ -7261,8 +7265,8 @@ var RESULTS = [
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol'],
     shopIds: ['retinol', 'caffeine-body'],
-    ing: 'Caffeine cream (temporary) · retinol (long term) · massage',
-    ingNote: "Caffeine settles puffiness briefly; retinol needs months to soften the look",
+    ing: 'Caffeine cream (temporary texture and moisture) · retinol (product-dependent, limited evidence) · massage',
+    ingNote: "Caffeine settles puffiness and dimpling briefly; retinol does not change the dimpling much",
     prod: 'A caffeine body cream or a retinol body lotion', prodK: 'Body care', dose: 'Once or twice a day · 3-minute massage',
     how: ['After showering, sweep upward over thighs and bottom for 3 minutes', 'Retinol at night, 2–3 times a week to start', 'Add strength training and weight management'],
     bans: ['Relying on cream and changing nothing else', 'Aggressive suction or rough massage', 'Retinol during the day'],
@@ -7274,12 +7278,12 @@ var RESULTS = [
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     act: 'bakuchiol', acts: ['bakuchiol', 'soothing', 'barrier'],
     shopIds: ['retinol', 'madecassoside', 'panthenol', 'bio-oil'],
-    ing: 'Retinoid + centella · panthenol',
-    ingNote: "A retinoid builds collagen, centella and panthenol calm the redness",
+    ing: 'Cosmetic retinol + centella · panthenol',
+    ingNote: "A cosmetic retinol may help a little; centella and panthenol calm the redness",
     prod: 'A retinol body lotion + a cica cream', prodK: 'Body care', dose: 'Retinol 2–3× a week · moisture 3× a day',
-    how: ['Retinol thin at night, 2–3 times a week to start', 'Layer centella or panthenol cream two or three times a day', 'Start within the first 3–6 months'],
+    how: ['Retinol thin at night, 2–3 times a week to start', 'Layer centella or panthenol cream two or three times a day', 'Start early — new marks respond better than old ones'],
     bans: ['Scrubs or rough massage while red', 'Retinol during the day', 'Chasing clinic treatments before the basics'],
-    tip: 'The first 3–6 months are the best window. If they keep spreading after 6 months, see a dermatologist.',
+    tip: 'New (red) marks respond better than old (white) ones. Even so, topical cosmetics such as retinol body lotions improve them only a little; the stronger evidence is for prescription tretinoin and in-clinic treatments, so ask a dermatologist about those. If they keep spreading, see a dermatologist.',
     am: [], pm: ['Retinol lotion (2–3× a week) + cica cream']
   },
   {
@@ -7679,11 +7683,11 @@ var RESULTS = [
     id: 'bright-vitaminc', name: 'Vitamin C antioxidant brightening', short: 'Vitamin C', badge: 'Brightening ingredient', status: 'ok', kind: 'bri', cat: 'mark',
     briId: 'vitaminc', act: 'vitaminc',
     shopIds: ['vitaminc'],
-    ing: 'Vitamin C', ingNote: "A strong antioxidant that limits melanin and brightens tone",
+    ing: 'Vitamin C', ingNote: "An antioxidant that supports brightening — sunscreen is the main protection",
     prod: 'COSRX The Vitamin C 23 Serum or Timeless 20% C + E Ferulic', dose: 'Morning · 2–3 drops',
     how: ['2–3 drops on dry skin after cleansing', 'Always cover with sunscreen afterwards'],
     bans: ['Layering exfoliation over vitamin C', 'Using a bottle left out in the light'],
-    tip: 'Morning vitamin C only works on marks together with sunscreen.',
+    tip: 'UV protection is the basic care. Vitamin C is antioxidant support, so keep sunscreen on top.',
     am: ['Vitamin C serum', 'Moisturizer'], pm: ['Moisturizer']
   },
   {
@@ -7694,7 +7698,7 @@ var RESULTS = [
     prod: 'The Ordinary Niacinamide 10% + Zinc 1%', dose: 'Twice a day',
     how: ['Spread thin over cheeks and forehead', 'Start with a small amount once a day'],
     bans: ['Stacking several high-strength products', 'Exfoliating while it stings'],
-    tip: 'If 10% stings, start with 5%.',
+    tip: 'Most of the evidence is at 2–5%. Higher strengths such as 10–20% can sting, so start with a small amount once a day.',
     am: ['Niacinamide serum', 'Moisturizer'], pm: ['Niacinamide serum', 'Moisturizer']
   },
   {
@@ -7793,11 +7797,11 @@ var RESULTS = [
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     wrId: 'retinal', act: 'bakuchiol',
     shopIds: ['retinal'],
-    ing: 'Retinal', ingNote: "One step from active vitamin A, acting faster on lines and sun damage",
+    ing: 'Retinal', ingNote: "A retinoid with a short conversion step — effect and irritation depend on strength and formula",
     prod: 'A 0.05% retinal serum', dose: 'Night · 1–2 times a week',
     how: ['Apply a small amount once the skin is fully dry', 'Cover with a thick moisturizer'],
     bans: ['Using it every day from the start', 'Using it on the same day as exfoliation'],
-    tip: 'It acts faster than retinol, so start with 1–2 times a week.',
+    tip: 'The conversion step is shorter, but irritation can come on quickly — start with small amounts 1–2 times a week.',
     am: ['Moisturizer'], pm: ['Retinal serum', 'Moisturizer']
   },
   {
@@ -7805,11 +7809,11 @@ var RESULTS = [
     caution: 'Do not use while pregnant or breastfeeding · sensitive skin: start with a small amount 1–2 nights a week',
     wrId: 'retinylp', act: 'bakuchiol',
     shopIds: [],
-    ing: 'Retinyl palmitate', ingNote: "A mild vitamin A ester for early anti-aging",
-    prod: 'An anti-aging cream with retinyl palmitate in the formula', dose: 'Once or twice a day',
+    ing: 'Retinyl palmitate', ingNote: "A mild vitamin A ester — the evidence for wrinkle improvement is limited",
+    prod: 'An anti-aging cream with retinyl palmitate in the formula', dose: 'As the label says (usually once or twice a day)',
     how: ['Spread thin over the whole face', 'One more layer around eyes and mouth'],
     bans: ['Stacking with a high-strength retinol', 'Daytime use without sunscreen'],
-    tip: 'Retinyl palmitate is also sold as a raw material — pick a cream that lists it in the ingredients.',
+    tip: 'Retinyl palmitate is also sold as a raw material — pick a cream that lists it in the ingredients, and see it as gentle support rather than a wrinkle treatment.',
     am: ['Anti-aging cream'], pm: ['Anti-aging cream']
   },
   {
@@ -8065,7 +8069,7 @@ var RESULTS = [
     id: 'ao-astaxanthin', name: 'Astaxanthin photoaging defense', short: 'Astaxanthin', badge: 'Antioxidant ingredient', status: 'ok', kind: 'ao', cat: 'wrinkle',
     aoId: 'astaxanthin', act: 'astaxanthin', acts: ['astaxanthin'],
     shopIds: ['astaxanthin'],
-    ing: 'Astaxanthin', ingNote: "A marine carotenoid with strong photoaging defence",
+    ing: 'Astaxanthin', ingNote: "An antioxidant supporting ingredient — it does not replace sunscreen",
     prod: 'An astaxanthin capsule serum', dose: 'Once or twice a day',
     how: ['2–3 drops in the morning', 'Cover with sunscreen afterwards'],
     bans: ['Relying on astaxanthin instead of sunscreen', 'Getting a heavily colored product on white clothes'],
@@ -8095,6 +8099,7 @@ var RESULTS = [
     prod: 'Zinc 15–30 mg · omega-3 · pantothenic acid', prodK: 'Supplement', dose: 'Zinc once a day, after food',
     how: ['Zinc on an empty stomach can upset it — take it after food', 'High-dose biotin, B12 or whey can raise oil'],
     bans: ['High-dose zinc on an empty stomach', 'Taking high-dose biotin out of habit'],
+    caution: 'General health information as support only · evidence that high-dose pantothenic acid (B5) improves acne is limited and varies by person',
     tip: 'A supplement is not treatment. If nothing changes in 8 weeks, see a dermatologist first. Zinc above 30 mg for months can lower copper.',
     am: [], pm: []
   },
@@ -8106,6 +8111,7 @@ var RESULTS = [
     prod: 'Phytoceramides · hyaluronic acid · omega-3', prodK: 'Supplement', dose: 'Ceramides once a day',
     how: ['Ceramides are fat-soluble — take them after food', 'Hyaluronic acid with a full glass of water'],
     bans: ['Swallowing them without water', 'Stacking several products at once'],
+    caution: 'General health information as support only · the evidence for oral moisture ingredients is limited and varies by person',
     tip: 'A supplement does not replace a moisturiser. If tightness is strong, add a cream first.',
     am: [], pm: []
   },
@@ -8117,6 +8123,7 @@ var RESULTS = [
     prod: 'Vitamin C + vitamin E · glutathione', prodK: 'Supplement', dose: 'Once a day after food · 2–3 months',
     how: ['Take vitamin C after food if it upsets your stomach', 'Vitamin E is fat-soluble — take it with a meal'],
     bans: ['High-dose vitamin C on an empty stomach', 'Relying on supplements without sunscreen'],
+    caution: 'General health information as support only · studies of oral glutathione for brightening disagree, so the evidence is limited',
     tip: 'Sunscreen comes first for pigment. A supplement is support and needs 2–3 months. With kidney disease, ask a doctor about high-dose vitamin C.',
     am: [], pm: []
   },
@@ -8128,7 +8135,8 @@ var RESULTS = [
     prod: 'Low-molecular collagen peptides + vitamin C', prodK: 'Supplement', dose: '2.5–5 g a day · 8–12 weeks',
     how: ['With collagen, consistency matters more than timing', 'Taking it with vitamin C helps'],
     bans: ['Collagen alone while skipping sunscreen', 'Stopping after 3 months with no change'],
-    tip: 'Studies show small firmness gains after 8–12 weeks of daily collagen. Smoking and UV erase that effect.',
+    caution: 'General health information as support only · studies of oral collagen for wrinkles and firmness disagree, so results vary a lot',
+    tip: 'Studies show small firmness gains after 8–12 weeks of daily collagen. Results vary a lot, and smoking and UV erase that effect.',
     am: [], pm: []
   },
 
@@ -8304,7 +8312,7 @@ var HOME = {
   'callus-thick': ['No blades or razors on dry feet', 'Soak in warm water, then apply cream', 'Cotton socks over the cream overnight'],
   'underarm-dark': ['Dry the folds fully after washing', 'Loose clothing where it rubs', 'Pause hair removal 3–5 days and calm the skin first'],
   'cellulite': ['Sweep upward for 3 minutes after showering', 'Retinol at night, 2–3 times a week to start', 'Pair it with strength training and weight management'],
-  'stretch-red': ['Retinol thin at night, 2–3 times a week', 'Centella or panthenol moisture 2–3 times a day', 'Start within the first 3–6 months'],
+  'stretch-red': ['Retinol thin at night, 2–3 times a week', 'Centella or panthenol moisture 2–3 times a day', 'Start early — new marks respond better than old ones'],
   'stretch-white': ['Thick cream after showering, swept upward', 'Reapply as soon as it feels dry', 'Ask a dermatologist before laser or microneedling'],
   'body-bacne': ['Shower within 30 minutes of exercise', 'Change out of sweaty clothes right away', 'Wash your back with your hands, no scrub towel'],
   'body-elbows': ['Lotion within 3 minutes of showering', 'Cover elbows and knees with cream', 'Do not pick at the flakes'],
@@ -8338,7 +8346,7 @@ var HOME = {
   'barrier-petrolatum': ['Thin over the whole face, thick on cracks', 'Do not pull cracks open', 'Do not cover breakouts with it'],
   'barrier-mineraloil': ['Spread with your palms over damp skin', 'Small amounts on the face, generous on the body', 'Avoid fragranced oil on the face'],
   'barrier-dimethicone': ['Wash it off cleanly with lukewarm water at night', 'Do not layer acids on the same day', 'Spread thin and let it absorb'],
-  'bright-vitaminc': ['Vitamin C in the morning, with sunscreen', 'Keep the serum in the fridge', 'Use within 3 months of opening'],
+  'bright-vitaminc': ['Vitamin C as morning antioxidant support', 'Sunscreen is the base of mark care', 'Use within 3 months of opening'],
   'bright-niacinamide': ['Start with a small amount once a day', 'Switch to 5% if it stings', 'Do not layer acids on the same day'],
   'bright-arbutin': ['Sunscreen comes first for marks', 'Keep arbutin going for 8 weeks', 'One new brightening product at a time'],
   'bright-tranexamic': ['Leave marks alone apart from applying', 'Sunscreen and a hat during the day', 'If nothing changes in 2 months, get seen'],
@@ -8421,16 +8429,16 @@ function homeOf(id) {
    line: one line under the routine (only the first hit is used) */
 
 var CONFLICTS = [
-  { a: 'bha', b: ['bpo'], kind: 'schedule', tag: 'Salicylic × benzoyl peroxide', line: 'Do not use salicylic acid and benzoyl peroxide on the same day — alternate days.' },
-  { a: 'aha', b: ['bha', 'pha'], kind: 'schedule', tag: 'AHA × BHA/PHA', line: 'Do not overlap AHA with BHA or PHA on the same day — one acid per day.' },
-  { a: 'bha', b: ['pha'], kind: 'schedule', tag: 'BHA × PHA', line: 'Do not overlap BHA and PHA on the same day — one acid per day.' },
-  { a: 'pha', b: ['bpo'], kind: 'schedule', tag: 'PHA × benzoyl peroxide', line: 'Skip the exfoliating toner on the same day as benzoyl peroxide and alternate.' },
-  { a: 'aha', b: ['bpo'], kind: 'schedule', tag: 'AHA × benzoyl peroxide', line: 'Skip the exfoliating toner on the same day as benzoyl peroxide and alternate.' },
-  { a: 'hydroquinone', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: 'Hydroquinone × exfoliation', line: 'Do not use hydroquinone and exfoliation on the same day, even at night.' },
+  { a: 'bha', b: ['bpo'], kind: 'schedule', tag: 'Salicylic × benzoyl peroxide', line: 'Salicylic acid and benzoyl peroxide on the same day can add irritation and dryness — beginners should alternate days.' },
+  { a: 'aha', b: ['bha', 'pha'], kind: 'schedule', tag: 'AHA × BHA/PHA', line: 'AHA with BHA or PHA on the same day can add irritation — beginners should use one acid a day or alternate.' },
+  { a: 'bha', b: ['pha'], kind: 'schedule', tag: 'BHA × PHA', line: 'BHA and PHA on the same day can add irritation — one acid a day is easier on most skin.' },
+  { a: 'pha', b: ['bpo'], kind: 'schedule', tag: 'PHA × benzoyl peroxide', line: 'Exfoliating toner and benzoyl peroxide on the same day can both dry the skin — alternate to start.' },
+  { a: 'aha', b: ['bpo'], kind: 'schedule', tag: 'AHA × benzoyl peroxide', line: 'Exfoliating toner and benzoyl peroxide on the same day can both dry the skin — alternate to start.' },
+  { a: 'hydroquinone', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: 'Hydroquinone × exfoliation', line: 'Hydroquinone and exfoliation on the same day can add irritation — keep them on separate days, even at night.' },
   { a: 'bakuchiol', b: ['bha', 'aha', 'pha'], kind: 'schedule', tag: 'Retinoid/bakuchiol × exfoliation', line: 'Keep retinoids and exfoliation on different days.' },
   { a: 'azelaic', b: ['bha', 'aha', 'bpo'], tag: 'Azelaic × acids and peroxide', line: 'Split azelaic acid and acids or peroxide between morning and evening.' },
   { a: 'nsaid', b: ['bpo'], tag: 'Spot treatment × benzoyl peroxide', line: 'Do not layer two spot treatments on the same spot.' },
-  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: 'Patch × any treatment', line: 'Put no acne treatment on an open wound — cover it with a patch. If infection is likely, mupirocin only, 10 days max.' }
+  { a: 'patch', b: ['bha', 'aha', 'pha', 'bpo', 'nsaid', 'azelaic', 'niacinamide', 'hydroquinone'], tag: 'Patch × any treatment', line: 'Put no acne treatment on an open wound — cover it with a patch. If a bacterial infection is likely, check with a pharmacist or doctor and use mupirocin for 10 days at most.' }
 ];
 
 /* ---------------- combined-plan rules (top to bottom, first match wins) ----------------
@@ -8448,7 +8456,7 @@ var MIX_RULES = [
     id: 'open-wound',
     test: function (c) { return c.hasRes('open') && c.otherThan('open'); },
     title: 'Cover the popped area with a patch only',
-    body: ['Put no acne treatment on the weeping spot. Mupirocin (Rx in the US) only if infection is likely — 10 days max.', 'Apply treatment only to the spots that have not popped.'],
+    body: ['Put no acne treatment on the weeping spot. If a bacterial infection is likely, check with a pharmacist or doctor and use mupirocin (Rx in the US) for 10 days at most.', 'Apply treatment only to the spots that have not popped.'],
     short: 'No acne treatment on open wounds — patch'
   },
   {
@@ -8512,7 +8520,7 @@ var MIX_RULES = [
     id: 'acid',
     test: function (c) { return c.actCount(['bha', 'aha', 'pha', 'bpo']) > 1; },
     title: 'One acid or treatment per day',
-    body: ['Do not overlap AHA, BHA and benzoyl peroxide on the same day.', 'One each evening, and rotate the rest on alternate days.'],
+    body: ['AHA, BHA and benzoyl peroxide on the same day can add irritation and dryness.', 'Beginners: one a night and rotate on alternate days. Some pairs (adapalene with benzoyl peroxide) are used together under a doctor\'s plan.'],
     short: 'Rotate acids on alternate days'
   },
   {
@@ -8653,8 +8661,8 @@ var OINTMENTS = [
     ban: 'Exfoliation · peels',
     cls: 'Prescription only in the US · not sold OTC',
     area: 'Marks only · not near eyes',
-    term: 'Up to 2 months at a time · never more than 2–3 months in a row',
-    warn: 'Do not use longer than 2–3 months in a row (ochronosis and irritation risk) · not while pregnant or breastfeeding · ask a doctor or pharmacist · sunscreen is mandatory · FDA pulled OTC hydroquinone in 2020, so OTC alternatives are azelaic acid 10%, tranexamic acid or vitamin C serums'
+    term: 'Follow the label\'s course · long-term use needs a doctor\'s review',
+    warn: 'Long-term use raises irritation and exogenous ochronosis (permanent pigmentation) risk — ask a doctor or pharmacist · check the label\'s course · not while pregnant or breastfeeding · sunscreen is mandatory · OTC hydroquinone sales ended in the US in 2020, so OTC alternatives are azelaic acid 10%, tranexamic acid or vitamin C serums'
   },
   {
     id: 'calamine',
@@ -8825,7 +8833,7 @@ var OINT_TIPS = [
   },
   {
     id: 'hydroquinone', name: 'Hydroquinone 2–4%',
-    tip: 'Prescription only in the US since 2020. If a doctor prescribes it, use it at night: dab a thin layer on brown marks, let it absorb 3 min, then moisturize. Do not use it for more than 2–3 months in a row, and not while pregnant or breastfeeding. Sunscreen SPF 50+ PA++++, reapplied every 2–3 hours, is mandatory — UV brings the pigment back. Ask your pharmacist about OTC azelaic acid 10% or tranexamic acid instead.'
+    tip: 'Prescription only in the US since 2020. If a doctor prescribes it, use it at night: dab a thin layer on brown marks, let it absorb 3 min, then moisturize. Follow the prescriber\'s course — long-term use raises ochronosis risk — and not while pregnant or breastfeeding. Sunscreen SPF 50+ PA++++, reapplied every 2–3 hours, is mandatory — UV brings the pigment back. Ask your pharmacist about OTC azelaic acid 10% or tranexamic acid instead.'
   },
   {
     id: 'aquaphor', name: 'Aquaphor Healing Ointment',
@@ -8863,7 +8871,7 @@ var CARE = [
   },
   {
     id: 'pha', name: 'PHA · gluconolactone', for: 'Dry white flakes',
-    key: 'Smooths only the surface layer without irritation',
+    key: 'Gently smooths the surface layer — some skin still reacts',
     note: '2–3 times a week · do not combine with a scrub'
   },
   {
@@ -9113,18 +9121,18 @@ var BARRIER = [
 var BRIGHT = [
   {
     id: 'vitaminc', name: 'Vitamin C', en: 'Vitamin C',
-    role: "A strong antioxidant that limits melanin and brightens tone",
+    role: "An antioxidant that supports brightening — sunscreen is the main protection",
     for: 'Spots · dullness · loss of firmness',
-    desc: 'A strong antioxidant that acts on melanin production and supports collagen synthesis, used for dull tone, dark spots and aging.',
+    desc: 'An antioxidant that acts on melanin production and supports collagen synthesis, used alongside sunscreen for dull tone, dark spots and aging. It does not replace sun protection.',
     pairs: ['Vitamin E', 'Ferulic acid'],
-    note: 'Apply in the morning and always follow with sunscreen',
+    note: 'Morning antioxidant support — sunscreen is the basic step',
     shop: 'vitaminc'
   },
   {
     id: 'niacinamide', name: 'Niacinamide', en: 'Niacinamide',
     role: "Blocks melanin transfer and handles oil and barrier too",
     for: 'Combination · oily · spot-prone',
-    desc: 'A form of vitamin B3. It limits melanosome transfer to keratinocytes and also supports barrier function and oil control.',
+    desc: 'A form of vitamin B3. It limits melanosome transfer to keratinocytes and also supports barrier function and oil control. Most of the evidence is at 2–5%; high strengths such as 20% can irritate and need care.',
     pairs: ['Ceramide', 'Vitamin C', 'Panthenol'],
     shop: 'niacinamide'
   },
@@ -9202,18 +9210,18 @@ var WRINKLE = [
   },
   {
     id: 'retinal', name: 'Retinal', en: 'Retinal',
-    role: "One step from active vitamin A, acting faster on lines and sun damage",
+    role: "A retinoid with a short conversion step — effect and irritation depend on strength and formula",
     for: 'Loss of firmness · fine lines',
-    desc: 'A vitamin A one step closer to the active form than retinol, so it acts faster on lines and photoaging. It can also irritate faster.',
+    desc: 'A vitamin A one step closer to the active form than retinol, so the conversion step is shorter. The real effect and irritation depend on the strength and formula, and irritation can come on quickly at first — start small.',
     pairs: ['Ceramide', 'Panthenol'],
     note: 'Start with 1–2 times a week, small amounts',
     shop: 'retinal'
   },
   {
     id: 'retinylp', name: 'Retinyl palmitate', en: 'Retinyl Palmitate',
-    role: "A mild vitamin A ester for early anti-aging",
+    role: "A mild vitamin A ester — the evidence for wrinkle improvement is limited",
     for: 'Early anti-aging',
-    desc: 'A milder vitamin A ester found in many early anti-aging products. Effects are gradual but irritation is low, which suits beginners.',
+    desc: 'A milder vitamin A ester found in many anti-aging products. Irritation is low, but the evidence for wrinkle improvement is limited, so treat it as a gentle supporting ingredient and check each product.',
     pairs: ['Ceramide', 'Glycerin'],
     note: 'Look for it in a cream or essence formula rather than on its own'
   },
@@ -9303,7 +9311,7 @@ var EXFOL = [
     id: 'pha', name: 'PHA', en: 'Polyhydroxy Acid',
     role: "Hydrating exfoliation, an AHA alternative for sensitive skin",
     for: 'Dry · sensitive · rough skin',
-    desc: 'A large polysaccharide-derived exfoliant that draws water in while smoothing buildup. It is the alternative for skin that stings with AHA.',
+    desc: 'A large polysaccharide-derived exfoliant that draws water in while smoothing buildup. It is usually gentler than AHA, but skin can still sting or flake depending on how it is doing.',
     pairs: ['Panthenol', 'Ceramide'],
     shop: 'pha-toner'
   },
@@ -9416,9 +9424,9 @@ var ANTIOX = [
   },
   {
     id: 'astaxanthin', name: 'Astaxanthin', en: 'Astaxanthin',
-    role: "A marine carotenoid with strong photoaging defence",
+    role: "An antioxidant supporting ingredient — it does not replace sunscreen",
     for: 'Aging · photoaging',
-    desc: 'A carotenoid from marine microalgae that defends skin from UV and oxidative stress.',
+    desc: 'A carotenoid from marine microalgae that supports the skin against oxidative stress as an antioxidant. It does not replace sunscreen.',
     pairs: ['Vitamin E', 'Squalane'],
     note: 'Strongly orange — use small amounts',
     shop: 'astaxanthin'
@@ -10571,7 +10579,7 @@ var COMPARE = [
     key: 'centella', name: 'Centella Asiatica (Cica)', lead: 'If centella is the point, read the % first: 72% cream, 49% serum, then a 4th-of-8 ampoule. Name-level \'centella\' says almost nothing.',
     products: [
       { brand: 'PURITO', name: 'Centella Unscented Serum', asin: 'B0CST174J1', size: '59 ml', price: '$11.89', per10: '$2.02', unit: 'ml', pos: 1, count: 31, disclosed: '49%', note: '', texture: 'Water-thin serum', avoid: 'needs a moisturizer on top; centella extract is water-based, not an occlusive', pick: 'Highest disclosed centella load — pick when redness/heat is the main concern and you want no fragrance' },
-      { brand: 'SKIN1004', name: 'Madagascar Centella Ampoule', asin: 'B07ZKHPV9Y', size: '55 ml', price: '$14.25', per10: '$2.59', unit: 'ml', pos: 4, count: 8, disclosed: 'not disclosed', note: '', texture: 'Water-thin ampoule', avoid: 'centella sits 4th of 8, so it is a water/glycerin ampoule with centella, not a concentrated extract', pick: 'Water/glycerin ampoule with centella 4th — pick for daily layering under sunscreen in oily, easily-flushed skin' },
+      { brand: 'SKIN1004', name: 'Madagascar Centella Ampoule', asin: 'B07ZKHPV9Y', size: '55 ml', price: '$14.25', per10: '$2.59', unit: 'ml', pos: 4, count: 8, disclosed: 'not disclosed', note: '', texture: 'Water-thin ampoule', avoid: 'centella sits 4th of 8 with no % disclosed — treat it as a water/glycerin ampoule', pick: 'Water/glycerin ampoule with centella 4th — pick for daily layering under sunscreen in oily, easily-flushed skin' },
       { brand: 'SKIN1004', name: 'Centella Soothing Cream', asin: 'B09B221Q7K', size: '75 ml', price: '$15.40', per10: '$2.05', unit: 'ml', pos: 1, count: 39, disclosed: '72%', note: '', texture: 'Gel cream', avoid: 'contains silicones and peppermint extract; not enough alone for very dry skin', pick: 'Highest centella % (72%) in a cream base — pick when you want centella as the moisturizer, not a serum' },
     ]
   },
@@ -10644,7 +10652,7 @@ var COMPARE = [
     products: [
       { brand: 'The Ordinary', name: 'Glycolic Acid 7% Toning Solution', asin: 'B071914GGL', size: '240 ml', price: '$12.82', per10: '$0.53', unit: 'ml', pos: 2, count: 44, disclosed: '7%', note: '', texture: 'Watery toner', avoid: 'glycolic is the smallest AHA and stings most; daily use needs SPF', pick: 'Pick for body and scalp use too — cheapest per 10 ml at a real 7%' },
       { brand: 'The Ordinary', name: 'Lactic Acid 5% + HA 2%', asin: 'B01NA0F3FB', size: '30 ml', price: '$7.69', per10: '$2.56', unit: 'ml', pos: 2, count: 16, disclosed: '5% lactic acid', note: '', texture: 'Viscous serum', avoid: '5% is entry-level; not for those wanting a strong peel', pick: 'Pick for a first AHA if your skin stings easily' },
-      { brand: 'SOME BY MI', name: 'AHA BHA PHA 30 Days Miracle Toner', asin: 'B07BYJF7L7', size: '150 ml', price: '$9.41', per10: '$0.63', unit: 'ml', pos: 21, count: 28, disclosed: 'not disclosed', note: 'citric acid 21st', texture: 'Watery toner', avoid: 'AHA here is citric acid 21st of 28 — a pH adjuster level, not an exfoliation dose', pick: 'Only pick as a starter \'acid toner\'; do not count it as your AHA step' },
+      { brand: 'SOME BY MI', name: 'AHA BHA PHA 30 Days Miracle Toner', asin: 'B07BYJF7L7', size: '150 ml', price: '$9.41', per10: '$0.63', unit: 'ml', pos: 21, count: 28, disclosed: 'not disclosed', note: 'citric acid 21st', texture: 'Watery toner', avoid: 'AHA here is citric acid, 21st of 28, with no % disclosed', pick: 'Only pick as a starter \'acid toner\'; do not count it as your AHA step' },
     ]
   },
   {
@@ -11033,7 +11041,7 @@ RESULTS.push.apply(RESULTS, [
       "Waxing or plucking + right now",
       "Shaving + exfoliating on the same day"
     ],
-    "tip": "If a post-shave bump fills with pus, mupirocin (prescription-only in the US) is the short option — 10 days max. If it keeps growing or spreads past three days, see a dermatologist.",
+    "tip": "If a post-shave bump fills with pus, check with a pharmacist or doctor and use mupirocin (prescription-only in the US) as a short course — 10 days at most. If it keeps growing or spreads past three days, see a dermatologist.",
     "am": [],
     "pm": [
       "Calming gel"

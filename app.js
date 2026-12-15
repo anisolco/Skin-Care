@@ -2034,6 +2034,7 @@
       '<div class="prc-head"><b class="prc-h">' + esc(c.name) + '</b>' +
       '<span class="prc-count">' + esc(lvFill(UI.shop.cmpCount, ['n', n])) + '</span></div>' +
       (c.lead ? '<p class="prc-lead">' + esc(c.lead) + '</p>' : '') +
+      (UI.shop && UI.shop.cmpInciNote ? '<p class="prc-lead prc-inci">' + esc(UI.shop.cmpInciNote) + '</p>' : '') +
       '<div class="prc-track">' + c.products.map(prcCardHtml).join('') + '</div>' +
       '<p class="prc-foot"><span>' + esc(UI.shop.cmpSwipe) + '</span>' +
       '<span>' + esc(UI.shop.cmpChecked) + '</span></p>' +
@@ -3521,7 +3522,9 @@
 
   /* 의료법·약사법 — 결과 화면 하단 고지 영역에 딱 한 번만 두는 고정 문구 */
   function medNotice() {
-    return '<p class="foot-note foot-med">' + esc(UI.medNotice) + '</p>';
+    /* 결과·복합 화면 하단 공통 고지 — 의료 문구 + 임신·수유·복용약·피부 질환 주의 (2026-12-15) */
+    return '<p class="foot-note foot-med">' + esc(UI.medNotice) + '</p>' +
+      (UI.medSafety ? '<p class="foot-note foot-med foot-safety">' + esc(UI.medSafety) + '</p>' : '');
   }
 
   /* 검은망고 · 드림보트 등록 배지 (2026-12-11 / 2026-12-12) — 한국어 첫 화면 푸터 맨 아래
@@ -4336,12 +4339,13 @@
 
     /* ⑤ 통합 금지 조합 */
     if (tags.length) {
-      out.push('<section class="mix-bans" aria-label="같이 쓰면 안 됨">' +
-        '<h2 class="mb-h">같이 쓰면 안 됨</h2>' +
+      out.push('<section class="mix-bans" aria-label="같은 날 겹치면 자극이 커질 수 있음">' +
+        '<h2 class="mb-h">같은 날 겹치면 자극이 커질 수 있음</h2>' +
         '<div class="tags">' + tags.map(function (t) {
           return '<span class="tag-x">' + esc(t.tag) + '</span>';
         }).join('') + '</div>' +
         '<p class="mb-note">' + esc(tags[0].line) + '</p>' +
+        '<p class="mb-note">' + esc('자극·건조가 걱정되면 초보자는 격일이나 아침·저녁으로 나눠 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 의료진 처방 아래 함께 쓰는 조합도 있고, 트레티노인 등 일부 제형은 벤조일퍼옥사이드와 동시에 바르면 안정성이 떨어질 수 있어요.') + '</p>' +
         '</section>');
     }
 
