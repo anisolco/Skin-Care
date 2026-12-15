@@ -4734,6 +4734,7 @@ var SHOP_LINKS = [
     ],
     product: '이니스프리 레티놀 시카 모공 흔적 앰플, 30ml, 1개',
     price: 20950, url: 'https://link.coupang.com/a/jp6E2Qbuwf',
+    oy: [{ url: 'https://oy.run/s0VZaMS82ham0n', product: '이니스프리 레티놀 시카 모공 흔적 앰플 30ml 더블 기획(1+1)', price: 27900, size: 60, su: 'ml', sizeText: '30ml×2 (1+1)', gift: '' }],
     acts: [], care: [], kit: [],
     wr: ['retinol']
   },
