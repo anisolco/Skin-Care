@@ -4268,6 +4268,7 @@ var SHOP_LINKS = [
     size: 70, su: 'ml',
     product: '에스네이처 아쿠아 스쿠알란 세럼, 70ml, 1개',
     price: 19360, url: 'https://link.coupang.com/a/jgBo8Ak8Mm',
+    oy: [{url: 'https://oy.run/Yjk025flRR4ekC', product: '에스네이처 아쿠아 스쿠알란 세럼 50ml 기획', price: 15900, size: 50, su: 'ml', sizeText: '50ml 기획', gift: '수분크림 10ml', unit: 3180}],
     naver: [{ url: 'https://naver.me/GsBthNXu', product: '에스네이처 아쿠아 스쿠알란 세럼 50ml', price: 21110, store: '아비트라몰', size: 50, su: 'ml'}],
     acts: [], care: ['squalane'], kit: []
   },
@@ -4357,6 +4358,7 @@ var SHOP_LINKS = [
     size: 200, su: 'ml',
     product: '비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트',
     price: 15440, url: 'https://link.coupang.com/a/jo5xXdc2qi',
+    oy: [{url: 'https://oy.run/iHxQ1M1oSyVFOs', product: '비플레인 녹두 약산성 클렌징폼 160ml 어워즈 기획(+폼 20ml+밀크밤 3ml×3)', price: 24500, size: 160, su: 'ml', sizeText: '160ml 기획', gift: '폼 20ml · 밀크밤 3ml×3'}],
     acts: [], care: [], kit: []
   },
   {
@@ -4367,6 +4369,7 @@ var SHOP_LINKS = [
     size: 150, su: 'ml',
     product: '에스트라 아토베리어365 젠틀 포밍클렌저, 150ml, 1개',
     price: 12400, url: 'https://link.coupang.com/a/jo5wy6S9pQ',
+    oy: [{url: 'https://oy.run/Q43i31RYPSesqX', product: '에스트라 아토베리어365 포밍 클렌저 150ml+150ml 리필 기획', price: 24900, size: 300, su: 'ml', sizeText: '150ml+150ml', gift: '', unit: 830}],
     acts: [], care: [], kit: []
   },
   {
@@ -4377,6 +4380,7 @@ var SHOP_LINKS = [
     size: 500, su: 'ml',
     product: '바이오더마 센시비오 H2O, 500ml, 1개',
     price: 13580, url: 'https://link.coupang.com/a/jo5tAFjoaG',
+    oy: [{url: 'https://oy.run/UPGiXYN7e5yT38', product: '바이오더마 센시비오 H2O 500ml', price: 17960, size: 500, su: 'ml', gift: '', unit: 359}],
     acts: [], care: [], kit: []
   },
   {
@@ -4424,7 +4428,7 @@ var SHOP_LINKS = [
     product: '닥터지 약산성 클렌징 젤 폼, 200ml, 1개',
     price: 11330, url: 'https://link.coupang.com/a/jh51TnV1Wu',
     /* 올리브영은 160ml 기획(+폼 20ml·밀크밤 3ml×3)이고, 사이트가 매기는 10ml당 가격은 766원입니다 */
-    oy: [{ url: 'https://oy.run/iHxQ1M1oSyVFOs', product: '비플레인 녹두 약산성 클렌징폼 160ml 어워즈 기획(+폼 20ml+밀크밤 3ml×3)', price: 24500, sizeText: '160ml 기획', unit: 766, gift: '폼 20ml · 밀크밤 3ml×3'}],
+    oy: [{url: 'https://oy.run/9qD2Qnl6uZM4P3', product: '닥터지 약산성 클렌징 젤 폼 200ml+100ml 증정기획', price: 17500, size: 300, su: 'ml', sizeText: '200ml+100ml', gift: '', unit: 583}],
     acts: [], care: [], kit: []
   },
   {
@@ -4493,6 +4497,7 @@ var SHOP_LINKS = [
     size: 30, su: 'ml',
     product: '조선미녀 눈가탄력 레티날 인삼 아이크림, 30ml, 1개',
     price: 12400, url: 'https://link.coupang.com/a/jm6XKceJhc',
+    oy: [{url: 'https://oy.run/ahUDUJP4tiZYhe', product: '조선미녀 인삼아이크림 30ml', price: 13900, size: 30, su: 'ml', gift: '', unit: 4633}],
     acts: [], care: [], kit: []
   },
 
@@ -4903,6 +4908,7 @@ var SHOP_LINKS = [
     size: 208, su: 'g',
     product: '라보에이치 두피강화 클리닉 스칼프 스케일러, 208g, 1개',
     price: 12560, url: 'https://link.coupang.com/a/jlyij0Qfm0',
+    oy: [{url: 'https://oy.run/xEv8wsQDrJBAZ9', product: '라보에이치 두피강화클리닉 스케일러 208g', price: 14900, size: 208, su: 'g', gift: '', unit: 716}],
     acts: [], care: [], kit: []
   },
   {
@@ -4914,6 +4920,7 @@ var SHOP_LINKS = [
     size: 100, su: 'ml',
     product: '라운드랩 소나무 진정 시카 두피 헤어토닉, 100ml, 1개',
     price: 12800, url: 'https://link.coupang.com/a/jlyheRwh0m',
+    oy: [{url: 'https://oy.run/uKypopI2kaOzzs', product: '라운드랩 소나무 진정 시카 두피 토닉 100ml 기획', price: 15900, size: 100, su: 'ml', sizeText: '100ml 기획', gift: '샴푸 50ml', unit: 1590}],
     acts: [], care: [], kit: []
   },
   {
@@ -4925,6 +4932,7 @@ var SHOP_LINKS = [
     size: 100, su: 'ml',
     product: '아로마티카 티트리 퓨리파잉 토닉, 100ml, 1개',
     price: 11190, url: 'https://link.coupang.com/a/jlyjaT6qNo',
+    oy: [{url: 'https://oy.run/eCM94rmrzs2O6K', product: '아로마티카 티트리 퓨리파잉 토닉 100ml', price: 13800, size: 100, su: 'ml', gift: '', unit: 1380}],
     acts: [], care: [], kit: []
   },
   {
@@ -5060,6 +5068,7 @@ var SHOP_LINKS = [
     size: 130, su: 'ml',
     product: '실크테라피 오리지널 헤어에센스, 130ml, 1개',
     price: 18900, url: 'https://link.coupang.com/a/jm5Y3iDaQC',
+    oy: [{url: 'https://oy.run/IU4WrPZCg4kOfe', product: '실크테라피 에센스 150mL 챠미키티 대용량 에디션', price: 23900, size: 150, su: 'ml', gift: '', unit: 1593}],
     vs: { 'argan-oil': "실크테라피는 실크 단백질 코팅으로 광택이 오래가고, 하라즈 아르간은 가볍게 스며들어 끈적임이 적어요 — 중요한 날엔 실크, 매일 가볍게는 아르간." },
     acts: [], care: [], kit: []
   },
@@ -5106,6 +5115,7 @@ var SHOP_LINKS = [
     size: 200, su: 'ml',
     product: '실크테라피 노워시 트리트먼트, 200ml, 1개',
     price: 17520, url: 'https://link.coupang.com/a/jm5ZMSFxQW',
+    oy: [{url: 'https://oy.run/wzfJXgRexiZIpD', product: '실크테라피 실크노워시 트리트먼트 200ml', price: 24900, size: 200, su: 'ml', gift: '', unit: 1245}],
     acts: [], care: [], kit: []
   },
   {
@@ -5129,6 +5139,7 @@ var SHOP_LINKS = [
     size: 300, su: 'ml',
     product: '실크테라피 프리즈 컨트롤 헤어 크림 에센스, 2개, 150ml',
     price: 38880, url: 'https://link.coupang.com/a/jm51r0CmKy',
+    oy: [{url: 'https://oy.run/161F18LGe02V80', product: '실크테라피 프리즈컨트롤 헤어크림 150ml', price: 24000, size: 150, su: 'ml', gift: '', unit: 1600}],
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-10 두피 고민 4종 전용 8종 (기름·건조·탈모·열감) ---- */
@@ -5141,6 +5152,7 @@ var SHOP_LINKS = [
     size: 400, su: 'ml',
     product: '아로마티카 티트리 퓨리파잉 샴푸, 400ml, 1개',
     price: 14200, url: 'https://link.coupang.com/a/jmPyKARmoK',
+    oy: [{url: 'https://oy.run/6KqrQxSTUIyjEP', product: '아로마티카 티트리 퓨리파잉 샴푸 400ml 더블/듀오 기획', price: 27900, size: 800, su: 'ml', sizeText: '400ml×2', gift: '', unit: 349}],
     acts: [], care: [], kit: []
   },
   {
@@ -5163,6 +5175,7 @@ var SHOP_LINKS = [
     size: 400, su: 'ml',
     product: '라운드랩 소나무 진정 시카 샴푸, 1개, 400ml',
     price: 15900, url: 'https://link.coupang.com/a/jmPBlC1xcW',
+    oy: [{url: 'https://oy.run/5EyFkj5ERV2lNX', product: '라운드랩 소나무 진정 시카 샴푸 400ml', price: 16900, size: 400, su: 'ml', gift: '', unit: 423}],
     acts: [], care: [], kit: []
   },
   {
@@ -5196,6 +5209,7 @@ var SHOP_LINKS = [
     size: 100, su: 'ml',
     product: '라보에이치 두피강화클리닉 토닉세럼, 100ml, 1개',
     price: 14900, url: 'https://link.coupang.com/a/jmPHHdthJY',
+    oy: [{url: 'https://oy.run/Bm8fTvHGnZ9ynk', product: '라보에이치 두피강화클리닉 앰플토닉 100ml', price: 25000, size: 100, su: 'ml', gift: '', unit: 2500}],
     acts: [], care: [], kit: []
   },
   {
@@ -5252,6 +5266,7 @@ var SHOP_LINKS = [
     size: 320, su: 'ml',
     product: '어노브 딥 데미지 트리트먼트 EX 320ml, 1개',
     price: 17200, url: 'https://link.coupang.com/a/jmCLGaslrg',
+    oy: [{url: 'https://oy.run/sNX1Rzg7E7jE3i', product: '어노브 딥 데미지 리페어 헤어 마스크 320ml 더블/듀오 기획', price: 29800, size: 640, su: 'ml', sizeText: '320ml×2', gift: '', unit: 466}],
     vs: { 'jsoop-pack': "어노브는 320ml 고농축으로 끊어진 끝 집중 케어, 제이숲은 1L 대용량으로 매일 두껍게 — 손상이 심한 끝엔 어노브, 매일 넉넉히엔 제이숲." },
     acts: [], care: [], kit: []
   },
@@ -5275,6 +5290,7 @@ var SHOP_LINKS = [
     size: 80, su: 'ml',
     product: '미쟝센 퍼펙트 오리지널 헤어 세럼, 80ml, 1개',
     price: 8480, url: 'https://link.coupang.com/a/jmCJsZgJTp',
+    oy: [{url: 'https://oy.run/cldlH1wa3EihZ4', product: '미쟝센 퍼펙트 오리지널 세럼 110ml 더블기획', price: 18700, size: 220, su: 'ml', sizeText: '110ml×2', gift: '15ml + 헤어마스크 30ml', unit: 850}],
     vs: { 'camellia-oil': "미쟝센 세럼은 엉킨 끝을 코팅해 바로 매끈, 동백 오일은 가볍게 퍼져 부스스한 겉면에 — 엉킴이 심하면 세럼, 무게 없이 정전기만 잡으려면 동백." },
     acts: [], care: [], kit: []
   },
@@ -5309,6 +5325,7 @@ var SHOP_LINKS = [
     size: 100, su: 'ml',
     product: '아로마티카 로즈마리 루트 인핸서 두피 에센스, 100ml, 1개',
     price: 11730, url: 'https://link.coupang.com/a/jmCIyQyVl6',
+    oy: [{url: 'https://oy.run/8tNeNOj31cZkpd', product: '아로마티카 로즈마리 루트인핸서 100ml', price: 21000, size: 100, su: 'ml', gift: '', unit: 2100}],
     acts: [], care: [], kit: []
   }
 ,  {
