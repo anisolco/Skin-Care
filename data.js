@@ -4042,6 +4042,7 @@ var SHOP_LINKS = [
     ],
     product: '에스트라 에이시카365 리페어 크림 pH4.5, 60ml, 1개',
     price: 18800, url: 'https://link.coupang.com/a/jo4NVJ5GYC',
+    oy: [{ url: 'https://oy.run/7d1xgN3gduLEVR', product: '에스트라 에이시카365 리페어 크림 pH4.5 60ml 기획(+크림 20ml+마스크 2매)', price: 21900, size: 60, su: 'ml', gift: '크림 20ml · 마스크 2매' }],
     acts: ['barrier'], care: ['panthenol'], kit: ['panthenol'], hyd: ['panthenol']
   },
   {
@@ -4061,6 +4062,7 @@ var SHOP_LINKS = [
     ],
     product: '닥터지 레드 블레미쉬 시카 수딩 크림, 50ml, 2개',
     price: 27600, url: 'https://link.coupang.com/a/jp6zP91exw',
+    oy: [{ url: 'https://oy.run/EXRw5f0X2ZmzbG', product: '닥터지 레드블레미쉬 클리어 수딩크림 EX 70ml 기획(+30ml+세럼 10ml×2)', price: 25600, size: 100, su: 'ml', sizeText: '70ml+30ml', gift: '세럼 10ml×2' }],
     so: ['centella', 'madecassoside', 'asiaticoside'],
     acts: ['soothing'], care: ['madecassoside'], kit: ['cica']
   },
@@ -4104,6 +4106,7 @@ var SHOP_LINKS = [
     ],
     product: '더마팩토리 나이아신아마이드 20% 세럼, 80ml, 1개',
     price: 10300, url: 'https://link.coupang.com/a/jp6BMMGIzk',
+    oy: [{ url: 'https://oy.run/jKmXapPhcVL6hH', product: '더마팩토리 나이아신아마이드 20% 세럼 80ml (한글에디션)', price: 14000, size: 80, su: 'ml', note: '일시품절 · 재입고 시 구매 가능' }],
     acts: ['niacinamide'], care: [], kit: ['niacinamide']
   },
   {
@@ -4240,6 +4243,7 @@ var SHOP_LINKS = [
     ],
     product: '웰라쥬 리얼 히알루로닉 블루 앰플, 100ml, 1개',
     price: 17670, url: 'https://link.coupang.com/a/jp6DkYJTnE',
+    oy: [{ url: 'https://oy.run/HgvWGeanxrunR7', product: '웰라쥬 리얼 히알루로닉 블루 100 앰플 75ml 더블 기획(+리필+크림+PDRN원데이)', price: 32900, unit: 1567, sizeText: '75ml 더블 기획', gift: '리필 · 크림 · PDRN 원데이' }],
     acts: ['ha'], care: ['ha'], kit: ['ha-serum'], hyd: ['ha']
   },
   {
