@@ -4157,7 +4157,7 @@
       (tipTxt ? '<p class="rx-tip"><b>!</b>' + esc(tipTxt) + '</p>' : '') +
       '</div>' +
       '<div class="rx-item banned">' +
-      '<div class="rx-k"><i>4</i>같이 쓰면 안 됨</div>' +
+      '<div class="rx-k"><i>4</i>같이 쓰면 피할 것</div>' +
       '<div class="tags">' + bans + '</div>' +
       '</div>' +
       ointSafetyHtml(r) +
@@ -4881,7 +4881,7 @@
     out.push(homeBaseHtml('매일 지키는 홈케어 5'));
 
     out.push('<section class="bans">' +
-      '<h2 class="bans-h">같이 쓰면 안 됨</h2>' +
+      '<h2 class="bans-h">같이 쓰면 피하는 게 좋은 조합</h2>' +
       BANS.map(function (b) {
         return '<div class="ban-row"><span class="ban-x">✕</span><span class="ban-txt"><span class="ban-combo"><b>' + esc(b.a) + '</b><em>+</em><b>' + esc(b.b) + '</b></span><span class="ban-why">' + esc(b.why) + '</span></span></div>';
       }).join('') +
