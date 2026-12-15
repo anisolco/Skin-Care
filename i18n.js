@@ -458,6 +458,7 @@ var ISG_EN_DICT = {
   '같은 날 겹치면 자극이 커질 수 있음': 'These can add irritation on the same day',
   '자극·건조가 걱정되면 초보자는 격일이나 아침·저녁으로 나눠 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 의료진 처방 아래 함께 쓰는 조합도 있고, 트레티노인 등 일부 제형은 벤조일퍼옥사이드와 동시에 바르면 안정성이 떨어질 수 있어요.': 'If irritation or dryness is a worry, beginners should alternate days or split morning and evening. Some pairs, such as adapalene with benzoyl peroxide, are used together under a doctor\'s plan, and some formulas (tretinoin among them) can lose stability when applied at the same time as benzoyl peroxide.',
   '충돌 주의 · 같이 바르지 마세요': 'Conflict check · do not layer these',
+  '충돌 주의 · 같이 바르면 자극이 커질 수 있어요': 'Conflict check · layering these can irritate',
   '충돌 주의': 'Conflict check',
   '외': 'and',
 

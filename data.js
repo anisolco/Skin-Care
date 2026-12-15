@@ -3976,7 +3976,7 @@ var CONFLICT_WARN = [
     a: ['bpo'], b: ['bha', 'aha', 'vitaminc'],
     tag: '파티마겔 × 산·비타민C',
     why: '건조·따가움이 겹쳐 장벽이 상해요.',
-    tip: '같은 날 겹치지 말고 격일로 나눠 쓰세요.'
+    tip: '초보자는 격일로 나눠 쓰세요.'
   },
   {
     a: ['azelaic'], b: ['aha', 'bha'],
@@ -9651,7 +9651,7 @@ var CONFLICT_WARN = [
     a: ['bpo'], b: ['bha', 'aha', 'vitaminc'],
     tag: 'Benzoyl peroxide × acids or vitamin C',
     why: 'Dryness and stinging overlap and damage the barrier.',
-    tip: 'Do not overlap them on the same day — alternate.'
+    tip: 'Beginners: alternate days.'
   },
   {
     a: ['azelaic'], b: ['aha', 'bha'],

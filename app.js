@@ -2660,7 +2660,7 @@
       ? '<p class="warn-more">외 ' + (ws.length - shown.length) + '개 조합 더 주의</p>' : '';
     return '<section class="warn" role="alert" aria-label="성분 충돌 경고">' +
       '<div class="warn-top"><span class="warn-ic" aria-hidden="true">!</span>' +
-      '<b class="warn-h">충돌 주의 · 같이 바르지 마세요</b></div>' +
+      '<b class="warn-h">충돌 주의 · 같이 바르면 자극이 커질 수 있어요</b></div>' +
       '<ul class="warn-list">' + lis + '</ul>' + more + '</section>';
   }
 
