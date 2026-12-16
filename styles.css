@@ -3162,7 +3162,10 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   justify-content: space-between;
   gap: 6px;
 }
+.prc-card-top { align-items: flex-start; }
 .prc-brand {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-family: var(--pixel);
   font-size: calc(9px * var(--fs));
   letter-spacing: .03em;
@@ -3170,10 +3173,14 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   color: var(--accent);
 }
 .prc-pos {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   font-size: calc(9px * var(--fs));
+  line-height: 1.3;
   color: var(--muted);
-  white-space: nowrap;
+  text-align: right;
+  white-space: normal;
+  word-break: keep-all;
 }
 .prc-where {
   font-size: calc(9px * var(--fs));
@@ -3229,6 +3236,95 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
   font-size: calc(10px * var(--fs));
   font-weight: 700;
   color: var(--accent);
+}
+/* ---- 2026-12-16 쿠팡 · 올리브영 병행 가격 비교 카드 (altUrl) ---- */
+.prc-card.prc-dual { gap: 4px; }
+.prc-dual-cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+}
+.prc-dual-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 6px;
+  row-gap: 1px;
+  align-items: baseline;
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.35;
+}
+.prc-dual-store {
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.prc-dual-row.is-win .prc-dual-store { color: var(--accent); }
+.prc-dual-win {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-style: normal;
+  font-size: calc(8px * var(--fs));
+  font-weight: 700;
+  vertical-align: 1px;
+}
+.prc-dual-price {
+  font-size: calc(10.5px * var(--fs));
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+  word-break: keep-all;
+}
+.prc-dual-row.is-win .prc-dual-price { color: var(--accent); }
+.prc-dual-per {
+  grid-column: 2;
+  font-size: calc(9px * var(--fs));
+  color: var(--muted);
+  text-align: right;
+}
+.prc-dual-note {
+  grid-column: 1 / -1;
+  font-size: calc(8.5px * var(--fs));
+  color: var(--muted);
+}
+.prc-dual-row.is-soldout .prc-dual-price,
+.prc-dual-row.is-soldout .prc-dual-per { color: var(--muted); }
+.prc-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.prc-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: calc(10px * var(--fs));
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.prc-btn-cp { border-color: var(--accent); color: var(--accent); }
+.prc-btn-oy { background: var(--accent); color: #fff; border-color: var(--accent); }
+.prc-btn:active { opacity: .82; }
+.prc-alt-none {
+  font-size: calc(9px * var(--fs));
+  color: var(--muted);
 }
 .prc-foot {
   display: flex;

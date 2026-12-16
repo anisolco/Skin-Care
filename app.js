@@ -1986,7 +1986,9 @@
   }
 
   /* 제품 카드 하나 — 영어는 아마존(태그 anisolskin-20), 한국어는 이미 발급된 쿠팡 링크.
-     링크가 없는 제품(다른 판매처 조사값만 있는 경우)은 카드만 보여 주고 링크 줄을 뺍니다. */
+     링크가 없는 제품(다른 판매처 조사값만 있는 경우)은 카드만 보여 주고 링크 줄을 뺍니다.
+     2026-12-16: 올리브영 병행 가격(altUrl)이 있는 제품은 카드 안에 쿠팡·올리브영 가격/단가를
+     나란히 보여 주고, 카드 하단에 두 판매처 버튼을 따로 둡니다. altUrl이 없는 카드는 전과 같습니다. */
   function prcCardHtml(p) {
     if (!p) return '';
     var url = p.asin
@@ -2002,25 +2004,67 @@
       : '';
     var toStore = p.linkStore || p.store;
     var goTxt = p.asin ? UI.shop.viewOn : (toStore ? lvFill(UI.shop.cmpViewStore, ['s', toStore]) : UI.shop.viewOn);
-    var open = url
-      ? '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
-        ' aria-label="' + esc(p.brand + ' ' + p.name + (p.linkStore ? ' ' + p.linkStore + '에서 보기' : UI.shop.ariaSuffix)) + '">'
-      : '<div class="prc-card">';
-    return open +
-      '<span class="prc-card-top">' +
+    var head = '<span class="prc-card-top">' +
       '<span class="prc-brand">' + esc(p.brand) + '</span>' +
       '<span class="prc-pos">' + esc(posTxt) + '</span>' +
       '</span>' +
       '<b class="prc-name">' + esc(p.name) + '</b>' +
-      storeLine +
-      '<span class="prc-facts">' +
+      storeLine;
+    var facts = '<span class="prc-facts">' +
       '<span class="prc-fact"><span class="prc-k">' + esc(UI.shop.cmpDisclosed) + '</span>' + content + '</span>' +
-      prcFact(UI.shop.cmpTexture, esc(p.texture)) +
+      prcFact(UI.shop.cmpTexture, esc(p.texture));
+    var lines =
+      (p.avoid ? '<span class="prc-line prc-avoid"><b>' + esc(UI.shop.cmpAvoid) + '</b>' + esc(p.avoid) + '</span>' : '') +
+      (p.pick ? '<span class="prc-line prc-pick"><b>' + esc(UI.shop.cmpPick) + '</b>' + esc(p.pick) + '</span>' : '');
+
+    /* 2026-12-16: 올리브영 병행 가격 비교 카드 — 링크가 둘이라 카드 전체를 <a>로 감싸지 않습니다 */
+    if (p.altUrl) {
+      var altStore = p.altStore || '';
+      var cpNum = parseInt(String(p.per10 || '').replace(/[^0-9]/g, ''), 10);
+      var altNum = parseInt(String(p.altPer10 || '').replace(/[^0-9]/g, ''), 10);
+      var altSold = /일시품절/.test(p.altNote || '');
+      var cpWin = !!(cpNum && altNum && cpNum <= altNum);
+      var altWin = !!(cpNum && altNum && altNum < cpNum && !altSold);
+      var winTxt = UI.shop.cmpCheaper || '';
+      var cpRow = '<span class="prc-dual-row' + (cpWin ? ' is-win' : '') + '">' +
+        '<span class="prc-dual-store">' + esc(p.store || '') +
+        (cpWin ? ' <em class="prc-dual-win">' + esc(winTxt) + '</em>' : '') + '</span>' +
+        '<b class="prc-dual-price">' + esc(p.price + (p.size ? ' · ' + p.size : '')) + '</b>' +
+        '<span class="prc-dual-per">' + esc(prcPerLabel(p) + ' ' + prcPerText(p)) + '</span>' +
+        '</span>';
+      var altRow = '<span class="prc-dual-row' + (altWin ? ' is-win' : '') + (altSold ? ' is-soldout' : '') + '">' +
+        '<span class="prc-dual-store">' + esc(altStore) +
+        (altWin ? ' <em class="prc-dual-win">' + esc(winTxt) + '</em>' : '') + '</span>' +
+        '<b class="prc-dual-price">' + esc(p.altPrice + (p.altSize ? ' · ' + p.altSize : '')) + '</b>' +
+        '<span class="prc-dual-per">' + esc(prcPerLabel(p) + ' ' + p.altPer10) + '</span>' +
+        (p.altNote ? '<span class="prc-dual-note">' + esc(p.altNote) + '</span>' : '') +
+        '</span>';
+      var cpGo = lvFill(UI.shop.cmpViewStore, ['s', p.linkStore || p.store || '']);
+      var altGo = lvFill(UI.shop.cmpViewStore, ['s', altStore]);
+      return '<div class="prc-card prc-dual">' + head +
+        facts + '</span>' +
+        '<span class="prc-dual-cmp" role="group" aria-label="' + esc(UI.shop.cmpPriceCmp || '') + '">' + cpRow + altRow + '</span>' +
+        lines +
+        '<span class="prc-btns">' +
+        (url ? '<a class="prc-btn prc-btn-cp" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+          ' aria-label="' + esc(p.brand + ' ' + p.name + ' ' + cpGo) + '">' + esc(cpGo) + ' →</a>' : '') +
+        '<a class="prc-btn prc-btn-oy" href="' + esc(p.altUrl) + '" target="_blank" rel="noopener sponsored"' +
+          ' aria-label="' + esc(p.brand + ' ' + p.name + ' ' + altGo) + '">' + esc(altGo) + ' →</a>' +
+        '</span>' +
+        '</div>';
+    }
+
+    var open = url
+      ? '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+        ' aria-label="' + esc(p.brand + ' ' + p.name + (p.linkStore ? ' ' + p.linkStore + '에서 보기' : UI.shop.ariaSuffix)) + '">'
+      : '<div class="prc-card">';
+    return open + head +
+      facts +
       prcFact(prcPerLabel(p), esc(prcPerText(p))) +
       prcFact(UI.shop.cmpPrice, esc(p.price + (p.size ? ' · ' + p.size : ''))) +
       '</span>' +
-      (p.avoid ? '<span class="prc-line prc-avoid"><b>' + esc(UI.shop.cmpAvoid) + '</b>' + esc(p.avoid) + '</span>' : '') +
-      (p.pick ? '<span class="prc-line prc-pick"><b>' + esc(UI.shop.cmpPick) + '</b>' + esc(p.pick) + '</span>' : '') +
+      (p.altNone ? '<span class="prc-alt-none">' + esc(p.altNone) + '</span>' : '') +
+      lines +
       (url ? '<span class="prc-go">' + esc(goTxt) + ' →</span>' : '') +
       (url ? '</a>' : '</div>');
   }
