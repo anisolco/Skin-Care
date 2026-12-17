@@ -34,7 +34,8 @@
     idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
     stage: 'q1',     /* 'q1' | 'ask' | 'result' */
     q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 다섯 카테고리 첫 화면) */
-    tbl: 'oint',     /* 연고·성분표 탭에서 고른 1차 카테고리 (2026-12-17 8개 구조) */
+    tbl: '',          /* 연고·성분표 탭에서 고른 1차 카테고리 ('' = 8개 버튼만 있는 1단계) */
+    toint: '',        /* 연고·성분표 탭에서 고른 연고 id ('' = 아직 안 고름) */
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
@@ -4115,23 +4116,49 @@
     return base ? base + ' ' + add : add;
   }
 
-  /* 성분표 — 약국 연고 20종(한국어, 전문의약품 1 포함)·17종(영어) 바르는 순서 · 흡수 시간 */
-  function ointTipsHtml() {
-    if (typeof OINT_TIPS === 'undefined' || !OINT_TIPS.length) return '';
-    return '<section class="otips" aria-label="연고 바르는 순서와 흡수 시간">' +
-      '<h2 class="otips-h">연고 바르는 순서 · 흡수 시간</h2>' +
-      '<p class="otips-sub">바른 뒤 충분히 보송하게 말린 다음 보습제·선크림을 올리세요.</p>' +
-      '<div class="otips-list">' + OINT_TIPS.map(function (t) {
-        return '<article class="otips-i"><b class="otips-n">' + esc(t.name) + '</b>' +
-          '<p class="otips-t">' + esc(t.tip) + '</p></article>';
-      }).join('') + '</div></section>';
+  /* 성분표 — 고른 연고 하나에 해당되는 바르는 순서 · 흡수 시간만 (2026-12-17 사용자 요청)
+     data.js의 OINT_TIPS에 그 연고 팁이 있으면 그 문장을, 없으면 연고 카드에 이미 있는
+     하루 횟수·바를 곳·사용 기간을 한 줄로 이어 보여 줍니다(새 문장을 만들지 않음). */
+  function ointTipsHtml(o) {
+    if (!o) return '';
+    var t = UI.tbl || {}, tip = ointTipById(o.id), seq = [];
+    if (o.use) seq.push(o.use);
+    if (o.area) seq.push(o.area);
+    if (o.term) seq.push(o.term);
+    return '<section class="otips" aria-label="' + esc(t.orderAria || '연고 바르는 순서와 흡수 시간') + '">' +
+      '<h2 class="otips-h">' + esc(t.orderH || '연고 바르는 순서 · 흡수 시간') + '</h2>' +
+      '<p class="otips-sub">' + esc(t.orderSub || '바른 뒤 충분히 보송하게 말린 다음 보습제·선크림을 올리세요.') + '</p>' +
+      '<div class="otips-list"><article class="otips-i">' +
+      '<b class="otips-n">' + esc(o.name) + '</b>' +
+      (tip ? '<p class="otips-t">' + esc(tip.tip) + '</p>'
+        : (seq.length ? '<p class="otips-seq">' + esc(seq.join(' · ')) + '</p>' : '')) +
+      '</article></div></section>';
   }
 
-  function ointRulesHtml() {
+  /* 연고 하나에 해당되는 사용 원칙만 — 성분 분류(cls)·성분·이름 글자로 맞춥니다 */
+  function ointRuleHit(o, x) {
+    var k = String(x.k || ''), cls = String(o.cls || ''), hay = [o.cls, o.ing, o.name].join(' ');
+    var steroid = /스테로이드|steroid/i.test(cls) &&
+      !/비스테로이드|non-steroid|스테로이드 없음|no steroid|not a steroid|스테로이드 아님/i.test(cls);
+    if (/^(항생제|Antibiotics)/i.test(k)) return /항생제|antibiotic/i.test(cls) && !/항생제 아님|not an antibiotic/i.test(cls);
+    if (/^(스테로이드|Steroids)/i.test(k)) return steroid;
+    if (/^(얼굴|Face and eyes)/i.test(k)) return steroid;
+    if (/리도멕스|프레드니솔론|prednisolone/i.test(k)) return /리도멕스|프레드니솔론|prednisolone/i.test(hay);
+    if (/나라별|Rx by country/i.test(k)) {
+      return /처방|prescription/i.test(cls) || /히드로퀴논|무피로신|아다팔렌|hydroquinone|mupirocin|adapalene/i.test(hay);
+    }
+    if (/사용 기간|Duration/i.test(k)) return true;
+    return false;
+  }
+
+  function ointRulesHtml(o) {
     if (typeof OINT_RULES === 'undefined' || !OINT_RULES.length) return '';
-    return '<section class="orules" aria-label="연고 사용 원칙">' +
-      '<h2 class="orules-h">연고, 이렇게만 쓰세요</h2>' +
-      '<ul class="orules-list">' + OINT_RULES.map(function (x) {
+    var t = UI.tbl || {};
+    var list = OINT_RULES.filter(function (x) { return !o || ointRuleHit(o, x); });
+    if (!list.length) return '';
+    return '<section class="orules" aria-label="' + esc(t.rulesAria || '연고 사용 원칙') + '">' +
+      '<h2 class="orules-h">' + esc(t.rulesH || '연고, 이렇게만 쓰세요') + '</h2>' +
+      '<ul class="orules-list">' + list.map(function (x) {
         return '<li><b>' + esc(x.k) + '</b>' + esc(x.v) + '</li>';
       }).join('') + '</ul></section>';
   }
@@ -4141,40 +4168,83 @@
     return '<p class="review-note">' + esc(REVIEW_NOTE) + '</p>';
   }
 
-  /* ---------------- 여행지 약국 쇼핑 팁 (2026-12-11) ----------------
+  /* ---------------- 여행지 약국 쇼핑 팁 — 고른 연고에 해당되는 것만 (2026-12-17 사용자 요청) ----------------
      한국어판: 한국에선 처방인데 현지 약국에서 살 수 있는 성분.
      영어판: 미국에선 처방·판매 금지인데 한국 약국에서 바로 사는 성분.
      근거 — FDA 2016-07-08 Differin Gel 0.1% OTC 승인, 영국 BNFC Lyclear(법적 구분 P),
      호주 약국 처방 없이 판매, 식약처 허가정보(오메크린·신신퍼메트린 전문의약품),
      히드로퀴논 OTC 퇴출(2020-09-23), 시클로피록스 8% 미국 처방. */
 
-  function tripTipHtml() {
-    if (LANG === 'ko') {
-      return '<section class="trip" aria-label="해외 여행 약국 쇼핑 팁">' +
-        '<h2 class="trip-h"><em aria-hidden="true">✈️</em>해외 여행 가면 약국에서 살 수 있어요</h2>' +
-        '<p class="trip-sub">한국에선 처방전이 필요한데, 현지 약국에서 처방 없이 살 수 있는 것들이에요. 여행 기념 쇼핑 리스트처럼 봐 주세요.</p>' +
-        '<div class="trip-list">' +
-        '<div class="trip-i"><span class="trip-c">🇺🇸 미국</span><span class="trip-x"><b>아다팔렌 0.1% (디페린겔)</b><span>CVS·월그린·타깃에서 Differin Gel로 · 2016년 FDA가 OTC로 승인</span></span></div>' +
-        '<div class="trip-i"><span class="trip-c">🇬🇧 영국</span><span class="trip-x"><b>퍼메트린 5% (오메크린)</b><span>Lyclear Dermal Cream · 약국 P등급이라 약사에게 물어보고 처방전 없이</span></span></div>' +
-        '<div class="trip-i"><span class="trip-c">🇦🇺 호주</span><span class="trip-x"><b>퍼메트린 5% (오메크린)</b><span>Lyclear · 약국에서 처방 없이 살 수 있어요(옴 치료)</span></span></div>' +
-        '</div>' +
-        '<p class="trip-back">반대도 있어요 — 한국 약국에선 그냥 사는 <b>히드로퀴논 2%(멜라토닝)</b>·<b>무피로신(에스로반)</b>·<b>시클로피록스 8% 네일라카(풀케어)</b>는 미국에선 처방이에요.</p>' +
-        '<p class="trip-foot">현지 규정은 나라마다 달라요. 전문의약품 해외직구·구매대행은 국내에서 불법이고 부작용 피해 구제도 못 받아요. 여행지에서도 약사에게 먼저 물어보고 소량만, 처음엔 좁은 부위에 테스트하세요.</p>' +
-        '</section>';
+  var TRIP = {
+    ko: {
+      h: '해외 여행 가면 약국에서 살 수 있어요',
+      aria: '해외 여행 약국 쇼핑 팁',
+      sub: '한국에선 처방전이 필요한데, 현지 약국에서 처방 없이 살 수 있는 것들이에요. 여행 기념 쇼핑 리스트처럼 봐 주세요.',
+      items: [
+        { c: '🇺🇸 미국', t: '아다팔렌 0.1% (디페린겔)',
+          d: 'CVS·월그린·타깃에서 Differin Gel로 · 2016년 FDA가 OTC로 승인', m: /아다팔렌|디페린/ },
+        { c: '🇬🇧 영국', t: '퍼메트린 5% (오메크린)',
+          d: 'Lyclear Dermal Cream · 약국 P등급이라 약사에게 물어보고 처방전 없이', m: /퍼메트린|오메크린/ },
+        { c: '🇦🇺 호주', t: '퍼메트린 5% (오메크린)',
+          d: 'Lyclear · 약국에서 처방 없이 살 수 있어요(옴 치료)', m: /퍼메트린|오메크린/ }
+      ],
+      backIntro: '반대도 있어요 — 한국 약국에선 그냥 사는 ',
+      backOutro: ' 미국에선 처방이에요.',
+      back: [
+        { label: '히드로퀴논 2%(멜라토닝)은', m: /히드로퀴논|멜라토닝/ },
+        { label: '무피로신(에스로반)은', m: /무피로신|에스로반|베아로반|박트란/ },
+        { label: '시클로피록스 8% 네일라카(풀케어)는', m: /시클로피록스|풀케어/ }
+      ],
+      foot: '현지 규정은 나라마다 달라요. 전문의약품 해외직구·구매대행은 국내에서 불법이고 부작용 피해 구제도 못 받아요. 여행지에서도 약사에게 먼저 물어보고 소량만, 처음엔 좁은 부위에 테스트하세요.'
+    },
+    en: {
+      h: 'Planning a trip to Korea? Pharmacy souvenir tip!',
+      aria: 'Pharmacy souvenir tips for a trip to Korea',
+      sub: 'These need a prescription in the US — or are banned from US OTC shelves — but in Korea you can just pick them up at a pharmacy. Yes, really: one for you, one for the friend who keeps asking what to buy in Seoul.',
+      items: [
+        { c: 'RX IN US', t: 'Mupirocin 2% (Esroban)',
+          d: 'OTC at any Korean pharmacy · 10 days max', m: /mupirocin|esroban|bactroban/i },
+        { c: 'BANNED', t: 'Hydroquinone 2% (Melatoning)',
+          d: 'US OTC sales ended in 2020 · OTC in Korea', m: /hydroquinone|melatoning/i },
+        { c: 'OTC', t: 'Dexpanthenol 5% (Bepanthen)',
+          d: 'No steroid, no antibiotic — the gentle healing ointment', m: /dexpanthenol|bepanthen/i },
+        { c: 'OTC', t: 'Noscarna gel',
+          d: 'Heparin + allantoin scar gel for raised or acne scars', m: /noscarna/i },
+        { c: 'RX IN US', t: 'Ciclopirox 8% nail lacquer (Fullcare)',
+          d: 'OTC in Korea for fungal nails · 6–12 months', m: /ciclopirox|fullcare/i }
+      ],
+      backIntro: 'Going the other way — ',
+      backOutro: ' is OTC here in the US but needs a prescription in Korea.',
+      back: [
+        { label: 'adapalene 0.1% (Differin)', m: /adapalene|differin/i }
+      ],
+      foot: 'Rules travel with the country, not the ingredient: ask the pharmacist, buy a small amount, and read the label. Ordering prescription drugs from overseas into Korea is illegal — treat this as a shopping tip for your trip, not a way to import.'
     }
-    return '<section class="trip" aria-label="Pharmacy souvenir tips for a trip to Korea">' +
-      '<h2 class="trip-h"><em aria-hidden="true">✈️</em>Planning a trip to Korea? Pharmacy souvenir tip!</h2>' +
-      '<p class="trip-sub">These need a prescription in the US — or are banned from US OTC shelves — but in Korea you can just pick them up at a pharmacy. Yes, really: one for you, one for the friend who keeps asking what to buy in Seoul.</p>' +
-      '<div class="trip-list">' +
-      '<div class="trip-i"><span class="trip-c">RX IN US</span><span class="trip-x"><b>Mupirocin 2% (Esroban)</b><span>OTC at any Korean pharmacy · 10 days max</span></span></div>' +
-      '<div class="trip-i"><span class="trip-c">BANNED</span><span class="trip-x"><b>Hydroquinone 2% (Melatoning)</b><span>US OTC sales ended in 2020 · OTC in Korea</span></span></div>' +
-      '<div class="trip-i"><span class="trip-c">OTC</span><span class="trip-x"><b>Dexpanthenol 5% (Bepanthen)</b><span>No steroid, no antibiotic — the gentle healing ointment</span></span></div>' +
-      '<div class="trip-i"><span class="trip-c">OTC</span><span class="trip-x"><b>Noscarna gel</b><span>Heparin + allantoin scar gel for raised or acne scars</span></span></div>' +
-      '<div class="trip-i"><span class="trip-c">RX IN US</span><span class="trip-x"><b>Ciclopirox 8% nail lacquer (Fullcare)</b><span>OTC in Korea for fungal nails · 6–12 months</span></span></div>' +
-      '</div>' +
-      '<p class="trip-back">Going the other way — <b>adapalene 0.1%</b> (Differin) is OTC here in the US but needs a prescription in Korea.</p>' +
-      '<p class="trip-foot">Rules travel with the country, not the ingredient: ask the pharmacist, buy a small amount, and read the label. Ordering prescription drugs from overseas into Korea is illegal — treat this as a shopping tip for your trip, not a way to import.</p>' +
-      '</section>';
+  };
+
+  function tripTipHtml(o) {
+    if (!o) return '';
+    var D = TRIP[LANG === 'en' ? 'en' : 'ko'];
+    var hay = String(o.name || '') + ' ' + String(o.ing || '');
+    var items = D.items.filter(function (x) { return x.m.test(hay); });
+    var backs = D.back.filter(function (x) { return x.m.test(hay); });
+    if (!items.length && !backs.length) return '';
+    var out = ['<section class="trip" aria-label="' + esc(D.aria) + '">'];
+    out.push('<h2 class="trip-h"><em aria-hidden="true">✈️</em>' + esc(D.h) + '</h2>');
+    if (items.length) {
+      out.push('<p class="trip-sub">' + esc(D.sub) + '</p>');
+      out.push('<div class="trip-list">' + items.map(function (x) {
+        return '<div class="trip-i"><span class="trip-c">' + esc(x.c) + '</span>' +
+          '<span class="trip-x"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></span></div>';
+      }).join('') + '</div>');
+    }
+    if (backs.length) {
+      out.push('<p class="trip-back">' + esc(D.backIntro) + '<b>' +
+        esc(backs.map(function (x) { return x.label; }).join(' · ')) + '</b>' + esc(D.backOutro) + '</p>');
+    }
+    out.push('<p class="trip-foot">' + esc(D.foot) + '</p>');
+    out.push('</section>');
+    return out.join('');
   }
 
   function resultHtml(r) {
@@ -5006,7 +5076,7 @@
   }
 
   function tblKey() {
-    return TBL_KEYS.indexOf(S.tbl) > -1 ? S.tbl : 'oint';
+    return TBL_KEYS.indexOf(S.tbl) > -1 ? S.tbl : '';
   }
 
   function tblArr(key) {
@@ -5047,34 +5117,155 @@
     return i > 0 ? ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'][i] : '①';
   }
 
-  /* ① 연고 — 기존 내용 그대로 */
-  function tblOintHtml() {
-    var out = [];
-    out.push('<div class="tblhead"><span class="tblk">' + esc(UI.tbl.catK) + ' ①</span>' +
-      '<h2 class="tblh">' + esc(tblCat('oint').label) + '</h2>' +
-      '<p class="tblp">' + esc(tblCat('oint').hint) + ' — ' + esc(UI.tbl.ointSub) + '</p></div>');
 
-    /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
-    var otcList = [], rxList = [], oi;
-    for (oi = 0; oi < OINTMENTS.length; oi++) (OINTMENTS[oi].rx ? rxList : otcList).push(OINTMENTS[oi]);
-    out.push('<div class="ong-list">');
-    for (oi = 0; oi < otcList.length; oi++) out.push(ongCard(otcList[oi]));
-    out.push('</div>');
-    if (rxList.length) {
-      out.push('<div class="ong-rx-h" role="note">' +
-        '<b>전문의약품 · 의사 처방 필요</b>' +
-        '<span>약국에서 바로 살 수 없어요. 처방 없이 다른 연고와 섞어 쓰지 마세요.</span></div>');
-      out.push('<div class="ong-list rx">');
-      for (oi = 0; oi < rxList.length; oi++) out.push(ongCard(rxList[oi]));
-      out.push('</div>');
+  /* ---------------- 연고·성분표 탭 — 3단계 드릴다운 (2026-12-17 사용자 요청) --------------
+     1단계: 8개 카테고리 버튼만 (S.tbl = '')
+     2단계: 고른 카테고리의 목록만 (연고 선택 리스트 / 성분 선택 리스트)
+     3단계: 고른 연고·성분 하나의 상세 (연고: 설명·바르는 순서·홈케어 5·피할 조합 / 성분: 역할·원리·시너지·주의·제품)
+     ① 연고는 기존 OINTMENTS·ointTips·ointRules·tripTip 데이터를 그대로 쓰고, 고른 연고 것만 골라 보여 줍니다.
+     새 화장품 제휴 링크를 붙이지 않습니다. */
+
+  /* 3단계에서 고른 항목 — 연고는 S.toint, 성분은 카테고리별 S[hyd]… */
+  function tblSel(key) {
+    if (key === 'oint') return S.toint || '';
+    return S[key] || '';
+  }
+
+  function tblClearSel() {
+    S.toint = '';
+    for (var i = 0; i < TBL_KEYS.length; i++) S[TBL_KEYS[i]] = '';
+  }
+
+  function tblBackHtml(withList) {
+    var t = UI.tbl || {};
+    return '<div class="tblnav">' +
+      (withList ? '<button type="button" class="tblback" data-act="tbl-back">' + esc(t.backList) + '</button>' : '') +
+      '<button type="button" class="tblback" data-act="tbl-home">' + esc(t.backCats) + '</button>' +
+      '</div>';
+  }
+
+  /* 1단계 — 8개 카테고리 선택 버튼만 */
+  function tblCatsHtml() {
+    var t = UI.tbl || {}, cats = tblCats(), out = [], i;
+    out.push('<nav class="tblcats" aria-label="' + esc(t.head || '연고·성분표') + '">');
+    for (i = 0; i < cats.length; i++) {
+      out.push('<button type="button" class="tblcat" data-act="tbl" data-val="' + esc(cats[i].id) + '">' +
+        '<span class="tblcat-n">' + tblCatNum(cats[i].id) + '</span>' +
+        '<span class="tblcat-b"><b>' + esc(cats[i].label) + '</b>' +
+        '<span class="tblcat-h">' + esc(cats[i].hint || '') + '</span></span>' +
+        '</button>');
     }
-    out.push(ointTipsHtml());
-    out.push(ointRulesHtml());
-    out.push(tripTipHtml());
+    out.push('</nav>');
     return out.join('');
   }
 
-  /* ②~⑧ 화장품 성분 — 카테고리 안에서 성분을 고르고 상세를 봅니다 */
+  /* 2단계 — 연고 하나 고르는 줄 (이름·성분·한 줄 요약만) */
+  function ongPickRow(o) {
+    return '<button type="button" class="ongrow' + (o.rx ? ' rx' : '') + '" data-act="tbl-oint" data-val="' + esc(o.id) + '"' +
+      ' aria-label="' + esc(o.name + ' — ' + o.key) + '">' +
+      '<span class="ongrow-t"><b>' + esc(o.name) + '</b>' +
+      (o.rx ? '<span class="ong-rx-tag">' + esc(UI.tbl.rxTag) + '</span>' : '') +
+      '<em>' + esc(o.ing) + '</em></span>' +
+      '<span class="ongrow-k">' + esc(o.key) + '</span></button>';
+  }
+
+  function tblOintListHtml() {
+    var t = UI.tbl || {}, out = [], otc = [], rx = [], i;
+    out.push(tblBackHtml(false));
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum('oint') + '</span>' +
+      '<h2 class="tblh">' + esc(tblCat('oint').label) + '</h2>' +
+      '<p class="tblp">' + esc(tblCat('oint').hint) + ' — ' + esc(t.ointPick) + '</p></div>');
+    /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
+    for (i = 0; i < OINTMENTS.length; i++) (OINTMENTS[i].rx ? rx : otc).push(OINTMENTS[i]);
+    out.push('<div class="ongpick">');
+    for (i = 0; i < otc.length; i++) out.push(ongPickRow(otc[i]));
+    out.push('</div>');
+    if (rx.length) {
+      out.push('<div class="ong-rx-h" role="note">' +
+        '<b>' + esc(t.rxK) + '</b><span>' + esc(t.rxNote) + '</span></div>');
+      out.push('<div class="ongpick rx">');
+      for (i = 0; i < rx.length; i++) out.push(ongPickRow(rx[i]));
+      out.push('</div>');
+    }
+    return out.join('');
+  }
+
+  /* 2단계 — 성분 하나 고르는 목록 (이름·영문·역할만) */
+  function tblIngListHtml(key) {
+    var t = UI.tbl || {}, cat = tblCat(key), arr = tblArr(key), out = [], i, h;
+    out.push(tblBackHtml(false));
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + '</span>' +
+      '<h2 class="tblh">' + esc(cat.label) + '</h2>' +
+      '<p class="tblp">' + esc(lvFill(t.count, ['n', arr.length]) + ' · ' + cat.hint + ' — ' + t.pick) + '</p></div>');
+    out.push('<div class="ingpick">');
+    for (i = 0; i < arr.length; i++) {
+      h = arr[i];
+      out.push('<button type="button" class="ingchip" data-act="tbl-' + esc(key) + '" data-val="' + esc(h.id) + '"' +
+        ' aria-label="' + esc(h.name) + '">' +
+        '<b>' + esc(h.name) + '</b>' +
+        (h.en ? '<em>' + esc(h.en) + '</em>' : '') +
+        '<span class="ingchip-role">' + esc(h.role) + '</span>' +
+        '</button>');
+    }
+    out.push('</div>');
+    return out.join('');
+  }
+
+  /* 3단계 — 연고 하나의 상세 (기존 ongCard 그대로 + 그 연고 것만 고른 안내) */
+  function tblOintDetailHtml(o) {
+    var t = UI.tbl || {}, out = [];
+    out.push(tblBackHtml(true));
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum('oint') + ' · ' +
+      esc(tblCat('oint').label) + '</span></div>');
+    out.push('<div class="ong-list">' + ongCard(o) + '</div>');
+    out.push(ointTipsHtml(o));
+    out.push(ointRulesHtml(o));
+    out.push(tripTipHtml(o));
+    out.push(homeBaseHtml('매일 지키는 홈케어 5'));
+    out.push(bansHtml(o));
+    out.push('<p class="foot-note">' + esc(t.foot) + '</p>');
+    out.push(shopNoteHtml());
+    out.push(reviewNoteHtml());
+    out.push(legalLinksHtml());
+    return out.join('');
+  }
+
+  /* 이 연고와 겹치는 금지 조합인지 — 이름·성분 글자로 봅니다 */
+  function banHitsOint(b, o) {
+    var a = String(b.a || ''), bb = String(b.b || ''), i, t;
+    if (o.name && (a.indexOf(o.name) > -1 || bb.indexOf(o.name) > -1)) return true;
+    var toks = String(o.ing || '').split(/\s*\+\s*/);
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i].replace(/\(.*?\)/g, '').replace(/[0-9][0-9.,~–\-]*\s*(%|mg\/g|mg\/ml|mg|ml|g)?/g, '').trim();
+      if (t.length < 2) continue;
+      if (a.indexOf(t) > -1 || bb.indexOf(t) > -1) return true;
+    }
+    /* 이름·성분 글자로는 안 걸리는 묶음 조합 — 연고 종류로 맞춥니다 */
+    var hay = [o.name, o.key, o.when, o.cls].join(' ');
+    var pair = a + ' ' + bb;
+    if (/여드름 연고|acne treatment/i.test(pair) && /여드름|acne/i.test(hay)) return true;
+    if (/각질 제거|Exfoliation|peels/i.test(pair) && /각질제거|각질용해|keratolytic/i.test(String(o.cls || ''))) return true;
+    return false;
+  }
+
+  /* 같은 조합 목록 — 이 연고와 겹치는 줄을 위에 표시 (2026-12-17) */
+  function bansHtml(o) {
+    var t = UI.tbl || {}, rel = [], rest = [], i;
+    for (i = 0; i < BANS.length; i++) (banHitsOint(BANS[i], o) ? rel : rest).push(BANS[i]);
+    function row(b, on) {
+      return '<div class="ban-row' + (on ? ' on' : '') + '"><span class="ban-x">✕</span>' +
+        '<span class="ban-txt"><span class="ban-combo"><b>' + esc(b.a) + '</b><em>+</em><b>' + esc(b.b) + '</b>' +
+        (on ? '<em class="ban-on">' + esc(t.banOn) + '</em>' : '') + '</span>' +
+        '<span class="ban-why">' + esc(b.why) + '</span></span></div>';
+    }
+    return '<section class="bans">' +
+      '<h2 class="bans-h">' + esc(t.bansH) + '</h2>' +
+      rel.map(function (b) { return row(b, true); }).join('') +
+      rest.map(function (b) { return row(b, false); }).join('') +
+      '</section>';
+  }
+
+  /* 3단계 — 성분 하나의 상세 (기존 성분 카드 그대로) */
   function tblIngDetailHtml(key, h) {
     var t = UI.tbl, l = h.shop ? shopById(h.shop) : null;
     var bans = ingBans(h.name), out = [];
@@ -5087,6 +5278,9 @@
       return '<button type="button" class="ingpair go" data-act="tbl-ing" data-val="' + esc(hit.cat + ':' + hit.item.id) + '">' +
         esc(p) + CHEV + '</button>';
     }).join('');
+    out.push(tblBackHtml(true));
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + ' · ' +
+      esc(tblCat(key).label) + '</span></div>');
     out.push('<article class="ingcard" aria-label="' + esc(h.name) + '">');
     out.push('<div class="ingcard-top"><b class="ingcard-n">' + esc(h.name) + '</b>' +
       (h.en ? '<em class="ingcard-en">' + esc(h.en) + '</em>' : '') + '</div>');
@@ -5102,6 +5296,9 @@
     out.push('<div class="ingcard-shop"><b class="ingcard-k">' + esc(t.prod) + '</b>' +
       prcOrAnchorHtml(l) + naverCards(h.naver) + oyLinksHtml(l) + '</div>');
     out.push('</article>');
+    out.push(shopNoteHtml());
+    out.push(reviewNoteHtml());
+    out.push(legalLinksHtml());
     return out.join('');
   }
 
@@ -5119,80 +5316,24 @@
     }).join('') + '</div>';
   }
 
-  function tblIngHtml(key) {
-    var t = UI.tbl, cat = tblCat(key), arr = tblArr(key), sel = S[key] || '', i, h, out = [];
-    var picked = null;
-    for (i = 0; i < arr.length; i++) if (arr[i].id === sel) { picked = arr[i]; break; }
-    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + '</span>' +
-      '<h2 class="tblh">' + esc(cat.label) + '</h2>' +
-      '<p class="tblp">' + esc(lvFill(t.count, ['n', arr.length]) + ' · ' + cat.hint + ' — ' + t.pick) + '</p></div>');
-    out.push('<div class="ingpick">');
-    for (i = 0; i < arr.length; i++) {
-      h = arr[i];
-      out.push('<button type="button" class="ingchip' + (h.id === sel ? ' on' : '') + '"' +
-        ' data-act="tbl-' + esc(key) + '" data-val="' + esc(h.id) + '"' +
-        ' aria-pressed="' + (h.id === sel ? 'true' : 'false') + '">' +
-        '<b>' + esc(h.name) + '</b>' +
-        (h.en ? '<em>' + esc(h.en) + '</em>' : '') +
-        '<span class="ingchip-role">' + esc(h.role) + '</span>' +
-        '</button>');
-    }
-    out.push('</div>');
-    out.push(picked ? tblIngDetailHtml(key, picked) : '<p class="tblnone">' + esc(t.none) + '</p>');
-    return out.join('');
-  }
-
   function viewTable() {
-    var t = UI.tbl || {}, out = [], cats = tblCats(), key = tblKey(), i;
+    var t = UI.tbl || {}, key = tblKey(), out = [];
     out.push('<header class="mast small">' +
       mastTop() +
       '<h1 class="mast-h">' + esc(t.head || '연고·성분표') + '</h1>' +
       '<p class="mast-p">' + esc(t.sub || '약국 연고와 성분을 한눈에.') + '</p>' +
       '</header>');
 
-    /* 8개 1차 카테고리 — 하나를 고르면 아래 내용이 바뀝니다 */
-    out.push('<nav class="tblcats" aria-label="' + esc(t.head || '연고·성분표') + '">');
-    for (i = 0; i < cats.length; i++) {
-      out.push('<button type="button" class="tblcat' + (cats[i].id === key ? ' on' : '') + '"' +
-        ' data-act="tbl" data-val="' + esc(cats[i].id) + '"' +
-        ' aria-pressed="' + (cats[i].id === key ? 'true' : 'false') + '">' +
-        '<span class="tblcat-n">' + tblCatNum(cats[i].id) + '</span>' +
-        '<span class="tblcat-b"><b>' + esc(cats[i].label) + '</b>' +
-        '<span class="tblcat-h">' + esc(cats[i].hint || '') + '</span></span>' +
-        '</button>');
+    if (!key) {
+      out.push('<section class="tblsec">' + tblCatsHtml() + '</section>');
+    } else if (key === 'oint') {
+      var o = S.toint ? ointById(S.toint) : null;
+      out.push('<section class="tblsec">' + (o ? tblOintDetailHtml(o) : tblOintListHtml()) + '</section>');
+    } else {
+      var arr = tblArr(key), sel = tblSel(key), h = null, i;
+      for (i = 0; i < arr.length; i++) if (arr[i].id === sel) { h = arr[i]; break; }
+      out.push('<section class="tblsec">' + (h ? tblIngDetailHtml(key, h) : tblIngListHtml(key)) + '</section>');
     }
-    out.push('</nav>');
-
-    out.push('<section class="tblsec">' + (key === 'oint' ? tblOintHtml() : tblIngHtml(key)) + '</section>');
-
-    out.push('<section class="care">' +
-      '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
-      '<div class="care-list">' +
-      CARE.map(function (c) {
-        var l = shopLinkBy('care', c.id);
-        return '<article class="care-i">' +
-          '<div class="care-top"><b class="care-n">' + esc(c.name) + '</b><span class="care-for">' + esc(c['for']) + '</span></div>' +
-          '<p class="care-key">' + esc(c.key) + '</p>' +
-          '<p class="care-note">' + esc(c.note) + '</p>' +
-          (l ? shopAnchor(l, 'shop-link') : '') +
-          naverCards(c.naver) +
-          '</article>';
-      }).join('') +
-      '</div></section>');
-
-    out.push(homeBaseHtml('매일 지키는 홈케어 5'));
-
-    out.push('<section class="bans">' +
-      '<h2 class="bans-h">같이 쓰면 피하는 게 좋은 조합</h2>' +
-      BANS.map(function (b) {
-        return '<div class="ban-row"><span class="ban-x">✕</span><span class="ban-txt"><span class="ban-combo"><b>' + esc(b.a) + '</b><em>+</em><b>' + esc(b.b) + '</b></span><span class="ban-why">' + esc(b.why) + '</span></span></div>';
-      }).join('') +
-      '</section>');
-
-    out.push('<p class="foot-note">연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.</p>');
-    out.push(reviewNoteHtml());
-    out.push(shopNoteHtml());
-    out.push(legalLinksHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -5889,6 +6030,8 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
+    /* 연고·성분표 탭은 늘 8개 카테고리 첫 화면에서 시작합니다 (2026-12-17) */
+    if (tab === 'table') { S.tbl = ''; tblClearSel(); }
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
     render();
   }
@@ -6068,31 +6211,56 @@
       render(true);
       return;
     }
-    /* 연고·성분표 — 1차 카테고리 고르기 (2026-12-17) */
+    /* 연고·성분표 — 1단계 카테고리 고르기 → 2단계 목록 (2026-12-17 3단계 드릴다운) */
     if (act === 'tbl') {
       if (TBL_KEYS.indexOf(val) > -1) {
         S.tbl = val;
-        render(true);
+        tblClearSel();
+        render();
       }
       return;
     }
-    /* 성분 이름 눌러 상세 열기 — tbl-hyd · tbl-bar · … (같은 성분을 다시 누르면 접힘) */
+    /* 2단계 목록에서 연고 하나 고르기 → 3단계 상세 */
+    if (act === 'tbl-oint') {
+      if (val) {
+        S.tbl = 'oint';
+        S.toint = val;
+        render();
+      }
+      return;
+    }
+    /* 3단계 → 같은 카테고리 목록으로 */
+    if (act === 'tbl-back') {
+      var bk = tblKey();
+      S.toint = '';
+      if (bk) S[bk] = '';
+      render();
+      return;
+    }
+    /* 2·3단계 → 8개 카테고리 처음 화면으로 */
+    if (act === 'tbl-home') {
+      S.tbl = '';
+      tblClearSel();
+      render();
+      return;
+    }
+    /* 2단계 목록에서 성분 하나 고르기 → 3단계 상세 — tbl-hyd · tbl-bar · … */
     if (act.indexOf('tbl-') === 0 && act !== 'tbl-ing') {
       var tk = act.slice(4);
-      if (TBL_KEYS.indexOf(tk) > -1) {
+      if (TBL_KEYS.indexOf(tk) > -1 && val) {
         S.tbl = tk;
-        S[tk] = (S[tk] === val) ? '' : val;
-        render(true);
+        S[tk] = val;
+        render();
       }
       return;
     }
-    /* 궁합(시너지) 성분 눌러 그 성분으로 옮겨 가기 — '카테고리:성분 id' */
+    /* 궁합(시너지) 성분 눌러 그 성분 상세로 옮겨 가기 — '카테고리:성분 id' */
     if (act === 'tbl-ing') {
       var tv = String(val || '').split(':');
       if (tv.length === 2 && TBL_KEYS.indexOf(tv[0]) > -1) {
         S.tbl = tv[0];
         S[tv[0]] = tv[1];
-        render(true);
+        render();
       }
       return;
     }

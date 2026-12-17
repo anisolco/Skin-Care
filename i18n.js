@@ -137,7 +137,22 @@ var ISG_UI = {
       coreK: '핵심 성분', synK: '시너지 성분', whyK: '성분 조합의 장점',
       washK: '추천 바디워시', howK: '효과적인 사용법', prodK: '성분 비교 제품 추천', avoidK: '같이 쓰면 피할 것',
       ointSub: '약국에서 바로 사는 일반의약품과 처방이 필요한 전문의약품을 나눠 두었어요.',
-      none: '성분 이름을 하나 골라 주세요.'
+      none: '성분 이름을 하나 골라 주세요.',
+      /* 3단계 드릴다운 — 카테고리 → 목록 → 상세 (2026-12-17) */
+      backCats: '← 전체 카테고리',
+      backList: '← 목록으로',
+      ointPick: '연고를 고르면 그 연고의 설명·바르는 순서·홈케어가 열려요.',
+      rxK: '전문의약품 · 의사 처방 필요',
+      rxNote: '약국에서 바로 살 수 없어요. 처방 없이 다른 연고와 섞어 쓰지 마세요.',
+      rxTag: '전문의약품 · 처방',
+      orderH: '연고 바르는 순서 · 흡수 시간',
+      orderSub: '바른 뒤 충분히 보송하게 말린 다음 보습제·선크림을 올리세요.',
+      orderAria: '연고 바르는 순서와 흡수 시간',
+      rulesH: '연고, 이렇게만 쓰세요',
+      rulesAria: '연고 사용 원칙',
+      bansH: '같이 쓰면 피하는 게 좋은 조합',
+      banOn: '이 연고',
+      foot: '연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.'
     },
     legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
     meta: {
@@ -268,7 +283,22 @@ var ISG_UI = {
       coreK: 'Core ingredient', synK: 'Synergy ingredients', whyK: 'Why this combination',
       washK: 'Recommended body wash', howK: 'How to use', prodK: 'Ingredient comparison — products', avoidK: 'What to avoid using with it',
       ointSub: 'Pharmacy OTC products and prescription-only ointments are listed separately.',
-      none: 'Choose one ingredient above.'
+      none: 'Choose one ingredient above.',
+      /* three-step drill-down — category → list → detail (2026-12-17) */
+      backCats: '← All categories',
+      backList: '← Back to list',
+      ointPick: 'Pick an ointment to open its details, application order and home care.',
+      rxK: 'Prescription only · needs a doctor',
+      rxNote: 'Not sold OTC. Do not mix it with another ointment without a prescription.',
+      rxTag: 'Prescription only',
+      orderH: 'Application order · drying time',
+      orderSub: 'Let it dry fully before moisturizer or sunscreen goes on top.',
+      orderAria: 'Application order and drying time',
+      rulesH: 'Use ointments only like this',
+      rulesAria: 'How to use ointments',
+      bansH: 'Pairs to keep apart',
+      banOn: 'This one',
+      foot: 'Ointments and patches are OTC medicines; ingredients are skincare. Check before layering them.'
     },
     legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },
     meta: {
