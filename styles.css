@@ -6465,3 +6465,19 @@ html[data-theme="dark"] {
   .bw-row { grid-template-columns: calc(66px * var(--fs)) minmax(0, 1fr); }
 }
 .bw-mk { margin-right: 5px; font-style: normal; font-size: calc(10px * var(--fs)); color: var(--muted); }
+/* 올리브영 병행 가격 — 성분 상세의 관련 제품 아래 한 줄씩 (2026-12-17) */
+.ingcard-oy { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.oy-link {
+  display: flex; align-items: baseline; gap: 8px; min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--accent-line); border-radius: 11px;
+  background: var(--paper); color: var(--ink); text-decoration: none;
+}
+.oy-link:active { opacity: .85; }
+.oy-k {
+  flex: none; padding: 1px 6px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: calc(9px * var(--fs)); font-weight: 700; letter-spacing: -.01em;
+}
+.oy-t { min-width: 0; font-size: calc(11.5px * var(--fs)); line-height: 1.4; word-break: keep-all; }
+.oy-t b { margin-left: 5px; font-family: var(--mono); font-weight: 700; }

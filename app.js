@@ -5100,9 +5100,23 @@
         (warnList ? '<ul class="ingbans">' + warnList + '</ul>' : '') + '</span></div>');
     }
     out.push('<div class="ingcard-shop"><b class="ingcard-k">' + esc(t.prod) + '</b>' +
-      prcOrAnchorHtml(l) + naverCards(h.naver) + '</div>');
+      prcOrAnchorHtml(l) + naverCards(h.naver) + oyLinksHtml(l) + '</div>');
     out.push('</article>');
     return out.join('');
+  }
+
+  /* 올리브영 병행 가격 — 쿠팡 링크가 발급된 성분은 올리브영 단축링크(oy.run)도 함께
+     보여 주어 3제품 캐러셀 옆에서 쿠팡·올리브영 가격을 나란히 볼 수 있게 합니다.
+     영어판에는 올리브영을 싣지 않습니다(아마존 링크만). (2026-12-17) */
+  function oyLinksHtml(l) {
+    if (!l || LANG === 'en' || !l.oy || !l.oy.length) return '';
+    return '<div class="ingcard-oy">' + l.oy.map(function (o) {
+      var price = o.price ? won(o.price) : '';
+      return '<a class="oy-link" href="' + esc(o.url) + '" target="_blank" rel="noopener sponsored"' +
+        ' aria-label="' + esc(o.product + ' — ' + UI.tbl.oyAria) + '">' +
+        '<span class="oy-k">' + esc(UI.tbl.oyK) + '</span>' +
+        '<span class="oy-t">' + esc(o.product) + (price ? '<b>' + price + '</b>' : '') + '</span></a>';
+    }).join('') + '</div>';
   }
 
   function tblIngHtml(key) {
