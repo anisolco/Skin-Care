@@ -114,6 +114,31 @@ var ISG_UI = {
     medNotice: '본 가이드는 화장품·성분 정보 참고용이며 의료적 진단·치료·처방이 아닙니다. 증상이 지속되거나 악화되면 피부과 전문의·약사와 상담하세요.',
     /* 결과·가이드 공통 — 임신·수유·복용약·피부 질환 주의 (2026-12-15) */
     medSafety: '임신·수유 중이거나 복용 중인 약이 있거나, 아토피·주사(로사시아) 같은 피부 질환이 있다면 사용 전 의사·약사와 상의하세요.',
+    /* 연고·성분표 탭 — 8개 카테고리 선택 구조 (2026-12-17 사용자 요청) */
+    tbl: {
+      head: '연고·성분표',
+      sub: '연고는 그대로, 화장품 성분은 주제별로 묶었어요.',
+      catK: 'CATEGORY',
+      cats: [
+        { id: 'oint', label: '연고', emoji: '💊', hint: '약국 일반·전문의약품' },
+        { id: 'hyd', label: '보습 및 수분 공급 성분', emoji: '💧', hint: '수분 끌어오기 · 붙잡기' },
+        { id: 'bar', label: '피부 장벽 및 유분 보호 성분', emoji: '🛡️', hint: '지질 · 유분막' },
+        { id: 'bri', label: '미백 및 색소 침착 관리 성분', emoji: '✨', hint: '색소 · 피부 톤' },
+        { id: 'wr', label: '주름 및 탄력 관리 성분', emoji: '🪄', hint: '턴오버 · 탄력' },
+        { id: 'ex', label: '각질 및 모공 관리 성분', emoji: '🫧', hint: '각질 · 피지' },
+        { id: 'so', label: '진정 및 민감성 피부 관리 성분', emoji: '🌿', hint: '붉은기 · 예민함' },
+        { id: 'ao', label: '항산화 및 피부 보호 성분', emoji: '🍊', hint: '산화 · 외부 자극' }
+      ],
+      count: '{n}종 성분',
+      pick: '성분을 고르면 역할·작용 원리·궁합·주의와 관련 제품이 열려요.',
+      pickOn: '지금 고른 성분이에요. 다른 이름을 누르면 바뀌어요.',
+      role: '역할', desc: '작용 원리', forK: '추천 피부', syn: '시너지 성분', warn: '병용 주의',
+      prod: '관련 제품', why: '추천 이유',
+      coreK: '핵심 성분', synK: '시너지 성분', whyK: '성분 조합의 장점',
+      washK: '추천 바디워시', howK: '효과적인 사용법', prodK: '성분 비교 제품 추천', avoidK: '같이 쓰면 피할 것',
+      ointSub: '약국에서 바로 사는 일반의약품과 처방이 필요한 전문의약품을 나눠 두었어요.',
+      none: '성분 이름을 하나 골라 주세요.'
+    },
     legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
     meta: {
       title: 'ANISOL SKIN GUIDE — 61가지 피부 고민, 성분 54종 가이드',
@@ -220,6 +245,31 @@ var ISG_UI = {
       titleTool: 'tool picks', titleManyTool: 'tool and product picks' },
     medNotice: 'For cosmetic & skincare reference only. Not medical diagnosis, treatment, or prescription. Consult a dermatologist if symptoms persist.',
     medSafety: 'If you are pregnant or breastfeeding, taking medication, or have a skin condition such as atopic dermatitis or rosacea, talk to a doctor or pharmacist before use.',
+    /* Ointment & ingredient tab — eight-category chooser (2026-12-17) */
+    tbl: {
+      head: 'Ointment · Ingredients',
+      sub: 'Ointments unchanged; cosmetic ingredients grouped by what they do.',
+      catK: 'CATEGORY',
+      cats: [
+        { id: 'oint', label: 'Ointments', emoji: '💊', hint: 'Pharmacy OTC & prescription' },
+        { id: 'hyd', label: 'Hydration & moisture ingredients', emoji: '💧', hint: 'Draw in · hold water' },
+        { id: 'bar', label: 'Barrier & oil-protection ingredients', emoji: '🛡️', hint: 'Lipids · oil film' },
+        { id: 'bri', label: 'Brightening & pigment-care ingredients', emoji: '✨', hint: 'Pigment · tone' },
+        { id: 'wr', label: 'Wrinkle & elasticity ingredients', emoji: '🪄', hint: 'Turnover · firmness' },
+        { id: 'ex', label: 'Exfoliation & pore-care ingredients', emoji: '🫧', hint: 'Dead skin · sebum' },
+        { id: 'so', label: 'Soothing & sensitive-skin ingredients', emoji: '🌿', hint: 'Redness · reactivity' },
+        { id: 'ao', label: 'Antioxidant & skin-protection ingredients', emoji: '🍊', hint: 'Oxidation · external stress' }
+      ],
+      count: '{n} ingredients',
+      pick: 'Pick an ingredient to see its role, how it works, what it pairs with, cautions and products.',
+      pickOn: 'This ingredient is open. Tap another name to switch.',
+      role: 'Role', desc: 'How it works', forK: 'Best for', syn: 'Synergy ingredients', warn: 'Cautions with other actives',
+      prod: 'Products', why: 'Why it suits dry body skin',
+      coreK: 'Core ingredient', synK: 'Synergy ingredients', whyK: 'Why this combination',
+      washK: 'Recommended body wash', howK: 'How to use', prodK: 'Ingredient comparison — products', avoidK: 'What to avoid using with it',
+      ointSub: 'Pharmacy OTC products and prescription-only ointments are listed separately.',
+      none: 'Choose one ingredient above.'
+    },
     legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },
     meta: {
       title: 'ANISOL SKIN GUIDE — Skin concern guide: 61 concerns, 54 ingredients',

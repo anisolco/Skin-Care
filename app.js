@@ -23,7 +23,7 @@
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
       BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [], COSMETIC_PICKS = [], COMPARE = [],
-      ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] };
+      ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] }, BODY_WASH = null;
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
 
@@ -34,6 +34,7 @@
     idx: 0,          /* 지금 보는 세부 질문 index (queue 기준) */
     stage: 'q1',     /* 'q1' | 'ask' | 'result' */
     q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 다섯 카테고리 첫 화면) */
+    tbl: 'oint',     /* 연고·성분표 탭에서 고른 1차 카테고리 (2026-12-17 8개 구조) */
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
@@ -233,6 +234,7 @@
     ACT_WORDS = d.ACT_WORDS; CONFLICT_WARN = d.CONFLICT_WARN; SHOP_NOTE = d.SHOP_NOTE; NAVER_NOTE = d.NAVER_NOTE || '';
     SHOP_LINKS = d.SHOP_LINKS; COSMETIC_PICKS = d.COSMETIC_PICKS || []; COMPARE = d.COMPARE || [];
     ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY; CMP_INDEX = null;
+    BODY_WASH = d.BODY_WASH || null;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
     refreshExposed();
@@ -251,6 +253,7 @@
     d.COMPARE = COMPARE;
     d.SYNERGY = SYNERGY;
     d.OINT_RULES = OINT_RULES; d.OINT_TIPS = OINT_TIPS; d.RED_FLAGS = RED_FLAGS;
+    d.BODY_WASH = BODY_WASH;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
   }
 
@@ -939,9 +942,13 @@
     return out.join('');
   }
 
-  /* 홈에서 모아 보여 주는 네 가지 — 고민 질문 위에 놓습니다 */
+  /* 홈에서 모아 보여 주는 카드 — 고민 질문 위에 놓습니다.
+     2026-12-17 사용자 요청: 연속 기록 띠·어제와 비교·오늘 기록 버튼은 첫 화면에서 빼고
+     `오늘의 성분`만 남깁니다(기록 기능 자체는 내 기록 탭에 그대로). */
   function recapHtml() {
-    return '<div class="rc-wrap">' + streakStripHtml(allLogs()) + ingCardHtml() + rcCmpCardHtml() + recCtaHtml() + '</div>';
+    var ing = ingCardHtml();
+    if (!ing) return '';
+    return '<div class="rc-wrap">' + ing + '</div>';
   }
 
   /* ---------------- icons ---------------- */
@@ -3921,7 +3928,9 @@
     var cats = q1Cats(), cards = [], i;
     var out = [];
     out.push(mast());
-    out.push(startCard());
+    /* 2026-12-17 사용자 요청 — 첫 화면에서 `오늘 피부, 같이 골라볼까요?`(시작 카드),
+       `오늘 첫 기록 남기기`(연속 기록 띠)·`어제와 비교`·`오늘 기록하기 · 10초`를 걷어 냈습니다.
+       `오늘의 성분` 카드는 그대로 두고, 내 기록 탭의 기록·달력·어제와 비교 기능도 그대로입니다. */
     out.push(recapHtml());
     out.push('<div class="quiz">');
     out.push(barHtml());
@@ -4169,6 +4178,8 @@
   }
 
   function resultHtml(r) {
+    /* 2026-12-17 — 바디 건조함 · 바디워시는 네 영역 새 화면으로 */
+    if (r.id === 'body-dry-wash' && BODY_WASH) return bodyWashResultHtml(r);
     if (r.kind === 'wash') return washResultHtml(r);
     if (r.kind === 'cosmetics') return cosmeticsResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
@@ -4220,7 +4231,6 @@
     var r = resultById(item.id);
     if (!r) return viewAsk();
     var saved = sameSet(S.saved, [r.id]);
-    var routine = buildRoutine([item]);
     var out = [];
     out.push(mast());
     out.push('<div class="quiz">');
@@ -4238,16 +4248,19 @@
     var isAo = r.kind === 'ao';
     var isInner = r.kind === 'inner';
     var isIng = isHyd || isBar || isBri || isWr || isEx || isSo || isAo;
+    var isBW = !!BODY_WASH && r.id === 'body-dry-wash';
     out.push('<h1 class="qh">' + (isInner ? '이너뷰티는 이렇게 챙기세요'
       : isCos ? '화장품은 이렇게 고르세요'
       : isWash ? '세안제는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
+      : isBW ? BODY_WASH.head
       : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
     out.push('<p class="qsub">' + (isInner
       ? '먹는 보조 · 식후 복용 · 과다 복용 주의'
       : isCos ? '릴스에서 고른 제품 · 바르는 법 · 피할 것을 한 장에 정리했어요.'
       : isWash ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
+      : isBW ? BODY_WASH.sub
       : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
       : '지금 상태에 맞춘 성분 · 연고 · 홈케어예요.') + '</p>');
     out.push(answerChips('full'));
@@ -4256,16 +4269,18 @@
     out.push(resultHtml(r));
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
-    var shops = shopLinksForResult(r);
+    /* 바디 건조함 · 바디워시는 ④ 성분 비교 제품 안에서 가격을 비교하므로
+       화면 아래 대표 상품 블록을 또 붙이지 않습니다 (2026-12-17). */
+    var selfCompare = (r.id === 'body-dry-wash' && BODY_WASH);
+    var shops = selfCompare ? [] : shopLinksForResult(r);
     out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r));
     /* 그 증상·성분과 함께 쓰면 시너지 나는 세안제 + 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
-    var synHtml = (r.status === 'alert') ? '' : synergyBlockHtml(synergiesFor(r),
+    var synHtml = (r.status === 'alert' || selfCompare) ? '' : synergyBlockHtml(synergiesFor(r),
       shops.map(function (l) { return l.id; }), null, { allow: synCleanserAllow([r]) });
     out.push(synHtml);
-    /* 아래쪽 — 충돌 주의 · 아침·저녁 루틴 · 홈케어 (성분·연고·상품보다 뒤) */
+    /* 아래쪽 — 충돌 주의 · 홈케어 (성분·연고·상품보다 뒤)
+       2026-12-17 사용자 요청으로 결과 화면의 아침 · 저녁 루틴은 그리지 않습니다. */
     out.push(warnBadgeHtml([item]));
-    /* 이너뷰티(먹는 보조)는 바르는 루틴이 없어 아침·저녁 루틴을 그리지 않습니다 */
-    if (!isWash && !isEye && !isCos && r.kind !== 'inner') out.push(routineHtml(routine));
     out.push(homeHtml(homesOf(r.id)));
     out.push(homeBaseHtml('', homeShop));
     out.push(actsHtml(saved, [r.id]));
@@ -4316,7 +4331,6 @@
     var ctx = ruleCtx(list);
     var strat = strategyFor(ctx);
     var tags = banTagsAfterWarnings(list);
-    var routine = buildRoutine(list);
     var ids = list.map(function (x) { return x.id; });
     var saved = sameSet(S.saved, ids);
     /* 2026-12-10 — 상품은 각 고민 카드 안에 두 개씩 들어가므로, 화면 아래에 따로
@@ -4352,10 +4366,8 @@
       }).join('') + '</div>' : '') +
       '</section>');
 
-    /* ② 아침 / 저녁 루틴 (충돌 안내는 아래 ④·⑤에서) */
-    out.push(routineHtml(routine, false));
-
-    /* ③ 고민별 추천 — 카드마다 그 고민의 인기 제품 2개 + 차이 (mixShopHtml) */
+    /* ② 고민별 추천 — 카드마다 그 고민의 인기 제품 2개 + 차이 (mixShopHtml)
+       2026-12-17 사용자 요청으로 복합 해결책의 아침 · 저녁 루틴은 그리지 않습니다. */
     out.push('<section class="mix">' +
       '<h2 class="mix-h">고민별 추천</h2>' +
       list.map(mixCard).join('') +
@@ -4543,6 +4555,120 @@
   /* 항산화·보호 결과 카드 (PART 7) — 설명·궁합·주의는 ANTIOX 문장 그대로 */
   function antioxResultHtml(r) {
     return ingredientResultHtml(r, aoById(r.aoId), 'ao-rx');
+  }
+
+  /* ---------------- 바디 건조함 · 바디워시 결과 화면 (2026-12-17 사용자 요청) ----------------
+     요청서 3·4·6장의 네 영역만 순서대로 그립니다.
+       ① 추천 성분 — 성분별 역할 · 추천 이유를 따로
+       ② 추천 바디워시 — 핵심 성분 + 시너지 성분 + 성분 조합의 장점
+       ③ 효과적인 사용법 — 물 온도 · 시간 · 세정 방법 · 세정 후
+       ④ 성분 비교 제품 — 제품명·핵심 성분·함량·시너지·함량·효능·제형·10ml당·판매가
+     기존 `① vs ②` 나열은 없앴고, 함량·가격은 data.js BODY_WASH 에 적힌 값만 그대로 쒸니다.
+     공개되지 않은 함량은 `미공개`, 확인하지 못한 가격은 `확인 불가`로 보입니다. */
+  function bodyWashResultHtml(r) {
+    var b = BODY_WASH;
+    if (!b) return washResultHtml(r);
+    var cols = b.prodCols || {};
+    function unknown() { return cols.unknown || '확인 불가'; }
+    function row(k, v) {
+      if (!v) return '';
+      return '<div class="bw-row"><span class="bw-k">' + esc(k) + '</span>' +
+        '<span class="bw-v">' + esc(v) + '</span></div>';
+    }
+    var out = [];
+    out.push('<section class="rx bw-rx" aria-label="' + esc(r.name) + ' 추천">' + rxHead(r));
+
+    /* ① 추천 성분 */
+    out.push('<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 성분</div>' +
+      (b.ingHead ? '<b class="bw-sub">' + esc(b.ingHead) + '</b>' : '') +
+      (b.ingSub ? '<p class="bw-lead">' + esc(b.ingSub) + '</p>' : '') +
+      '<div class="bw-ings">' + (b.ingredients || []).map(function (x) {
+        return '<article class="bw-ing">' +
+          '<div class="bw-ing-top"><b class="bw-ing-n">' + esc(x.name) + '</b>' +
+          (x.en ? '<span class="bw-ing-en">' + esc(x.en) + '</span>' : '') + '</div>' +
+          row(UI.tbl.role, x.role) + row(UI.tbl.why, x.why) +
+          '</article>';
+      }).join('') + '</div>' +
+      '</div>');
+
+    /* ② 추천 바디워시 — 성분 조합 */
+    out.push('<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>' + esc(UI.tbl.washK) + '</div>' +
+      (b.washHead ? '<b class="bw-sub">' + esc(b.washHead) + '</b>' : '') +
+      (b.washLead ? '<p class="bw-lead">' + esc(b.washLead) + '</p>' : '') +
+      '<div class="bw-combos">' + (b.wash || []).map(function (w) {
+        return '<article class="bw-combo">' +
+          '<b class="bw-combo-n">' + esc(w.combo) + '</b>' +
+          '<div class="bw-combo-tags">' +
+          (w.core ? '<span class="bw-tag core">' + esc(UI.tbl.coreK + ' · ' + w.core) + '</span>' : '') +
+          (w.synergy ? '<span class="bw-tag syn">' + esc(UI.tbl.synK + ' · ' + w.synergy) + '</span>' : '') +
+          '</div>' +
+          '<ul class="bw-combo-l">' + (w.lines || []).map(function (l) {
+            return '<li><b>' + esc(l.k) + '</b>' + esc(l.v) + '</li>';
+          }).join('') + '</ul>' +
+          (w.why ? '<p class="bw-combo-w"><b>' + esc(UI.tbl.whyK) + '</b>' + esc(w.why) + '</p>' : '') +
+          '</article>';
+      }).join('') + '</div>' +
+      '</div>');
+
+    /* ③ 효과적인 사용법 */
+    out.push('<div class="rx-item">' +
+      '<div class="rx-k"><i>3</i>' + esc(UI.tbl.howK) + '</div>' +
+      (b.howSub ? '<p class="bw-lead">' + esc(b.howSub) + '</p>' : '') +
+      '<ul class="bw-how">' + (b.how || []).map(function (x) {
+        return '<li><b class="bw-how-k">' + esc(x.k) + '</b><span class="bw-how-v">' + esc(x.v) + '</span></li>';
+      }).join('') + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>');
+
+    /* ④ 성분 비교 제품 추천 */
+    out.push('<div class="rx-item">' +
+      '<div class="rx-k"><i>4</i>' + esc(UI.tbl.prodK) + '</div>' +
+      (b.prodSub ? '<p class="bw-lead">' + esc(b.prodSub) + '</p>' : '') +
+      '<div class="bw-prods">' + (b.products || []).map(function (p) {
+        var price = p.price || unknown();
+        var per = p.per10 || unknown();
+        var url = p.asin ? ('https://www.amazon.com/dp/' + encodeURIComponent(p.asin) +
+            (AMAZON_TAG ? '?tag=' + encodeURIComponent(AMAZON_TAG) : ''))
+          : (p.url || (LANG === 'en' ? amzUrl(p.q || p.name) : ''));
+        var alt = p.altUrl || '';
+        var go = LANG === 'en' ? 'View on Amazon' : lvFill(UI.shop.cmpViewStore, ['s', p.linkStore || p.store || '']);
+        var altGo = LANG === 'en' ? 'View on ' + (p.altStore || 'store') : lvFill(UI.shop.cmpViewStore, ['s', p.altStore || '']);
+        return '<article class="bw-prod">' +
+          '<div class="bw-prod-top">' +
+          '<span class="bw-brand">' + esc(p.brand) + '</span>' +
+          '<b class="bw-pname">' + esc(p.name) + '</b>' +
+          (p.checked ? '<span class="bw-checked">' + esc((p.store || '') + ' · ' + p.checked + UI.shop.cmpCheckedOn) + '</span>' : '') +
+          '</div>' +
+          '<div class="bw-money">' +
+          '<span class="bw-mp"><em class="bw-mk">' + esc(cols.price || '') + '</em><b>' + esc(price) + '</b>' + (p.size ? '<em>· ' + esc(p.size) + '</em>' : '') + '</span>' +
+          '<span class="bw-mper">' + esc((cols.per10 || '10ml당') + ' ' + per) + '</span>' +
+          '</div>' +
+          row(cols.core, p.core) + row(cols.corePct, p.corePct) +
+          row(cols.synergy, p.synergy) + row(cols.synergyPct, p.synergyPct) +
+          row(cols.effect, p.effect) + row(cols.texture, p.texture) +
+          (p.pick ? '<p class="bw-pick"><b>' + esc(cols.pick || '') + '</b>' + esc(p.pick) + '</p>' : '') +
+          '<span class="prc-btns">' +
+          (url ? '<a class="prc-btn prc-btn-cp" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+            ' aria-label="' + esc(p.brand + ' ' + p.name + ' ' + go) + '">' + esc(go) + ' →</a>' : '') +
+          (alt ? '<a class="prc-btn prc-btn-oy" href="' + esc(alt) + '" target="_blank" rel="noopener"' +
+            ' aria-label="' + esc(p.brand + ' ' + p.name + ' ' + altGo) + '">' + esc(altGo) + ' →</a>' : '') +
+          '</span>' +
+          '</article>';
+      }).join('') + '</div>' +
+      (SHOP_NOTE ? '<p class="bw-note">' + esc(SHOP_NOTE) + '</p>' : '') +
+      '</div>');
+
+    /* 기존 자료 보존 — 팔리지 않는 제품·조합은 그대로 아래에 */
+    if (r.bans && r.bans.length) {
+      out.push('<div class="rx-item banned">' +
+        '<div class="rx-k"><i>5</i>' + esc(UI.tbl.avoidK) + '</div>' +
+        '<div class="tags">' + r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('') + '</div>' +
+        '</div>');
+    }
+    out.push('</section>');
+    return out.join('');
   }
 
   /* 세안제 결과 카드 — 추천 제형 · 도움 성분 · 피할 것 · 세안 팁
@@ -4864,13 +4990,69 @@
       '</article>';
   }
 
-  function viewTable() {
+  /* ---------------- 연고·성분표 탭 — 8개 1차 카테고리 (2026-12-17 사용자 요청) --------------
+     ① 연고: 기존 OINTMENTS·ointTips·ointRules·tripTip 그대로 보존 (새 화장품 제휴 링크를 붙이지 않음)
+     ②~⑧ 화장품 성분: data.js의 성분표 7벌을 그대로 써서 카테고리 → 성분 → 상세로 들어갑니다.
+     성분 상세에는 역할·작용 원리·추천 피부·시너지 성분·병용 주의·관련 제품(쿠팡·올리브영)이 나옵니다. */
+
+  var TBL_KEYS = ['oint', 'hyd', 'bar', 'bri', 'wr', 'ex', 'so', 'ao'];
+
+  function tblCats() { return (UI.tbl && UI.tbl.cats) || []; }
+
+  function tblCat(id) {
+    var cs = tblCats();
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
+    return cs[0] || null;
+  }
+
+  function tblKey() {
+    return TBL_KEYS.indexOf(S.tbl) > -1 ? S.tbl : 'oint';
+  }
+
+  function tblArr(key) {
+    if (key === 'hyd') return HYDRATION;
+    if (key === 'bar') return BARRIER;
+    if (key === 'bri') return BRIGHT;
+    if (key === 'wr') return WRINKLE;
+    if (key === 'ex') return EXFOL;
+    if (key === 'so') return SOOTHE;
+    if (key === 'ao') return ANTIOX;
+    return [];
+  }
+
+  /* 성분 이름 ↔ 성분표 항목 — 궁합(시너지) 성분을 눌러 바로 옮겨 갈 때 */
+  function ingByName(name) {
+    for (var k = 0; k < TBL_KEYS.length; k++) {
+      var arr = tblArr(TBL_KEYS[k]);
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].name === name) return { cat: TBL_KEYS[k], item: arr[i] };
+      }
+    }
+    return null;
+  }
+
+  /* 그 성분과 같은 날 겹치면 피하라는 기존 BANS 문장 (병용 주의) */
+  function ingBans(name) {
+    var out = [], n = String(name || '').replace(/\s*\(.*?\)\s*/g, '');
+    if (!n) return out;
+    for (var i = 0; i < BANS.length; i++) {
+      var a = String(BANS[i].a || ''), b = String(BANS[i].b || '');
+      if (a.indexOf(n) > -1 || b.indexOf(n) > -1 || n.indexOf(a) > -1 || n.indexOf(b) > -1) out.push(BANS[i]);
+    }
+    return out;
+  }
+
+  function tblCatNum(key) {
+    var i = TBL_KEYS.indexOf(key);
+    return i > 0 ? ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'][i] : '①';
+  }
+
+  /* ① 연고 — 기존 내용 그대로 */
+  function tblOintHtml() {
     var out = [];
-    out.push('<header class="mast small">' +
-      mastTop() +
-      '<h1 class="mast-h">연고·성분표</h1>' +
-      '<p class="mast-p">약국 연고와 성분을 한눈에.</p>' +
-      '</header>');
+    out.push('<div class="tblhead"><span class="tblk">' + esc(UI.tbl.catK) + ' ①</span>' +
+      '<h2 class="tblh">' + esc(tblCat('oint').label) + '</h2>' +
+      '<p class="tblp">' + esc(tblCat('oint').hint) + ' — ' + esc(UI.tbl.ointSub) + '</p></div>');
 
     /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
     var otcList = [], rxList = [], oi;
@@ -4886,26 +5068,88 @@
       for (oi = 0; oi < rxList.length; oi++) out.push(ongCard(rxList[oi]));
       out.push('</div>');
     }
-
     out.push(ointTipsHtml());
-
     out.push(ointRulesHtml());
-
     out.push(tripTipHtml());
+    return out.join('');
+  }
 
-    out.push(hydrationHtml());
+  /* ②~⑧ 화장품 성분 — 카테고리 안에서 성분을 고르고 상세를 봅니다 */
+  function tblIngDetailHtml(key, h) {
+    var t = UI.tbl, l = h.shop ? shopById(h.shop) : null;
+    var bans = ingBans(h.name), out = [];
+    var warnList = bans.map(function (b) {
+      return '<li><b>' + esc(b.a) + '</b><em>+</em><b>' + esc(b.b) + '</b><span>' + esc(b.why) + '</span></li>';
+    }).join('');
+    var pairs = (h.pairs || []).map(function (p) {
+      var hit = ingByName(p);
+      if (!hit) return '<span class="ingpair">' + esc(p) + '</span>';
+      return '<button type="button" class="ingpair go" data-act="tbl-ing" data-val="' + esc(hit.cat + ':' + hit.item.id) + '">' +
+        esc(p) + CHEV + '</button>';
+    }).join('');
+    out.push('<article class="ingcard" aria-label="' + esc(h.name) + '">');
+    out.push('<div class="ingcard-top"><b class="ingcard-n">' + esc(h.name) + '</b>' +
+      (h.en ? '<em class="ingcard-en">' + esc(h.en) + '</em>' : '') + '</div>');
+    out.push('<p class="ingcard-role">' + esc(h.role) + '</p>');
+    if (h.desc) out.push('<div class="bw-row"><span class="bw-k">' + esc(t.desc) + '</span><span class="bw-v">' + esc(h.desc) + '</span></div>');
+    if (h['for']) out.push('<div class="bw-row"><span class="bw-k">' + esc(t.forK) + '</span><span class="bw-v">' + esc(h['for']) + '</span></div>');
+    if (pairs) out.push('<div class="bw-row"><span class="bw-k">' + esc(t.syn) + '</span><span class="bw-v ingpairs">' + pairs + '</span></div>');
+    if (warnList || h.note) {
+      out.push('<div class="bw-row is-warn"><span class="bw-k">' + esc(t.warn) + '</span>' +
+        '<span class="bw-v">' + (h.note ? '<p class="ingnote"><b>!</b>' + esc(h.note) + '</p>' : '') +
+        (warnList ? '<ul class="ingbans">' + warnList + '</ul>' : '') + '</span></div>');
+    }
+    out.push('<div class="ingcard-shop"><b class="ingcard-k">' + esc(t.prod) + '</b>' +
+      prcOrAnchorHtml(l) + naverCards(h.naver) + '</div>');
+    out.push('</article>');
+    return out.join('');
+  }
 
-    out.push(barrierHtml());
+  function tblIngHtml(key) {
+    var t = UI.tbl, cat = tblCat(key), arr = tblArr(key), sel = S[key] || '', i, h, out = [];
+    var picked = null;
+    for (i = 0; i < arr.length; i++) if (arr[i].id === sel) { picked = arr[i]; break; }
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + '</span>' +
+      '<h2 class="tblh">' + esc(cat.label) + '</h2>' +
+      '<p class="tblp">' + esc(lvFill(t.count, ['n', arr.length]) + ' · ' + cat.hint + ' — ' + t.pick) + '</p></div>');
+    out.push('<div class="ingpick">');
+    for (i = 0; i < arr.length; i++) {
+      h = arr[i];
+      out.push('<button type="button" class="ingchip' + (h.id === sel ? ' on' : '') + '"' +
+        ' data-act="tbl-' + esc(key) + '" data-val="' + esc(h.id) + '"' +
+        ' aria-pressed="' + (h.id === sel ? 'true' : 'false') + '">' +
+        '<b>' + esc(h.name) + '</b>' +
+        (h.en ? '<em>' + esc(h.en) + '</em>' : '') +
+        '<span class="ingchip-role">' + esc(h.role) + '</span>' +
+        '</button>');
+    }
+    out.push('</div>');
+    out.push(picked ? tblIngDetailHtml(key, picked) : '<p class="tblnone">' + esc(t.none) + '</p>');
+    return out.join('');
+  }
 
-    out.push(brightHtml());
+  function viewTable() {
+    var t = UI.tbl || {}, out = [], cats = tblCats(), key = tblKey(), i;
+    out.push('<header class="mast small">' +
+      mastTop() +
+      '<h1 class="mast-h">' + esc(t.head || '연고·성분표') + '</h1>' +
+      '<p class="mast-p">' + esc(t.sub || '약국 연고와 성분을 한눈에.') + '</p>' +
+      '</header>');
 
-    out.push(wrinkleHtml());
+    /* 8개 1차 카테고리 — 하나를 고르면 아래 내용이 바뀝니다 */
+    out.push('<nav class="tblcats" aria-label="' + esc(t.head || '연고·성분표') + '">');
+    for (i = 0; i < cats.length; i++) {
+      out.push('<button type="button" class="tblcat' + (cats[i].id === key ? ' on' : '') + '"' +
+        ' data-act="tbl" data-val="' + esc(cats[i].id) + '"' +
+        ' aria-pressed="' + (cats[i].id === key ? 'true' : 'false') + '">' +
+        '<span class="tblcat-n">' + tblCatNum(cats[i].id) + '</span>' +
+        '<span class="tblcat-b"><b>' + esc(cats[i].label) + '</b>' +
+        '<span class="tblcat-h">' + esc(cats[i].hint || '') + '</span></span>' +
+        '</button>');
+    }
+    out.push('</nav>');
 
-    out.push(exfolHtml());
-
-    out.push(sootheHtml());
-
-    out.push(antioxHtml());
+    out.push('<section class="tblsec">' + (key === 'oint' ? tblOintHtml() : tblIngHtml(key)) + '</section>');
 
     out.push('<section class="care">' +
       '<h2 class="care-h">피부 고민별 대표 성분</h2>' +
@@ -4913,7 +5157,7 @@
       CARE.map(function (c) {
         var l = shopLinkBy('care', c.id);
         return '<article class="care-i">' +
-          '<div class="care-top"><b class="care-n">' + esc(c.name) + '</b><span class="care-for">' + esc(c.for) + '</span></div>' +
+          '<div class="care-top"><b class="care-n">' + esc(c.name) + '</b><span class="care-for">' + esc(c['for']) + '</span></div>' +
           '<p class="care-key">' + esc(c.key) + '</p>' +
           '<p class="care-note">' + esc(c.note) + '</p>' +
           (l ? shopAnchor(l, 'shop-link') : '') +
@@ -5808,6 +6052,34 @@
     if (act === 'hyd') {
       S.hyd = (S.hyd === val) ? '' : val;
       render(true);
+      return;
+    }
+    /* 연고·성분표 — 1차 카테고리 고르기 (2026-12-17) */
+    if (act === 'tbl') {
+      if (TBL_KEYS.indexOf(val) > -1) {
+        S.tbl = val;
+        render(true);
+      }
+      return;
+    }
+    /* 성분 이름 눌러 상세 열기 — tbl-hyd · tbl-bar · … (같은 성분을 다시 누르면 접힘) */
+    if (act.indexOf('tbl-') === 0 && act !== 'tbl-ing') {
+      var tk = act.slice(4);
+      if (TBL_KEYS.indexOf(tk) > -1) {
+        S.tbl = tk;
+        S[tk] = (S[tk] === val) ? '' : val;
+        render(true);
+      }
+      return;
+    }
+    /* 궁합(시너지) 성분 눌러 그 성분으로 옮겨 가기 — '카테고리:성분 id' */
+    if (act === 'tbl-ing') {
+      var tv = String(val || '').split(':');
+      if (tv.length === 2 && TBL_KEYS.indexOf(tv[0]) > -1) {
+        S.tbl = tv[0];
+        S[tv[0]] = tv[1];
+        render(true);
+      }
       return;
     }
     if (act === 'bar') {
