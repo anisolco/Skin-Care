@@ -6651,3 +6651,146 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
   .tblfab { right: 12px; padding: 8px 12px; }
   .ongrow { padding: 9px 10px 10px; }
 }
+
+/* ---------------- 2026-12-21 복합 고민 통합 루틴 (세안 → 토너 → 세럼 → 크림 → 마무리) ----------------
+   결과 화면 상단: 고른 고민을 5단계 한 줄기로 합친 카드. 값은 모두 기존 토큰만 써서
+   4테마(핑크·크림·세이지·다크)·Aa 글자 크기 3단계·390px 모바일에서 함께 맞춥니다. */
+.combo {
+  margin: 16px 0 0;
+  border: 1px solid var(--accent-line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: rise .18s ease-out;
+}
+.combo-top {
+  padding: 12px 15px 13px;
+  background: var(--accent-wash);
+  border-bottom: 1px dashed var(--line-strong);
+}
+.combo-k {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--fs));
+  letter-spacing: .12em;
+}
+.combo-h {
+  margin: 7px 0 0;
+  font-family: var(--round);
+  font-weight: 700;
+  font-size: calc(19px * var(--fs));
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  word-break: keep-all;
+}
+.combo-sub {
+  margin: 4px 0 0;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.combo-picks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.combo-pick {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.5;
+}
+.combo-steps { list-style: none; margin: 0; padding: 2px 15px; }
+.combo-step {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.combo-step:first-child { border-top: 0; }
+.combo-n {
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: calc(10.5px * var(--fs));
+  font-weight: 700;
+}
+.combo-body { min-width: 0; }
+.combo-t {
+  font-family: var(--round);
+  font-weight: 700;
+  font-size: calc(14.5px * var(--fs));
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.combo-line {
+  margin-top: 6px;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--rx-bg);
+}
+.combo-bdgs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.cbd {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.cbd-am, .cbd-sun { background: var(--amber-soft); border-color: var(--honey-line); color: var(--amber); }
+.cbd-pm { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.cbd-both, .cbd-daily { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.cbd-alt, .cbd-hold { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
+.cbd-split, .cbd-spot, .cbd-every2 { background: var(--accent-wash); border-color: var(--honey-line); color: var(--amber); }
+.combo-ing {
+  display: block;
+  font-size: calc(13px * var(--fs));
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.combo-why {
+  margin: 2px 0 0;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.combo-foot {
+  margin: 0 15px 13px;
+  padding: 9px 11px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.combo-note {
+  margin: 0;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.combo-note + .combo-note { margin-top: 4px; }
+
+@media (max-width: 359px) {
+  .combo-top { padding: 10px 12px 11px; }
+  .combo-steps { padding: 2px 12px; }
+  .combo-foot { margin: 0 12px 11px; }
+  .combo-step { grid-template-columns: 22px minmax(0, 1fr); gap: 6px; }
+}

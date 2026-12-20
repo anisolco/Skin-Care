@@ -4397,6 +4397,440 @@
     return out;
   }
 
+  /* ---------------- 복합 고민 통합 루틴 (세안 → 토너 → 세럼 → 크림 → 마무리) (2026-12-21) ----------------
+     고른 피부 고민을 한 줄기 5단계로 합칩니다.
+     - 고민별 actsOf·CONFLICTS·BANS를 읽어 단계별 성분과 이유를 조립
+     - 충돌 성분은 아침/저녁 분리 · 격일 교대 · 진정 우선 보류 배지로 표시
+     - 바디·두피·헤어·이너뷰티·도구·화장품 결과만 고르면 얼굴 루틴을 만들지 않습니다. */
+
+  function comboPick(ko, en) { return LANG === 'en' ? en : ko; }
+
+  var COMBO_SKIP_KINDS = { inner: true, tool: true, cosmetics: true, eye: true };
+
+  function isFaceRoutineResult(r) {
+    if (!r) return false;
+    if (COMBO_SKIP_KINDS[r.kind || '']) return false;
+    if (r.cat === 'inner' || r.cat === 'tool' || r.cat === 'eye') return false;
+    return partOf(r) === 'face';
+  }
+
+  var COMBO_BADGE_T = {
+    ko: { am: '아침', pm: '저녁', both: '아침·저녁', alt: '격일 교대', split: '아침·저녁 분리',
+      hold: '보류 · 진정 먼저', spot: '국소만', sun: '낮 필수', daily: '매일', every2: '주 2~3회' },
+    en: { am: 'AM', pm: 'PM', both: 'AM · PM', alt: 'Alternate days', split: 'Split AM / PM',
+      hold: 'Hold · calm first', spot: 'Spot only', sun: 'AM essential', daily: 'Daily', every2: '2–3× a week' }
+  };
+
+  /* BANS의 제품·성분 이름(한·영)을 고민 acts 키로 맞춥니다 */
+  function comboBanActs(s) {
+    s = String(s || '');
+    var out = [];
+    function add(a) { if (out.indexOf(a) === -1) out.push(a); }
+    if (/AHA/i.test(s)) add('aha');
+    if (/BHA/i.test(s)) add('bha');
+    if (/레티놀|바쿠치올|레티노이드|retinol|retinoid|bakuchiol/i.test(s)) add('bakuchiol');
+    if (/파티마|벤조일|benzoyl|peroxide/i.test(s)) add('bpo');
+    if (/멜라토닝|히드로퀴논|hydroquinone/i.test(s)) add('hydroquinone');
+    if (/아젤라산|azelaic/i.test(s)) add('azelaic');
+    if (/애크린|애크논|이부프로펜|ibuprofen|nsaid/i.test(s)) add('nsaid');
+    if (/비타민\s*C|vitamin\s*c|ascorbic/i.test(s)) add('vitaminc');
+    if (/각질\s*제거|필링|exfoli/i.test(s)) { add('aha'); add('bha'); add('pha'); }
+    return out;
+  }
+
+  /* 고른 고민의 act 집합에서 일정 충돌(alt)과 동시 사용 주의(split)를 뽑습니다.
+     CONFLICTS의 schedule 규칙과 BANS의 같은 날 겹침을 함께 봅니다. */
+  function comboConflictMap(acts) {
+    var alt = {}, split = {}, i, k, m, aa, bb, ha, hb;
+    for (i = 0; i < CONFLICTS.length; i++) {
+      var rule = CONFLICTS[i];
+      if (!acts[rule.a]) continue;
+      for (k = 0; k < rule.b.length; k++) {
+        if (!acts[rule.b[k]]) continue;
+        if (rule.kind === 'schedule') { alt[rule.a] = true; alt[rule.b[k]] = true; }
+        else { split[rule.a] = true; split[rule.b[k]] = true; }
+      }
+    }
+    if (typeof BANS !== 'undefined' && BANS && BANS.length) {
+      for (i = 0; i < BANS.length; i++) {
+        aa = comboBanActs(BANS[i].a); bb = comboBanActs(BANS[i].b);
+        ha = false; hb = false;
+        for (m = 0; m < aa.length; m++) if (acts[aa[m]]) ha = true;
+        for (m = 0; m < bb.length; m++) if (acts[bb[m]]) hb = true;
+        if (!ha || !hb) continue;
+        for (m = 0; m < aa.length; m++) if (acts[aa[m]]) alt[aa[m]] = true;
+        for (m = 0; m < bb.length; m++) if (acts[bb[m]]) alt[bb[m]] = true;
+      }
+    }
+    return { alt: alt, split: split };
+  }
+
+  function comboRoutine(list) {
+    var i, k, q;
+    var face = [], facePairs = [];
+    for (i = 0; i < list.length; i++) {
+      var rr = resultById(list[i].id);
+      if (isFaceRoutineResult(rr)) { face.push(rr); facePairs.push(list[i]); }
+    }
+    if (!face.length) return null;
+
+    var acts = {}, ids = {}, kinds = {}, worse = false, alert = false;
+    var concerns = [], seenC = {};
+    for (i = 0; i < face.length; i++) {
+      var r = face[i], ra = actsOf(r);
+      ids[r.id] = true;
+      if (r.kind) kinds[r.kind] = true;
+      if (r.status === 'worse') worse = true;
+      if (r.status === 'alert' || r.id === 'urgent') alert = true;
+      var cname = r.short || r.name;
+      if (cname && !seenC[cname]) { seenC[cname] = true; concerns.push(cname); }
+      for (k = 0; k < ra.length; k++) acts[ra[k]] = true;
+    }
+    /* 위험 신호(진료 우선)가 있으면 통합 루틴 대신 기존 핵심 전략만 보여 줍니다 */
+    if (alert) return null;
+
+    function hasAct(a) { return !!acts[a]; }
+    function anyAct(arr) { for (var x = 0; x < arr.length; x++) if (acts[arr[x]]) return true; return false; }
+    function anyId(arr) { for (var x = 0; x < arr.length; x++) if (ids[arr[x]]) return true; return false; }
+
+    var dry = !!kinds.hyd || !!kinds.bar ||
+      anyId(['dry-watery', 'dry-tight', 'dry-lift', 'dry-red', 'itch-dry', 'flake-dry', 'wrinkle-dry']) ||
+      anyAct(['ha', 'glycerin', 'betaglucan', 'sodiumpca', 'trehalose', 'propanediol', 'butyleneglycol', 'occlusive']);
+    var oily = !!kinds.ex ||
+      anyId(['blackhead', 'red', 'pus', 'mild', 'nodule', 'redness', 'open', 'heat-inflamed',
+        'comedo-black', 'comedo-white', 'pore-oily', 'pore-hair', 'pore-hair-shave', 'flake-oil',
+        'itch-follicle', 'foll-shave']) ||
+      anyAct(['bha', 'bpo', 'nsaid', 'azelaic', 'patch']);
+    var acne = anyId(['blackhead', 'red', 'pus', 'mild', 'nodule', 'redness', 'open', 'heat-inflamed',
+      'comedo-black', 'comedo-white', 'pore-oily', 'pore-hair', 'pore-hair-shave', 'itch-follicle', 'foll-shave']) ||
+      anyAct(['bha', 'bpo', 'nsaid', 'azelaic', 'patch']);
+    var soothing = !!kinds.so ||
+      anyId(['redness', 'flush', 'barrier', 'burn', 'dry-red', 'heat-sun', 'heat-flush', 'heat-sudden',
+        'heat-inflamed', 'cd-face', 'cd-metal', 'cd-hand', 'itch-contact', 'itch-heat', 'itch-dry',
+        'itch-follicle', 'nodule', 'foll-shave', 'foll-body', 'pie']) ||
+      anyAct(['soothing', 'panthenol']) || (worse && anyAct(['soothing', 'barrier', 'panthenol']));
+    /* 장벽 손상은 그 결과 자체가 진정·장벽 계열이면서 worse(심함)일 때만 — 다른 고민의 act가 섞여
+       과하게 보류 배지가 붙지 않게 합니다 */
+    var barrierBroken = anyId(['barrier', 'burn', 'dry-red', 'itch-contact', 'itch-dry', 'itch-heat',
+      'cd-face', 'cd-metal', 'cd-hand', 'foll-shave', 'nodule']);
+    if (!barrierBroken) {
+      for (i = 0; i < face.length; i++) {
+        var bfr = face[i], bfActs = actsOf(bfr);
+        if (bfr.status === 'worse' && (bfActs.indexOf('soothing') > -1 || bfActs.indexOf('barrier') > -1 || bfActs.indexOf('panthenol') > -1)) {
+          barrierBroken = true; break;
+        }
+      }
+    }
+    var bright = !!kinds.bri || anyId(['pie', 'mark', 'scar-raised']) ||
+      anyAct(['hydroquinone', 'vitaminc', 'tranexamic', 'arbutin', 'kojic', 'glutathione', 'butylresorcinol']);
+    var retinoid = !!kinds.wr || anyId(['wrinkle-dry', 'wrinkle-lift', 'pore-loose', 'dry-lift']) ||
+      anyAct(['bakuchiol', 'peptide', 'adenosine']);
+    var exfol = !!kinds.ex || anyId(['flake-oil', 'flake-dry', 'flake-dull', 'comedo-black', 'comedo-white', 'pore-hair']) ||
+      anyAct(['aha', 'bha', 'pha']);
+    var oint = anyAct(['bpo', 'nsaid', 'azelaic', 'patch']);
+    var spot = oint || anyId(['red', 'pus', 'open', 'heat-inflamed', 'nodule', 'redness']);
+    var antioxidant = !!kinds.ao || anyAct(['q10', 'resveratrol', 'astaxanthin', 'vitamine']);
+    var veryDry = anyId(['dry-tight', 'barrier-squalane', 'barrier-shea', 'barrier-petrolatum', 'barrier-mineraloil']) ||
+      anyAct(['occlusive']);
+    var conflict = comboConflictMap(acts);
+    var BT = COMBO_BADGE_T[LANG === 'en' ? 'en' : 'ko'];
+    function badge(kk) { return { k: kk, t: BT[kk] }; }
+    function txtBadge(kk, t) { return { k: kk, t: t }; }
+    function actBadges(actKey, baseKinds) {
+      var out = [], x;
+      /* 진정 우선 보류면 시간 배지 대신 보류 배지만 — '아침'과 '보류'가 함께 붙어 헷갈리지 않게 */
+      if (barrierBroken && /^(bha|aha|pha|bakuchiol|vitaminc|hydroquinone|bpo|nsaid|azelaic)$/.test(actKey)) {
+        return [badge('hold')];
+      }
+      if (baseKinds) for (x = 0; x < baseKinds.length; x++) out.push(badge(baseKinds[x]));
+      if (conflict.split[actKey]) out.push(badge('split'));
+      if (conflict.alt[actKey]) out.push(badge('alt'));
+      return out;
+    }
+
+    var steps = [];
+
+    /* ---------- 1. 세안 ---------- */
+    var washRes = null;
+    for (i = 0; i < face.length; i++) if (face[i].kind === 'wash') { washRes = face[i]; break; }
+    var drySens = dry || barrierBroken || soothing;
+    var l1 = { combo: '', why: '', badges: [] };
+    if (drySens && acne) {
+      l1.combo = comboPick('약산성 아미노산 클렌저 (밀크·젤)', 'Low-pH amino-acid cleanser (milk or gel)');
+      l1.why = comboPick('건조·장벽은 지키고 피지는 부드럽게 씻어내요', 'Protects the dry barrier while rinsing oil gently');
+      l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
+        txtBadge('pm', comboPick('저녁 약산성 클렌저', 'PM low-pH cleanser'))];
+    } else if (acne || oily) {
+      l1.combo = comboPick('약산성 젤 클렌저 (+ 살리실산 0.5% 주 2~3회)', 'Low-pH gel cleanser (+ 0.5% salicylic, 2–3× a week)');
+      l1.why = comboPick('피지·각질은 녹이고 피부 산도는 지켜요', 'Melts oil and dead skin without stripping the acid mantle');
+      l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
+        txtBadge('pm', comboPick('저녁 젤 클렌저', 'PM gel cleanser'))];
+    } else if (drySens) {
+      l1.combo = comboPick('약산성 밀크·크림 클렌저 (무향)', 'Low-pH milk or cream cleanser (fragrance-free)');
+      l1.why = comboPick('피지막을 남겨 세안 뒤 당김을 줄여요', 'Leaves the skin’s oil film intact so it does not feel tight after washing');
+      l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
+        txtBadge('pm', comboPick('저녁 약산성 클렌저', 'PM low-pH cleanser'))];
+    } else {
+      l1.combo = comboPick('약산성 젤 클렌저', 'Low-pH gel cleanser');
+      l1.why = comboPick('자극 없이 가볍게 씻어요', 'A gentle, low-irritation wash');
+      l1.badges = [badge('both')];
+    }
+    if (washRes) {
+      if (washRes.ing) l1.combo = washRes.ing;
+      if (washRes.ingNote) l1.why = washRes.ingNote;
+    }
+    steps.push({ n: '1', title: comboPick('세안', 'Cleanse'), lines: [l1] });
+
+    /* ---------- 2. 토너 · 첫 수분 ---------- */
+    var acidAct = hasAct('pha') ? 'pha' : (hasAct('bha') ? 'bha' : (hasAct('aha') ? 'aha' : ''));
+    var acidOk = !!acidAct && oily && !barrierBroken && !oint;
+    var acidName = acidAct === 'pha' ? comboPick('PHA(글루코노락톤) 토너', 'PHA (gluconolactone) toner')
+      : acidAct === 'aha' ? comboPick('AHA(글라이콜릭) 토너', 'AHA (glycolic) toner')
+      : comboPick('BHA(살리실산 0.5%) 토너', 'BHA (0.5% salicylic) toner');
+    var acidWhy = acidAct === 'pha' ? comboPick('각질을 부드럽게 녹여 결을 정돈해요', 'Gently loosens flakes and smooths texture')
+      : comboPick('모공 속 피지·각질을 녹여 정돈해요', 'Dissolves sebum and dead skin inside pores');
+    var l2 = { combo: '', why: '', badges: [] };
+    var acidShown = false;
+    if (barrierBroken || soothing) {
+      l2.combo = comboPick('베타글루칸 + 판테놀 토너', 'Beta-glucan + panthenol toner');
+      l2.why = comboPick('수분과 진정을 먼저 채워 장벽을 달래요', 'Hydrates and calms first to settle the barrier');
+      l2.badges = [badge('both')];
+    } else if (dry || kinds.hyd) {
+      l2.combo = comboPick('히알루론산 + 글리세린 토너', 'Hyaluronic acid + glycerin toner');
+      l2.why = comboPick('세안 직후 수분을 먼저 끌어당겨요', 'Draws water in right after cleansing');
+      l2.badges = [badge('both')];
+    } else if (acidOk) {
+      l2.combo = acidName; l2.why = acidWhy; l2.badges = actBadges(acidAct, ['pm', 'every2']); acidShown = true;
+    } else if (oily) {
+      l2.combo = comboPick('약산성 수분 토너', 'Low-pH hydrating toner');
+      l2.why = comboPick('수분을 먼저 채워 피지 분비를 줄여요', 'Replenishing water first helps curb oil');
+      l2.badges = [badge('both')];
+    } else {
+      l2.combo = comboPick('히알루론산 + 판테놀 토너', 'Hyaluronic acid + panthenol toner');
+      l2.why = comboPick('첫 수분을 채워 다음 단계 흡수를 도와요', 'First moisture helps the next steps absorb');
+      l2.badges = [badge('both')];
+    }
+    if (barrierBroken || oint) {
+      l2.badges.push(txtBadge('hold', barrierBroken
+        ? comboPick('각질 토너 제외 — 장벽이 먼저', 'No exfoliating toner — barrier first')
+        : comboPick('각질 토너 제외 — 연고 쓰는 동안', 'No exfoliating toner — while using ointment')));
+    }
+    var step2Lines = [l2];
+    if (acidOk && !acidShown) {
+      step2Lines.push({ combo: acidName, why: acidWhy, badges: actBadges(acidAct, ['pm', 'every2']) });
+    }
+    steps.push({ n: '2', title: comboPick('토너 · 첫 수분', 'Toner · first hydration'), lines: step2Lines });
+
+    /* ---------- 3. 세럼 · 집중 케어 ---------- */
+    var step3Lines = [];
+    if (soothing || barrierBroken || dry || kinds.hyd || anyAct(['ha', 'betaglucan', 'panthenol'])) {
+      var baseCombo, baseWhy;
+      if ((soothing || barrierBroken) && dry) {
+        baseCombo = comboPick('히알루론산·베타글루칸 + 판테놀 세럼', 'Hyaluronic acid · beta-glucan + panthenol serum');
+        baseWhy = comboPick('속당김은 채우고 붉은기·자극은 함께 진정해요', 'Quenches tightness while calming redness and irritation');
+      } else if (soothing || barrierBroken) {
+        baseCombo = comboPick('병풀(마데카소사이드) + 판테놀 세럼', 'Centella (madecassoside) + panthenol serum');
+        baseWhy = comboPick('붉은기·자극을 가라앉히고 장벽 회복을 도와요', 'Calms redness and irritation and supports barrier repair');
+      } else {
+        baseCombo = comboPick('히알루론산 + 베타글루칸 세럼', 'Hyaluronic acid + beta-glucan serum');
+        baseWhy = comboPick('속당김을 채우고 다음 단계 흡수를 도와요', 'Quenches inner tightness and helps the next layers absorb');
+      }
+      step3Lines.push({ combo: baseCombo, why: baseWhy, badges: [badge('both')] });
+    }
+
+    var niac = hasAct('niacinamide'), hasTxa = hasAct('tranexamic'), hasArb = hasAct('arbutin');
+    var hasKojic = hasAct('kojic'), hasGlut = hasAct('glutathione'), hasBres = hasAct('butylresorcinol');
+    if (hasAct('hydroquinone')) {
+      step3Lines.push({ combo: comboPick('히드로퀴논 2% (자국에만)', 'Hydroquinone 2% (marks only)'),
+        why: comboPick('색소 자국 집중 케어 — 밤에만, 다음 날 선크림 필수', 'Targeted pigment care — PM only, with sunscreen the next morning'),
+        badges: actBadges('hydroquinone', ['pm']) });
+    } else if (hasAct('vitaminc')) {
+      step3Lines.push({ combo: comboPick('비타민C 10~15% 세럼', 'Vitamin C 10–15% serum'),
+        why: comboPick('칙칙함·색소에 항산화로 아침부터 챙겨요', 'Antioxidant brightening from the morning on'),
+        badges: actBadges('vitaminc', ['am']) });
+    } else if (niac || hasTxa || hasArb || hasKojic || hasGlut || hasBres) {
+      var bParts = [], bPartsEn = [], bKeys = [];
+      if (niac) { bParts.push('나이아신아마이드'); bPartsEn.push('Niacinamide'); bKeys.push('niacinamide'); }
+      if (hasTxa) { bParts.push('트라넥삼산'); bPartsEn.push('Tranexamic acid'); bKeys.push('tranexamic'); }
+      if (hasArb) { bParts.push('알파알부틴'); bPartsEn.push('Alpha-arbutin'); bKeys.push('arbutin'); }
+      if (hasKojic) { bParts.push('코직애씨드'); bPartsEn.push('Kojic acid'); bKeys.push('kojic'); }
+      if (hasGlut) { bParts.push('글루타티온'); bPartsEn.push('Glutathione'); bKeys.push('glutathione'); }
+      if (hasBres) { bParts.push('4-부틸레조시놀'); bPartsEn.push('4-Butylresorcinol'); bKeys.push('butylresorcinol'); }
+      var names = (LANG === 'en' ? bPartsEn : bParts).slice(0, 2).join(' + ') + comboPick(' 세럼', ' serum');
+      var bdgs = [badge('both')], added = {};
+      for (q = 0; q < bKeys.length; q++) {
+        if (conflict.split[bKeys[q]] && !added.split) { bdgs.push(badge('split')); added.split = 1; }
+        if (conflict.alt[bKeys[q]] && !added.alt) { bdgs.push(badge('alt')); added.alt = 1; }
+      }
+      step3Lines.push({ combo: names,
+        why: comboPick('피지·모공·색소를 한 번에 정돈해요', 'Sorts oil, pores and pigment in one step'),
+        badges: bdgs });
+    }
+
+    if (hasAct('bpo')) {
+      step3Lines.push({ combo: comboPick('벤조일퍼옥사이드 2.5% (뾰루지에만)', 'Benzoyl peroxide 2.5% (bumps only)'),
+        why: comboPick('붉은 뾰루지·고름에 국소로 — 마른 뒤에만', 'Only on red or pus-filled bumps, after the skin dries'),
+        badges: actBadges('bpo', ['pm', 'spot']) });
+    }
+    if (hasAct('nsaid')) {
+      step3Lines.push({ combo: comboPick('이부프로펜피코놀 (뾰루지에만 콕)', 'Ibuprofen piconol (dab on the bump)'),
+        why: comboPick('붓고 아픈 뾰루지에만 국소로', 'Only on swollen, painful bumps'),
+        badges: actBadges('nsaid', ['am', 'spot']) });
+    }
+    if (hasAct('azelaic')) {
+      step3Lines.push({ combo: comboPick('아젤라산 20% (얇게)', 'Azelaic acid 20% (thin layer)'),
+        why: comboPick('염증성 여드름과 붉은기를 함께 케어해요', 'Treats inflammatory acne and redness together'),
+        badges: actBadges('azelaic', ['both']) });
+    }
+    if (hasAct('bakuchiol')) {
+      step3Lines.push({ combo: comboPick('저자극 레티놀·바쿠치올 세럼', 'Gentle retinol · bakuchiol serum'),
+        why: comboPick('탄력·모공 벽을 천천히 케어 — 다음 날 아침 선크림 필수', 'Slowly firms and refines pore walls — sunscreen next morning'),
+        badges: actBadges('bakuchiol', ['pm', 'every2']) });
+    } else if (hasAct('peptide') || hasAct('adenosine')) {
+      step3Lines.push({ combo: comboPick('펩타이드·아데노신 세럼', 'Peptide · adenosine serum'),
+        why: comboPick('탄력·잔주름을 부드럽게 케어해요', 'Gently cares for firmness and fine lines'),
+        badges: [badge('both')] });
+    }
+    if (antioxidant) {
+      step3Lines.push({ combo: comboPick('비타민E·코엔자임 Q10 항산화 세럼', 'Vitamin E · CoQ10 antioxidant serum'),
+        why: comboPick('산화·광노화로부터 피부를 지켜요', 'Shields skin from oxidation and photoaging'),
+        badges: [badge('am')] });
+    }
+    if (!step3Lines.length) {
+      step3Lines.push({ combo: comboPick('히알루론산 + 판테놀 세럼', 'Hyaluronic acid + panthenol serum'),
+        why: comboPick('수분을 채워 다음 단계를 받쳐 줘요', 'Adds moisture and preps the next layers'),
+        badges: [badge('both')] });
+    }
+    steps.push({ n: '3', title: comboPick('세럼 · 집중 케어', 'Serum · targeted care'), lines: step3Lines });
+
+    /* ---------- 4. 크림 · 장벽 보습 ---------- */
+    var dryBarrier = dry || barrierBroken || !!kinds.bar || anyAct(['barrier', 'panthenol']);
+    var l4 = { combo: '', why: '', badges: [] };
+    if (dryBarrier && (oily || acne)) {
+      l4.combo = comboPick('세라마이드 + 콜레스테롤 + 지방산 (논코메도제닉 젤크림)', 'Ceramide + cholesterol + fatty acids (non-comedogenic gel cream)');
+      l4.why = comboPick('장벽 지질은 채우되 모공을 막지 않는 가벼운 제형이에요', 'Refills barrier lipids in a light formula that does not clog pores');
+    } else if (dryBarrier) {
+      l4.combo = comboPick('세라마이드 + 콜레스테롤 + 지방산 크림', 'Ceramide + cholesterol + fatty acids cream');
+      l4.why = comboPick('피부 지질 비율(3:1:1)로 장벽을 닫아요', 'Seals the barrier with skin’s 3:1:1 lipid ratio');
+    } else if (oily || acne) {
+      l4.combo = comboPick('판테놀 + 세라마이드 논코메도제닉 젤크림', 'Panthenol + ceramide non-comedogenic gel cream');
+      l4.why = comboPick('트러블 피부를 막지 않는 가벼운 장벽 보습이에요', 'Light barrier hydration that does not block acne-prone skin');
+    } else if (soothing) {
+      l4.combo = comboPick('병풀 + 판테놀 진정 크림', 'Centella + panthenol calming cream');
+      l4.why = comboPick('붉은기·자극을 감싸 듯 진정해요', 'Cushions and calms redness and irritation');
+    } else {
+      l4.combo = comboPick('판테놀 + 세라마이드 보습 크림', 'Panthenol + ceramide moisturizer');
+      l4.why = comboPick('수분을 가두고 장벽을 편안하게 유지해요', 'Locks in moisture and keeps the barrier comfortable');
+    }
+    l4.badges = [badge('both')];
+    steps.push({ n: '4', title: comboPick('크림 · 장벽 보습', 'Cream · barrier moisture'), lines: [l4] });
+
+    /* ---------- 5. 마무리 · 스팟 / 자외선 차단 ---------- */
+    var step5Lines = [];
+    var sunNeed = bright || retinoid || exfol || anyAct(['bha', 'aha', 'pha']);
+    step5Lines.push({
+      combo: comboPick('선크림 SPF50+ PA++++', 'Sunscreen SPF 50+ PA++++'),
+      why: sunNeed
+        ? comboPick('미백·레티놀·각질 성분을 쓰면 낮 차단이 필수예요', 'Essential daytime protection when using brightening, retinoid or exfoliating actives')
+        : comboPick('자외선으로 자국·노화가 깊어지지 않게 막아요', 'Prevents marks and aging from deepening under UV'),
+      badges: [txtBadge('sun', comboPick('아침 필수', 'AM essential'))]
+    });
+    if (anyAct(['patch']) || ids.open) {
+      step5Lines.push({
+        combo: comboPick('진물·터진 곳: 하이드로콜로이드 패치 → 마른 뾰루지: 연고를 좁게 콕', 'Oozing open spot: hydrocolloid patch → dry bump: dab ointment only'),
+        why: comboPick('열린 상처엔 연고를 바르지 말고 패치로 덮어요', 'Never put acne ointment on an open wound — cover it with a patch'),
+        badges: [txtBadge('spot', comboPick('국소', 'Spot'))]
+      });
+    } else if (spot) {
+      step5Lines.push({
+        combo: comboPick('뾰루지엔 연고를 면봉으로 좁게 콕', 'Dab ointment on the bump with a cotton swab'),
+        why: comboPick('얇게 펴 바르지 말고 해당 부위에만 — 마른 뒤 보습·선크림', 'Not across the face — only on the spot, after it dries'),
+        badges: [txtBadge('spot', comboPick('국소', 'Spot'))]
+      });
+    }
+    if (veryDry) {
+      step5Lines.push({
+        combo: comboPick('스쿠알란 오일 1~2방울', 'Squalane oil, 1–2 drops'),
+        why: comboPick('저녁 마지막에 건조한 부위에 덮어 수분을 가둬요', 'Seal dry spots last at night to lock moisture in'),
+        badges: [badge('pm')]
+      });
+    }
+    steps.push({ n: '5', title: comboPick('마무리 · 스팟 / 자외선 차단', 'Finish · spot care / sun protection'), lines: step5Lines });
+
+    /* 안내 — 충돌한 조합과 우선순위를 짧게 */
+    var notes = [];
+    var ctags = conflictTags(facePairs);
+    if (ctags.length) {
+      var tagNames = [];
+      for (i = 0; i < ctags.length && i < 3; i++) tagNames.push(ctags[i].tag);
+      notes.push(comboPick('겹침 주의: ' + tagNames.join(' · ') + ' — 배지대로 나눠 쓰세요.',
+        'Watch overlaps: ' + tagNames.join(' · ') + ' — split them as the badges show.'));
+    } else if (conflict.alt && Object.keys && Object.keys(conflict.alt).length) {
+      notes.push(comboPick('충돌하는 성분은 아침·저녁 또는 격일로 나눠 담았어요.',
+        'Conflicting actives are split across AM/PM or alternate days.'));
+    } else if (conflict.split && Object.keys && Object.keys(conflict.split).length) {
+      notes.push(comboPick('겹치면 자극이 커지는 성분은 아침·저녁으로 나눠 담았어요.',
+        'Actives that add irritation together are split between AM and PM.'));
+    }
+    if (barrierBroken) {
+      notes.push(comboPick('장벽이 예민한 상태예요 — 진정·보습을 먼저 하고, 각질·레티놀·연고는 진정된 뒤 국소로만 쓰세요.',
+        'Your barrier is reactive — calm and moisturize first, then add exfoliants, retinoids and ointment only locally once it settles.'));
+    }
+    if (list.length > face.length) {
+      notes.push(comboPick('얼굴 고민 기준으로 합쳤어요. 바디·두피·헤어 고민은 아래 카드를 따로 참고하세요.',
+        'Built from your face concerns. See the cards below for body, scalp and hair.'));
+    }
+    notes.push(comboPick('따갑거나 붉어지면 바로 멈추고 보습만 하세요.', 'Stop at once if it stings or turns red and go back to plain moisturizer only.'));
+
+    return {
+      title: comboPick('복합 고민 통합 루틴', 'Your combined routine'),
+      sub: comboPick('세안 → 토너 → 세럼 → 크림 → 마무리 · 고른 고민을 한 줄로 합쳤어요',
+        'Cleanse → toner → serum → cream → finish · your concerns merged into one flow'),
+      aria: comboPick('복합 고민 통합 루틴 (세안 → 크림)', 'Combined routine (cleanse → cream)'),
+      concerns: concerns,
+      steps: steps,
+      notes: notes
+    };
+  }
+
+  function comboRoutineHtml(list) {
+    var co = comboRoutine(list);
+    if (!co) return '';
+    var i, l, b, s, n;
+    var picks = [];
+    for (i = 0; i < co.concerns.length; i++) picks.push('<span class="combo-pick">' + esc(co.concerns[i]) + '</span>');
+    var stepsHtml = '';
+    for (s = 0; s < co.steps.length; s++) {
+      var st = co.steps[s], lines = '';
+      for (l = 0; l < st.lines.length; l++) {
+        var ln = st.lines[l], bs = '';
+        for (b = 0; b < ln.badges.length; b++) {
+          bs += '<span class="cbd cbd-' + esc(ln.badges[b].k) + '">' + esc(ln.badges[b].t) + '</span>';
+        }
+        lines += '<div class="combo-line">' +
+          (bs ? '<div class="combo-bdgs">' + bs + '</div>' : '') +
+          '<b class="combo-ing">' + esc(ln.combo) + '</b>' +
+          '<p class="combo-why">' + esc(ln.why) + '</p>' +
+          '</div>';
+      }
+      stepsHtml += '<li class="combo-step">' +
+        '<span class="combo-n" aria-hidden="true">' + esc(st.n) + '</span>' +
+        '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + '</div></li>';
+    }
+    var notes = '';
+    for (n = 0; n < co.notes.length; n++) notes += '<p class="combo-note">' + esc(co.notes[n]) + '</p>';
+    return '<section class="combo" aria-label="' + esc(co.aria) + '">' +
+      '<div class="combo-top">' +
+      '<span class="combo-k">COMBO ROUTINE</span>' +
+      '<h2 class="combo-h">' + esc(co.title) + '</h2>' +
+      '<p class="combo-sub">' + esc(co.sub) + '</p>' +
+      '<div class="combo-picks">' + picks.join('') + '</div>' +
+      '</div>' +
+      '<ol class="combo-steps">' + stepsHtml + '</ol>' +
+      '<div class="combo-foot">' + notes + '</div>' +
+      '</section>';
+  }
+
   function viewResultMix(list) {
     var ctx = ruleCtx(list);
     var strat = strategyFor(ctx);
@@ -4427,6 +4861,8 @@
         '<b class="rx-flag-k">RED FLAG</b>' +
         '<span class="rx-flag-t">' + esc(mixFlags[0]) + '</span></section>');
     }
+    /* 2026-12-21 사용자 요청 — 복합 고민을 '세안 → 토너 → 세럼 → 크림 → 마무리' 통합 루틴 한 장으로 (개별 카드 위) */
+    out.push(comboRoutineHtml(list));
     out.push('<section class="strat" aria-label="핵심 복합 전략">' +
       '<div class="strat-k">핵심 복합 전략</div>' +
       '<h2 class="strat-t">' + esc(strat.primary.title) + '</h2>' +
