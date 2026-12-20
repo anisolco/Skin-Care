@@ -6135,22 +6135,24 @@ html[data-theme="dark"] {
    기존 색·글꼴·카드 결을 그대로 쓰고, 새로 생긴 블록만 여기에 적습니다.
    ============================================================ */
 
-/* ---- 8개 1차 카테고리 고르기 ---- */
+/* ---- 8개 1차 카테고리 고르기 — 번호 없이 크고 선명한 1열 카드 (2026-12-20) ---- */
 .tblcats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 9px;
   margin: 2px 0 16px;
   min-width: 0;
 }
 .tblcat {
   display: flex;
-  align-items: flex-start;
-  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
   min-width: 0;
-  padding: 9px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
+  padding: 14px 16px 14px 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
@@ -6159,31 +6161,48 @@ html[data-theme="dark"] {
   box-shadow: var(--shadow);
   transition: border-color .15s ease, background .15s ease, transform .12s ease;
 }
-.tblcat:active { transform: scale(.99); }
+.tblcat:active { transform: scale(.99); border-color: var(--accent); background: var(--accent-soft); }
+.tblcat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tblcat.on { border-color: var(--accent); background: var(--accent-soft); }
-.tblcat-n {
-  flex: none;
-  font-family: var(--mono);
-  font-size: calc(12px * var(--fs));
-  color: var(--accent);
-  line-height: 1.35;
-}
-.tblcat-b { display: flex; flex-direction: column; min-width: 0; }
+.tblcat-b { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tblcat-b b {
   font-family: var(--round);
-  font-size: calc(12.5px * var(--fs));
-  font-weight: 700;
-  letter-spacing: -.02em;
-  line-height: 1.3;
+  font-size: calc(16px * var(--fs));
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.28;
+  color: var(--ink);
   word-break: keep-all;
 }
 .tblcat-h {
-  margin-top: 2px;
-  font-size: calc(9.5px * var(--fs));
+  margin-top: 3px;
+  font-size: calc(12px * var(--fs));
+  font-weight: 500;
   color: var(--muted);
-  line-height: 1.3;
+  line-height: 1.35;
   word-break: keep-all;
 }
+.tblcat-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(20px * var(--fs));
+  height: calc(20px * var(--fs));
+  color: var(--accent);
+}
+.tblcat-go svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 영어는 라벨이 길어 같은 크기에서 한 줄에 들어오도록 조금 조정 */
+html[lang="en"] .tblcat { padding-right: 12px; gap: 8px; }
+html[lang="en"] .tblcat-b b { font-size: calc(14px * var(--fs)); letter-spacing: -.03em; }
+html[lang="en"][data-fs="xl"] .tblcat-b b { font-size: calc(13px * var(--fs)); }
 
 /* ---- 카테고리 제목 ---- */
 .tblsec { min-width: 0; }
@@ -6459,8 +6478,12 @@ html[data-theme="dark"] {
 .bw-note { margin: 9px 0 0; font-size: calc(10px * var(--fs)); line-height: 1.45; color: var(--muted); }
 
 @media (max-width: 359px) {
-  .tblcat { padding: 8px 8px; gap: 6px; }
-  .tblcat-b b { font-size: calc(11.5px * var(--fs)); }
+  .tblcat { padding: 11px 12px 11px 14px; gap: 8px; }
+  .tblcat-b b { font-size: calc(15px * var(--fs)); }
+  .tblcat-h { font-size: calc(11.5px * var(--fs)); }
+  .tblcat-go { width: calc(18px * var(--fs)); height: calc(18px * var(--fs)); }
+  html[lang="en"] .tblcat-b b { font-size: calc(13px * var(--fs)); }
+  html[lang="en"][data-fs="xl"] .tblcat-b b { font-size: calc(12px * var(--fs)); }
   .ingpick { grid-template-columns: 1fr; }
   .bw-row { grid-template-columns: calc(66px * var(--fs)) minmax(0, 1fr); }
 }

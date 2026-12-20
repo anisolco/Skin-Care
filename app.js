@@ -5112,12 +5112,6 @@
     return out;
   }
 
-  function tblCatNum(key) {
-    var i = TBL_KEYS.indexOf(key);
-    return i > 0 ? ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'][i] : '①';
-  }
-
-
   /* ---------------- 연고·성분표 탭 — 3단계 드릴다운 (2026-12-17 사용자 요청) --------------
      1단계: 8개 카테고리 버튼만 (S.tbl = '')
      2단계: 고른 카테고리의 목록만 (연고 선택 리스트 / 성분 선택 리스트)
@@ -5144,15 +5138,15 @@
       '</div>';
   }
 
-  /* 1단계 — 8개 카테고리 선택 버튼만 */
+  /* 1단계 — 8개 카테고리 선택 버튼만 (번호 없이 큰 1열 카드, 2026-12-20) */
   function tblCatsHtml() {
     var t = UI.tbl || {}, cats = tblCats(), out = [], i;
     out.push('<nav class="tblcats" aria-label="' + esc(t.head || '연고·성분표') + '">');
     for (i = 0; i < cats.length; i++) {
       out.push('<button type="button" class="tblcat" data-act="tbl" data-val="' + esc(cats[i].id) + '">' +
-        '<span class="tblcat-n">' + tblCatNum(cats[i].id) + '</span>' +
         '<span class="tblcat-b"><b>' + esc(cats[i].label) + '</b>' +
         '<span class="tblcat-h">' + esc(cats[i].hint || '') + '</span></span>' +
+        '<span class="tblcat-go" aria-hidden="true">' + CHEV + '</span>' +
         '</button>');
     }
     out.push('</nav>');
@@ -5172,7 +5166,7 @@
   function tblOintListHtml() {
     var t = UI.tbl || {}, out = [], otc = [], rx = [], i;
     out.push(tblBackHtml(false));
-    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum('oint') + '</span>' +
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + '</span>' +
       '<h2 class="tblh">' + esc(tblCat('oint').label) + '</h2>' +
       '<p class="tblp">' + esc(tblCat('oint').hint) + ' — ' + esc(t.ointPick) + '</p></div>');
     /* 일반의약품과 전문의약품을 한 목록에 섞지 않습니다 — 2026-12-12 안전 개선 */
@@ -5194,7 +5188,7 @@
   function tblIngListHtml(key) {
     var t = UI.tbl || {}, cat = tblCat(key), arr = tblArr(key), out = [], i, h;
     out.push(tblBackHtml(false));
-    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + '</span>' +
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + '</span>' +
       '<h2 class="tblh">' + esc(cat.label) + '</h2>' +
       '<p class="tblp">' + esc(lvFill(t.count, ['n', arr.length]) + ' · ' + cat.hint + ' — ' + t.pick) + '</p></div>');
     out.push('<div class="ingpick">');
@@ -5215,7 +5209,7 @@
   function tblOintDetailHtml(o) {
     var t = UI.tbl || {}, out = [];
     out.push(tblBackHtml(true));
-    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum('oint') + ' · ' +
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' · ' +
       esc(tblCat('oint').label) + '</span></div>');
     out.push('<div class="ong-list">' + ongCard(o) + '</div>');
     out.push(ointTipsHtml(o));
@@ -5279,7 +5273,7 @@
         esc(p) + CHEV + '</button>';
     }).join('');
     out.push(tblBackHtml(true));
-    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' ' + tblCatNum(key) + ' · ' +
+    out.push('<div class="tblhead"><span class="tblk">' + esc(t.catK) + ' · ' +
       esc(tblCat(key).label) + '</span></div>');
     out.push('<article class="ingcard" aria-label="' + esc(h.name) + '">');
     out.push('<div class="ingcard-top"><b class="ingcard-n">' + esc(h.name) + '</b>' +
