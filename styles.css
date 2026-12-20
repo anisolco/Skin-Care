@@ -6706,6 +6706,54 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
   font-size: calc(10.5px * var(--fs));
   line-height: 1.5;
 }
+/* 카드 상단 「핵심 성분 · 역할」 — 1. 세안 위에 이름(굵게) + 역할(작게)을 2열 칩으로 먼저 보여 줍니다 */
+.combo-keys {
+  padding: 10px 15px 11px;
+  border-bottom: 1px dashed var(--line-strong);
+  background: var(--paper);
+}
+.combo-keys-h {
+  margin: 0 0 6px;
+  font-family: var(--round);
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.combo-keys-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.combo-key {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.combo-key-n {
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.combo-key-r {
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.4;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .combo-steps { list-style: none; margin: 0; padding: 2px 15px; }
 .combo-step {
   display: grid;
@@ -6790,6 +6838,7 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
 
 @media (max-width: 359px) {
   .combo-top { padding: 10px 12px 11px; }
+  .combo-keys { padding: 9px 12px 10px; }
   .combo-steps { padding: 2px 12px; }
   .combo-foot { margin: 0 12px 11px; }
   .combo-step { grid-template-columns: 22px minmax(0, 1fr); gap: 6px; }
