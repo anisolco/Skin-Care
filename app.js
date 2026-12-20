@@ -5132,10 +5132,18 @@
 
   function tblBackHtml(withList) {
     var t = UI.tbl || {};
+    /* 2단계 — 전체 카테고리 버튼은 상단 대신 화면 오른쪽 아래 플로팅 버튼으로 (2026-12-20 사용자 요청) */
+    if (!withList) return '';
     return '<div class="tblnav">' +
-      (withList ? '<button type="button" class="tblback" data-act="tbl-back">' + esc(t.backList) + '</button>' : '') +
+      '<button type="button" class="tblback" data-act="tbl-back">' + esc(t.backList) + '</button>' +
       '<button type="button" class="tblback" data-act="tbl-home">' + esc(t.backCats) + '</button>' +
       '</div>';
+  }
+
+  /* 2단계 화면 오른쪽 아래 — 전체 카테고리로 돌아가는 플로팅 버튼 */
+  function tblFabHtml() {
+    var t = UI.tbl || {};
+    return '<button type="button" class="tblback tblfab" data-act="tbl-home">' + esc(t.backCats) + '</button>';
   }
 
   /* 1단계 — 8개 카테고리 선택 버튼만 (번호 없이 큰 1열 카드, 2026-12-20) */
@@ -5181,10 +5189,13 @@
       for (i = 0; i < rx.length; i++) out.push(ongPickRow(rx[i]));
       out.push('</div>');
     }
+    out.push(tblFabHtml());
     return out.join('');
   }
 
-  /* 2단계 — 성분 하나 고르는 목록 (이름·영문·역할만) */
+  /* 2단계 — 성분 하나 고르는 목록 (이름·영문·핵심 역할만)
+     2026-12-20 사용자 요청 — 긴 한 줄 설명 대신 data.js의 key(핵심 역할 키워드)를 짧게 강조.
+     3단계 상세의 h.role 원문은 그대로 둡니다. */
   function tblIngListHtml(key) {
     var t = UI.tbl || {}, cat = tblCat(key), arr = tblArr(key), out = [], i, h;
     out.push(tblBackHtml(false));
@@ -5195,13 +5206,14 @@
     for (i = 0; i < arr.length; i++) {
       h = arr[i];
       out.push('<button type="button" class="ingchip" data-act="tbl-' + esc(key) + '" data-val="' + esc(h.id) + '"' +
-        ' aria-label="' + esc(h.name) + '">' +
+        ' aria-label="' + esc(h.name + ' — ' + (h.key || h.role)) + '">' +
         '<b>' + esc(h.name) + '</b>' +
         (h.en ? '<em>' + esc(h.en) + '</em>' : '') +
-        '<span class="ingchip-role">' + esc(h.role) + '</span>' +
+        '<span class="ingchip-role">' + esc(h.key || h.role) + '</span>' +
         '</button>');
     }
     out.push('</div>');
+    out.push(tblFabHtml());
     return out.join('');
   }
 
@@ -5322,11 +5334,11 @@
       out.push('<section class="tblsec">' + tblCatsHtml() + '</section>');
     } else if (key === 'oint') {
       var o = S.toint ? ointById(S.toint) : null;
-      out.push('<section class="tblsec">' + (o ? tblOintDetailHtml(o) : tblOintListHtml()) + '</section>');
+      out.push('<section class="tblsec' + (o ? '' : ' has-fab') + '">' + (o ? tblOintDetailHtml(o) : tblOintListHtml()) + '</section>');
     } else {
       var arr = tblArr(key), sel = tblSel(key), h = null, i;
       for (i = 0; i < arr.length; i++) if (arr[i].id === sel) { h = arr[i]; break; }
-      out.push('<section class="tblsec">' + (h ? tblIngDetailHtml(key, h) : tblIngListHtml(key)) + '</section>');
+      out.push('<section class="tblsec' + (h ? '' : ' has-fab') + '">' + (h ? tblIngDetailHtml(key, h) : tblIngListHtml(key)) + '</section>');
     }
     return '<div class="view">' + out.join('') + '</div>';
   }

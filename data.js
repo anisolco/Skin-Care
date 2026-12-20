@@ -3261,6 +3261,7 @@ var HYDRATION = [
   {
     id: 'ha', name: '히알루론산', en: 'Hyaluronic Acid',
     role: "수분을 끌어당겨 겉과 속의 당김을 채워요",
+    key: '수분 충전',
     for: '건성 · 복합성 · 속건조',
     desc: '피부 보습의 대표 성분. 수분을 끌어당겨 채우고, 분자 크기와 제형에 따라 피부에 작용하는 방식이 달라져요.',
     pairs: ['글리세린', '판테놀', '세라마이드'],
@@ -3270,6 +3271,7 @@ var HYDRATION = [
   {
     id: 'glycerin', name: '글리세린', en: 'Glycerin',
     role: "공기와 피부 속 수분을 끌어당기는 기본 보습제예요",
+    key: '기본 보습',
     for: '모든 피부',
     desc: '화장품에 가장 널리 쓰이는 보습 성분. 공기와 피부 주변의 수분을 끌어당겨 각질층 수분 함량을 높이고, 피부를 부드럽게 유지하는 데 도움을 줘요.',
     pairs: ['히알루론산', '세라마이드'],
@@ -3278,6 +3280,7 @@ var HYDRATION = [
   {
     id: 'panthenol', name: '판테놀', en: 'Panthenol',
     role: "피부 속에서 비타민 B5로 바뀌어 진정과 보습을 도와요",
+    key: '진정 · 보습',
     for: '건성 · 민감성 · 장벽 손상',
     desc: '피부에서 비타민 B5인 판토텐산으로 전환돼요. 수분 유지와 피부 장벽 기능 개선을 돕고, 건조하거나 자극받은 피부를 진정시키는 데 쓰여요.',
     pairs: ['세라마이드', '마데카소사이드'],
@@ -3287,6 +3290,7 @@ var HYDRATION = [
   {
     id: 'betaglucan', name: '베타글루칸', en: 'Beta-Glucan',
     role: "귀리·효모에서 온 다당류로 수분을 잡고 진정해요",
+    key: '수분 · 진정',
     for: '건성 · 민감성',
     desc: '귀리나 효모 등에서 얻는 다당류 성분. 피부에 수분을 공급하면서 장벽 관리와 진정을 함께 도와요.',
     pairs: ['판테놀', '히알루론산'],
@@ -3295,6 +3299,7 @@ var HYDRATION = [
   {
     id: 'urea', name: '우레아', en: 'Urea',
     role: "저농도는 수분을 잡고 10% 이상은 두꺼운 각질을 풀어요",
+    key: '보습 · 각질',
     for: '건성 · 거친 피부 · 각질 많은 피부',
     desc: '각질층에 자연적으로 존재하는 천연보습인자 성분. 낮은 농도에서는 수분 유지에, 높은 농도에서는 각질을 부드럽게 하는 작용이 강해져요.',
     pairs: ['글리세린', '세라마이드'],
@@ -3304,6 +3309,7 @@ var HYDRATION = [
   {
     id: 'sodiumpca', name: '소듐PCA', en: 'Sodium PCA',
     role: "피부가 스스로 만드는 보습인자로 각질층 수분을 붙잡아요",
+    key: '수분 유지',
     for: '건성 · 속건조',
     desc: '피부의 천연보습인자(NMF)를 구성하는 성분 중 하나. 수분을 끌어당기고 각질층의 촉촉함을 유지하는 데 도움을 줘요.',
     pairs: ['히알루론산', '글리세린'],
@@ -3312,6 +3318,7 @@ var HYDRATION = [
   {
     id: 'trehalose', name: '트레할로오스', en: 'Trehalose',
     role: "당류 보습제로 수분이 날아가는 걸 늦춰요",
+    key: '수분 지속',
     for: '건성 · 민감성',
     desc: '수분 유지와 피부 보호를 위해 화장품에 활용되는 당류 성분. 피부가 건조해지는 것을 줄이고 보습감을 유지하는 데 도움을 줘요.',
     pairs: ['히알루론산', '판테놀'],
@@ -3320,6 +3327,7 @@ var HYDRATION = [
   {
     id: 'propanediol', name: '프로판다이올', en: 'Propanediol',
     role: "수분을 끌어당기고 다른 성분이 잘 스미게 도와요",
+    key: '보습 · 흡수',
     for: '대부분의 피부',
     desc: '보습제이자 용매 역할을 하는 성분. 화장품의 발림성과 사용감을 개선하고, 피부의 수분 유지에도 도움을 줘요.',
     pairs: ['글리세린', '히알루론산'],
@@ -3328,6 +3336,7 @@ var HYDRATION = [
   {
     id: 'butyleneglycol', name: '부틸렌글라이콜', en: 'Butylene Glycol',
     role: "촉촉한 사용감을 주고 원료를 잘 녹여 퍼지게 해요",
+    key: '촉촉 · 용해',
     for: '대부분의 피부',
     desc: '수분을 유지하는 보습 성분이면서 다른 원료를 녹이고 분산시키는 용매 역할도 해요. 세럼과 토너 등 다양한 화장품에 들어가요.',
     pairs: ['히알루론산', '나이아신아마이드'],
@@ -3343,6 +3352,7 @@ var BARRIER = [
   {
     id: 'ceramide', name: '세라마이드', en: 'Ceramide',
     role: "각질층 지질을 채워 무너진 장벽을 다시 세워요",
+    key: '장벽 강화',
     for: '건성 · 민감성 · 장벽 손상 피부',
     desc: '피부 각질층을 구성하는 주요 지질 성분으로 세포 사이 지질 구조를 보완하고 수분 증발을 줄여 줍니다.',
     pairs: ['콜레스테롤', '지방산', '판테놀'],
@@ -3352,6 +3362,7 @@ var BARRIER = [
   {
     id: 'cholesterol', name: '콜레스테롤', en: 'Cholesterol',
     role: "세라마이드·지방산과 함께 장벽 지질의 한 축을 채워요",
+    key: '장벽 지질',
     for: '건성 · 장벽 손상 피부',
     desc: '세라마이드, 지방산과 함께 피부 장벽의 지질 구조를 구성하는 핵심 지질 성분으로 보호막을 보완하고 수분 손실을 줄여 줍니다.',
     pairs: ['세라마이드', '지방산'],
@@ -3360,6 +3371,7 @@ var BARRIER = [
   {
     id: 'fattyacids', name: '지방산', en: 'Fatty Acids',
     role: "지질 구조를 이루어 거친 피부 결을 부드럽게 해요",
+    key: '장벽 · 결',
     for: '건성 · 거친 피부',
     desc: '리놀레산·올레산·스테아릭애씨드 등이 대표적이며 피부 장벽 지질 구조를 구성하고 피부를 부드럽게 유지합니다.',
     pairs: ['세라마이드', '콜레스테롤'],
@@ -3369,6 +3381,7 @@ var BARRIER = [
   {
     id: 'squalane', name: '스쿠알란', en: 'Squalane',
     role: "피부 유분과 비슷한 가벼운 막으로 수분을 잡아요",
+    key: '수분 잠금',
     for: '건성 · 복합성 · 수분 부족 피부',
     desc: '피부 표면을 부드럽게 하고 수분 증발을 줄여 주는 에몰리언트 성분으로, 끈적임이 비교적 적어 다양한 피부 타입에 활용됩니다.',
     pairs: ['세라마이드', '히알루론산'],
@@ -3377,6 +3390,7 @@ var BARRIER = [
   {
     id: 'shea', name: '시어버터', en: 'Shea Butter',
     role: "풍부한 식물성 유분으로 극건조 피부를 덮어요",
+    key: '극건조 보호',
     for: '건성 · 극건성 피부',
     desc: '식물성 지방 성분으로 피부 표면을 부드럽게 감싸고 수분 증발을 줄여 건조하고 거친 피부를 보호합니다.',
     pairs: ['세라마이드', '글리세린'],
@@ -3386,6 +3400,7 @@ var BARRIER = [
   {
     id: 'phytosphingosine', name: '피토스핑고신', en: 'Phytosphingosine',
     role: "세라마이드가 되는 재료로 장벽과 컨디션을 도와요",
+    key: '장벽 원료',
     for: '민감성 · 건성 피부',
     desc: '피부 지질과 관련된 성분으로 세라마이드 구조와 연관이 있으며 피부 장벽과 컨디션을 관리하는 화장품에 쓰입니다.',
     pairs: ['세라마이드', '콜레스테롤'],
@@ -3394,6 +3409,7 @@ var BARRIER = [
   {
     id: 'petrolatum', name: '페트롤라툼', en: 'Petrolatum',
     role: "수분이 새지 않게 가장 강하게 덮는 밀폐막이에요",
+    key: '강력 밀폐',
     for: '극건성 · 손상된 피부',
     desc: '피부 표면에 강력한 보호막을 형성해 수분 손실을 크게 줄여 주어 건조하거나 갈라진 피부 보호에 효과적입니다.',
     pairs: ['글리세린', '판테놀'],
@@ -3403,6 +3419,7 @@ var BARRIER = [
   {
     id: 'mineraloil', name: '미네랄오일', en: 'Mineral Oil',
     role: "자극 적고 안정적인 오일막으로 수분 증발을 막아요",
+    key: '오일 밀폐',
     for: '건성 · 극건성 피부',
     desc: '피부 표면에 유분막을 형성해 수분 증발을 줄이고 피부를 부드럽게 유지하며, 정제된 화장품용은 일반적으로 안전성이 높습니다.',
     pairs: ['글리세린', '세라마이드'],
@@ -3411,6 +3428,7 @@ var BARRIER = [
   {
     id: 'dimethicone', name: '디메치콘', en: 'Dimethicone',
     role: "매끈한 실리콘 막을 만들어 발림성과 피부결을 좋게 해요",
+    key: '발림 · 결',
     for: '건성 · 민감성 · 거친 피부',
     desc: '피부 표면에 얇은 보호막을 형성해 수분 손실을 줄이고 화장품 발림성을 개선해 피부를 부드럽게 만드는 대표 성분입니다.',
     pairs: ['글리세린', '판테놀'],
@@ -3426,6 +3444,7 @@ var BRIGHT = [
   {
     id: 'vitaminc', name: '비타민 C', en: 'Vitamin C',
     role: "항산화 보조 성분으로 멜라닌 생성과 톤을 돕고, 자외선 차단은 따로 챙겨요",
+    key: '미백 · 항산화',
     for: '잡티 · 칙칙함 · 탄력 저하 피부',
     desc: '항산화 보조 성분으로 멜라닌 생성 과정에 관여하고 콜라겐 합성도 돕는 것으로 알려져 있어, 칙칙한 톤·색소침착 관리에 함께 쓰입니다. 자외선 차단을 대신하지는 못해요.',
     pairs: ['비타민 E', '페룰릭애씨드'],
@@ -3435,6 +3454,7 @@ var BRIGHT = [
   {
     id: 'niacinamide', name: '나이아신아마이드', en: 'Niacinamide',
     role: "멜라닌 이동을 막고 피지·장벽까지 함께 챙겨요",
+    key: '색소 · 피지',
     for: '복합성 · 지성 · 잡티 피부',
     desc: '비타민 B3의 한 형태로 멜라노좀의 각질형성세포 이동을 억제하고 피부 장벽 기능과 피지 관리에도 도움을 줍니다. 보통 2~5% 농도의 근거가 가장 잘 알려져 있고, 20% 같은 고농도는 자극 가능성이 있어 주의가 필요해요.',
     pairs: ['세라마이드', '비타민 C', '판테놀'],
@@ -3443,6 +3463,7 @@ var BRIGHT = [
   {
     id: 'arbutin', name: '알파알부틴', en: 'Alpha-Arbutin',
     role: "티로시나아제를 억제해 잡티·기미를 옅게 해요",
+    key: '잡티 · 기미',
     for: '잡티 · 기미 고민 피부',
     desc: '멜라닌 생성에 관여하는 티로시나아제 활성을 억제해 칙칙한 피부톤과 색소침착 관리에 사용됩니다.',
     pairs: ['나이아신아마이드', '비타민 C'],
@@ -3452,6 +3473,7 @@ var BRIGHT = [
   {
     id: 'tranexamic', name: '트라넥사믹애씨드', en: 'Tranexamic Acid',
     role: "색소 침착 신호를 케어해 기미·붉은 자국 톤을 정돈해요",
+    key: '기미 · 자국',
     for: '기미 · 잡티 · 색소침착 피부',
     desc: '피부 색소 생성과 관련된 경로에 작용해 기미와 색소침착 부위의 톤 케어에 활용됩니다.',
     pairs: ['나이아신아마이드', '알파알부틴'],
@@ -3460,6 +3482,7 @@ var BRIGHT = [
   {
     id: 'azelaic', name: '나이아신아마이드 · 트라넥삼산 · 알파알부틴', en: 'Niacinamide · Tranexamic Acid · Alpha-Arbutin',
     role: "붉은 자국은 나이아신아마이드, 색소는 트라넥삼산·알파알부틴이 나눠 맡아요",
+    key: '자국 · 색소',
     for: '여드름 자국 · 붉은기 · 톤 불균일 피부',
     desc: '붉은 자국은 나이아신아마이드가 피지·톤을, 색소 침착은 트라넥삼산과 알파알부틴이 나눠 케어하는 조합입니다.',
     pairs: ['판테놀', '병풀'],
@@ -3469,6 +3492,7 @@ var BRIGHT = [
   {
     id: 'kojic', name: '코직애씨드', en: 'Kojic Acid',
     role: "멜라닌을 만드는 효소를 억제해 칙칙한 톤을 밝혀요",
+    key: '미백 · 톤',
     for: '칙칙함 · 색소침착 피부',
     desc: '멜라닌 생성에 관여하는 티로시나아제 활성을 억제해 잡티와 색소침착 관리 제품에 활용됩니다.',
     pairs: ['나이아신아마이드', '판테놀'],
@@ -3478,6 +3502,7 @@ var BRIGHT = [
   {
     id: 'glutathione', name: '글루타티온', en: 'Glutathione',
     role: "체내 항산화 물질로 산화 스트레스에서 피부를 지켜요",
+    key: '항산화 보호',
     for: '칙칙한 피부 · 항산화 관리 목적',
     desc: '체내에도 존재하는 항산화 물질로 산화 스트레스로부터 세포를 보호하며 화장품에서 피부톤 관리 성분으로 사용됩니다.',
     pairs: ['비타민 C', '비타민 E'],
@@ -3486,6 +3511,7 @@ var BRIGHT = [
   {
     id: 'bisabolol', name: '알파비사보롤', en: 'Bisabolol',
     role: "카모마일 유래 진정 성분으로 민감한 피부 톤을 가라앉혀요",
+    key: '진정 · 톤',
     for: '민감성 · 칙칙한 피부',
     desc: '카모마일 등에 존재하는 성분으로 피부 진정 작용이 알려져 있으며 피부톤 개선 기능성 원료로도 활용됩니다.',
     pairs: ['판테놀', '병풀추출물'],
@@ -3498,6 +3524,7 @@ var BRIGHT = [
   {
     id: 'butylresorcinol', name: '4-부틸레조시놀', en: '4-Butylresorcinol',
     role: "멜라닌 효소를 강하게 억제해 짙은 기미·색소에 써요",
+    key: '짙은 색소',
     for: '색소침착 · 기미 고민 피부',
     desc: '멜라닌 생성에 관여하는 티로시나아제 등의 효소 작용을 억제해 기미와 잡티 관리 화장품에 활용됩니다.',
     pairs: ['판테놀', '세라마이드'],
@@ -3513,6 +3540,7 @@ var WRINKLE = [
   {
     id: 'retinol', name: '레티놀', en: 'Retinol',
     role: "비타민 A 유도체로 턴오버를 올려 주름·피부결을 개선해요",
+    key: '주름 · 탄력',
     for: '잔주름 · 탄력 저하',
     desc: '비타민 A의 대표 유도체로 피부 세포의 턴오버를 도와 잔주름과 피부결을 관리하는 성분이에요. 자극이 있을 수 있어 소량부터 주 2회씩 늘려요.',
     pairs: ['세라마이드', '판테놀'],
@@ -3522,6 +3550,7 @@ var WRINKLE = [
   {
     id: 'retinal', name: '레티날', en: 'Retinal',
     role: "비타민 A 전환 단계가 짧은 레티노이드 — 실제 효과·자극은 농도와 제형에 따라 달라요",
+    key: '주름 · 턴오버',
     for: '탄력 저하 · 잔주름',
     desc: '레티놀보다 활성형에 한 단계 가까운 비타민 A로, 전환 단계는 짧아요. 다만 실제 효과와 자극은 제품 농도·제형에 따라 달라서, 처음엔 자극이 빨리 올 수 있어 소량부터 써요.',
     pairs: ['세라마이드', '판테놀'],
@@ -3531,6 +3560,7 @@ var WRINKLE = [
   {
     id: 'retinylp', name: '레티닐팔미테이트', en: 'Retinyl Palmitate',
     role: "순한 비타민 A 에스터 — 주름 개선 근거는 제한적이에요",
+    key: '순한 비타민A',
     for: '초기 안티에이징',
     desc: '레티놀보다 순한 비타민 A 에스터로 안티에이징 제품에 많이 들어가요. 자극이 적은 대신 주름 개선 효과를 본 연구는 제한적이라, 순한 보조 성분으로 보고 제품별 차이를 확인하세요.',
     pairs: ['세라마이드', '글리세린'],
@@ -3539,6 +3569,7 @@ var WRINKLE = [
   {
     id: 'peptide', name: '펩타이드', en: 'Peptide',
     role: "아미노산 조각으로 탄력과 피부 컨디션을 채워요",
+    key: '탄력 케어',
     for: '탄력 저하 · 잔주름',
     desc: '아미노산이 몇 개 붙은 단백질 조각으로 피부 컨디션과 탄력 관리를 돕는 성분이에요. 종류가 많아 제품의 펩타이드 조합을 보세요.',
     pairs: ['나이아신아마이드', '히알루론산'],
@@ -3547,6 +3578,7 @@ var WRINKLE = [
   {
     id: 'adenosine', name: '아데노신', en: 'Adenosine',
     role: "세포에 신호를 보내 주름 개선을 돕는 기능성 성분이에요",
+    key: '주름 개선',
     for: '잔주름 · 탄력 저하',
     desc: '주름 개선 기능성 화장품의 고시 원료로, 세포 신호 전달을 통해 탄력과 주름 관리를 도와요. 국내 기능성 심사 기준에 들어 있는 성분이에요.',
     pairs: ['펩타이드', '세라마이드'],
@@ -3555,6 +3587,7 @@ var WRINKLE = [
   {
     id: 'bakuchiol', name: '바쿠치올', en: 'Bakuchiol',
     role: "자극 적은 식물 유래 레티놀 대안으로 탄력·결을 도와요",
+    key: '식물성 레티놀',
     for: '탄력 저하 · 피부결',
     desc: '식물에서 유래한 레티놀 대안 성분으로 탄력과 피부결을 관리해요. 레티놀보다 자극이 적어 예민한 피부도 시도하기 쉬워요.',
     pairs: ['히알루론산', '세라마이드'],
@@ -3564,6 +3597,7 @@ var WRINKLE = [
   {
     id: 'vitamine', name: '비타민 E', en: 'Tocopherol',
     role: "지용성 항산화로 지질이 산화되는 걸 막아요",
+    key: '지용성 항산화',
     for: '건성 · 노화 고민',
     desc: '지용성 항산화 성분으로 피부 지질이 산화되는 것을 막아 보호막을 지켜요. 비타민 C·페룰릭애씨드와 함께 쓰면 항산화가 더 오래가요.',
     pairs: ['비타민 C', '페룰릭애씨드'],
@@ -3573,6 +3607,7 @@ var WRINKLE = [
   {
     id: 'ferulic', name: '페룰릭애씨드', en: 'Ferulic Acid',
     role: "식물성 항산화로 비타민 C·E가 오래 일하게 도와요",
+    key: '항산화 보조',
     for: '광노화 · 칙칙함',
     desc: '식물 세포벽에 있는 항산화 성분으로 비타민 C·E를 안정시키고 시너지를 내요. 광노화와 칙칙한 톤 관리에 쓰여요.',
     pairs: ['비타민 C', '비타민 E'],
@@ -3586,6 +3621,7 @@ var EXFOL = [
   {
     id: 'salicylic', name: '살리실릭애씨드', en: 'Salicylic Acid',
     role: "지용성 BHA로 모공 속 피지와 블랙헤드를 녹여요",
+    key: '모공 · 피지',
     for: '지성 · 블랙헤드 · 여드름',
     desc: '지용성 BHA로 모공 속 피지와 각질을 녹여 블랙헤드·좁쌀 관리에 쓰여요. 지성·여드름 피부의 대표 각질 성분이에요.',
     pairs: ['판테놀', '나이아신아마이드'],
@@ -3595,6 +3631,7 @@ var EXFOL = [
   {
     id: 'glycolic', name: '글라이콜릭애씨드', en: 'Glycolic Acid',
     role: "저분자 수용성 AHA로 묵은 각질을 빠르게 정돈해요",
+    key: '묵은 각질',
     for: '칙칙함 · 거친 피부결',
     desc: '분자가 작은 수용성 AHA로 묵은 각질을 빠르게 정리해 피부결을 매끈하게 해요. 그만큼 자극이 있어 소량부터 써요.',
     pairs: ['히알루론산', '판테놀'],
@@ -3604,6 +3641,7 @@ var EXFOL = [
   {
     id: 'lactic', name: '락틱애씨드', en: 'Lactic Acid',
     role: "보습을 겸하는 AHA로 부드럽게 각질을 정돈해요",
+    key: '보습 · 각질',
     for: '건성 · 거친 피부',
     desc: 'AHA 중에서도 보습을 함께 주는 성분으로 각질을 부드럽게 정돈하고 당김을 덜해요. 건성·거친 피부에 잘 맞아요.',
     pairs: ['세라마이드', '글리세린'],
@@ -3613,6 +3651,7 @@ var EXFOL = [
   {
     id: 'mandelic', name: '만델릭애씨드', en: 'Mandelic Acid',
     role: "분자가 큰 AHA로 자극 적게 천천히 각질을 풀어요",
+    key: '순한 각질',
     for: '피부결 · 칙칙함',
     desc: '분자가 커서 천천히 스며드는 AHA로, 자극이 비교적 완만해 각질과 피부결을 부드럽게 관리해요.',
     pairs: ['판테놀', '히알루론산'],
@@ -3622,6 +3661,7 @@ var EXFOL = [
   {
     id: 'pha', name: 'PHA', en: 'Polyhydroxy Acid',
     role: "수분을 잡으면서 각질을 풀어 민감성 피부에 맞아요",
+    key: '수분 · 각질',
     for: '건성 · 민감성 · 거친 피부',
     desc: '분자가 큰 다당류 유래 각질 케어 성분으로, 수분을 끌어당기면서 각질을 정돈해요. AHA가 따가운 피부의 대안이에요.',
     pairs: ['판테놀', '세라마이드'],
@@ -3630,6 +3670,7 @@ var EXFOL = [
   {
     id: 'lha', name: 'LHA', en: 'Capryloyl Salicylic Acid',
     role: "살리실산에서 온 지용성 각질제로 모공 주변을 정돈해요",
+    key: '모공 각질',
     for: '지성 · 모공 · 피부결',
     desc: '살리실산에서 유래한 지용성 각질 케어 성분으로, 모공 주변의 묵은 각질과 피지를 부드럽게 정리해요.',
     pairs: ['판테놀', '나이아신아마이드'],
@@ -3644,6 +3685,7 @@ var SOOTHE = [
   {
     id: 'centella', name: '병풀추출물', en: 'Centella Asiatica Extract',
     role: "병풀의 대표 진정 원료로 자극받은 피부 회복을 도와요",
+    key: '자극 진정',
     for: '민감성 · 붉어진 피부',
     desc: '병풀의 대표 진정 원료로 자극받은 피부의 컨디션 회복과 장벽 관리를 도와요. 시카 크림의 핵심 성분이에요.',
     pairs: ['판테놀', '세라마이드'],
@@ -3652,6 +3694,7 @@ var SOOTHE = [
   {
     id: 'madecassoside', name: '마데카소사이드', en: 'Madecassoside',
     role: "병풀의 핵심 성분으로 자극을 진정하고 피부를 보호해요",
+    key: '진정 · 보호',
     for: '민감성 · 자극받은 피부',
     desc: '병풀에 들어 있는 핵심 성분 중 하나로 자극을 진정시키고 피부를 보호하는 데 쓰여요.',
     pairs: ['판테놀', '알란토인'],
@@ -3660,6 +3703,7 @@ var SOOTHE = [
   {
     id: 'asiaticoside', name: '아시아티코사이드', en: 'Asiaticoside',
     role: "병풀의 유효 성분으로 회복과 피부 컨디션을 도와요",
+    key: '피부 회복',
     for: '민감성 · 장벽 관리',
     desc: '병풀의 유효 성분으로 피부 회복과 컨디션 관리를 도와요. 마데카소사이드와 함께 시카 제품에 자주 들어가요.',
     pairs: ['마데카소사이드', '판테놀'],
@@ -3669,6 +3713,7 @@ var SOOTHE = [
   {
     id: 'allantoin', name: '알란토인', en: 'Allantoin',
     role: "피부를 덮어 보호하고 건조·자극을 진정 케어해요",
+    key: '보호 · 진정',
     for: '민감성 · 건성',
     desc: '피부를 보호하고 진정시키는 성분으로 건조하고 자극받은 피부를 편안하게 해요. 진정 크림·연고에 널리 쓰여요.',
     pairs: ['판테놀', '베타글루칸'],
@@ -3677,6 +3722,7 @@ var SOOTHE = [
   {
     id: 'greentea', name: '녹차추출물', en: 'Green Tea Extract',
     role: "카테킨 폴리페놀로 항산화·진정·피지 조절을 함께 해요",
+    key: '항산화 · 진정',
     for: '지성 · 민감성 · 트러블',
     desc: '카테킨 폴리페놀이 풍부한 항산화 진정 원료로, 피지와 트러블이 있는 피부의 컨디션 관리에 쓰여요.',
     pairs: ['나이아신아마이드', '판테놀'],
@@ -3685,6 +3731,7 @@ var SOOTHE = [
   {
     id: 'oatmeal', name: '오트밀', en: 'Colloidal Oatmeal',
     role: "귀리 가루가 보호막을 만들어 극건조·건조 불편감을 눅여 줘요",
+    key: '건조 진정',
     for: '극건성 · 민감성',
     desc: '미세하게 간 귀리가 피부에 보호막을 만들어 극건조와 건조로 인한 불편감을 편안하게 해요. 민감·건조 피부 보습 로션의 대표 성분이에요.',
     pairs: ['세라마이드', '판테놀'],
@@ -3694,6 +3741,7 @@ var SOOTHE = [
   {
     id: 'aloe', name: '알로에베라', en: 'Aloe Vera',
     role: "다당류 수분으로 열감과 건조를 시원하게 진정해요",
+    key: '열감 진정',
     for: '열감 · 건조 고민',
     desc: '다당류가 풍부해 수분을 공급하고 열감·건조를 진정시켜요. 수분젤·진정 젤의 기본 성분이에요.',
     pairs: ['히알루론산', '판테놀'],
@@ -3702,6 +3750,7 @@ var SOOTHE = [
   {
     id: 'licorice', name: '감초추출물', en: 'Licorice Root Extract',
     role: "진정과 멜라닌 억제를 함께 해 붉은 톤을 가라앉혀요",
+    key: '진정 · 미백',
     for: '민감성 · 칙칙함 · 색소침착',
     desc: '감초에서 얻은 진정 성분으로 멜라닌 생성을 억제해 붉은 톤과 색소침착 관리에 함께 쓰여요.',
     pairs: ['나이아신아마이드', '판테놀'],
@@ -3711,6 +3760,7 @@ var SOOTHE = [
   {
     id: 'bisabolol', name: '비사보롤', en: 'Bisabolol',
     role: "카모마일 진정 성분으로 붉고 예민한 피부를 보호해요",
+    key: '붉은기 진정',
     for: '민감성 · 붉은 피부',
     desc: '카모마일에 들어 있는 진정 성분으로 붉어지고 자극받은 피부를 보호해요. 향료가 아닌 진정 원료예요.',
     pairs: ['알란토인', '판테놀'],
@@ -3728,6 +3778,7 @@ var ANTIOX = [
   {
     id: 'q10', name: '코엔자임 Q10', en: 'Coenzyme Q10',
     role: "세포 에너지 대사를 돕고 항산화로 노화·탄력 저하를 막아요",
+    key: '항산화 · 탄력',
     for: '노화 · 탄력 저하',
     desc: '세포 에너지 대사와 항산화에 관여하는 성분으로 노화와 탄력 저하를 방어해요. 나이 들수록 줄어 피부 관리에 쓰여요.',
     pairs: ['비타민 E', '비타민 C'],
@@ -3736,6 +3787,7 @@ var ANTIOX = [
   {
     id: 'resveratrol', name: '레스베라트롤', en: 'Resveratrol',
     role: "포도 폴리페놀로 산화 스트레스에서 피부를 지켜요",
+    key: '항산화 방어',
     for: '노화 · 칙칙함',
     desc: '포도 껍질 등에 있는 폴리페놀로 산화 스트레스를 막아 노화와 칙칙한 톤을 관리해요.',
     pairs: ['비타민 C', '비타민 E'],
@@ -3745,6 +3797,7 @@ var ANTIOX = [
   {
     id: 'astaxanthin', name: '아스타잔틴', en: 'Astaxanthin',
     role: "항산화 보조 성분 — 자외선 차단을 대신하지 못해요",
+    key: '항산화 보조',
     for: '노화 · 광노화',
     desc: '해양 미세조류에서 얻는 카로티노이드로 산화 스트레스 완화를 돕는 항산화 보조 성분이에요. 자외선 차단제를 대신하지는 못해요.',
     pairs: ['비타민 E', '스쿠알란'],
@@ -3754,6 +3807,7 @@ var ANTIOX = [
   {
     id: 'catechin', name: '녹차 카테킨', en: 'Green Tea Catechin',
     role: "녹차의 대표 폴리페놀로 외부 자극과 트러블을 막아요",
+    key: '트러블 방어',
     for: '지성 · 트러블 · 노화',
     desc: '녹차의 대표 폴리페놀로 외부 환경 자극과 트러블을 방어하고 피지 컨디션을 도와요.',
     pairs: ['나이아신아마이드', '판테놀'],
@@ -9154,6 +9208,7 @@ var HYDRATION = [
   {
     id: 'ha', name: 'Hyaluronic acid', en: 'Hyaluronic Acid',
     role: "Pulls water to itself and fills the tightness under the surface",
+    key: 'Hydration',
     for: 'Dry · combination · tight underneath',
     desc: 'The best-known hydrating ingredient. It attracts and holds water, and its molecular size and formula decide how it acts on the skin.',
     pairs: ['Glycerin', 'Panthenol', 'Ceramide'],
@@ -9163,6 +9218,7 @@ var HYDRATION = [
   {
     id: 'glycerin', name: 'Glycerin', en: 'Glycerin',
     role: "The classic humectant, drawing water from the air and deeper skin",
+    key: 'Humectant',
     for: 'All skin types',
     desc: 'The most widely used moisturizing ingredient in cosmetics. It draws water from the air and skin around it to raise water content in the outer layer and keep skin soft.',
     pairs: ['Hyaluronic acid', 'Ceramide'],
@@ -9171,6 +9227,7 @@ var HYDRATION = [
   {
     id: 'panthenol', name: 'Panthenol', en: 'Panthenol',
     role: "Turns into vitamin B5 in the skin to soothe and hold moisture",
+    key: 'Soothe · hydrate',
     for: 'Dry · sensitive · damaged barrier',
     desc: 'It converts to pantothenic acid (vitamin B5) in the skin. It helps retain water and supports barrier function, and is used to calm dry or irritated skin.',
     pairs: ['Ceramide', 'Madecassoside'],
@@ -9180,6 +9237,7 @@ var HYDRATION = [
   {
     id: 'betaglucan', name: 'Beta-glucan', en: 'Beta-Glucan',
     role: "An oat and yeast polysaccharide that holds water and calms",
+    key: 'Hydrate · calm',
     for: 'Dry · sensitive',
     desc: 'A polysaccharide from oats or yeast. It supplies water while supporting barrier care and calming at the same time.',
     pairs: ['Panthenol', 'Hyaluronic acid'],
@@ -9188,6 +9246,7 @@ var HYDRATION = [
   {
     id: 'urea', name: 'Urea', en: 'Urea',
     role: "Skin's own moisturizing factor: hydrates low, softens keratin high",
+    key: 'Hydrate · soften',
     for: 'Dry · rough · very flaky skin',
     desc: 'A natural moisturizing factor that already exists in the outer skin layer. At low levels it holds water; at high levels it softens keratin much more strongly.',
     pairs: ['Glycerin', 'Ceramide'],
@@ -9197,6 +9256,7 @@ var HYDRATION = [
   {
     id: 'sodiumpca', name: 'Sodium PCA', en: 'Sodium PCA',
     role: "Part of skin's own NMF, keeping water in the stratum corneum",
+    key: 'Holds water',
     for: 'Dry · combination',
     desc: 'A component of the skin\'s natural moisturizing factor. It holds water in the outer layer and keeps skin comfortable and supple.',
     pairs: ['Glycerin', 'Hyaluronic acid'],
@@ -9205,6 +9265,7 @@ var HYDRATION = [
   {
     id: 'trehalose', name: 'Trehalose', en: 'Trehalose',
     role: "A sugar humectant that slows water from evaporating",
+    key: 'Moisture lock',
     for: 'Dry · sensitive',
     desc: 'A sugar used in cosmetics to hold water and protect the skin. It helps limit dryness and keeps a moisturized feel.',
     pairs: ['Hyaluronic acid', 'Panthenol'],
@@ -9213,6 +9274,7 @@ var HYDRATION = [
   {
     id: 'propanediol', name: 'Propanediol', en: 'Propanediol',
     role: "A humectant and solvent that helps ingredients spread and sink in",
+    key: 'Boosts absorption',
     for: 'Most skin types',
     desc: 'It works as both a humectant and a solvent. It improves how a product spreads and feels, and helps the skin hold water.',
     pairs: ['Glycerin', 'Hyaluronic acid'],
@@ -9221,6 +9283,7 @@ var HYDRATION = [
   {
     id: 'butyleneglycol', name: 'Butylene glycol', en: 'Butylene Glycol',
     role: "Gives a dewy feel and dissolves and disperses the other ingredients",
+    key: 'Dewy · solvent',
     for: 'Most skin types',
     desc: 'A moisturizing ingredient that also dissolves and disperses other ingredients. It appears in serums, toners and many other formulas.',
     pairs: ['Hyaluronic acid', 'Niacinamide'],
@@ -9233,6 +9296,7 @@ var BARRIER = [
   {
     id: 'ceramide', name: 'Ceramide', en: 'Ceramide',
     role: "Fills the lipids of the stratum corneum to rebuild a broken barrier",
+    key: 'Barrier repair',
     for: 'Dry · sensitive · damaged barrier',
     desc: 'A major lipid in the outer skin layer. It supports the lipid structure between cells and reduces water loss.',
     pairs: ['Cholesterol', 'Fatty acids', 'Panthenol'],
@@ -9242,6 +9306,7 @@ var BARRIER = [
   {
     id: 'cholesterol', name: 'Cholesterol', en: 'Cholesterol',
     role: "The third barrier lipid, supporting the protective film",
+    key: 'Barrier lipid',
     for: 'Dry · damaged barrier',
     desc: 'Along with ceramides and fatty acids it builds the barrier\'s lipid structure, supporting the protective film and reducing water loss.',
     pairs: ['Ceramide', 'Fatty acids'],
@@ -9250,6 +9315,7 @@ var BARRIER = [
   {
     id: 'fattyacids', name: 'Fatty acids', en: 'Fatty Acids',
     role: "Builds the lipid structure and softens rough texture",
+    key: 'Lipid barrier',
     for: 'Dry · rough skin',
     desc: 'Linoleic, oleic and stearic acid are the best known. They form the barrier\'s lipid structure and keep skin supple.',
     pairs: ['Ceramide', 'Cholesterol'],
@@ -9259,6 +9325,7 @@ var BARRIER = [
   {
     id: 'squalane', name: 'Squalane', en: 'Squalane',
     role: "A light oil film close to skin's own oil, with little stick",
+    key: 'Moisture seal',
     for: 'Dry · combination · dehydrated',
     desc: 'An emollient that softens the surface and reduces water loss. It is relatively light and works across many skin types.',
     pairs: ['Ceramide', 'Hyaluronic acid'],
@@ -9267,6 +9334,7 @@ var BARRIER = [
   {
     id: 'shea', name: 'Shea butter', en: 'Shea Butter',
     role: "A rich plant butter that seals very dry skin",
+    key: 'Rich seal',
     for: 'Dry · very dry skin',
     desc: 'A plant fat that wraps the surface and reduces water loss, protecting dry and rough skin.',
     pairs: ['Ceramide', 'Glycerin'],
@@ -9276,6 +9344,7 @@ var BARRIER = [
   {
     id: 'phytosphingosine', name: 'Phytosphingosine', en: 'Phytosphingosine',
     role: "A lipid the skin turns into ceramides, supporting barrier and condition",
+    key: 'Barrier support',
     for: 'Sensitive · dry skin',
     desc: 'A lipid-related ingredient tied to ceramide structure, used in products for barrier and skin condition.',
     pairs: ['Ceramide', 'Cholesterol'],
@@ -9284,6 +9353,7 @@ var BARRIER = [
   {
     id: 'petrolatum', name: 'Petrolatum', en: 'Petrolatum',
     role: "The strongest occlusive seal, blocking water loss",
+    key: 'Strongest seal',
     for: 'Very dry · damaged skin',
     desc: 'It forms a strong film on the surface and greatly reduces water loss, which helps dry or cracked skin.',
     pairs: ['Glycerin', 'Panthenol'],
@@ -9293,6 +9363,7 @@ var BARRIER = [
   {
     id: 'mineraloil', name: 'Mineral oil', en: 'Mineral Oil',
     role: "A stable, gentle oil film that slows water loss",
+    key: 'Oil barrier',
     for: 'Dry · very dry skin',
     desc: 'It forms an oil film on the surface to reduce water loss and keep skin soft. Cosmetic-grade refined mineral oil is generally well tolerated.',
     pairs: ['Glycerin', 'Ceramide'],
@@ -9301,6 +9372,7 @@ var BARRIER = [
   {
     id: 'dimethicone', name: 'Dimethicone', en: 'Dimethicone',
     role: "A smooth silicone film for spread and a softer skin texture",
+    key: 'Smooth finish',
     for: 'Dry · sensitive · rough skin',
     desc: 'A classic ingredient that forms a thin film on the surface, reduces water loss and improves spread, leaving skin smooth.',
     pairs: ['Glycerin', 'Panthenol'],
@@ -9313,6 +9385,7 @@ var BRIGHT = [
   {
     id: 'vitaminc', name: 'Vitamin C', en: 'Vitamin C',
     role: "An antioxidant that supports brightening — sunscreen is the main protection",
+    key: 'Brightening',
     for: 'Spots · dullness · loss of firmness',
     desc: 'An antioxidant that acts on melanin production and supports collagen synthesis, used alongside sunscreen for dull tone, dark spots and aging. It does not replace sun protection.',
     pairs: ['Vitamin E', 'Ferulic acid'],
@@ -9322,6 +9395,7 @@ var BRIGHT = [
   {
     id: 'niacinamide', name: 'Niacinamide', en: 'Niacinamide',
     role: "Blocks melanin transfer and handles oil and barrier too",
+    key: 'Pigment · oil',
     for: 'Combination · oily · spot-prone',
     desc: 'A form of vitamin B3. It limits melanosome transfer to keratinocytes and also supports barrier function and oil control. Most of the evidence is at 2–5%; high strengths such as 20% can irritate and need care.',
     pairs: ['Ceramide', 'Vitamin C', 'Panthenol'],
@@ -9330,6 +9404,7 @@ var BRIGHT = [
   {
     id: 'arbutin', name: 'Alpha-arbutin', en: 'Alpha-Arbutin',
     role: "Inhibits tyrosinase to fade spots and melasma",
+    key: 'Spots · melasma',
     for: 'Spots and melasma',
     desc: 'It limits tyrosinase activity involved in melanin production, used for dull tone and dark spots.',
     pairs: ['Niacinamide', 'Vitamin C'],
@@ -9339,6 +9414,7 @@ var BRIGHT = [
   {
     id: 'tranexamic', name: 'Tranexamic acid', en: 'Tranexamic Acid',
     role: "Supports the pigment pathway so melasma and dark marks look more even",
+    key: 'Melasma · marks',
     for: 'Melasma · spots · dark patches',
     desc: 'It acts on the pigment-production pathway, used for tone care on melasma and dark spots.',
     pairs: ['Niacinamide', 'Alpha-arbutin'],
@@ -9347,6 +9423,7 @@ var BRIGHT = [
   {
     id: 'azelaic', name: 'Azelaic acid', en: 'Azelaic Acid',
     role: "Evens shedding and cares for the tone of acne red marks",
+    key: 'Red marks · tone',
     for: 'Acne · redness · dark spots',
     desc: 'It helps even out shedding and inhibits tyrosinase, used for tone care on red marks and dark spots in acne-prone skin.',
     pairs: ['Niacinamide', 'Panthenol'],
@@ -9356,6 +9433,7 @@ var BRIGHT = [
   {
     id: 'kojic', name: 'Kojic acid', en: 'Kojic Acid',
     role: "Inhibits the melanin enzyme to lift dull tone",
+    key: 'Brightens tone',
     for: 'Dullness · dark spots',
     desc: 'It limits tyrosinase activity involved in melanin production, used in spot and pigmentation products.',
     pairs: ['Niacinamide', 'Panthenol'],
@@ -9365,6 +9443,7 @@ var BRIGHT = [
   {
     id: 'glutathione', name: 'Glutathione', en: 'Glutathione',
     role: "A body antioxidant that defends against oxidative stress",
+    key: 'Antioxidant',
     for: 'Dull skin · antioxidant support',
     desc: 'An antioxidant that occurs in the body. It protects cells from oxidative stress and is used in skin tone products.',
     pairs: ['Vitamin C', 'Vitamin E'],
@@ -9373,6 +9452,7 @@ var BRIGHT = [
   {
     id: 'bisabolol', name: 'Alpha-bisabolol', en: 'Bisabolol',
     role: "Chamomile-derived calming for sensitive, uneven tone",
+    key: 'Calm · tone',
     for: 'Sensitive · dull skin',
     desc: 'Found in chamomile and known for its calming action. It is also used as a tone-care ingredient.',
     pairs: ['Panthenol', 'Centella'],
@@ -9381,6 +9461,7 @@ var BRIGHT = [
   {
     id: 'butylresorcinol', name: '4-Butylresorcinol', en: '4-Butylresorcinol',
     role: "A potent enzyme inhibitor for stubborn pigment and melasma",
+    key: 'Dark spots',
     for: 'Pigmentation and melasma',
     desc: 'It limits tyrosinase and related enzyme activity involved in melanin production, used in melasma and spot products.',
     pairs: ['Panthenol', 'Ceramide'],
@@ -9393,6 +9474,7 @@ var WRINKLE = [
   {
     id: 'retinol', name: 'Retinol', en: 'Retinol',
     role: "A vitamin A derivative that speeds turnover, softening lines and texture",
+    key: 'Lines · firmness',
     for: 'Fine lines · loss of firmness',
     desc: 'The best-known vitamin A derivative. It supports cell turnover for fine lines and texture. It can irritate, so start small and build to twice a week.',
     pairs: ['Ceramide', 'Panthenol'],
@@ -9402,6 +9484,7 @@ var WRINKLE = [
   {
     id: 'retinal', name: 'Retinal', en: 'Retinal',
     role: "A retinoid with a short conversion step — effect and irritation depend on strength and formula",
+    key: 'Lines · turnover',
     for: 'Loss of firmness · fine lines',
     desc: 'A vitamin A one step closer to the active form than retinol, so the conversion step is shorter. The real effect and irritation depend on the strength and formula, and irritation can come on quickly at first — start small.',
     pairs: ['Ceramide', 'Panthenol'],
@@ -9411,6 +9494,7 @@ var WRINKLE = [
   {
     id: 'retinylp', name: 'Retinyl palmitate', en: 'Retinyl Palmitate',
     role: "A mild vitamin A ester — the evidence for wrinkle improvement is limited",
+    key: 'Mild retinoid',
     for: 'Early anti-aging',
     desc: 'A milder vitamin A ester found in many anti-aging products. Irritation is low, but the evidence for wrinkle improvement is limited, so treat it as a gentle supporting ingredient and check each product.',
     pairs: ['Ceramide', 'Glycerin'],
@@ -9419,6 +9503,7 @@ var WRINKLE = [
   {
     id: 'peptide', name: 'Peptide', en: 'Peptide',
     role: "Amino acid fragments that support firmness and skin condition",
+    key: 'Firmness',
     for: 'Loss of firmness · fine lines',
     desc: 'Short protein fragments of a few amino acids that support skin condition and firmness. There are many kinds, so check the peptide blend on the label.',
     pairs: ['Niacinamide', 'Hyaluronic acid'],
@@ -9427,6 +9512,7 @@ var WRINKLE = [
   {
     id: 'adenosine', name: 'Adenosine', en: 'Adenosine',
     role: "A signalling ingredient Korea lists for wrinkle care",
+    key: 'Wrinkle care',
     for: 'Fine lines · loss of firmness',
     desc: 'A recognized functional ingredient for wrinkle care that works through cell signaling to support firmness and lines. It is on Korea\'s functional cosmetic ingredient list.',
     pairs: ['Peptide', 'Ceramide'],
@@ -9435,6 +9521,7 @@ var WRINKLE = [
   {
     id: 'bakuchiol', name: 'Bakuchiol', en: 'Bakuchiol',
     role: "A plant retinol alternative, gentle on firmness and texture",
+    key: 'Plant retinol',
     for: 'Loss of firmness · texture',
     desc: 'A plant-derived alternative to retinol for firmness and texture. It is less irritating than retinol, so sensitive skin can try it too.',
     pairs: ['Hyaluronic acid', 'Ceramide'],
@@ -9444,6 +9531,7 @@ var WRINKLE = [
   {
     id: 'vitamine', name: 'Vitamin E', en: 'Tocopherol',
     role: "An oil-soluble antioxidant that limits lipid oxidation",
+    key: 'Antioxidant',
     for: 'Dry · aging concerns',
     desc: 'An oil-soluble antioxidant that protects skin lipids from oxidizing. Paired with vitamin C and ferulic acid, the antioxidant effect lasts longer.',
     pairs: ['Vitamin C', 'Ferulic acid'],
@@ -9453,6 +9541,7 @@ var WRINKLE = [
   {
     id: 'ferulic', name: 'Ferulic acid', en: 'Ferulic Acid',
     role: "A plant antioxidant that keeps vitamins C and E working longer",
+    key: 'Boosts C & E',
     for: 'Photoaging · dullness',
     desc: 'An antioxidant found in plant cell walls that stabilizes vitamins C and E and works with them. It is used for photoaging and dull tone.',
     pairs: ['Vitamin C', 'Vitamin E'],
@@ -9465,6 +9554,7 @@ var EXFOL = [
   {
     id: 'salicylic', name: 'Salicylic acid', en: 'Salicylic Acid',
     role: "An oil-soluble BHA that clears oil and blackheads inside pores",
+    key: 'Clears pores',
     for: 'Oily · blackheads · acne',
     desc: 'An oil-soluble BHA that dissolves oil and keratin inside the pore, used for blackheads and congestion. It is the classic exfoliant for oily, acne-prone skin.',
     pairs: ['Panthenol', 'Niacinamide'],
@@ -9474,6 +9564,7 @@ var EXFOL = [
   {
     id: 'glycolic', name: 'Glycolic acid', en: 'Glycolic Acid',
     role: "A small water-soluble AHA that clears buildup fast",
+    key: 'Fast exfoliation',
     for: 'Dullness · rough texture',
     desc: 'A small-molecule water-soluble AHA that clears old buildup quickly for smoother texture. It irritates more, so start small.',
     pairs: ['Hyaluronic acid', 'Panthenol'],
@@ -9483,6 +9574,7 @@ var EXFOL = [
   {
     id: 'lactic', name: 'Lactic acid', en: 'Lactic Acid',
     role: "A hydrating AHA that smooths gently",
+    key: 'Hydrating AHA',
     for: 'Dry · rough skin',
     desc: 'An AHA that also adds moisture, so it smooths buildup gently and tightens less. It suits dry and rough skin.',
     pairs: ['Ceramide', 'Glycerin'],
@@ -9492,6 +9584,7 @@ var EXFOL = [
   {
     id: 'mandelic', name: 'Mandelic acid', en: 'Mandelic Acid',
     role: "A large AHA that exfoliates slowly and mildly",
+    key: 'Mild AHA',
     for: 'Texture · dullness',
     desc: 'A larger-molecule AHA that penetrates slowly, so it smooths buildup and texture gently.',
     pairs: ['Panthenol', 'Hyaluronic acid'],
@@ -9501,6 +9594,7 @@ var EXFOL = [
   {
     id: 'pha', name: 'PHA', en: 'Polyhydroxy Acid',
     role: "Hydrating exfoliation, an AHA alternative for sensitive skin",
+    key: 'Calm exfoliant',
     for: 'Dry · sensitive · rough skin',
     desc: 'A large polysaccharide-derived exfoliant that draws water in while smoothing buildup. It is usually gentler than AHA, but skin can still sting or flake depending on how it is doing.',
     pairs: ['Panthenol', 'Ceramide'],
@@ -9509,6 +9603,7 @@ var EXFOL = [
   {
     id: 'lha', name: 'LHA', en: 'Capryloyl Salicylic Acid',
     role: "An oil-soluble acid from salicylic that clears buildup around pores",
+    key: 'Pore exfoliant',
     for: 'Oily · pores · texture',
     desc: 'An oil-soluble exfoliant derived from salicylic acid that gently clears old buildup and oil around the pores.',
     pairs: ['Panthenol', 'Niacinamide'],
@@ -9521,6 +9616,7 @@ var SOOTHE = [
   {
     id: 'centella', name: 'Centella asiatica extract', en: 'Centella Asiatica Extract',
     role: "The classic cica soother, helping recovery and the barrier",
+    key: 'Soothing',
     for: 'Sensitive · reddened skin',
     desc: 'The classic cica soother. It supports recovery and barrier care in irritated skin and is the key ingredient in cica creams.',
     pairs: ['Panthenol', 'Ceramide'],
@@ -9529,6 +9625,7 @@ var SOOTHE = [
   {
     id: 'madecassoside', name: 'Madecassoside', en: 'Madecassoside',
     role: "The key cica compound that calms irritation and protects",
+    key: 'Calm · protect',
     for: 'Sensitive · irritated skin',
     desc: 'One of the key compounds in centella. It calms irritation and helps protect the skin.',
     pairs: ['Panthenol', 'Allantoin'],
@@ -9537,6 +9634,7 @@ var SOOTHE = [
   {
     id: 'asiaticoside', name: 'Asiaticoside', en: 'Asiaticoside',
     role: "An active cica component for recovery and skin condition",
+    key: 'Recovery',
     for: 'Sensitive · barrier care',
     desc: 'An active centella compound that supports recovery and skin condition. It commonly appears alongside madecassoside in cica products.',
     pairs: ['Madecassoside', 'Panthenol'],
@@ -9545,6 +9643,7 @@ var SOOTHE = [
   {
     id: 'allantoin', name: 'Allantoin', en: 'Allantoin',
     role: "Covers and protects, soothing dryness and irritation",
+    key: 'Protect · calm',
     for: 'Sensitive · dry',
     desc: 'It protects and calms the skin, making dry and irritated skin more comfortable. It is common in calming creams and ointments.',
     pairs: ['Panthenol', 'Beta-glucan'],
@@ -9553,6 +9652,7 @@ var SOOTHE = [
   {
     id: 'greentea', name: 'Green tea extract', en: 'Green Tea Extract',
     role: "Catechin polyphenols that calm, defend and cut oil",
+    key: 'Calm · oil control',
     for: 'Oily · sensitive · breakout-prone',
     desc: 'An antioxidant and calming ingredient rich in catechin polyphenols, used for skin with oil and breakouts.',
     pairs: ['Niacinamide', 'Panthenol'],
@@ -9561,6 +9661,7 @@ var SOOTHE = [
   {
     id: 'oatmeal', name: 'Colloidal oatmeal', en: 'Colloidal Oatmeal',
     role: "Ground oat that forms a film over very dry, uncomfortable skin",
+    key: 'Soothes dryness',
     for: 'Very dry · sensitive',
     desc: 'Finely milled oats form a protective film that makes extreme dryness and the discomfort it brings feel more comfortable. It is the classic ingredient in sensitive, dry-skin lotions.',
     pairs: ['Ceramide', 'Panthenol'],
@@ -9570,6 +9671,7 @@ var SOOTHE = [
   {
     id: 'aloe', name: 'Aloe vera', en: 'Aloe Vera',
     role: "Polysaccharide water that cools heat and dryness",
+    key: 'Cooling soothe',
     for: 'Heat · dryness',
     desc: 'Rich in polysaccharides, it supplies water and calms heat and dryness. It is the base of water gels and soothing gels.',
     pairs: ['Hyaluronic acid', 'Panthenol'],
@@ -9578,6 +9680,7 @@ var SOOTHE = [
   {
     id: 'licorice', name: 'Licorice root extract', en: 'Licorice Root Extract',
     role: "Calms and limits melanin, easing a red tone",
+    key: 'Calm · brighten',
     for: 'Sensitive · dullness · dark spots',
     desc: 'A calming extract from licorice that also limits melanin production, so it is used for red tone and dark spots together.',
     pairs: ['Niacinamide', 'Panthenol'],
@@ -9587,6 +9690,7 @@ var SOOTHE = [
   {
     id: 'bisabolol', name: 'Bisabolol', en: 'Bisabolol',
     role: "Chamomile calming that protects red, irritated skin",
+    key: 'Calms redness',
     for: 'Sensitive · red skin',
     desc: 'A calming compound in chamomile that protects red and irritated skin. It is a soothing ingredient, not a fragrance.',
     pairs: ['Allantoin', 'Panthenol'],
@@ -9599,6 +9703,7 @@ var ANTIOX = [
   {
     id: 'q10', name: 'Coenzyme Q10', en: 'Coenzyme Q10',
     role: "Supports cell energy and fights the oxidative stress that ages skin",
+    key: 'Antioxidant · firmness',
     for: 'Aging · loss of firmness',
     desc: 'It is involved in cellular energy metabolism and antioxidant defense, protecting against aging and loss of firmness. Levels fall with age, which is why it is used in skin care.',
     pairs: ['Vitamin E', 'Vitamin C'],
@@ -9607,6 +9712,7 @@ var ANTIOX = [
   {
     id: 'resveratrol', name: 'Resveratrol', en: 'Resveratrol',
     role: "A grape polyphenol that defends against oxidative stress",
+    key: 'Antioxidant defense',
     for: 'Aging · dullness',
     desc: 'A polyphenol found in grape skin and similar plants. It defends against oxidative stress for aging and dull tone.',
     pairs: ['Vitamin C', 'Vitamin E'],
@@ -9616,6 +9722,7 @@ var ANTIOX = [
   {
     id: 'astaxanthin', name: 'Astaxanthin', en: 'Astaxanthin',
     role: "An antioxidant supporting ingredient — it does not replace sunscreen",
+    key: 'Antioxidant support',
     for: 'Aging · photoaging',
     desc: 'A carotenoid from marine microalgae that supports the skin against oxidative stress as an antioxidant. It does not replace sunscreen.',
     pairs: ['Vitamin E', 'Squalane'],
@@ -9625,6 +9732,7 @@ var ANTIOX = [
   {
     id: 'catechin', name: 'Green tea catechin', en: 'Green Tea Catechin',
     role: "Green tea's signature polyphenol against environment and breakouts",
+    key: 'Breakout defense',
     for: 'Oily · breakout-prone · aging',
     desc: 'The signature green tea polyphenol. It defends against environmental stress and breakouts and helps oil condition.',
     pairs: ['Niacinamide', 'Panthenol'],
