@@ -6836,6 +6836,114 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
 }
 .combo-note + .combo-note { margin-top: 4px; }
 
+/* 2026-12-21 각 줄 「자세히 보기」 — 그 성분·역할에 맞는 추천 제품을 아래로 펼칩니다.
+   버튼은 44px 이상 터치 영역, 펼친 제품은 기존 .shop-a / .shop-cmp / .shop-desc 모양을 그대로 씁니다. */
+.combo-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.combo-more-btn:active { transform: translateY(1px); }
+.combo-more-btn.on { background: var(--accent-soft); }
+.combo-more-ico { font-style: normal; font-size: calc(11px * var(--fs)); }
+.combo-prods-wrap { margin-top: 7px; }
+.combo-prods {
+  padding: 8px 9px 9px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.cp-head {
+  margin: 0 0 2px;
+  font-family: var(--round);
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.cp-otc-note {
+  display: block;
+  margin-top: 1px;
+  font-weight: 500;
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.4;
+  color: var(--muted);
+}
+.cp-note {
+  margin: 4px 0 2px;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.cp-item { margin-top: 6px; }
+.cp-item > .shop-cmp,
+.cp-item > .shop-a { margin-top: 0; }
+.cp-item .shop-desc {
+  margin-top: 4px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.45;
+}
+.cp-otc {
+  padding: 7px 9px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+.cp-otc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+.cp-otc-k {
+  flex: none;
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: calc(8.5px * var(--fs));
+  font-weight: 700;
+  line-height: 1.6;
+}
+.cp-otc-name {
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.cp-otc-ing,
+.cp-otc-key,
+.cp-otc-warn {
+  margin: 2px 0 0;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.cp-otc-ing { color: var(--ink); }
+.cp-otc-key { color: var(--muted); }
+.cp-otc-warn { color: var(--red); }
+
 @media (max-width: 359px) {
   .combo-top { padding: 10px 12px 11px; }
   .combo-keys { padding: 9px 12px 10px; }
