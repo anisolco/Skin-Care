@@ -152,6 +152,14 @@ var ISG_UI = {
       rulesAria: '연고 사용 원칙',
       bansH: '같이 쓰면 피하는 게 좋은 조합',
       banOn: '이 연고',
+      /* 1단계 검색창 · 검색 결과 (2026-12-22 사용자 요청) */
+      searchPh: '성분 또는 연고 검색 (예: 판테놀, 레티놀)',
+      searchAria: '성분 또는 연고 이름 검색',
+      searchClear: '검색어 지우기',
+      searchCount: '검색 결과 {n}개',
+      searchEmpty: '일치하는 성분이나 연고가 없어요',
+      searchEmptySub: '다른 이름이나 성분명으로 검색해 보세요. (예: 판테놀, 레티놀, 무피로신)',
+      backSearch: '← 검색 결과로',
       foot: '연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.'
     },
     legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
@@ -298,6 +306,15 @@ var ISG_UI = {
       rulesAria: 'How to use ointments',
       bansH: 'Pairs to keep apart',
       banOn: 'This one',
+      /* search box and results on step 1 (2026-12-22) */
+      searchPh: 'Search ingredient or ointment (e.g. Panthenol)',
+      searchAria: 'Search ingredient or ointment name',
+      searchClear: 'Clear search',
+      searchCount: '{n} results',
+      searchCountOne: '{n} result',
+      searchEmpty: 'No matching ingredients or ointments',
+      searchEmptySub: 'Try another name or ingredient (e.g. Panthenol, Retinol, Mupirocin).',
+      backSearch: '← Back to results',
       foot: 'Ointments and patches are OTC medicines; ingredients are skincare. Check before layering them.'
     },
     legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },

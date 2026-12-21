@@ -36,6 +36,8 @@
     q1cat: '',       /* Q1에서 열어 둔 카테고리 id ('' = 다섯 카테고리 첫 화면) */
     tbl: '',          /* 연고·성분표 탭에서 고른 1차 카테고리 ('' = 8개 버튼만 있는 1단계) */
     toint: '',        /* 연고·성분표 탭에서 고른 연고 id ('' = 아직 안 고름) */
+    tblQ: '',         /* 연고·성분표 1단계 검색어 (2026-12-22) */
+    tblSrc: '',       /* 검색 결과에서 상세로 들어오면 'search' — 뒤로가기가 검색 결과로 돌아감 */
     saved: [],       /* 이번 고민 질문에서 오늘 기록에 저장한 결과 id들 */
     viewDate: '',    /* 달력·루틴 체크리스트에서 보고 있는 날짜 ('' = 오늘) */
     calM: '',        /* 달력에서 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
@@ -5846,14 +5848,220 @@
   function tblClearSel() {
     S.toint = '';
     for (var i = 0; i < TBL_KEYS.length; i++) S[TBL_KEYS[i]] = '';
+    S.tblSrc = '';
+  }
+
+  /* ---------------- 연고·성분표 검색 (2026-12-22 사용자 요청) ----------------
+     1단계 화면 맨 위의 검색창에서 화장품 성분 54종과 약국 연고 전체를 한 번에 찾습니다.
+     공백·기호·대소문자를 무시한 부분 일치로 이름 → 영문/INCI → 별칭·약어 → 핵심 역할 →
+     소속 카테고리 순으로 가까운 결과를 위에 둡니다. */
+
+  /* 데이터에 없는 통용 이름·약어 — id 기준이라 한국어·영어 화면 모두에서 찾을 수 있습니다 */
+  var TBL_ALIAS = {
+    ha: ['히알루론', '히아루론산', 'hyaluron', 'hyaluronate', 'HA'],
+    glycerin: ['글리세롤', 'glycerol'],
+    panthenol: ['덱스판테놀', 'dexpanthenol', '판토텐산', '비타민 B5', 'vitamin B5', 'B5'],
+    betaglucan: ['베타 글루칸', 'beta glucan'],
+    urea: ['요소', '카바마이드', 'carbamide'],
+    sodiumpca: ['소듐 피씨에이', 'PCA'],
+    trehalose: ['트레할로스'],
+    propanediol: ['프로판디올'],
+    butyleneglycol: ['부틸렌 글라이콜', 'butylene glycol'],
+    ceramide: ['세라마이드'],
+    cholesterol: ['콜레스테롤'],
+    fattyacids: ['지방산', 'fatty acid'],
+    squalane: ['스쿠알렌', 'squalene'],
+    shea: ['시어 버터', 'shea'],
+    phytosphingosine: ['피토스핑고신'],
+    petrolatum: ['바세린', 'vaseline', 'petroleum jelly'],
+    mineraloil: ['미네랄 오일', '광물유'],
+    dimethicone: ['디메티콘', '실리콘 오일', 'silicone oil'],
+    vitaminc: ['아스코빅애씨드', '아스코르빅애씨드', 'ascorbic acid', 'ascorbyl', '비타민C'],
+    niacinamide: ['나이아신', '니코틴산아미드', 'nicotinamide', '비타민 B3', 'vitamin B3', 'B3'],
+    arbutin: ['알부틴', 'alpha arbutin'],
+    tranexamic: ['트라넥삼산', 'tranexamic', 'TXA'],
+    azelaic: ['아젤라익애씨드', '아젤라산', '아젤라익', 'azelaic'],
+    kojic: ['코직산', 'kojic'],
+    glutathione: ['글루타치온', 'L-glutathione'],
+    bisabolol: ['비사보롤', '알파비사보롤', 'alpha-bisabolol'],
+    butylresorcinol: ['부틸레조시놀', '4-부틸레조시놀', 'butylresorcinol'],
+    retinol: ['비타민 A', 'vitamin A', '비타민A'],
+    retinal: ['레티날데하이드', 'retinaldehyde'],
+    retinylp: ['레티닐 팔미테이트', 'retinyl palmitate'],
+    peptide: ['펩타이드'],
+    adenosine: ['아데노신'],
+    bakuchiol: ['바쿠치올'],
+    vitamine: ['토코페롤', 'tocopherol', '비타민E', 'vitamin E'],
+    ferulic: ['페룰릭산', '페룰산'],
+    salicylic: ['살리실산', '살리실릭산', 'BHA', 'beta hydroxy acid'],
+    glycolic: ['글리콜산', '글라이콜산', 'AHA', 'alpha hydroxy acid'],
+    lactic: ['젖산', '락틱산', 'AHA', 'alpha hydroxy acid'],
+    mandelic: ['만델릭산', 'AHA', 'alpha hydroxy acid'],
+    pha: ['폴리하이드록시산', '글루코노락톤', 'gluconolactone'],
+    lha: ['카프릴로일살리실산', 'capryloyl salicylic acid'],
+    centella: ['병풀', '시카', 'cica', 'centella'],
+    madecassoside: ['시카', 'cica'],
+    asiaticoside: ['시카', 'cica'],
+    allantoin: ['알란토인'],
+    greentea: ['녹차', '그린티', 'green tea'],
+    oatmeal: ['귀리', '오트', 'oat', 'oatmeal'],
+    aloe: ['알로에'],
+    licorice: ['감초', 'licorice'],
+    q10: ['코엔자임', '코엔자임Q10', 'coenzyme', 'CoQ10', '유비퀴논', 'ubiquinone'],
+    resveratrol: ['레스베라트롤'],
+    astaxanthin: ['아스타잔틴'],
+    catechin: ['카테킨', 'EGCG']
+  };
+
+  /* 공백·기호·대소문자를 무시하고 맞추기 위한 정규화 (한국어·영어 모두) */
+  function tblNorm(v) {
+    return String(v === undefined || v === null ? '' : v).toLowerCase()
+      .replace(/[\s\u00B7\-_.,\/\\()+%~·•'"‘’“”:;]+/g, '');
+  }
+
+  function tblQn() { return tblNorm(S.tblQ); }
+
+  /* 문자열 하나가 검색어를 담고 있으면 0에 가까운 점수, 없으면 99 */
+  function tblHit(q, text, base) {
+    var n = tblNorm(text);
+    if (!n) return 99;
+    var at = n.indexOf(q);
+    if (at === -1) return 99;
+    if (at === 0) return base + (n.length === q.length ? 0 : 1);
+    return base + 2;
+  }
+
+  function tblIngScore(q, cat, h) {
+    var best = tblHit(q, h.name, 0), n, i;
+    n = tblHit(q, h.en, 3); if (n < best) best = n;
+    n = tblHit(q, h.id, 6); if (n < best) best = n;
+    var al = TBL_ALIAS[h.id];
+    if (al) for (i = 0; i < al.length; i++) { n = tblHit(q, al[i], 6); if (n < best) best = n; }
+    n = tblHit(q, h.key, 9); if (n < best) best = n;
+    if (cat) {
+      /* 카테고리 이름 끝의 '성분'은 모든 곳에 붙어 있어 빼고 맞춥니다 */
+      n = tblHit(q, String(cat.label || '').replace(/\s*성분\s*$/, '').replace(/\s*ingredients\s*$/i, ''), 12);
+      if (n < best) best = n;
+      n = tblHit(q, cat.hint, 14); if (n < best) best = n;
+    }
+    return best;
+  }
+
+  function tblOintScore(q, o) {
+    var best = tblHit(q, o.name, 0), n, i, j, alts = o.altOint || [];
+    n = tblHit(q, o.ing, 3); if (n < best) best = n;
+    n = tblHit(q, o.id, 6); if (n < best) best = n;
+    for (i = 0; i < alts.length; i++) {
+      n = tblHit(q, alts[i].same, 8); if (n < best) best = n;
+      var names = alts[i].names || [];
+      for (j = 0; j < names.length; j++) { n = tblHit(q, names[j], 7); if (n < best) best = n; }
+    }
+    n = tblHit(q, o.when, 11); if (n < best) best = n;
+    n = tblHit(q, o.key, 12); if (n < best) best = n;
+    n = tblHit(q, o.cls, 14); if (n < best) best = n;
+    return best;
+  }
+
+  /* 검색 결과 — 성분(7개 카테고리)과 연고를 한 목록에 모아 가까운 순으로 */
+  function tblSearchList(q) {
+    var out = [], i, k, ord = 0;
+    if (!q) return out;
+    for (k = 0; k < TBL_KEYS.length; k++) {
+      var key = TBL_KEYS[k], cat = tblCat(key);
+      if (key === 'oint') {
+        for (i = 0; i < OINTMENTS.length; i++) {
+          var o = OINTMENTS[i], os = tblOintScore(q, o);
+          if (os < 99) out.push({ kind: 'oint', key: 'oint', id: o.id, name: o.name, sub: o.ing || '', note: o.key || '', rx: !!o.rx, cat: cat, score: os, ord: ord++ });
+        }
+      } else {
+        var arr = tblArr(key);
+        for (i = 0; i < arr.length; i++) {
+          var h = arr[i], is = tblIngScore(q, cat, h);
+          if (is < 99) out.push({ kind: 'ing', key: key, id: h.id, name: h.name, sub: h.en || '', note: h.key || h.role || '', rx: false, cat: cat, score: is, ord: ord++ });
+        }
+      }
+    }
+    out.sort(function (a, b) { return (a.score - b.score) || (a.ord - b.ord); });
+    return out;
+  }
+
+  function tblFind(key, id) {
+    var i, arr;
+    if (key === 'oint') {
+      for (i = 0; i < OINTMENTS.length; i++) if (OINTMENTS[i].id === id) return OINTMENTS[i];
+      return null;
+    }
+    arr = tblArr(key);
+    for (i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+
+  var TBL_ICO_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6 20 20"/></svg>';
+
+  /* 1단계 맨 위 검색창 — X 버튼은 검색어가 있을 때만 보입니다 */
+  function tblSearchBoxHtml() {
+    var t = UI.tbl || {}, q = S.tblQ || '';
+    return '<div class="tblsearch" role="search">' +
+      '<span class="tblsearch-ico" aria-hidden="true">' + TBL_ICO_SEARCH + '</span>' +
+      '<input id="tblSearch" class="tblsearch-in" type="text" inputmode="search" enterkeyhint="search"' +
+      ' autocomplete="off" autocapitalize="off" spellcheck="false"' +
+      ' aria-label="' + esc(t.searchAria || t.searchPh || '') + '"' +
+      ' placeholder="' + esc(t.searchPh || '') + '" value="' + esc(q) + '">' +
+      '<button type="button" id="tblSearchX" class="tblsearch-x" data-act="tbl-q-clear"' +
+      ' aria-label="' + esc(t.searchClear || '') + '"' + (q ? '' : ' hidden') + '>×</button>' +
+      '</div>';
+  }
+
+  /* 검색 결과 카드 한 장 — 성분은 소속 카테고리, 연고는 '연고'(처방이면 전문의약품 표시) */
+  function tblResRow(r) {
+    var t = UI.tbl || {}, over = r.cat ? r.cat.label : '';
+    if (r.kind === 'oint' && r.rx) over = (over || '') + (over ? ' · ' : '') + (t.rxTag || '');
+    return '<button type="button" class="tblres-row' + (r.rx ? ' rx' : '') + '" data-act="tbl-res"' +
+      ' data-val="' + esc(r.key + ':' + r.id) + '"' +
+      ' aria-label="' + esc(r.name + ' — ' + r.note) + '">' +
+      '<span class="tblres-main">' +
+      (over ? '<span class="tblres-cat">' + esc(over) + '</span>' : '') +
+      '<span class="tblres-t"><b>' + esc(r.name) + '</b>' + (r.sub && tblNorm(r.sub) !== tblNorm(r.name) ? '<em>' + esc(r.sub) + '</em>' : '') + '</span>' +
+      (r.note ? '<span class="tblres-k">' + esc(r.note) + '</span>' : '') +
+      '</span>' +
+      '<span class="tblres-go" aria-hidden="true">' + CHEV + '</span>' +
+      '</button>';
+  }
+
+  function tblSearchOutHtml(qn) {
+    var t = UI.tbl || {}, list = tblSearchList(qn), out = [], i;
+    if (!list.length) {
+      return '<div class="tblres-empty" role="status">' +
+        '<p class="tblres-empty-t">' + esc(t.searchEmpty || '') + '</p>' +
+        '<p class="tblres-empty-s">' + esc(t.searchEmptySub || '') + '</p>' +
+        '</div>';
+    }
+    out.push('<p class="tblres-count" role="status">' + esc(lvFill((list.length === 1 && t.searchCountOne) ? t.searchCountOne : (t.searchCount || '{n}'), ['n', list.length])) + '</p>');
+    out.push('<div class="tblres">');
+    for (i = 0; i < list.length; i++) out.push(tblResRow(list[i]));
+    out.push('</div>');
+    return out.join('');
+  }
+
+  /* 검색어가 바뀔 때 — 입력창은 그대로 두고 결과 영역과 카테고리 목록만 바꿉니다 */
+  function tblSearchPaint() {
+    if (typeof document === 'undefined' || !document.getElementById) return;
+    var qn = tblQn(), out = document.getElementById('tblSearchOut'),
+        cats = document.getElementById('tblCatsWrap'), x = document.getElementById('tblSearchX');
+    if (cats) { if (qn) cats.setAttribute('hidden', ''); else cats.removeAttribute('hidden'); }
+    if (x) { if (S.tblQ) x.removeAttribute('hidden'); else x.setAttribute('hidden', ''); }
+    if (!out) return;
+    if (qn) { out.innerHTML = trHtml(tblSearchOutHtml(qn)); out.removeAttribute('hidden'); }
+    else { out.innerHTML = ''; out.setAttribute('hidden', ''); }
   }
 
   function tblBackHtml(withList) {
     var t = UI.tbl || {};
     /* 2단계 — 전체 카테고리 버튼은 상단 대신 화면 오른쪽 아래 플로팅 버튼으로 (2026-12-20 사용자 요청) */
     if (!withList) return '';
+    var fromSearch = S.tblSrc === 'search' && !!tblQn();
     return '<div class="tblnav">' +
-      '<button type="button" class="tblback" data-act="tbl-back">' + esc(t.backList) + '</button>' +
+      '<button type="button" class="tblback" data-act="tbl-back">' + esc(fromSearch ? (t.backSearch || t.backList) : t.backList) + '</button>' +
       '<button type="button" class="tblback" data-act="tbl-home">' + esc(t.backCats) + '</button>' +
       '</div>';
   }
@@ -6049,7 +6257,11 @@
       '</header>');
 
     if (!key) {
-      out.push('<section class="tblsec">' + tblCatsHtml() + '</section>');
+      var qn = tblQn();
+      out.push('<section class="tblsec">' + tblSearchBoxHtml() +
+        '<div id="tblSearchOut" class="tblsearch-out"' + (qn ? '' : ' hidden') + '>' + (qn ? tblSearchOutHtml(qn) : '') + '</div>' +
+        '<div id="tblCatsWrap"' + (qn ? ' hidden' : '') + '>' + tblCatsHtml() + '</div>' +
+        '</section>');
     } else if (key === 'oint') {
       var o = S.toint ? ointById(S.toint) : null;
       out.push('<section class="tblsec' + (o ? '' : ' has-fab') + '">' + (o ? tblOintDetailHtml(o) : tblOintListHtml()) + '</section>');
@@ -6754,8 +6966,8 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
-    /* 연고·성분표 탭은 늘 8개 카테고리 첫 화면에서 시작합니다 (2026-12-17) */
-    if (tab === 'table') { S.tbl = ''; tblClearSel(); }
+    /* 연고·성분표 탭은 늘 8개 카테고리 첫 화면에서 시작합니다 (2026-12-17) · 검색어도 비웁니다 (2026-12-22) */
+    if (tab === 'table') { S.tbl = ''; S.tblQ = ''; tblClearSel(); }
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
     render();
   }
@@ -6950,6 +7162,26 @@
       }
       return;
     }
+    /* 1단계 검색 결과 → 그 성분·연고의 3단계 상세로 바로 (2026-12-22) */
+    if (act === 'tbl-res') {
+      var rs = String(val || '').split(':');
+      if (rs.length === 2 && TBL_KEYS.indexOf(rs[0]) > -1 && tblFind(rs[0], rs[1])) {
+        tblClearSel();
+        S.tbl = rs[0];
+        if (rs[0] === 'oint') S.toint = rs[1]; else S[rs[0]] = rs[1];
+        S.tblSrc = 'search';
+        render();
+      }
+      return;
+    }
+    /* 검색창 X 버튼 — 검색어를 지우고 카테고리 목록으로 (화면 전체를 다시 그리지 않음) */
+    if (act === 'tbl-q-clear') {
+      S.tblQ = '';
+      var qbox = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('tblSearch') : null;
+      if (qbox) { qbox.value = ''; try { qbox.focus(); } catch (e) { /* ignore */ } }
+      tblSearchPaint();
+      return;
+    }
     /* 2단계 목록에서 연고 하나 고르기 → 3단계 상세 */
     if (act === 'tbl-oint') {
       if (val) {
@@ -6959,17 +7191,25 @@
       }
       return;
     }
-    /* 3단계 → 같은 카테고리 목록으로 */
+    /* 3단계 → 같은 카테고리 목록으로 (검색에서 들어왔으면 검색 결과로 돌아감, 2026-12-22) */
     if (act === 'tbl-back') {
       var bk = tblKey();
+      if (bk && S.tblSrc === 'search' && tblQn()) {
+        S.tbl = '';
+        tblClearSel();
+        render();
+        return;
+      }
       S.toint = '';
       if (bk) S[bk] = '';
+      S.tblSrc = '';
       render();
       return;
     }
-    /* 2·3단계 → 8개 카테고리 처음 화면으로 */
+    /* 2·3단계 → 8개 카테고리 처음 화면으로 (검색어도 비움) */
     if (act === 'tbl-home') {
       S.tbl = '';
+      S.tblQ = '';
       tblClearSel();
       render();
       return;
@@ -7085,6 +7325,8 @@
   function onInput(e) {
     var t = e && e.target;
     if (t && t.id === 'kitNew') S.kitDraft = t.value || '';
+    /* 연고·성분표 검색 — 글자가 바뀔 때마다 결과를 바로 갱신 (2026-12-22) */
+    if (t && t.id === 'tblSearch') { S.tblQ = t.value || ''; tblSearchPaint(); }
   }
 
   function onKey(e) {
