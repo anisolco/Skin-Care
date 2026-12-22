@@ -3837,9 +3837,10 @@ var ANTIOX = [
    (앞에서부터, 카드의 대표 상품과 같은 제품이면 다음 후보), why = 왜 함께 쓰면 시너지가
    나는지 두 줄, hydTxt/moTxt = 루틴의 `수분 세럼`·`보습 크림` 표기에 붙는 증상별 제형
    힌트입니다. cleanser 는 얼굴 고민 카드에만 붙고, 세안제 자체를 고르는 결과(kind 'wash')와
-   바디·두피·헤어·눈가 고민에는 붙지 않습니다(app.js synCleanserAllow). */
+   바디·두피·헤어·눈가 고민에는 붙지 않습니다(app.js synCleanserAllow).
+   2026-12-23 — `함께 쓰면 시너지 나는 기본 기초` 제목·별도 카드를 없애고, 각 고민 카드 안
+   기본 기초 줄로만 보여 줍니다 (title 없음). */
 var SYNERGY = {
-  title: '함께 쓰면 시너지 나는 기본 기초',
   groups: [
     {
       key: 'trouble', name: '트러블 · 좁쌀 · 지성 · 모공',
@@ -10151,9 +10152,9 @@ var ANTIOX = [
    ids in order (one already shown as the card's own pick is skipped), why = two lines on why the
    set helps, hydTxt/moTxt = the formulation hint added to the routine step names. The cleanser
    slot only appears on face concerns — never on the cleanser-picking cards (kind 'wash') or on
-   body, scalp, hair and eye concerns. */
+   body, scalp, hair and eye concerns.
+   2026-12-23 — the heading card is gone; the base routine rows appear inside each concern card only. */
 var SYNERGY = {
-  title: 'Synergy Base Care',
   groups: [
     {
       key: 'trouble', name: 'Breakouts · whiteheads · oil · pores',
