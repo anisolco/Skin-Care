@@ -1955,8 +1955,9 @@
       sorted.map(function (o, i) {
         /* 판매처가 하나뿐이면 '최저가'를 붙이지 않습니다 (2026-12-12) */
         /* 영어 아마존은 가격·용량·사은품이 없어 한 줄이 비므로, 제품명을 그 줄에 널습니다 */
+        /* iHerb 행은 가격을 넣지 않아(로케일·할인마다 달라서) 비지 않게 제품명을 그 줄에 널습니다 (2026-12-23) */
         return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)),
-          !compact || LANG === 'en');
+          !compact || LANG === 'en' || o.market === 'iherb');
       }).join('') + '</div>';
   }
 
