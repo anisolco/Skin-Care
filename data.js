@@ -3847,7 +3847,7 @@ var SYNERGY = {
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
-        '살리실산·벤조일퍼옥사이드·아젤라산은 피지를 줄이는 대신 수분까지 빼앗아요.',
+        '살리실산·벤조일퍼옥사이드처럼 피지를 줄이는 성분은 수분까지 빼앗기 쉬워요.',
         '약산성 폼으로 30초만 씻고 수분 세럼을 채운 뒤 젤크림으로 얇게 덮어요.'
       ],
       cleanser: [
@@ -10161,7 +10161,7 @@ var SYNERGY = {
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
-        'Salicylic acid, benzoyl peroxide and azelaic acid cut oil — and take water with it.',
+        'Salicylic acid and benzoyl peroxide cut oil — and can strip water at the same time.',
         'Wash 30 seconds with a low-pH foam, refill with a hydrating serum, seal with a gel cream.'
       ],
       cleanser: [

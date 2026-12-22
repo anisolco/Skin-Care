@@ -2344,7 +2344,8 @@
       '</ul></details>';
   }
 
-  function shopBlock(links, title, diffHtml, r) {
+  /* extraHtml — 대표 상품 아래에 같은 카드 안으로 이어 붙일 내용(시너지 기본 기초 서브 카드, 2026-12-23) */
+  function shopBlock(links, title, diffHtml, r, extraHtml) {
     if (!links || !links.length) return '';
     var head = title || UI.shop.titleFallback;
     var isRank = !!(r && (r.kind === 'inner' || r.kind === 'tool'));
@@ -2365,6 +2366,7 @@
       '<h2 class="shop-h">' + esc(head) + '</h2></div>' +
       body +
       (cmpOn ? '' : (diffHtml || '')) +
+      (extraHtml || '') +
       '</section>';
   }
 
@@ -2541,9 +2543,14 @@
       '<b class="syn-ing">' + esc(ing) + '</b></p>';
   }
 
-  /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 (opts.allow 는 자리별 on/off) */
+  /* 블록 하나 — 묶음이 여럿이면 묶음 이름을 붙여 차례로 (opts.allow 는 자리별 on/off)
+     2026-12-23 사용자 요청: 따로 떨어져 있던 시너지 박스를 위 추천 안으로 합칩니다.
+     opts.inline 이면 바깥 <section> 없이 하단 서브 카드(.syn.syn-sub)만 돌려줘
+     단일 결과의 대표 상품 카드(shopBlock)와 복합 결과의 `고민별 추천`(<section class="mix">) 안에
+     이어 붙이고, 같은 제품은 takenIds 로 걸러 한 화면에 두 번 나오지 않게 합니다. */
   function synergyBlockHtml(groups, takenIds, limit, opts) {
     var taken = {}, rows = [], name, items, i, max = limit || 9, allow = (opts && opts.allow) || null;
+    var inline = !!(opts && opts.inline);
     for (i = 0; i < (takenIds || []).length; i++) taken[takenIds[i]] = true;
     for (i = 0; i < (groups || []).length && rows.length < max; i++) {
       items = synergyItems(groups[i], taken, allow);
@@ -2560,6 +2567,11 @@
           '<div class="shop-row">' + shopAnchorShort(it.link) + shopDescHtml(it.link) + '</div>' +
           '</div>';
       }).join('');
+    }
+    if (inline) {
+      return '<div class="syn syn-sub" role="group" aria-label="' + esc(synTitle()) + '">' +
+        '<div class="syn-head">' +
+        '<h3 class="syn-h">' + esc(synTitle()) + '</h3></div>' + body + '</div>';
     }
     return '<section class="shop syn" aria-label="' + esc(synTitle()) + '">' +
       '<div class="shop-head">' +
@@ -4355,11 +4367,15 @@
        화면 아래 대표 상품 블록을 또 붙이지 않습니다 (2026-12-17). */
     var selfCompare = (r.id === 'body-dry-wash' && BODY_WASH);
     var shops = selfCompare ? [] : shopLinksForResult(r);
-    out.push(shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r));
-    /* 그 증상·성분과 함께 쓰면 시너지 나는 세안제 + 수분 세럼 + 보습 크림 (대표 상품과 겹치지 않게) */
+    /* 그 증상·성분과 함께 쓰면 시너지 나는 기본 기초(세안·토너·세럼·크림) — 대표 상품과 겹치지 않게
+       골라, 떨어진 박스로 두지 않고 같은 대표 상품 카드 안에 이어 붙입니다 (2026-12-23 사용자 요청). */
+    var synAllow = synCleanserAllow([r]);
     var synHtml = (r.status === 'alert' || selfCompare) ? '' : synergyBlockHtml(synergiesFor(r),
-      shops.map(function (l) { return l.id; }), null, { allow: synCleanserAllow([r]) });
-    out.push(synHtml);
+      shops.map(function (l) { return l.id; }), null, { allow: synAllow, inline: true });
+    var shopHtml = shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r, synHtml);
+    if (shopHtml) out.push(shopHtml);
+    /* 대표 상품 링크가 없어 카드가 비면 시너지만 따로(같은 .shop 모양) */
+    else if (synHtml) out.push(synergyBlockHtml(synergiesFor(r), [], null, { allow: synAllow }));
     /* 아래쪽 — 충돌 주의 · 홈케어 (성분·연고·상품보다 뒤)
        2026-12-17 사용자 요청으로 결과 화면의 아침 · 저녁 루틴은 그리지 않습니다. */
     out.push(warnBadgeHtml([item]));
@@ -4615,6 +4631,39 @@
       '<p class="cp-head">' + esc(comboPick('이 단계 추천 제품', 'Recommended for this step')) +
       (otcN ? '<span class="cp-otc-note">' + esc(comboPick('약국 일반의약품은 쇼핑 링크를 붙이지 않아요', 'OTC medicines have no shopping link')) + '</span>' : '') +
       '</p>' + altNote + items + '</div>';
+  }
+
+  /* 복합 고민 통합 루틴의 단계별 추천 제품(「자세히 보기」 패널)에 실제로 그려지는 SHOP_LINKS id.
+     2026-12-23 — 아래 `고민별 추천` 의 시너지 기본 기초가 위 통합 루틴과 같은 제품을 또 보여 주지
+     않도록, comboProdsHtml 과 같은 규칙(줄마다 최대 3개 · alt-bright 확장 · 약국 연고는 링크 없음)으로
+     그려지는 제품 id 만 추립니다. */
+  function comboShownShopIds(list) {
+    var co = comboRoutine(list), out = [], seen = {}, i, j, s, l, ln, prods, count, tok, lk, rem;
+    if (!co) return out;
+    for (s = 0; s < co.steps.length; s++) {
+      for (l = 0; l < co.steps[s].lines.length; l++) {
+        ln = co.steps[s].lines[l];
+        prods = (ln && ln.prods && ln.prods.length) ? ln.prods : comboKeyShops(ln && ln.keys);
+        count = 0;
+        for (i = 0; prods && i < prods.length && count < 3; i++) {
+          tok = prods[i];
+          if (tok === 'alt-bright') {
+            rem = 3 - count;
+            for (j = 0; j < COMBO_BRIGHT_ALT.length && rem > 0; j++) {
+              lk = shopById(COMBO_BRIGHT_ALT[j]);
+              if (!lk || seen[lk.id]) continue;
+              seen[lk.id] = true; out.push(lk.id); count++; rem--;
+            }
+            continue;
+          }
+          if (tok.indexOf('otc:') === 0) { count++; continue; }
+          lk = shopById(tok);
+          if (!lk || seen[lk.id]) continue;
+          seen[lk.id] = true; out.push(lk.id); count++;
+        }
+      }
+    }
+    return out;
   }
 
   function comboHighlights(steps) {
@@ -5193,13 +5242,9 @@
       '</section>');
 
     /* ② 고민별 추천 — 카드마다 그 고민의 인기 제품 2개 + 차이 (mixShopHtml)
-       2026-12-17 사용자 요청으로 복합 해결책의 아침 · 저녁 루틴은 그리지 않습니다. */
-    out.push('<section class="mix">' +
-      '<h2 class="mix-h">고민별 추천</h2>' +
-      list.map(mixCard).join('') +
-      '</section>');
-
-    /* ③-1 함께 쓰면 시너지 나는 기본 기초 — 고른 얼굴 고민을 합쳐 한 번만 */
+       2026-12-17 사용자 요청으로 복합 해결책의 아침 · 저녁 루틴은 그리지 않습니다.
+       2026-12-23 사용자 요청: 함께 쓰면 시너지 나는 기본 기초를 이 섹션 안 마지막 서브 카드로 합치고,
+       고민별 카드와 복합 고민 통합 루틴(자세히 보기 제품)에 이미 나오는 제품은 건너뜁니다. */
     var faceIds = [], faceResults = [], seenId = {}, cardIds = [], ci2, rr2, pp2;
     for (ci2 = 0; ci2 < list.length; ci2++) {
       rr2 = resultById(list[ci2].id);
@@ -5210,11 +5255,18 @@
       pp2 = shopPair(rr2);
       for (var pi2 = 0; pi2 < pp2.length; pi2++) cardIds.push(pp2[pi2].id);
     }
-    /* 복합은 카드마다 제품이 이미 있어, 앞의 두 묶음(세안·세럼·크림 최대 여섯 개)만 붙입니다 */
+    /* 복합은 카드마다 제품이 이미 있어, 앞의 두 묶음(세안·토너·세럼·크림)만 붙입니다 */
+    var synTaken = cardIds.concat(comboShownShopIds(list));
     var synHtml = faceIds.length
-      ? synergyBlockHtml(synergyGroupsOf(faceIds), cardIds, 2, { allow: synCleanserAllow(faceResults) })
+      ? synergyBlockHtml(synergyGroupsOf(faceIds), synTaken, 2,
+        { allow: synCleanserAllow(faceResults), inline: true })
       : '';
-    out.push(synHtml);
+
+    out.push('<section class="mix">' +
+      '<h2 class="mix-h">고민별 추천</h2>' +
+      list.map(mixCard).join('') +
+      synHtml +
+      '</section>');
 
     /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */
     out.push(warnBadgeHtml(list));

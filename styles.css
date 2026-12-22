@@ -5602,8 +5602,8 @@ html[data-theme="dark"] {
 /* ---------------- 증상별 시너지 기본 기초 (2026-12-10)
    결과 카드의 `함께 쓰면 시너지 나는 기본 기초` — 왜 함께 쓰면 좋은지 한두 줄,
    그 아래 수분 세럼 · 보습 크림을 [작은 역할 이름 + 큰 성분명]으로 놓습니다.
-   2026-12-10 사용자 요청: 성분명을 작은 회색 알약이 아니라 크고 굵게. */
-.syn { border-style: dashed; }
+   2026-12-10 사용자 요청: 성분명을 작은 회색 알약이 아니라 크고 굵게.
+   2026-12-23 — 따로 떨어진 점선 박스(.syn { border-style: dashed })는 없앴습니다. */
 
 .syn-why {
   margin: 2px 0 2px;
@@ -7175,4 +7175,61 @@ html:not([data-theme]) .tblres-count { color: #8C4857; }
   font-weight: 700;
   letter-spacing: .02em;
   color: var(--accent);
+}
+
+/* ---------------- 2026-12-23 시너지 기본 기초 → 추천 섹션 안으로 통합 ----------------
+   예전에는 결과 화면 아래에 점선 박스(.shop.syn)로 따로 떨어져 있었는데,
+   이제 단일 결과는 대표 상품 카드(.shop) 안, 복합 결과는 「고민별 추천」(.mix) 안의
+   마지막 서브 카드(.syn-sub)로 이어 붙입니다. */
+.syn-sub {
+  margin-top: 12px;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+/* 복합 결과: 흰 추천 카드(.mix-i)들 아래 — 왼쪽 포인트 막대가 있는 연한 분홍 서브 카드 */
+.mix > .syn-sub {
+  margin-top: 3px;   /* .mix-i 의 margin-bottom 7px 과 겹쳐 7px 간격 */
+  padding: 11px 13px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.syn-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 5px;
+}
+.syn-h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--round);
+  font-size: calc(15.5px * var(--fs));
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.syn-h::before {
+  content: "";
+  flex: none;
+  align-self: flex-start;
+  width: 3px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+/* 대표 상품 카드 안: 카드 제목(16.5px)보다 한 단계 작게 */
+.shop > .syn-sub .syn-h { gap: 6px; font-size: calc(14.5px * var(--fs)); }
+.shop > .syn-sub .syn-h::before { width: 2.5px; }
+/* 서브 카드 안에서 묶음이 둘 이상이면 사이를 옅은 실선으로 나눕니다 */
+.syn-sub .syn-g:not(:first-of-type) {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--accent-line);
 }
