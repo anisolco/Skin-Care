@@ -1854,6 +1854,11 @@
       out.push({ market: 'oliveyoung', url: n.url, product: n.product, price: n.price, size: n.size,
         su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift, note: n.note });
     });
+    /* 2026-12-23 iHerb 제휴(Impact) — 딥링크는 data.js `ih`(url · product · note).
+       가격은 iHerb 로케일·할인마다 달라 data에 넣지 않습니다. */
+    if (l.ih) {
+      out.push({ market: 'iherb', url: l.ih.url, product: l.ih.product || l.product, price: l.ih.price, note: l.ih.note });
+    }
     return out;
   }
 
@@ -1901,7 +1906,8 @@
     var price = Number(o.price) || 0;
     var size = offerSizeText(o), unit = unitPrice(o);
     /* 아마존(영어판 대표 판매처)에는 사은품 비교가 없습니다 — `No gift` 줄을 그리지 않습니다 (2026-12-13) */
-    var showGift = !(LANG === 'en' && (o.market === 'coupang' || o.market === 'temu'));
+    /* iHerb 제휴 행에는 사은품 정보가 없어 그 줄을 그리지 않습니다 (2026-12-23) */
+    var showGift = o.market !== 'iherb' && !(LANG === 'en' && (o.market === 'coupang' || o.market === 'temu'));
     var gift = (o.gift === undefined) ? UI.shop.giftUnknown
       : (o.gift ? '🎁 ' + UI.shop.gift + ': ' + o.gift : UI.shop.giftNone);
     return '<a class="shop-a shop-a-row' + (isBest ? ' shop-a-best' : '') +
