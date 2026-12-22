@@ -6596,7 +6596,7 @@ RESULTS.push(
     how: ['세안 후 물기만 살짝 닦고 촉촉할 때 손으로 펴 바르기', '건조한 부위는 한 번 더 겹쳐 바르기', '흡수되면 크림으로 덮어 가두기'],
     bans: ['알코올 토너 · 각질 토너', '물기가 완전히 마른 뒤 늦게 바르기'],
     why: '장벽이 얇아진 날 각질·알코올 토너는 자극과 건조를 더해요',
-    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너는 피하세요. 2~4주 써도 그대로면 피부과 진료를 받으세요.',
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너·시트 마스크는 피하세요. 2~4주 써도 그대로면 피부과 진료를 받으세요.',
     am: [], pm: []
   },
   {
@@ -6612,7 +6612,7 @@ RESULTS.push(
     how: ['세안 후 가볍게 닦아 내거나 손으로 눌러 바르기', '살리실산 토너는 저녁에 주 2~3회부터', '다음 날 아침은 선크림 필수'],
     bans: ['알코올·멘톨이 앞쪽인 토너', '토너 패드로 매일 문질러 닦기'],
     why: '피지를 닦아내려 문지르면 각질층이 상해 오히려 기름이 더 올라와요',
-    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너는 피하세요. 살리실산 토너는 주 2~3회부터 시작하세요.',
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너·시트 마스크는 피하세요. 살리실산 토너는 주 2~3회부터 시작하세요.',
     am: [], pm: []
   },
   {
@@ -12346,7 +12346,7 @@ RESULTS.push(
     how: ['Pat off only the water and spread on damp skin', 'Add a second layer to very dry areas', 'Seal with a cream once it absorbs'],
     bans: ['Alcohol toners and acid toners', 'Waiting until the skin is fully dry'],
     why: 'Acid or alcohol toners add irritation and dryness when the barrier is thin',
-    tip: 'Itchy little bumps that keep coming back may be folliculitis - skip toner pads and milky toners and see a dermatologist first.',
+    tip: 'If it itches and rises in little bumps it may be folliculitis — skip toner pads, milky toners and sheet masks. See a dermatologist if it does not improve in 2-4 weeks.',
     am: [], pm: []
   },
   {
@@ -12362,7 +12362,7 @@ RESULTS.push(
     how: ['Swipe lightly or pat in after cleansing', 'Salicylic toner at night, starting 2-3 times a week', 'Sunscreen every morning after'],
     bans: ['Alcohol or menthol high on the list', 'Rubbing daily with toner pads'],
     why: 'Rubbing to wipe oil away damages the outer layer and makes oil come back faster',
-    tip: 'Itchy little bumps may be folliculitis - skip toner pads and milky toners. Start salicylic toner two or three nights a week.',
+    tip: 'If it itches and rises in little bumps it may be folliculitis — skip toner pads, milky toners and sheet masks. Start salicylic toner two or three nights a week.',
     am: [], pm: []
   },
   {
