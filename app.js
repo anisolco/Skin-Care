@@ -2026,6 +2026,8 @@
       '<span class="prc-fact"><span class="prc-k">' + esc(UI.shop.cmpDisclosed) + '</span>' + content + '</span>' +
       prcFact(UI.shop.cmpTexture, esc(p.texture));
     var lines =
+      (p.effect ? '<span class="prc-line prc-effect"><b>' + esc(UI.shop.cmpEffect) + '</b>' + esc(p.effect) + '</span>' : '') +
+      (p.feel ? '<span class="prc-line prc-feel"><b>' + esc(UI.shop.cmpFeel) + '</b>' + esc(p.feel) + '</span>' : '') +
       (p.avoid ? '<span class="prc-line prc-avoid"><b>' + esc(UI.shop.cmpAvoid) + '</b>' + esc(p.avoid) + '</span>' : '') +
       (p.pick ? '<span class="prc-line prc-pick"><b>' + esc(UI.shop.cmpPick) + '</b>' + esc(p.pick) + '</span>' : '');
 
@@ -2500,7 +2502,8 @@
   /* 묶음 하나의 제품 — 세안 → 수분 세럼 → 보습 크림 순서.
      taken 에 없는 첫 후보만 (없으면 그 자리는 비웁니다). allow[slot] === false 면 그 자리는 건너뜁니다. */
   function synergyItems(group, taken, allow) {
-    var out = [], slots = ['cleanser', 'serum', 'cream'], s, i, cands, link;
+    /* 2026-12-22 토너 칸 추가 — 세안 → 토너 → 세럼 → 크림 */
+    var out = [], slots = ['cleanser', 'toner', 'serum', 'cream'], s, i, cands, link;
     for (s = 0; s < slots.length; s++) {
       if (allow && allow[slots[s]] === false) continue;
       cands = group[slots[s]] || [];
@@ -2509,7 +2512,7 @@
         link = shopById(cands[i].id);
         if (!link) continue;
         taken[cands[i].id] = true;
-        out.push({ link: link, role: cands[i].role || '' });
+        out.push({ link: link, role: cands[i].role || '', eff: cands[i].eff || link.effect || '' });
         break;
       }
     }
@@ -2553,6 +2556,7 @@
       name = many ? '<p class="syn-g">' + esc(rows[i].g.name || '') + '</p>' : '';
       body += name + synWhyHtml(rows[i].g.why) + rows[i].items.map(function (it) {
         return '<div class="syn-item">' + synRoleHtml(it.role) +
+          (it.eff ? '<p class="syn-eff"><b>' + esc(UI.shop.effK) + '</b>' + esc(it.eff) + '</p>' : '') +
           '<div class="shop-row">' + shopAnchorShort(it.link) + shopDescHtml(it.link) + '</div>' +
           '</div>';
       }).join('');
@@ -4255,6 +4259,7 @@
     /* 2026-12-17 — 바디 건조함 · 바디워시는 네 영역 새 화면으로 */
     if (r.id === 'body-dry-wash' && BODY_WASH) return bodyWashResultHtml(r);
     if (r.kind === 'wash') return washResultHtml(r);
+    if (r.kind === 'toner') return tonerResultHtml(r);
     if (r.kind === 'cosmetics') return cosmeticsResultHtml(r);
     if (r.kind === 'eye') return eyeResultHtml(r);
     if (r.kind === 'hyd') return hydResultHtml(r);
@@ -4311,6 +4316,7 @@
     out.push(barHtml());
     out.push(doneCard());
     var isWash = r.kind === 'wash';
+    var isToner = r.kind === 'toner';
     var isCos = r.kind === 'cosmetics';
     var isEye = r.kind === 'eye';
     var isHyd = r.kind === 'hyd';
@@ -4326,6 +4332,7 @@
     out.push('<h1 class="qh">' + (isInner ? '이너뷰티는 이렇게 챙기세요'
       : isCos ? '화장품은 이렇게 고르세요'
       : isWash ? '세안제는 이렇게 고르세요'
+      : isToner ? '토너는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
       : isBW ? BODY_WASH.head
       : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
@@ -4333,6 +4340,7 @@
       ? '먹는 보조 · 식후 복용 · 과다 복용 주의'
       : isCos ? '릴스에서 고른 제품 · 바르는 법 · 피할 것을 한 장에 정리했어요.'
       : isWash ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
+      : isToner ? '지금 피부 상태에 맞춘 토너 제형 · 핵심 효과 · 성분 · 피할 것 · 사용 팁이에요.'
       : isEye ? '온찜질 · 눈꺼풀 위생 · 생활 케어가 중심이에요.'
       : isBW ? BODY_WASH.sub
       : isIng ? '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'
@@ -4809,37 +4817,64 @@
       : comboPick('BHA(살리실산 0.5%) 토너', 'BHA (0.5% salicylic) toner');
     var acidWhy = acidAct === 'pha' ? comboPick('각질을 부드럽게 녹여 결을 정돈해요', 'Gently loosens flakes and smooths texture')
       : comboPick('모공 속 피지·각질을 녹여 정돈해요', 'Dissolves sebum and dead skin inside pores');
-    var l2 = { combo: '', why: '', badges: [], keys: [], prods: [] };
+    var l2 = { combo: '', why: '', eff: '', badges: [], keys: [], prods: [] };
     var acidShown = false;
     var acidKey = acidAct === 'bha' ? 'salicylic' : acidAct;
     var acidProds = [COMBO_KEY_SHOP[acidKey] || 'bha'];
+    /* 2026-12-22 — 2단계 「토너 · 첫 수분」 추천 제품을 세럼이 아니라 실제 토너(SHOP_LINKS)로.
+       언어마다 있는 토너 id 가 달라서 LANG 으로 고릅니다. */
+    function comboList(ko, en) { return LANG === 'en' ? en : ko; }
+    var tonerHydProds = comboList(['butylene-glycol', 'toner-torriden-ha', 'toner-bringgreen-hyd'],
+      ['toner-dokdo', 'toner-isntree-ha', 'toner-haru-hyalu']);
+    var tonerSootheProds = comboList(['toner-anua-heartleaf', 'toner-numbuzin-toner', 'toner-skin1004-centella'],
+      ['toner-anua-heartleaf', 'toner-etude-soonjung', 'toner-skin1004-toning']);
+    var tonerOilyProds = comboList(['toner-bringgreen-teatree', 'toner-innisfree-bha', 'toner-paulas-bha'],
+      ['toner-cosrx-ahabha', 'toner-somebymi', 'toner-paulas-bha']);
+    var acidEff = acidAct === 'pha'
+      ? comboPick('묵은 각질 정돈 · 자극 적게', 'Loosens built-up flakes · gentle')
+      : comboPick('묵은 각질 정돈 · 모공 막힘 완화', 'Loosens built-up flakes · clears clogged pores');
     if (barrierBroken || soothing) {
-      l2.combo = comboPick('베타글루칸 + 판테놀 토너', 'Beta-glucan + panthenol toner');
+      l2.combo = comboPick('어성초·병풀 진정 토너', 'Heartleaf · centella calming toner');
       l2.why = comboPick('수분과 진정을 먼저 채워 장벽을 달래요', 'Hydrates and calms first to settle the barrier');
+      l2.eff = comboPick('열감·자극 진정 · 약산성 pH 정돈', 'Calms heat and irritation · balances pH');
       l2.badges = [badge('both')];
-      l2.keys = ['betaglucan', 'panthenol'];
-      l2.prods = ['butylene-glycol', 'betaglucan', 'panthenol'];
+      l2.keys = ['madecassoside', 'panthenol'];
+      l2.prods = tonerSootheProds.slice();
     } else if (dry || kinds.hyd) {
       l2.combo = comboPick('히알루론산 + 글리세린 토너', 'Hyaluronic acid + glycerin toner');
       l2.why = comboPick('세안 직후 수분을 먼저 끌어당겨요', 'Draws water in right after cleansing');
+      l2.eff = comboPick('세안 후 증발 막기 · 수분 길 열기', 'Stops moisture loss after cleansing · opens the water channel');
       l2.badges = [badge('both')];
       l2.keys = ['ha', 'glycerin'];
-      l2.prods = ['butylene-glycol', 'ha-serum', 'glycerin-serum'];
+      l2.prods = tonerHydProds.slice();
     } else if (acidOk) {
       l2.combo = acidName; l2.why = acidWhy; l2.badges = actBadges(acidAct, ['pm', 'every2']); acidShown = true;
+      l2.eff = acidEff;
       l2.keys = [acidKey];
       l2.prods = acidProds.slice();
     } else if (oily) {
-      l2.combo = comboPick('약산성 수분 토너', 'Low-pH hydrating toner');
+      l2.combo = comboPick('약산성 티트리·BHA 토너', 'Low-pH tea tree · BHA toner');
       l2.why = comboPick('수분을 먼저 채워 피지 분비를 줄여요', 'Replenishing water first helps curb oil');
+      l2.eff = comboPick('피지·유분 밸런스 · 가벼운 결 정돈', 'Balances oil · smooths light texture');
       l2.badges = [badge('both')];
-      l2.prods = ['butylene-glycol', 'ha-serum', 'betaglucan'];
+      l2.prods = tonerOilyProds.slice();
     } else {
       l2.combo = comboPick('히알루론산 + 판테놀 토너', 'Hyaluronic acid + panthenol toner');
       l2.why = comboPick('첫 수분을 채워 다음 단계 흡수를 도와요', 'First moisture helps the next steps absorb');
+      l2.eff = comboPick('세안 후 증발 막기 · 수분 길 열기', 'Stops moisture loss after cleansing · opens the water channel');
       l2.badges = [badge('both')];
       l2.keys = ['ha', 'panthenol'];
-      l2.prods = ['butylene-glycol', 'ha-serum', 'panthenol'];
+      l2.prods = tonerHydProds.slice();
+    }
+    /* 토너 가이드 결과를 함께 골랐으면 그 상태의 토너 3종과 효과를 2단계에 그대로 올립니다 */
+    if (!acidShown) {
+      for (i = 0; i < face.length; i++) {
+        if (face[i].kind === 'toner' && face[i].shopIds && face[i].shopIds.length) {
+          l2.prods = face[i].shopIds.slice();
+          if (face[i].effect) l2.eff = face[i].effect;
+          break;
+        }
+      }
     }
     if (barrierBroken || oint) {
       l2.badges.push(txtBadge('hold', barrierBroken
@@ -4848,7 +4883,7 @@
     }
     var step2Lines = [l2];
     if (acidOk && !acidShown) {
-      step2Lines.push({ combo: acidName, why: acidWhy, badges: actBadges(acidAct, ['pm', 'every2']), keys: [acidKey], prods: acidProds.slice() });
+      step2Lines.push({ combo: acidName, why: acidWhy, eff: acidEff, badges: actBadges(acidAct, ['pm', 'every2']), keys: [acidKey], prods: acidProds.slice() });
     }
     steps.push({ n: '2', title: comboPick('토너 · 첫 수분', 'Toner · first hydration'), lines: step2Lines });
 
@@ -5092,6 +5127,7 @@
         lines += '<div class="combo-line">' +
           (bs ? '<div class="combo-bdgs">' + bs + '</div>' : '') +
           '<b class="combo-ing">' + esc(ln.combo) + '</b>' +
+          (ln.eff ? '<p class="combo-eff"><b>' + esc(comboPick('효과', 'Effect')) + '</b>' + esc(ln.eff) + '</p>' : '') +
           '<p class="combo-why">' + esc(ln.why) + '</p>' +
           moreHtml +
           '</div>';
@@ -5485,6 +5521,40 @@
       '</div>' +
       '<div class="rx-item">' +
       '<div class="rx-k"><i>4</i>세안 팁</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
+      '</div>' +
+      '</section>';
+  }
+
+  /* 피부 상태별 토너 추천 결과 카드 (2026-12-22) — 세안제 가이드와 같은 rx 카드 틀.
+     맨 위에 핵심 효과 한 줄(배지 + 설명), 그 아래 추천 제형 · 도움 성분 · 피할 것 · 토너 사용 팁 4칸.
+     대표 3제품 비교 카드는 결과 화면의 shopBlock(shopIds → cmp 캐러셀)이 그대로 그립니다. */
+  function tonerResultHtml(r) {
+    var bans = r.bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    var how = r.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    return '<section class="rx toner-rx" aria-label="' + esc(r.name) + ' 추천">' +
+      rxHead(r) +
+      (r.effect ? '<div class="toner-eff"><span class="toner-eff-k">' + esc(UI.shop.tonerEff) + '</span>' +
+        '<b class="toner-eff-v">' + esc(r.effect) + '</b>' +
+        (r.effectNote ? '<span class="toner-eff-n">' + esc(r.effectNote) + '</span>' : '') + '</div>' : '') +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>추천 제형</div>' +
+      '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
+      (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>도움 성분</div>' +
+      '<div class="rx-v inline"><b class="prod">' + esc(r.prod) + '</b>' +
+      (r.dose ? '<span class="dose">' + esc(r.dose) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>3</i>피할 것</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      (r.why ? '<p class="rx-alt">' + esc(r.why) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>4</i>토너 사용 팁</div>' +
       '<ul class="rx-how">' + how + '</ul>' +
       (r.tip ? '<p class="rx-tip"><b>!</b>' + esc(r.tip) + '</p>' : '') +
       '</div>' +

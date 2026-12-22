@@ -55,6 +55,7 @@ var FLOW = {
         { id: 'inner', label: '이너뷰티 · 피부 영양제' },
 
         { id: 'wash', label: '세안제 · 클렌징' },
+        { id: 'toner', label: '토너 · 첫 수분' },
         { id: 'tools', label: '뷰티 디바이스 · 도구' }
       ],
       /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
@@ -65,7 +66,7 @@ var FLOW = {
          2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
-        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash'] },
+        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash', 'toner'] },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['body-dry', 'kp', 'body-bacne', 'underarm', 'body-elbows', 'callus',
           'body-ingrown', 'body-odor', 'stretchred', 'stretchwhite', 'cellulite'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -137,6 +138,7 @@ var FLOW = {
         { id: 'innertone', label: '영양제로 기미·칙칙함을 챙기고 싶어요', short: '기미 영양제', icon: 'pill', group: 'inner', hint: '비타민C·E', result: 'inner-tone' },
         { id: 'innerlift', label: '영양제로 탄력·주름을 챙기고 싶어요', short: '탄력 영양제', icon: 'pill', group: 'inner', hint: '콜라겐·비타민C', result: 'inner-lift' },
         { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' },
+        { id: 'toner', label: '토너 뭐사야하나요?', short: '토너 추천', icon: 'drop', group: 'toner', hint: '수분·진정·장벽·각질·지성', next: 'q2tn' },
         { id: 'guasha-face', label: '크림·오일 바른 뒤 괄사로 눈가·얼굴 붓기를 쓸어내리고 싶어요', short: '얼굴 괄사', icon: 'ring', group: 'tools', hint: '붓기·결 정리', result: 'tool-guasha-face' },
         { id: 'guasha-body', label: '허벅지·엉덩이 셀룰라이트 결을 괄사로 부드럽게 밀고 싶어요', short: '바디 괄사', icon: 'line', group: 'tools', hint: '셀룰라이트·붓기', result: 'tool-guasha-body' },
         { id: 'cooling-tool', label: '열감·붓기를 냉찜질 쿨러로 가라앉히고 싶어요', short: '냉찜질 쿨러', icon: 'heat', group: 'tools', hint: '열감·붓기 진정', result: 'tool-cooling' },
@@ -280,6 +282,19 @@ var FLOW = {
         { id: 'sensitive', label: '민감 · 붉어짐 · 가려움 · 열감', short: '민감·붉음', icon: 'blush', hint: '무향 젤 · 노워시', result: 'wash-sensitive' },
         { id: 'blackhead', label: '블랙헤드 · 모공 · 선크림 세정', short: '블랙헤드·모공', icon: 'pores', hint: '오일 + 2차 폼', result: 'wash-blackhead' },
         { id: 'body', label: '몸(등드름·모공각화증) · 두피', short: '몸·두피', icon: 'scalp', hint: '바디워시 · 샴푸', result: 'wash-body' }
+      ]
+    },
+
+    /* Q2-TN — 토너 추천 (피부 상태 5가지, 2026-12-22) */
+    q2tn: {
+      q: '지금 토너가 필요한 피부 상태는요?',
+      sub: '토너는 지금 피부에 맞는 제형부터 고르면 돼요.',
+      options: [
+        { id: 'hydrate', label: '속이 당기고 건조해요 — 수분 · 속건조', short: '수분·속건조', icon: 'drop', hint: '히알루론산 · 베타글루칸 · 글리세린', result: 'toner-hydration' },
+        { id: 'soothe', label: '붉어지고 열감이 있어요 — 진정 · 홍조 · 민감', short: '진정·홍조·민감', icon: 'blush', hint: '시카 · 판테놀 · 어성초', result: 'toner-soothing' },
+        { id: 'barrier', label: '건조하고 장벽이 약해요 — 장벽 · 극건성', short: '장벽·극건성', icon: 'shield', hint: '세라마이드 · 판테놀 · 밀키', result: 'toner-barrier' },
+        { id: 'oily', label: '번들거리고 트러블이 올라와요 — 지성 · 트러블 · 모공', short: '지성·트러블·모공', icon: 'pores', hint: '나이아신아마이드 · 약산성 · 살리실산', result: 'toner-oily' },
+        { id: 'exfol', label: '각질이 들뜨고 결이 거칠어요 — 각질 · 거친 결', short: '각질·거친 결', icon: 'flake', hint: 'PHA · AHA · BHA', result: 'toner-exfol' }
       ]
     },
 
@@ -5612,6 +5627,219 @@ var SHOP_LINKS = [
     oy: [{ url: 'https://oy.run/2FwRb8FsWErNAB', product: '닥터포헤어 스칼프 엑스폴리에이터 샴푸 브러쉬', price: 11300, pk: 1, pu: '개', gift: '' }],
     acts: [], care: [], kit: []
   },
+  /* ---- 2026-12-22 토너 추천 가이드 — 피부 상태별 토너 15종 ----
+     수분·진정·장벽·지성·각질 5개 상태마다 3제품. 쿠팡 파트너스 링크가 있는 제품(독도 토너·폴라초이스 BHA·
+     이니스프리 PHA·디오디너리 AHA·이니스프리 비자 BHA)은 기존 파트너스 링크를 그대로 쓰고, 새 제품은 올리브영·
+     공식몰의 실제 상품 페이지(2026-12-22 확인)를 `oy` 로 넣었습니다(파트너스 단축링크 없음 — 일반 상품 URL).
+     `cmp` = 상태별 3제품 비교 카드 키(COMPARE). `effect`/`feel` = 기대 효과 · 체감·주의 한 줄(2026-12-22 사용자 요청). */
+  {
+    id: 'toner-dokdo', cmp: 'toner-hydration', ing: '부틸렌글라이콜 수분 토너',
+    head: '수분 토너',
+    short: '라운드랩 독도 토너', feel: '부틸렌글라이콜·글리세린 산뜻 수분',
+    brief: '라운드랩 1025 독도 토너',
+    desc: '산뜻하게 스며드는 수분 토너예요. 효과: 부틸렌글라이콜·글리세린이 물을 끌어당겨 세안 직후 증발을 막아요. 체감: 지성·수부지도 부담 없이 레이어링하기 좋고, 건조가 심하면 위에 보습 크림으로 덮어 주세요.',
+    size: 500, su: 'ml',
+    product: '라운드랩 독도 토너, 500ml, 1개',
+    price: 12300, url: 'https://link.coupang.com/a/jjcv8IFoXc',
+    oy: [{ url: 'https://oy.run/KgNRi0t13p7TBH', product: '라운드랩 1025 독도 토너 500ml 어워즈 한정기획(+토너 200ml+드롭세럼 20ml)', price: 28900, size: 700, su: 'ml', gift: '토너 200ml + 드롭세럼 20ml' }],
+    effect: '세안 후 수분을 채워 속건조·당김을 덜어요',
+    feelPoint: '지성·수부지도 부담 없이 레이어링 · 건조가 심하면 위에 크림으로 덮기',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-torriden-ha', cmp: 'toner-hydration', ing: '히알루론산 수분 토너',
+    head: '수분 토너',
+    short: '토리든 다이브인 토너', feel: '저분자 히알루론산 5종 · 400ml 기획',
+    brief: '토리든 다이브인 저분자 히알루론산 토너',
+    desc: '저분자 히알루론산 5종(전성분 9~13번째)과 판테놀·엑토인을 담은 수분 토너예요. 효과: 세안 직후 속건조를 채워요. 체감: 끈적임 적은 워터 토너라 수부지·지성도 레이어링하기 편해요.',
+    size: 400, su: 'ml',
+    product: '토리든 다이브인 저분자 히알루론산 토너 300ml 기획 (+100ml)',
+    price: 21000,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000258293', product: '토리든 다이브인 저분자 히알루론산 토너 300ml 기획 (+100ml)', price: 21000, size: 400, su: 'ml', gift: '100ml 증정' }],
+    effect: '저분자 히알루론산 5종으로 세안 직후 속건조를 채워요',
+    feelPoint: '끈적임 적어 수부지·지성 레이어링에 편해요 · 건조한 날엔 2~3회 겹쳐 바르기',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-bringgreen-hyd', cmp: 'toner-hydration', ing: '대나무 히알루론산 수분 토너',
+    head: '수분 토너',
+    short: '브링그린 대나무 토너', feel: '판테놀·베타글루칸 · 500ml',
+    brief: '브링그린 대나무 히알루 수분 토너',
+    desc: '왕대수액·소듐하이알루로네이트·베타-글루칸·판테놀을 담은 수분 토너예요. 효과: 수분을 잡고 약한 붉은기를 함께 달래요. 체감: 물처럼 가벼워 2~3번 레이어링하기 좋아요.',
+    size: 500, su: 'ml',
+    product: '브링그린 대나무 히알루 수분 토너 500ml',
+    price: 27000,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188048', product: '브링그린 대나무 히알루 수분 토너 500ml', price: 27000, size: 500, su: 'ml', gift: '' }],
+    effect: '판테놀·베타글루칸이 수분을 잡고 약한 붉은기를 함께 달래요',
+    feelPoint: '물처럼 가벼워 2~3번 레이어링하기 좋아요 · 향료·에탄올 없음',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-anua-heartleaf', cmp: 'toner-soothing', ing: '어성초 진정 수분 토너',
+    head: '진정 토너',
+    short: '아누아 어성초 77 토너', feel: '어성초수 77% · 350ml',
+    brief: '아누아 어성초 77 히알루론산 수분 진정 토너',
+    desc: '약모밀(어성초)꽃/잎/줄기수가 77%로 전성분 1번째예요. 효과: 어성초 77%가 열감·붉은기를 가라앉히고 약산성 pH로 피부 결을 정돈해요. 체감: 끈적임 없이 가벼워 수부지·지성도 부담 없어요 — 어성초에 알레르기가 있으면 패치 테스트부터.',
+    size: 350, su: 'ml',
+    product: '아누아 어성초 77 히알루론산 수분 진정 토너 350ml',
+    price: 22800,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696', product: '아누아 어성초 77 히알루론산 수분 진정 토너 350ml', price: 22800, size: 350, su: 'ml', gift: '' }],
+    effect: '어성초 77%가 열감·붉은기를 가라앉히고 약산성 pH로 결을 정돈해요',
+    feelPoint: '끈적임 없이 가벼워 수부지·지성도 부담 없어요 · 어성초 알레르기가 있으면 패치 테스트',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-numbuzin-toner', cmp: 'toner-soothing', ing: '어성초·병풀·감초 진정 토너',
+    head: '진정 토너',
+    short: '넘버즈인 1번 청초토너', feel: '약모밀·병풀·감초 추출물 · 300ml',
+    brief: '넘버즈인 1번 진정 맑게담은 청초토너',
+    desc: '약모밀(어성초)·병풀·감초뿌리 추출물을 한 번에 담은 진정 토너예요. 효과: 붉은기와 열감을 진정하고 피부를 맑게 정돈해요. 체감: 산뜻해 수부지·트러블 피부 데일리로 좋아요.',
+    size: 300, su: 'ml',
+    product: '넘버즈인 1번 진정 맑게담은 청초토너 300ml 기획 (+1번 패드 10매 증정)',
+    price: 16900,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000177757', product: '넘버즈인 1번 진정 맑게담은 청초토너 300ml 기획 (+1번 패드 10매 증정)', price: 16900, size: 300, su: 'ml', gift: '1번 패드 10매' }],
+    effect: '약모밀·병풀·감초 추출물이 붉은기와 열감을 진정하고 피부를 맑게 정돈해요',
+    feelPoint: '도톰하지 않고 산뜻해 수부지·트러블 피부 데일리로 좋아요 · 향료·에탄올 없음',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-skin1004-centella', cmp: 'toner-soothing', ing: '병풀·나이아신 토닝 토너',
+    head: '진정·토닝 토너',
+    short: '스킨1004 센텔라 토닝토너', feel: '병풀추출물 3번째 · 210ml',
+    brief: '스킨1004 마다가스카르 센텔라 토닝토너',
+    desc: '병풀추출물 3번째, 나이아신아마이드 5번째의 토닝 토너(미백·주름 2중 기능성)예요. 효과: 병풀추출물이 붉은기를 달래고 나이아신아마이드·약한 PHA가 칙칙한 톤을 정돈해요. 체감: 묽은 물 토너로 무향·무에탄올이라 매일 닦기 편해요.',
+    size: 210, su: 'ml',
+    product: '스킨1004 마다가스카르 센텔라 토닝토너 210ml',
+    price: 17850,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000161571', product: '스킨1004 마다가스카르 센텔라 토닝토너 210ml', price: 17850, size: 210, su: 'ml', gift: '' }],
+    effect: '병풀추출물이 붉은기를 달래고 나이아신아마이드·PHA가 칙칙한 톤을 정돈해요',
+    feelPoint: '묽은 물 토너로 무향·무에탄올 — PHA가 아주 약해 매일 닦기 편해요',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-aestura-capsule', cmp: 'toner-barrier', ing: '세라마이드 장벽 캡슐 토너',
+    head: '장벽 토너',
+    short: '에스트라 아토베리어365 캡슐 토너', feel: '세라마이드·콜레스테롤 캡슐 · 300ml',
+    brief: '에스트라 아토베리어365 캡슐 토너',
+    desc: '세라마이드·콜레스테롤·지방산 장벽 캡슐이 뜬 약산성 PHA 워터 토너예요. 효과: 장벽 지질을 채우고 묽은 각질을 부드럽게 정돈해요. 체감: 캡슐이 녹아들며 크림 전 단계 보습이 잡혀요 — 세안 직후 당김이 클 때 잘 맞아요.',
+    size: 300, su: 'ml',
+    product: '에스트라 아토베리어365 캡슐 토너 300ml',
+    price: 30000,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000254908', product: '에스트라 아토베리어365 캡슐 토너 300ml', price: 30000, size: 300, su: 'ml', gift: '' }],
+    effect: '세라마이드·콜레스테롤·지방산 캡슐이 장벽 지질을 채우고 약산성 PHA가 결을 정돈해요',
+    feelPoint: '캡슐이 녹아들며 크림 전 단계 보습이 잡혀요 · 세안 직후 당김이 클 때 잘 맞아요',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-laneige-creamskin', cmp: 'toner-barrier', ing: '세라펩타이드 밀키 토너',
+    head: '장벽 토너',
+    short: '라네즈 세라펩타이드 크림스킨', feel: '세라마이드·펩타이드 밀키 · 170ml',
+    brief: '라네즈 세라펩타이드 크림스킨',
+    desc: '크림을 녹인 듯한 밀키 토너예요. 효과: 세라마이드엔피·펩타이드가 장벽을 채우고 스쿠알란·메도우폼씨오일이 보습막을 만들어요. 체감: 극건조·장벽 약화에 좋고, 지성 단독엔 다소 무거워요.',
+    size: 170, su: 'ml',
+    product: '라네즈 크림 스킨 170ml 단품기획 (+50ml)',
+    price: 26400,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000211003', product: '라네즈 크림 스킨 170ml 단품기획 (+50ml)', price: 26400, size: 170, su: 'ml', gift: '50ml 증정' }],
+    effect: '세라마이드·펩타이드가 장벽을 채우고 밀키한 보습막을 만들어요',
+    feelPoint: '물처럼 흐르지 않는 밀키 제형 — 극건조·장벽 약화에 좋고, 지성 단독엔 다소 무거워요',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-illiyoon-skin', cmp: 'toner-barrier', ing: '세라마이드 속보습 스킨',
+    head: '장벽 토너',
+    short: '일리윤 세라마이드 속보습 스킨', feel: '세라마이드엔피 45ppm · 250ml',
+    brief: '일리윤 세라마이드 아토 속보습 스킨',
+    desc: '세라마이드엔피 45ppm과 피토스핑고신을 담은 쫀쫀한 밀키 스킨이에요. 효과: 장벽을 채우고 글리세린·베타인이 속보습을 유지해요. 체감: 끈적임은 적지만 다이메티콘이 들어 있어 지성 단독엔 가볍게 쓰세요.',
+    size: 250, su: 'ml',
+    product: '일리윤 세라마이드 아토 속보습 스킨 250ml',
+    price: 18400,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000221823', product: '일리윤 세라마이드 아토 속보습 스킨 250ml', price: 18400, size: 250, su: 'ml', gift: '' }],
+    effect: '세라마이드엔피·피토스핑고신이 장벽을 채우고 글리세린·베타인이 속보습을 유지해요',
+    feelPoint: '쫀쫀하지만 끈적임은 적어요 · 다이메티콘이 들어 있어 지성 단독엔 가볍게',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-paulas-bha', cmp: 'toner-oily', ing: 'BHA(살리실산 0.5%) 토너',
+    head: '지성 토너',
+    short: '폴라초이스 BHA 리퀴드', feel: '살리실산 0.5% · 118ml',
+    brief: '폴라초이스 스킨 퍼펙팅 바하 리퀴드',
+    desc: '살리실산 0.5% 액상 토너(국내 표기)예요. 효과: 모공 속 피지·각질을 녹여 트러블과 유분을 덜어요. 체감: 효과가 빠르지만 건조·따가움이 올 수 있어 주 2~3회부터, 판테놀로 진정하세요.',
+    size: 118, su: 'ml',
+    product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
+    price: 29380, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
+    oy: [{ url: 'https://oy.run/VHLy8OPHLnj1MM', product: '폴라초이스 스킨퍼펙팅 바하 리퀴드 엑스폴리언트 118ml', price: 31200, size: 118, su: 'ml', gift: '' }],
+    effect: '살리실산 0.5%가 모공 속 피지·각질을 녹여 막힌 모공을 비워요',
+    feelPoint: '효과가 빠르지만 건조·따가움이 올 수 있어요 · 주 2~3회부터, 판테놀로 진정',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-innisfree-bha', cmp: 'toner-oily', ing: '비자 BHA 약산성 토너',
+    head: '지성 토너',
+    short: '이니스프리 비자 BHA 스킨', feel: '살리실산(0.5% 이하) · 170ml',
+    brief: '이니스프리 비자 바하 트러블 스킨',
+    desc: '살리실산(BHA)이 15번째에 든 닦아 쓰는 워터 토너예요. 효과: 피지·각질을 부드럽게 정돈해요. 체감: 변성알코올이 2번째이고 향 오일이 10여 종 — 알코올·향에 예민하면 피하고 건조한 날은 건너뛰세요.',
+    size: 170, su: 'ml',
+    product: '이니스프리 비자 바하 트러블 스킨, 170ml, 1개',
+    price: 6330, url: 'https://link.coupang.com/a/js0Oo4qReC',
+    effect: '살리실산(BHA)이 피지·각질을 부드럽게 정돈해요',
+    feelPoint: '변성알코올 2번째·향 오일 10여 종 — 알코올·향에 예민하면 피하고 건조한 날은 건너뛰세요',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-bringgreen-teatree', cmp: 'toner-oily', ing: '티트리 시카 진정 토너',
+    head: '지성 토너',
+    short: '브링그린 티트리 시카 토너', feel: '티트리추출물 5번째 · 500ml',
+    brief: '브링그린 티트리 시카 수딩 토너',
+    desc: '티트리추출물이 5번째, 판테놀 8번째, 병풀추출물 16번째예요. 효과: 피지와 트러블을 가라앉히고 가벼운 결을 정돈해요. 체감: 수부지·지성에 산뜻해요 — 티트리잎오일이 들어 있어 향·에센셜오일에 예민하면 패치 테스트부터.',
+    size: 500, su: 'ml',
+    product: '브링그린 티트리 시카 수딩 토너 500ml',
+    price: 18200,
+    oy: [{ url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000189181', product: '브링그린 티트리 시카 수딩 토너 500ml', price: 18200, size: 500, su: 'ml', gift: '' }],
+    effect: '티트리추출물·베타인살리실레이트가 피지와 트러블을 가라앉히고 가벼운 결을 정돈해요',
+    feelPoint: '수부지·지성에 산뜻해요 · 티트리잎오일이 들어 있어 향·에센셜오일에 예민하면 패치 테스트',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-pha', cmp: 'toner-exfol', ing: 'PHA(글루코노락톤) 토너',
+    head: '각질 토너',
+    short: '이니스프리 화산송이 PHA 토너', feel: '글루코노락톤 1% · 170ml',
+    brief: '이니스프리 화산송이 PHA 토너',
+    desc: '글루코노락톤(PHA) 1%가 전성분 5번째예요. 효과: 표면 각질만 부드럽게 정돈해 자극이 적어요. 체감: 무향·무알코올 2층 제형 — 흔들어 쓰고 건성 단독이면 당겨요.',
+    size: 170, su: 'ml',
+    product: '이니스프리 화산송이 파하 모공 매끈결 토너, 170ml, 1개',
+    price: 9070, url: 'https://link.coupang.com/a/jgBvCsyyC4',
+    effect: '글루코노락톤 1%가 표면 각질을 부드럽게 정돈해요',
+    feelPoint: '무향·무알코올 2층 제형 — 흔들어 쓰고 민감·건조 피부는 주 2~3회부터, 건성 단독이면 당겨요',
+    acts: ['toner-exfol'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-aha', cmp: 'toner-exfol', ing: 'AHA(글라이콜릭) 토너',
+    head: '각질 토너',
+    short: '디오디너리 글리콜릭 토너', feel: '글라이콜릭애씨드 7% · 100ml',
+    brief: '디오디너리 글리콜릭 토너',
+    desc: '글라이콜릭애씨드(AHA) 7%가 전성분 2번째예요. 효과: 묵은 각질과 거친 결을 빠르게 정돈해요. 체감: 무향 물 토너지만 산이 앞이라 따끔할 수 있어 주 2회부터, 다음 날 선크림은 필수예요.',
+    size: 100, su: 'ml',
+    product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너, 100ml, 1개',
+    price: 11300, url: 'https://link.coupang.com/a/jgBt6OME6S',
+    oy: [{ url: 'https://oy.run/32O15RqIPlPehM', product: '디오디너리 글리코릭 애시드 7% 엑스폴리에이팅 토너 100ml', price: 11300, size: 100, su: 'ml', gift: '' }],
+    effect: '글라이콜릭애씨드 7%가 묵은 각질과 거친 결을 빠르게 정돈해요',
+    feelPoint: '무향 물 토너지만 산이 앞이라 따끔할 수 있어요 — 주 2회부터, 다음 날 선크림 필수',
+    acts: ['toner-exfol'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-bha', cmp: 'toner-exfol', ing: 'BHA(살리실산 0.5%) 토너',
+    head: '각질 토너',
+    short: '폴라초이스 BHA 리퀴드', feel: '살리실산 0.5% · 118ml',
+    brief: '폴라초이스 스킨 퍼펙팅 바하 리퀴드',
+    desc: '살리실산(BHA) 0.5%가 전성분 6번째예요. 효과: 모공 속 피지·각질을 녹여 막힌 모공을 비워요. 체감: 모공·블랙헤드엔 효과가 빠르지만 건조·따가움이 올 수 있어 주 2~3회부터 쓰세요.',
+    size: 118, su: 'ml',
+    product: '폴라초이스 스킨 퍼펙팅 바하 리퀴드 엑스폴리언트 각질제거제, 118ml, 1개',
+    price: 29380, url: 'https://link.coupang.com/a/jfYkdpbJ7I',
+    oy: [{ url: 'https://oy.run/VHLy8OPHLnj1MM', product: '폴라초이스 스킨퍼펙팅 바하 리퀴드 엑스폴리언트 118ml', price: 31200, size: 118, su: 'ml', gift: '' }],
+    effect: '살리실산 0.5%가 모공 속 피지·각질을 녹여 막힌 모공을 비워요',
+    feelPoint: '모공·블랙헤드엔 효과가 빠르지만 건조·따가움이 올 수 있어요 · 주 2~3회부터',
+    acts: ['toner-exfol'], care: [], kit: []
+  },
 ];
 
 /* 한국어판 3제품 실측 비교 (2026-12-12·13 확인) — 성분마다 3~4제품.
@@ -5786,6 +6014,52 @@ var COMPARE = [
       { brand: '아로마티카', name: '아로마티카 티트리 퓨리파잉 토닉', size: '100ml', price: '20,000원', store: '정가', checked: '2026-12-13', per10: '2,000원', unit: 'ml', posText: '전성분 4번째 / 총 33개', disclosed: '티트리잎오일 2,000ppm·티트리잎추출물 26ppm', note: '살리실릭애씨드 8번째, 리모넨·시트랄·리날룰', texture: '뿌리는 워터 토닉(에탄올 1번째, 멘톨 13·페퍼민트오일 3번째)', avoid: '두피가 건조·민감(에탄올 1번째), 얼굴에 뿌리면 따가움', pick: '하루 종일 산뜻하게(탈모 증상 완화 기능성)', url: 'https://link.coupang.com/a/jlyjaT6qNo', linkStore: '쿠팡' },
       { brand: '아로마티카', name: '아로마티카 티트리 퓨리파잉 샴푸', size: '180ml', price: '16,000원', store: '정가', checked: '2026-12-13', per10: '889원', unit: 'ml', posText: '전성분 11번째 / 총 41개', disclosed: '티트리잎오일 2,860ppm·티트리잎추출물 31.3ppm', note: '살리실릭애씨드 21번째, 리모넨·에탄올·아이소프로필알코올', texture: '샴푸(소듐C14-16올레핀설포네이트 2번째)', avoid: '두피 건조·염증 있는 날(세정력 강함), 향 예민', pick: '세정까지(탈모 증상 완화 기능성)', url: 'https://link.coupang.com/a/jmPyKARmoK', linkStore: '쿠팡' },
       { brand: '케라시스(애경)', name: '케라시스 티트리 오일 샴푸', size: '1L×2 (2L)', price: '14,120원', store: '쿠팡', checked: '2026-12-14', per10: '71원', unit: 'ml', posText: '전성분 26번째 / 총 33개', disclosed: '티트리잎오일 10ppm', note: '티트리잎오일 10ppm은 아로마티카 토닉의 200분의 1. 1L 단품 최저 12,240원(에누리)·쿠팡 로켓 1L 8,900원(12-13, 10ml당 89원)', texture: '샴푸(약산성 pH6.5 표방, 멘톨 19번째)', avoid: '향 예민(향료 23번째), 두피 건조', pick: '대용량 가성비(2L 17,580원, 10ml당 88원)', url: 'https://link.coupang.com/a/js09jy5oTk', linkStore: '쿠팡' },
+    ]
+  },
+  /* ---- 2026-12-22 토너 추천 가이드 — 피부 상태별 3제품 비교 ---- */
+  {
+    key: 'toner-hydration', name: '수분 · 속건조 토너 3종',
+    lead: "수분 토너는 '히알루론산' 한 줄이 아니라 조성과 용량 — 500ml 대용량(독도) / 저분자 HA 5종(토리든 다이브인) / 베타글루칸·판테놀(브링그린)으로 고른다.",
+    products: [
+      { brand: '라운드랩', name: '라운드랩 1025 독도 토너', size: '500ml', price: '12,300원', store: '쿠팡', checked: '2026-12-08', per10: '246원', unit: 'ml', posText: '전성분 2번째(부틸렌글라이콜) / 총 16개', disclosed: '미공개', note: '글리세린 3 · 판테놀 12 · 알란토인 14번째, 무향', texture: '산뜻한 워터 토너', avoid: '유분막이 필요한 극건조 단독', pick: '500ml 대용량, 10ml당 246원', url: 'https://link.coupang.com/a/jjcv8IFoXc', linkStore: '쿠팡', effect: '세안 후 수분을 채워 속건조·당김을 덜어요', feel: '지성·수부지도 부담 없이 레이어링 · 건조가 심하면 위에 크림으로 덮기' },
+      { brand: '토리든', name: '토리든 다이브인 저분자 히알루론산 토너 300ml 기획 (+100ml)', size: '300ml+100ml (400ml)', price: '21,000원', store: '올리브영', checked: '2026-12-22', per10: '525원', unit: 'ml', posText: '전성분 9~13번째(히알루론산 5종) / 총 23개', disclosed: '미공개', note: '판테놀 8 · 엑토인 14 · 베타인 6 · 트레할로오스 18번째, 향료 표기 없음', texture: '산뜻한 워터 토너', avoid: '유분막이 필요한 극건조 단독', pick: 'HA 5종 + 판테놀 8번째, 기획 400ml 21,000원(10ml당 525원)', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000258293', linkStore: '올리브영', effect: '저분자 히알루론산 5종으로 세안 직후 속건조를 채워요', feel: '끈적임 적어 수부지·지성 레이어링에 편해요 · 건조한 날엔 2~3회 겹쳐 바르기' },
+      { brand: '브링그린', name: '브링그린 대나무 히알루 수분 토너', size: '500ml', price: '27,000원', store: '올리브영', checked: '2026-12-22', per10: '540원', unit: 'ml', posText: '전성분 8번째(소듐하이알루로네이트) / 총 15개', disclosed: '미공개', note: '판테놀 5 · 왕대수액 6 · 알란토인 10 · 베타-글루칸 12번째, 무향·무알코올', texture: '물처럼 가벼운 워터 토너', avoid: '에센스 같은 점도·고보습 원할 때', pick: '판테놀·알란토인·베타글루칸 함께, 500ml 27,000원(10ml당 540원)', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188048', linkStore: '올리브영', effect: '판테놀·베타글루칸이 수분을 잡고 약한 붉은기를 함께 달래요', feel: '물처럼 가벼워 2~3번 레이어링하기 좋아요 · 향료·에탄올 없음' },
+    ]
+  },
+  {
+    key: 'toner-soothing', name: '진정 · 홍조 · 민감 토너 3종',
+    lead: '어성초(아누아 77%) · 병풀+어성초+감초(넘버즈인) · 병풀+나이아신(스킨1004) — 진정 성분의 위치와 무향·에탄올 여부로 고른다.',
+    products: [
+      { brand: '아누아', name: '아누아 어성초 77 히알루론산 수분 진정 토너', size: '350ml', price: '22,800원', store: '올리브영', checked: '2026-12-22', per10: '651원', unit: 'ml', posText: '전성분 1번째(약모밀꽃/잎/줄기수 77%) / 총 30개', disclosed: '약모밀수 77%', note: '판테놀 15 · 알란토인 17 · 소듐하이알루로네이트 18 · 징크피씨에이 21번째, 무향', texture: '산뜻한 워터 토너', avoid: '어성초·식물 추출물 알레르기', pick: '어성초수 77%가 1번째, 350ml 22,800원', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696', linkStore: '올리브영', effect: '어성초 77%가 열감·붉은기를 가라앉히고 약산성 pH로 결을 정돈해요', feel: '끈적임 없이 가벼워 수부지·지성도 부담 없어요 · 어성초 알레르기가 있으면 패치 테스트' },
+      { brand: '넘버즈인', name: '넘버즈인 1번 진정 맑게담은 청초토너 300ml 기획', size: '300ml', price: '16,900원', store: '올리브영', checked: '2026-12-22', per10: '563원', unit: 'ml', posText: '전성분 8번째(약모밀추출물) / 총 19개', disclosed: '미공개', note: '감초뿌리 7 · 병풀 10 · 알란토인 13 · 판테놀 18번째, 향료·에탄올 없음', texture: '촉촉한 워터 토너', avoid: '각질 제거·미백 기능성 기대', pick: '어성초·병풀·감초 추출물을 한 번에, 300ml 16,900원(10ml당 563원)', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000177757', linkStore: '올리브영', effect: '약모밀·병풀·감초 추출물이 붉은기와 열감을 진정하고 피부를 맑게 정돈해요', feel: '도톰하지 않고 산뜻해 수부지·트러블 피부 데일리로 좋아요 · 향료·에탄올 없음' },
+      { brand: '스킨1004', name: '스킨1004 마다가스카르 센텔라 토닝토너', size: '210ml', price: '17,850원', store: '올리브영', checked: '2026-12-22', per10: '850원', unit: 'ml', posText: '전성분 3번째(병풀추출물) / 총 15개', disclosed: '미공개(미백·주름 2중 기능성)', note: '나이아신아마이드 5 · 글루코노락톤 7 · 아데노신 9번째, 무향·무에탄올', texture: '산뜻한 물 토너', avoid: '레이저·시술 직후, 산 성분이 따가운 날', pick: '병풀추출물 3번째 + 나이아신 5번째, 210ml 17,850원', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000161571', linkStore: '올리브영', effect: '병풀추출물이 붉은기를 달래고 나이아신아마이드·PHA가 칙칙한 톤을 정돈해요', feel: '묽은 물 토너로 무향·무에탄올 — PHA가 아주 약해 매일 닦기 편해요' },
+    ]
+  },
+  {
+    key: 'toner-barrier', name: '장벽 · 극건성 토너 3종',
+    lead: "밀키·캡슐 토너는 '크림 같은 보습막'이 핵심 — 지질 캡슐(에스트라) / 세라펩타이드 밀키(라네즈) / 세라마이드 45ppm(일리윤)으로 고른다.",
+    products: [
+      { brand: '에스트라', name: '에스트라 아토베리어365 캡슐 토너', size: '300ml', price: '30,000원', store: '올리브영', checked: '2026-12-22', per10: '1,000원', unit: 'ml', posText: '전성분 19번째(세라마이드엔피) / 총 27개', disclosed: '미공개', note: '글루코노락톤 6 · 콜레스테롤 23 · 스핑고리피드 24 · 소듐하이알루로네이트 25번째', texture: '캡슐이 떠 있는 약산성 워터 토너', avoid: '지성 단독 · PHA가 따가는 날', pick: '세라마이드·콜레스테롤·지방산 장벽 캡슐, 300ml 30,000원', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000254908', linkStore: '올리브영', effect: '세라마이드·콜레스테롤·지방산 캡슐이 장벽 지질을 채우고 약산성 PHA가 결을 정돈해요', feel: '캡슐이 녹아들며 크림 전 단계 보습이 잡혀요 · 세안 직후 당김이 클 때 잘 맞아요' },
+      { brand: '라네즈', name: '라네즈 세라펩타이드 크림스킨 170ml 단품기획 (+50ml)', size: '170ml(+50ml)', price: '26,400원', store: '올리브영', checked: '2026-12-22', per10: '1,553원', unit: 'ml', posText: '전성분 23번째(세라마이드엔피) / 총 26개', disclosed: '미공개', note: '메도우폼씨오일 4 · 스쿠알란 7 · 하이알루로닉애씨드 20 · 펩타이드 26번째, 무향', texture: '크림을 녹인 밀키 토너', avoid: '지성 단독(무거움) · 향 있는 제품 원할 때', pick: '세라마이드엔피 + 펩타이드 밀키 토너, 170ml 26,400원', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000211003', linkStore: '올리브영', effect: '세라마이드·펩타이드가 장벽을 채우고 밀키한 보습막을 만들어요', feel: '물처럼 흐르지 않는 밀키 제형 — 극건조·장벽 약화에 좋고, 지성 단독엔 다소 무거워요' },
+      { brand: '일리윤', name: '일리윤 세라마이드 아토 속보습 스킨', size: '250ml', price: '18,400원', store: '올리브영', checked: '2026-12-22', per10: '736원', unit: 'ml', posText: '세라마이드엔피 45ppm(전성분 후반부) / 총 32개', disclosed: '세라마이드엔피 45ppm', note: '글리세린 2 · 다이메티콘 3 · 인삼수 · 베타인 · 알란토인 · 피토스핑고신', texture: '에센스처럼 쫀쫀한 밀키 스킨', avoid: '지성 단독(다이메티콘·오일감)', pick: '세라마이드엔피 45ppm + 피토스핑고신, 250ml 18,400원', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000221823', linkStore: '올리브영', effect: '세라마이드엔피·피토스핑고신이 장벽을 채우고 글리세린·베타인이 속보습을 유지해요', feel: '쫀쫀하지만 끈적임은 적어요 · 다이메티콘이 들어 있어 지성 단독엔 가볍게' },
+    ]
+  },
+  {
+    key: 'toner-oily', name: '지성 · 트러블 · 모공 토너 3종',
+    lead: '살리실산(BHA) 세기와 알코올·향 유무로 고른다 — 폴라초이스 0.5% 액 / 이니스프리 비자(알코올 2번째) / 브링그린 티트리(무알코올 계열·500ml).',
+    products: [
+      { brand: '폴라초이스', name: '폴라초이스 스킨 퍼펙팅 바하 리퀴드', size: '118ml', price: '29,380원', store: '쿠팡', checked: '2026-12-13', per10: '2,490원', unit: 'ml', posText: '전성분 6번째 / 총 21개', disclosed: '살리실릭애씨드 0.5%', note: '흰버드나무껍질추출물 0.5%(7번째), 무향', texture: '무향 물 타입', avoid: '아스피린(살리실산) 알레르기, 건조·민감', pick: '모공·피지를 확실히, 나이아신 약 3%(3번째)', url: 'https://link.coupang.com/a/jfYkdpbJ7I', linkStore: '쿠팡', effect: '살리실산 0.5%가 모공 속 피지·각질을 녹여 막힌 모공을 비워요', feel: '효과가 빠르지만 건조·따가움이 올 수 있어요 · 주 2~3회부터, 판테놀로 진정' },
+      { brand: '이니스프리', name: '이니스프리 비자 바하 트러블 스킨', size: '170ml', price: '6,330원', store: '쿠팡', checked: '2026-12-14', per10: '372원', unit: 'ml', posText: '전성분 15번째 / 총 개수 미기재', disclosed: '미공개', note: '0.5% 이하 · 변성알코올 2번째 · 향 오일 10여 종', texture: '닦아 쓰는 워터 토너', avoid: '알코올·향 예민, 건조 피부', pick: '매일 싸게 닦아 쓰기(10ml당 372원)', url: 'https://link.coupang.com/a/js0Oo4qReC', linkStore: '쿠팡', effect: '살리실산(BHA)이 피지·각질을 부드럽게 정돈해요', feel: '변성알코올 2번째·향 오일 10여 종 — 알코올·향에 예민하면 피하고 건조한 날은 건너뛰세요' },
+      { brand: '브링그린', name: '브링그린 티트리 시카 수딩 토너', size: '500ml', price: '18,200원', store: '올리브영', checked: '2026-12-22', per10: '364원', unit: 'ml', posText: '전성분 5번째(티트리추출물) / 총 17개', disclosed: '미공개', note: '티트리잎수 6 · 판테놀 8 · 베타인살리실레이트 15 · 병풀추출물 16번째 · 티트리잎오일 13번째', texture: '산뜻한 약산성 워터 토너', avoid: '티트리·에센셜오일 예민, 건조한 날 단독', pick: '티트리추출물 5번째, 500ml 18,200원(10ml당 364원)', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000189181', linkStore: '올리브영', effect: '티트리추출물·베타인살리실레이트가 피지와 트러블을 가라앉히고 가벼운 결을 정돈해요', feel: '수부지·지성에 산뜻해요 · 티트리잎오일이 들어 있어 향·에센셜오일에 예민하면 패치 테스트' },
+    ]
+  },
+  {
+    key: 'toner-exfol', name: '각질 · 거친 결 토너 3종 (PHA · AHA · BHA)',
+    lead: '자극 적은 PHA(글루코노락톤 1%) → 글라이콜릭 7% AHA → 0.5% BHA 순으로 세기를 고른다 — 쓰는 날 다음 날 아침은 선크림이 필수예요.',
+    products: [
+      { brand: '이니스프리', name: '이니스프리 화산송이 파하 모공 매끈결 토너', size: '170ml', price: '9,070원', store: '쿠팡', checked: '2026-12-13', per10: '534원', unit: 'ml', posText: '전성분 5번째 / 총 15개', disclosed: '글루코노락톤 1%', note: '10,000ppm, 무향·무알코올', texture: '2층 제형(흔들어 사용)', avoid: '흔들기 번거로움, 건성 단독', pick: 'PHA 입문 · 모공·피지 데일리 토너', url: 'https://link.coupang.com/a/jgBvCsyyC4', linkStore: '쿠팡', effect: '글루코노락톤 1%가 표면 각질을 부드럽게 정돈해요', feel: '무향·무알코올 2층 제형 — 흔들어 쓰고 민감·건조 피부는 주 2~3회부터, 건성 단독이면 당겨요' },
+      { brand: '디오디너리(The Ordinary)', name: '디오디너리 글리콜릭애씨드 7% 토너', size: '100ml', price: '11,300원', store: '쿠팡', checked: '2026-12-13', per10: '1,130원', unit: 'ml', posText: '전성분 2번째 / 총 개수 미기재', disclosed: '7%', note: '', texture: '무향 물 토너', avoid: '민감·건조, 자외선 차단 못 하는 시기', pick: '가성비 입문 · 묵은 각질·결 정돈', url: 'https://link.coupang.com/a/jgBt6OME6S', linkStore: '쿠팡', effect: '글라이콜릭애씨드 7%가 묵은 각질과 거친 결을 빠르게 정돈해요', feel: '무향 물 토너지만 산이 앞이라 따끔할 수 있어요 — 주 2회부터, 다음 날 선크림 필수' },
+      { brand: '폴라초이스', name: '폴라초이스 스킨 퍼펙팅 바하 리퀴드', size: '118ml', price: '29,380원', store: '쿠팡', checked: '2026-12-13', per10: '2,490원', unit: 'ml', posText: '전성분 6번째 / 총 21개', disclosed: '살리실릭애씨드 0.5%', note: '흰버드나무껍질추출물 0.5%(7번째), 무향', texture: '무향 물 타입', avoid: '아스피린(살리실산) 알레르기, 건조·민감', pick: '모공·블랙헤드엔 BHA, 주 2~3회부터', url: 'https://link.coupang.com/a/jfYkdpbJ7I', linkStore: '쿠팡', effect: '살리실산 0.5%가 모공 속 피지·각질을 녹여 막힌 모공을 비워요', feel: '모공·블랙헤드엔 효과가 빠르지만 건조·따가움이 올 수 있어요 · 주 2~3회부터' },
     ]
   },
 ];
@@ -6271,6 +6545,122 @@ var BODY_WASH = {
     }
   ]
 };
+
+/* ---------------- 2026-12-22 피부 상태별 토너 추천 결과 카드 5종 ----------------
+   세안제 가이드(kind 'wash')와 같은 UX — kind 'toner'. 각 카드 상단에 핵심 효과 한 줄,
+   아래에는 상태별 3제품 비교 카드(cmp, COMPARE)가 붙습니다. `act` 는 상태별 토너 제품을
+   shopLinksForResult 에서 찾는 열쇠(새 SHOP_LINKS 의 acts 와 같음)입니다. */
+RESULTS.push(
+  {
+    id: 'toner-hydration', name: '수분 · 속건조 토너', short: '토너 · 수분·속건조', badge: '토너 가이드', status: 'ok', kind: 'toner', cat: 'dry',
+    act: 'toner-hydration',
+    shopIds: ['toner-dokdo', 'toner-torriden-ha', 'toner-bringgreen-hyd'],
+    shopHead: '수분 · 속건조 토너 3종 성분 비교',
+    effect: '세안 후 증발 막기 · 수분 길 열기',
+    effectNote: '세안 직후 마르기 전에 수분을 먼저 채워 속건조와 당김을 줄여요',
+    ing: '히알루론산 · 베타글루칸 · 글리세린 수분 토너',
+    ingNote: '물을 끌어당기는 성분(히알루론산·글리세린)과 수분을 붙잡는 성분(베타글루칸)을 함께 고르면 세안 뒤 당김이 덜해요',
+    prod: '히알루론산 · 글리세린 · 베타글루칸', dose: '하루 2번 · 세안 직후',
+    how: ['세안 후 3분 안에 손으로 눌러 바르기', '속건조가 심하면 2~3번 레이어링하기', '흡수되면 보습 크림으로 덮어 가두기'],
+    bans: ['알코올이 앞쪽에 오는 토너', '화장솜으로 문질러 닦아내기'],
+    why: '알코올 토너는 수분이 날아가는 걸 막지 못하고, 문지르면 예민해진 각질층이 상해요',
+    tip: '화장솜 대신 손으로 눌러 바르면 토너를 적게 쓰고 마찰도 줄어요. 건조함이 이어지면 보습 크림으로 꼭 덮어 주세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-soothing', name: '진정 · 홍조 · 민감 토너', short: '토너 · 진정·홍조·민감', badge: '토너 가이드', status: 'sensitive', kind: 'toner', cat: 'heat',
+    act: 'toner-soothing',
+    shopIds: ['toner-anua-heartleaf', 'toner-numbuzin-toner', 'toner-skin1004-centella'],
+    shopHead: '진정 · 홍조 · 민감 토너 3종 성분 비교',
+    effect: '열감·자극 진정 · 약산성 pH 정돈',
+    effectNote: '어성초·병풀·판테놀로 붉은기와 자극을 먼저 가라앉혀요',
+    ing: '시카 · 판테놀 · 어성초 무향 수분 토너',
+    ingNote: '붉은기·열감이 올라오면 향료·에탄올을 뺀 약산성 진정 토너로 20초만 눌러 발라요',
+    prod: '어성초(약모밀) · 병풀 · 판테놀 · 알란토인', dose: '하루 2번 · 세안 직후',
+    how: ['손으로 눌러 바르거나 화장솜에 패딩하듯 얹기', '열 오를 땐 냉장 보관 후 3~5분 팩처럼 얹기', '따가운 날엔 미온수로 헹구고 보습만 하기'],
+    bans: ['향료 · 에센셜오일 · 멘톨이 앞쪽인 토너', '새 제품을 여러 개 동시에 쓰기'],
+    why: '향료와 멘톨은 예민해진 피부에 자극을 더해요',
+    tip: '새 토너는 3일간 팔 안쪽에 먼저 테스트하고, 붉어지거나 따가우면 미온수로 씻어내고 보습만 하세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-barrier', name: '장벽 · 극건성 토너', short: '토너 · 장벽·극건성', badge: '토너 가이드', status: 'sensitive', kind: 'toner', cat: 'dry',
+    act: 'toner-barrier',
+    shopIds: ['toner-aestura-capsule', 'toner-laneige-creamskin', 'toner-illiyoon-skin'],
+    shopHead: '장벽 · 극건성 토너 3종 성분 비교',
+    effect: '지질 보충 · 보습막 레이어링',
+    effectNote: '세라마이드·판테놀·밀키 토너로 세안 직후 무너진 장벽 지질을 먼저 채워요',
+    ing: '세라마이드 · 판테놀 · 밀키 보습 토너',
+    ingNote: '극건성·장벽 손상엔 물 같은 토너보다 크림처럼 결이 있는 밀키·캡슐 토너가 증발을 막아요',
+    prod: '세라마이드엔피 · 콜레스테롤 · 판테놀 · 스쿠알란', dose: '하루 2번 · 세안 직후',
+    how: ['세안 후 물기만 살짝 닦고 촉촉할 때 손으로 펴 바르기', '건조한 부위는 한 번 더 겹쳐 바르기', '흡수되면 크림으로 덮어 가두기'],
+    bans: ['알코올 토너 · 각질 토너', '물기가 완전히 마른 뒤 늦게 바르기'],
+    why: '장벽이 얇아진 날 각질·알코올 토너는 자극과 건조를 더해요',
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너는 피하세요. 2~4주 써도 그대로면 피부과 진료를 받으세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-oily', name: '지성 · 트러블 · 모공 토너', short: '토너 · 지성·트러블·모공', badge: '토너 가이드', status: 'ok', kind: 'toner', cat: 'pore',
+    act: 'toner-oily',
+    shopIds: ['toner-paulas-bha', 'toner-innisfree-bha', 'toner-bringgreen-teatree'],
+    shopHead: '지성 · 트러블 · 모공 토너 3종 성분 비교',
+    effect: '피지·유분 밸런스 · 가벼운 결 정돈',
+    effectNote: '나이아신아마이드·약산성·저함량 살리실산으로 번들거림과 모공 막힘을 가볍게 정돈해요',
+    ing: '나이아신아마이드 · 약산성 산뜻 토너 · 살리실산 저함량',
+    ingNote: '지성·트러블엔 알코올이 적고 산뜻한 수분 토너를 고르고, 살리실산(BHA)은 0.5% 이하로 주 2~3회부터 써요',
+    prod: '나이아신아마이드 · 살리실산(BHA) 0.5% · 티트리', dose: '하루 1~2번 · 살리실산 토너는 저녁 주 2~3회',
+    how: ['세안 후 가볍게 닦아 내거나 손으로 눌러 바르기', '살리실산 토너는 저녁에 주 2~3회부터', '다음 날 아침은 선크림 필수'],
+    bans: ['알코올·멘톨이 앞쪽인 토너', '토너 패드로 매일 문질러 닦기'],
+    why: '피지를 닦아내려 문지르면 각질층이 상해 오히려 기름이 더 올라와요',
+    tip: '가렵고 오돌토돌하면 모낭염일 수 있어요 — 토너 패드·밀키 토너는 피하세요. 살리실산 토너는 주 2~3회부터 시작하세요.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-exfol', name: '각질 · 거친 결 토너', short: '토너 · 각질·거친 결', badge: '토너 가이드', status: 'ok', kind: 'toner', cat: 'pore',
+    act: 'toner-exfol',
+    shopIds: ['toner-exfol-pha', 'toner-exfol-aha', 'toner-exfol-bha'],
+    shopHead: '각질 · 거친 결 토너 3종 성분 비교 (PHA · AHA · BHA)',
+    effect: '묵은 각질 정돈 · 모공 막힘 완화',
+    effectNote: 'PHA·AHA·BHA 토너로 묵은 각질과 거친 결을 정돈하고 모공 막힘을 덜어요',
+    ing: 'PHA(글루코노락톤) · AHA(글라이콜릭) · BHA(살리실산) 각질 토너',
+    ingNote: '처음엔 자극 적은 PHA부터, 두꺼운 각질엔 AHA, 모공·블랙헤드엔 BHA — 하루 하나만, 격일로 겹치지 않게 써요',
+    prod: '글루코노락톤(PHA) 1% · 글라이콜릭애씨드 7% · 살리실산 0.5%', dose: '주 2~3회 · 저녁',
+    how: ['저녁 세안 후 산뜻하게 닦아 내기', '처음엔 주 2회부터, 따가우면 횟수를 줄이기', '쓰는 날 다음 날 아침 선크림은 필수'],
+    bans: ['AHA·BHA를 같은 날 겹쳐 쓰기', '방금 면도·왁싱한 날 각질 토너'],
+    why: '산 성분을 겹치면 각질층이 얇아져 따가움과 붉은기가 커져요',
+    tip: '각질 토너를 쓴 다음 날은 자외선 차단이 꼭 필요해요. 따가움이 3일 넘게 이어지면 중단하고 보습만 하세요.',
+    am: [], pm: []
+  }
+);
+
+HOME['toner-hydration'] = ['세안 후 3분 안에 토너로 수분 먼저 채우기', '토너 뒤 보습 크림으로 덮어 가두기', '알코올 토너는 쓰지 않기'];
+HOME['toner-soothing'] = ['새 토너는 팔 안쪽에 먼저 테스트', '열 오르면 냉장 토너로 짧게 진정', '향료·멘톨 제품은 피하기'];
+HOME['toner-barrier'] = ['물기 살짝만 닦고 바로 토너·크림', '물기가 완전히 마른 뒤 바르지 않기', '각질 토너·알코올 토너는 멈추기'];
+HOME['toner-oily'] = ['토너는 손으로 눌러 바르기', '살리실산 토너는 주 2~3회부터', '베개커버는 자주 갈기'];
+HOME['toner-exfol'] = ['각질 토너는 저녁에만 주 2~3회', '쓰는 날 다음 날 선크림 필수', '각질은 손으로 벗기지 않기'];
+
+/* 2026-12-22 추천 묶음(시너지 기초)에 토너 칸 추가 — 세안 → 토너 → 세럼 → 크림 */
+SYNERGY.groups[0].toner = [
+  { id: 'toner-bringgreen-teatree', role: '토너 · 티트리 시카 진정' },
+  { id: 'toner-innisfree-bha', role: '토너 · 비자 BHA 약산성' },
+  { id: 'toner-paulas-bha', role: '토너 · 살리실산 0.5% 각질 액' }
+];
+SYNERGY.groups[1].toner = [
+  { id: 'toner-aestura-capsule', role: '토너 · 세라마이드 장벽 캡슐' },
+  { id: 'toner-torriden-ha', role: '토너 · 저분자 히알루론산 5종' },
+  { id: 'toner-dokdo', role: '토너 · 부틸렌글라이콜 수분' }
+];
+SYNERGY.groups[2].toner = [
+  { id: 'toner-anua-heartleaf', role: '토너 · 어성초 77% 진정' },
+  { id: 'toner-numbuzin-toner', role: '토너 · 어성초·병풀·감초 진정' },
+  { id: 'toner-skin1004-centella', role: '토너 · 병풀+나이아신 토닝' }
+];
+SYNERGY.groups[3].toner = [
+  { id: 'toner-skin1004-centella', role: '토너 · 병풀+나이아신 토닝' },
+  { id: 'toner-anua-heartleaf', role: '토너 · 어성초 77% 진정' },
+  { id: 'toner-exfol-pha', role: '토너 · PHA 각질 정돈' }
+];
+
 /* ISG-DATA:KO:END */
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE, BODY_WASH: BODY_WASH },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
@@ -6313,6 +6703,7 @@ var FLOW = {
         { id: 'inner', label: 'Inner beauty · supplements' },
 
         { id: 'wash', label: 'Cleansers' },
+        { id: 'toner', label: 'Toners' },
         { id: 'tools', label: 'Beauty devices & tools' }
       ],
       /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
@@ -6322,7 +6713,7 @@ var FLOW = {
          2026-12-10 night — the single `Scalp & Hair` card became `Scalp`
          (flakes and bumps) and `Hair` (four hair-texture concerns). */
       categories: [
-        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash'] },
+        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash', 'toner'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · legs · feet', options: ['body-dry', 'kp', 'body-bacne', 'underarm', 'body-elbows', 'callus',
           'body-ingrown', 'body-odor', 'stretchred', 'stretchwhite', 'cellulite'] },
         { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -6392,6 +6783,7 @@ var FLOW = {
         { id: 'innertone', label: 'I want to support spots and dull tone from inside', short: 'Brightening supplement', icon: 'pill', group: 'inner', hint: 'Vitamin C · E', result: 'inner-tone' },
         { id: 'innerlift', label: 'I want to support firmness and lines from inside', short: 'Firmness supplement', icon: 'pill', group: 'inner', hint: 'Collagen · vitamin C', result: 'inner-lift' },
         { id: 'wash', label: 'Which cleanser should I buy?', short: 'Cleanser pick', icon: 'foam', group: 'wash', next: 'q2w' },
+        { id: 'toner', label: 'Which toner should I get?', short: 'Toner guide', icon: 'drop', group: 'toner', hint: 'Hydration · calm · barrier · flakes · oil', next: 'q2tn' },
         { id: 'guasha-face', label: 'I want to sweep away eye and face puffiness with a gua sha after cream', short: 'Face gua sha', icon: 'ring', group: 'tools', hint: 'Puffiness and texture', result: 'tool-guasha-face' },
         { id: 'guasha-body', label: 'I want to smooth thigh and hip cellulite with a body gua sha', short: 'Body gua sha', icon: 'line', group: 'tools', hint: 'Cellulite and puffiness', result: 'tool-guasha-body' },
         { id: 'cooling-tool', label: 'I want to calm heat and puffiness with a cooling gel pack', short: 'Cooling pack', icon: 'heat', group: 'tools', hint: 'Heat and puffiness', result: 'tool-cooling' },
@@ -6498,6 +6890,19 @@ var FLOW = {
         { id: 'sensitive', label: 'Sensitive, red, itchy, hot', short: 'Sensitive & red', icon: 'blush', hint: 'Fragrance-free gel, no-rinse', result: 'wash-sensitive' },
         { id: 'blackhead', label: 'Blackheads, pores, sunscreen days', short: 'Blackheads & pores', icon: 'pores', hint: 'Oil plus a second foam', result: 'wash-blackhead' },
         { id: 'body', label: 'Body (back acne, KP) or scalp', short: 'Body & scalp', icon: 'scalp', hint: 'Body wash and shampoo', result: 'wash-body' }
+      ]
+    },
+
+    /* Q2-TN — toner guide (5 skin states, 2026-12-22) */
+    q2tn: {
+      q: 'What does your skin need from a toner right now?',
+      sub: 'Start by matching the toner texture to your skin today.',
+      options: [
+        { id: 'hydrate', label: 'Tight and dehydrated — hydration · dehydrated skin', short: 'Hydration', icon: 'drop', hint: 'Hyaluronic acid · beta-glucan · glycerin', result: 'toner-hydration' },
+        { id: 'soothe', label: 'Red and hot-feeling — calming · redness · sensitivity', short: 'Calm & redness', icon: 'blush', hint: 'Cica · panthenol · heartleaf', result: 'toner-soothing' },
+        { id: 'barrier', label: 'Dry with a weak barrier — barrier · very dry', short: 'Barrier & dry', icon: 'shield', hint: 'Ceramide · panthenol · milky', result: 'toner-barrier' },
+        { id: 'oily', label: 'Shiny and breaking out — oily · breakouts · pores', short: 'Oily & breakouts', icon: 'pores', hint: 'Niacinamide · low-pH · salicylic', result: 'toner-oily' },
+        { id: 'exfol', label: 'Flaky with rough texture — flakes · rough skin', short: 'Flakes & texture', icon: 'flake', hint: 'PHA · AHA · BHA', result: 'toner-exfol' }
       ]
     },
 
@@ -10864,6 +11269,159 @@ var SHOP_LINKS = [
     code: 'rfa068198',
     url: 'https://temu.to/k/gyofyvykubo',
     acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-22 toner guide — 15 toners by skin state (US Amazon, checked 2026-12-22) ----
+     Amazon US listings only (ASIN, price as shown on the product page on 2026-12-22).
+     `cmp` = comparison card key (COMPARE). `effect` / `feelPoint` = expected effect and feel/caution lines. */
+  {
+    id: 'toner-dokdo', cmp: 'toner-hydration', amz: 'B08FM1DL19', ing: 'Butylene glycol hydrating toner',
+    head: 'Hydrating toner',
+    short: 'Round Lab 1025 Dokdo Toner', feel: 'light butylene glycol hydrating toner',
+    desc: 'A light butylene-glycol hydrating toner. Effect: pulls water in after cleansing to ease tight, dehydrated skin. Feel: light enough for oily and combination layering - seal with a cream when very dry.',
+    product: 'Round Lab 1025 Dokdo Toner 500 ml', q: 'Round Lab 1025 Dokdo Toner 500ml',
+    effect: 'Draws water in after cleansing to ease tight, dehydrated skin',
+    feelPoint: 'Light enough for oily and combination skin - seal with a cream when very dry',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-isntree-ha', cmp: 'toner-hydration', amz: 'B073J5NV5V', ing: 'Hyaluronic acid toner',
+    head: 'Hydrating toner',
+    short: 'IsNtree Hyaluronic Acid Toner', feel: '5 kinds of hyaluronic acid',
+    desc: 'A watery toner with five forms of hyaluronic acid. Effect: refills surface and inner moisture right after cleansing. Feel: thin and non-sticky - good for layering on oily or combination skin.',
+    product: 'IsNtree Hyaluronic Acid Toner 200 ml', q: 'IsNtree Hyaluronic Acid Toner 200ml',
+    effect: 'Five forms of hyaluronic acid refill surface and inner moisture right after cleansing',
+    feelPoint: 'Thin and non-sticky - good for layering on oily or combination skin',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-haru-hyalu', cmp: 'toner-hydration', amz: 'B0971YC8W1', ing: 'Black rice hyaluronic toner',
+    head: 'Hydrating toner',
+    short: 'haruharu Black Rice Toner', feel: 'alcohol-free, fragrance-free',
+    desc: 'A fragrance-free, alcohol-free toner with fermented black rice and hyaluronic acid. Effect: hydrates without alcohol or added fragrance. Feel: gentle enough for easily flushed skin - layer twice for more moisture.',
+    product: 'haruharu wonder Black Rice Hyaluronic Toner 150 ml', q: 'haruharu wonder Black Rice Hyaluronic Toner',
+    effect: 'Fermented black rice extract and hyaluronic acid hydrate without alcohol or fragrance',
+    feelPoint: 'Gentle enough for easily flushed skin - layer twice for more moisture',
+    acts: ['toner-hydration'], care: [], kit: []
+  },
+  {
+    id: 'toner-anua-heartleaf', cmp: 'toner-soothing', amz: 'B08CMS8P67', ing: 'Heartleaf soothing toner',
+    head: 'Soothing toner',
+    short: 'Anua Heartleaf 77% Soothing Toner', feel: 'heartleaf 77% - 250 ml',
+    desc: 'Heartleaf (Houttuynia cordata) extract 77% in a fragrance-free toner. Effect: calms heat and redness and helps balance pH (about 5.5-6). Feel: light and non-sticky - patch test first if you are allergic to heartleaf.',
+    product: 'Anua Heartleaf 77% Soothing Toner 250 ml', q: 'Anua Heartleaf 77 Soothing Toner',
+    effect: 'Heartleaf 77% calms heat and redness and helps balance pH',
+    feelPoint: 'Light and non-sticky for oily or combination skin - patch test if allergic to heartleaf',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-skin1004-toning', cmp: 'toner-soothing', amz: 'B07NS3T4W2', ing: 'Centella + niacinamide toning toner',
+    head: 'Soothing & toning toner',
+    short: 'SKIN1004 Centella Toning Toner', feel: 'centella #3 - 210 ml',
+    desc: 'A toning toner with centella extract (#3 of 15), niacinamide (#5) and mild PHA (gluconolactone #7). Effect: centella calms redness while niacinamide and a gentle PHA even out dull tone. Feel: thin and fragrance-free - mild enough for daily wiping.',
+    product: 'SKIN1004 Madagascar Centella Toning Toner 210 ml', q: 'SKIN1004 Madagascar Centella Toning Toner',
+    effect: 'Centella calms redness while niacinamide and a gentle PHA even out dull tone',
+    feelPoint: 'Thin, fragrance-free and alcohol-free - mild enough for daily use',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-etude-soonjung', cmp: 'toner-soothing', amz: 'B0921NXR2V', ing: 'Panthenol + madecassoside toner',
+    head: 'Soothing toner',
+    short: 'ETUDE SoonJung pH 5.5 Relief Toner', feel: 'pH 5.5 - fragrance-free',
+    desc: 'A pH 5.5 toner with panthenol (#5) and madecassoside (#11). Effect: panthenol and madecassoside calm irritated, red skin. Feel: watery and fragrance-free, free of alcohol and silicone - mild enough for daily use.',
+    product: 'ETUDE SoonJung pH 5.5 Relief Toner 200 ml', q: 'Etude Soonjung pH 5.5 Relief Toner 200ml',
+    effect: 'Panthenol and madecassoside calm irritated, reactive skin at pH 5.5',
+    feelPoint: 'Watery and fragrance-free - gentle enough for sensitive skin every day',
+    acts: ['toner-soothing'], care: [], kit: []
+  },
+  {
+    id: 'toner-laneige-creamskin', cmp: 'toner-barrier', amz: 'B0BX7DMD2R', ing: 'Ceramide milky toner',
+    head: 'Barrier toner',
+    short: 'LANEIGE Cream Skin Milky Toner', feel: 'ceramides + peptides - 170 ml',
+    desc: 'A milky toner with cream blended in. Effect: ceramides and peptides support the barrier while squalane leaves a milky moisture film. Feel: ideal for very dry, tight-feeling skin - can feel heavy on oily skin alone.',
+    product: 'LANEIGE Cream Skin Milky Toner (Cerapeptides) 170 ml', q: 'Laneige Cream Skin Milky Toner 170ml',
+    effect: 'Ceramides and peptides support the barrier while squalane leaves a milky moisture film',
+    feelPoint: 'Ideal for very dry, tight-feeling skin - can feel heavy on oily skin alone',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-cerave-hydrating', cmp: 'toner-barrier', amz: 'B09LKXR62L', ing: 'Ceramide + HA hydrating toner',
+    head: 'Barrier toner',
+    short: 'CeraVe Hydrating Toner', feel: '3 ceramides + HA + niacinamide',
+    desc: 'An alcohol-free, fragrance-free toner with three ceramides, hyaluronic acid and niacinamide. Effect: ceramides, HA and niacinamide soften and hydrate a dry, fragile barrier. Feel: fragrance-free and non-sticky - gentle enough for sensitive skin.',
+    product: 'CeraVe Hydrating Face Toner 200 ml', q: 'CeraVe Hydrating Face Toner',
+    effect: 'Three ceramides plus HA and niacinamide soften and hydrate a dry, fragile barrier',
+    feelPoint: 'Fragrance-free and non-sticky - gentle enough for sensitive skin',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-pyunkangyul', cmp: 'toner-barrier', amz: 'B06ZZK3YJY', ing: 'Astragalus essence toner',
+    head: 'Barrier toner',
+    short: 'Pyunkang Yul Essence Toner', feel: 'minimal formula - 200 ml',
+    desc: 'A short, essence-type toner centred on astragalus root extract. Effect: astragalus root water and a minimal ingredient list calm and hydrate a weakened barrier. Feel: a viscous essence toner - a small amount spreads far and layers well.',
+    product: 'Pyunkang Yul Essence Toner 200 ml', q: 'Pyunkang Yul Essence Toner 200ml',
+    effect: 'Astragalus root water and a minimal formula calm and hydrate a weakened barrier',
+    feelPoint: 'A viscous essence toner - a small amount spreads far and layers well',
+    acts: ['toner-barrier'], care: [], kit: []
+  },
+  {
+    id: 'toner-paulas-bha', cmp: 'toner-oily', amz: 'B00949CTQQ', ing: 'BHA 2% liquid exfoliant',
+    head: 'Oily & pore toner',
+    short: 'Paula\'s Choice 2% BHA', feel: '2% salicylic liquid - 118 ml',
+    desc: 'A 2% salicylic liquid exfoliant. Effect: dissolves oil and dead skin inside pores to clear blackheads. Feel: results come fast, but dryness and stinging can follow - start two or three nights a week and follow with panthenol.',
+    product: 'Paula\'s Choice 2% BHA Liquid Exfoliant 118 ml', q: 'Paulas Choice 2% BHA Liquid Exfoliant',
+    effect: '2% salicylic acid dissolves oil and dead skin inside pores to clear blackheads',
+    feelPoint: 'Results come fast, but dryness and stinging can follow - start 2-3 nights a week',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-cosrx-ahabha', cmp: 'toner-oily', amz: 'B073P6BPF5', ing: 'AHA/BHA clarifying toner',
+    head: 'Oily & pore toner',
+    short: 'COSRX AHA/BHA Treatment Toner', feel: 'AHA + BHA mist - 150 ml',
+    desc: 'A pH-adjusting AHA/BHA toner mist. Effect: AHA and BHA loosen surface flakes and oil in the pores. Feel: mild for a leave-on acid toner, but it can sting on broken or sensitive skin - patch test first.',
+    product: 'COSRX AHA/BHA Treatment Toner 150 ml', q: 'COSRX AHA BHA Clarifying Treatment Toner',
+    effect: 'AHA and BHA loosen surface flakes and oil in the pores',
+    feelPoint: 'Mild for an acid toner, but it can sting on broken or sensitive skin - patch test first',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-somebymi', cmp: 'toner-oily', amz: 'B07BYJF7L7', ing: 'AHA BHA PHA multi-acid toner',
+    head: 'Oily & pore toner',
+    short: 'SOME BY MI 30 Days Miracle Toner', feel: 'AHA+BHA+PHA - 150 ml',
+    desc: 'A toner with AHA, BHA and PHA plus niacinamide. Effect: three mild acids loosen flakes and oil while niacinamide helps with oil and tone. Feel: cheap per 10 ml, but it contains peppermint oil and can sting on broken skin.',
+    product: 'SOME BY MI AHA BHA PHA 30 Days Miracle Toner 150 ml', q: 'Some By Mi AHA BHA PHA 30 Days Miracle Toner',
+    effect: 'Three mild acids loosen flakes and oil while niacinamide helps with oil and tone',
+    feelPoint: 'Cheap per 10 ml, but it contains peppermint oil and can sting on broken skin',
+    acts: ['toner-oily'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-pha', cmp: 'toner-exfol', amz: 'B0CPR254RJ', ing: 'PHA toner (green tea)',
+    head: 'Exfoliating toner',
+    short: 'innisfree Green Tea Enzyme PHA Toner', feel: 'gentlest acid - 150 ml',
+    desc: 'A green-tea based PHA toner. Effect: PHA, the gentlest acid family, loosens only surface flakes. Feel: gentle enough for sensitive or dry skin to wipe on daily - the % is not disclosed.',
+    product: 'innisfree Green Tea Enzyme PHA Toner 150 ml', q: 'innisfree Green Tea Enzyme PHA Toner',
+    effect: 'PHA, the gentlest acid family, loosens only surface flakes',
+    feelPoint: 'Gentle enough for sensitive or dry skin to use daily - the PHA % is not disclosed',
+    acts: ['toner-exfol'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-aha', cmp: 'toner-exfol', amz: 'B071914GGL', ing: 'AHA 7% glycolic toner',
+    head: 'Exfoliating toner',
+    short: 'The Ordinary Glycolic Acid 7% Toner', feel: '7% glycolic acid - 240 ml',
+    desc: 'A 7% glycolic acid toning solution. Effect: glycolic acid, the smallest AHA, loosens built-up flakes and rough texture fast. Feel: fragrance-free, but it stings the most of the AHA family - start twice a week and always use sunscreen the next morning.',
+    product: 'The Ordinary Glycolic Acid 7% Toning Solution 240 ml', q: 'The Ordinary Glycolic Acid 7% Exfoliating Toner',
+    effect: 'Glycolic acid 7% loosens built-up flakes and rough texture fast',
+    feelPoint: 'Stings the most of the AHA family - start twice a week, sunscreen the next morning',
+    acts: ['toner-exfol'], care: [], kit: []
+  },
+  {
+    id: 'toner-exfol-bha', cmp: 'toner-exfol', amz: 'B00949CTQQ', ing: 'BHA 2% liquid exfoliant',
+    head: 'Exfoliating toner',
+    short: 'Paula\'s Choice 2% BHA', feel: '2% salicylic liquid - 118 ml',
+    desc: 'A 2% salicylic liquid exfoliant. Effect: dissolves oil and dead skin inside pores, so it opens clogged pores. Feel: fast on pores and blackheads, but dryness and stinging can follow - start two or three nights a week.',
+    product: 'Paula\'s Choice 2% BHA Liquid Exfoliant 118 ml', q: 'Paulas Choice 2% BHA Liquid Exfoliant',
+    effect: '2% salicylic acid dissolves oil and dead skin inside pores to clear clogged pores',
+    feelPoint: 'Fast on pores and blackheads, but dryness and stinging can follow - start 2-3 nights a week',
+    acts: ['toner-exfol'], care: [], kit: []
   }
 ];
 
@@ -11016,7 +11574,53 @@ var COMPARE = [
       { brand: 'AROMATICA', name: 'Tea Tree Purifying Tonic', asin: 'B01N5O0RUK', size: '100 ml', price: '$14.45', per10: '$1.45', unit: 'ml', pos: 3, count: 28, disclosed: '9.13% leaf extract + leaf oil 8th', note: '', texture: 'Scalp tonic', avoid: 'ethanol-based; drying on a dry or irritated scalp; not for the face', pick: 'Pick for oily scalp between washes — the only one here with a stated tea tree extract %' },
       { brand: 'AROMATICA', name: 'Purifying Tea Tree Shampoo', asin: 'B01FU5JSMU', size: '400 ml', price: '$20.40', per10: '$0.51', unit: 'ml', pos: 2, count: 32, disclosed: 'leaf extract 2nd; oil 28th', note: '', texture: 'Shampoo', avoid: 'oil is 28th of 32; rinse-off, so contact time is short', pick: 'Pick when you want tea tree at the wash step, cheaply per 10 ml' },
     ]
-  }
+  },
+  /* ---- 2026-12-22 toner guide — 3-product comparison per skin state (US Amazon) ---- */
+  {
+    key: 'toner-hydration', name: 'Hydrating toners — 3 products',
+    lead: 'A hydrating toner is not one ingredient: a 500 ml value bottle (Round Lab) / five forms of hyaluronic acid (IsNtree) / fragrance-free and alcohol-free for sensitive skin (haruharu).',
+    products: [
+      { brand: 'Round Lab', name: '1025 Dokdo Toner', asin: 'B08FM1DL19', size: '500 ml', price: '$27.00', per10: '$0.54', unit: 'ml', pos: 2, count: 16, disclosed: 'not disclosed', note: 'butylene glycol #2 · glycerin #3 · panthenol #12 · fragrance-free', texture: 'Watery toner', avoid: 'very dry skin on its own (seal with cream)', pick: '500 ml value bottle — $0.54 per 10 ml', effect: 'Draws water in after cleansing to ease tight, dehydrated skin', feel: 'Light enough for oily and combination skin — seal with a cream when very dry' },
+      { brand: 'IsNtree', name: 'Hyaluronic Acid Toner', asin: 'B073J5NV5V', size: '200 ml', price: '$14.10', per10: '$0.71', unit: 'ml', posText: '5 types of hyaluronic acid (brand) — INCI rank not checked', disclosed: 'not disclosed', note: 'alcohol-free · no added fragrance', texture: 'Watery toner', avoid: 'very dry skin on its own', pick: '5 kinds of HA at $0.71 per 10 ml', effect: 'Five forms of hyaluronic acid refill surface and inner moisture right after cleansing', feel: 'Thin and non-sticky — good for layering on oily or combination skin' },
+      { brand: 'haruharu wonder', name: 'Black Rice Hyaluronic Toner (fragrance-free)', asin: 'B0971YC8W1', size: '150 ml', price: '$10.99', per10: '$0.73', unit: 'ml', posText: 'Fermented black rice + hyaluronic acid — INCI rank not checked', disclosed: 'not disclosed', note: 'alcohol-free · fragrance-free · for sensitive skin', texture: 'Watery toner', avoid: 'very dry skin on its own', pick: 'Fragrance-free and alcohol-free at $0.73 per 10 ml', effect: 'Fermented black rice extract and hyaluronic acid hydrate without alcohol or fragrance', feel: 'Gentle enough for easily flushed skin — layer twice for more moisture' },
+    ]
+  },
+  {
+    key: 'toner-soothing', name: 'Soothing toners — 3 products',
+    lead: 'Heartleaf 77% (Anua) / centella + niacinamide + mild PHA (SKIN1004) / panthenol + madecassoside at pH 5.5 (Etude SoonJung) — all fragrance-free.',
+    products: [
+      { brand: 'Anua', name: 'Heartleaf 77% Soothing Toner', asin: 'B08CMS8P67', size: '250 ml', price: '$19.69', per10: '$0.79', unit: 'ml', posText: 'Houttuynia cordata extract 77% — 1st (brand)', disclosed: 'heartleaf 77%', note: 'hyaluronic acid · panthenol · centella · fragrance-free · pH 5.5–6', texture: 'Watery toner', avoid: 'allergy to heartleaf (Houttuynia cordata)', pick: 'Heartleaf 77% — $0.79 per 10 ml', effect: 'Heartleaf 77% calms heat and redness and helps balance pH', feel: 'Light and non-sticky for oily or combination skin — patch test if allergic to heartleaf' },
+      { brand: 'SKIN1004', name: 'Madagascar Centella Toning Toner', asin: 'B07NS3T4W2', size: '210 ml', price: '$17.59', per10: '$0.84', unit: 'ml', pos: 3, count: 15, disclosed: 'not disclosed', note: 'centella #3 · niacinamide #5 · gluconolactone #7 · adenosine #9 · fragrance-free', texture: 'Watery toner', avoid: 'right after laser or when acids sting', pick: 'Centella #3 of 15 + niacinamide #5 — $0.84 per 10 ml', effect: 'Centella calms redness while niacinamide and a gentle PHA even out dull tone', feel: 'Thin, fragrance-free and alcohol-free — mild enough for daily use' },
+      { brand: 'ETUDE', name: 'SoonJung pH 5.5 Relief Toner', asin: 'B0921NXR2V', size: '200 ml', price: '$19.99', per10: '$1.00', unit: 'ml', pos: 5, count: 15, disclosed: 'not disclosed', note: 'panthenol #5 · madecassoside #11 · pH 5.5 · fragrance-free', texture: 'Watery toner', avoid: 'very dry skin alone', pick: 'Panthenol #5, madecassoside #11 at pH 5.5 — $1.00 per 10 ml', effect: 'Panthenol and madecassoside calm irritated, reactive skin at pH 5.5', feel: 'Watery and fragrance-free — gentle enough for sensitive skin every day' },
+    ]
+  },
+  {
+    key: 'toner-barrier', name: 'Barrier & very dry toners — 3 products',
+    lead: 'Milky and capsule toners are about the moisture film: ceramide milky toner (LANEIGE) / 3 ceramides + HA (CeraVe) / minimal-ingredient essence toner (Pyunkang Yul).',
+    products: [
+      { brand: 'LANEIGE', name: 'Cream Skin Milky Toner (Cerapeptides)', asin: 'B0BX7DMD2R', size: '170 ml', price: '$30.00', per10: '$1.76', unit: 'ml', pos: 23, count: 26, disclosed: 'not disclosed', note: 'ceramide NP #23 · meadowfoam seed oil #4 · squalane #7 · hyaluronic acid #20 · peptides #26', texture: 'Milky toner (cream blended into toner)', avoid: 'oily skin on its own; price', pick: 'Ceramide + peptides in a milky toner — $1.76 per 10 ml', effect: 'Ceramides and peptides support the barrier while squalane leaves a milky moisture film', feel: 'Ideal for very dry, tight-feeling skin — can feel heavy on oily skin alone' },
+      { brand: 'CeraVe', name: 'Hydrating Face Toner (ceramides + HA + niacinamide)', asin: 'B09LKXR62L', size: '200 ml (6.8 fl oz)', price: '$10.87', per10: '$0.54', unit: 'ml', posText: '3 ceramides + hyaluronic acid + niacinamide (brand)', disclosed: 'not disclosed', note: 'alcohol-free · fragrance-free · non-comedogenic', texture: 'Light watery toner', avoid: 'acids on the same night', pick: 'Cheapest barrier option — $0.54 per 10 ml', effect: 'Three ceramides plus HA and niacinamide soften and hydrate a dry, fragile barrier', feel: 'Fragrance-free and non-sticky — gentle enough for sensitive skin' },
+      { brand: 'Pyunkang Yul', name: 'Essence Toner', asin: 'B06ZZK3YJY', size: '200 ml', price: '$16.99', per10: '$0.85', unit: 'ml', posText: 'Astragalus root extract — minimal formula (brand)', disclosed: 'not disclosed', note: 'short formula centred on astragalus root extract', texture: 'Thick essence-like toner', avoid: 'oily skin that dislikes slip', pick: 'Minimal ingredients for reactive dry skin — $0.85 per 10 ml', effect: 'Astragalus root water and a minimal formula calm and hydrate a weakened barrier', feel: 'A viscous essence toner — a small amount spreads far and layers well' },
+    ]
+  },
+  {
+    key: 'toner-oily', name: 'Oily, breakout & pore toners — 3 products',
+    lead: 'Pick by salicylic strength and alcohol/fragrance: 2% BHA liquid (Paula\'s Choice) / AHA+BHA mist (COSRX) / AHA+BHA+PHA with niacinamide (SOME BY MI).',
+    products: [
+      { brand: 'Paula\'s Choice', name: 'Skin Perfecting 2% BHA Liquid', asin: 'B00949CTQQ', size: '118 ml', price: '$23.31', per10: '$1.98', unit: 'ml', pos: 4, count: 10, disclosed: '2%', note: '', texture: 'Watery liquid', avoid: 'aspirin allergy; drying if used daily on dry skin', pick: 'The benchmark 2% BHA — clogged pores and blackheads, 2-3x a week to start', effect: '2% salicylic acid dissolves oil and dead skin inside pores to clear blackheads', feel: 'Results come fast, but dryness and stinging can follow — start 2-3 nights a week' },
+      { brand: 'COSRX', name: 'AHA/BHA Treatment Toner', asin: 'B073P6BPF5', size: '150 ml', price: '$14.97', per10: '$1.00', unit: 'ml', posText: 'AHA + BHA blend — INCI rank not checked', disclosed: 'not disclosed', note: 'pH-adjusting toner mist · salicylic & glycolic acid', texture: 'Watery mist toner', avoid: 'broken or sensitive skin; daily use on dry skin', pick: 'AHA+BHA mist at $1.00 per 10 ml', effect: 'AHA and BHA loosen surface flakes and oil in the pores', feel: 'Mild for an acid toner, but it can sting on broken or sensitive skin — patch test first' },
+      { brand: 'SOME BY MI', name: 'AHA BHA PHA 30 Days Miracle Toner', asin: 'B07BYJF7L7', size: '150 ml', price: '$9.41', per10: '$0.63', unit: 'ml', pos: 20, count: 28, disclosed: 'not disclosed', note: 'PHA = lactobionic acid, 20th', texture: 'Watery toner', avoid: 'three acids plus peppermint oil; not a pure PHA; can sting on broken skin', pick: 'Cheapest per 10 ml — a mild multi-acid toner with niacinamide', effect: 'Three mild acids loosen flakes and oil while niacinamide helps with oil and tone', feel: 'Cheap per 10 ml, but it contains peppermint oil and can sting on broken skin' },
+    ]
+  },
+  {
+    key: 'toner-exfol', name: 'Flake & rough texture toners — PHA · AHA · BHA',
+    lead: 'Go by strength: gentle PHA (innisfree green tea enzyme) → 7% glycolic AHA (The Ordinary) → 2% BHA (Paula\'s Choice) — and wear sunscreen the morning after.',
+    products: [
+      { brand: 'innisfree', name: 'Green Tea Enzyme PHA Toner', asin: 'B0CPR254RJ', size: '150 ml', price: '$22.80', per10: '$1.52', unit: 'ml', pos: 2, count: 21, disclosed: 'not disclosed', note: '', texture: 'Watery toner', avoid: 'PHA % not disclosed; green-tea base may not suit fragrance-sensitive users', pick: 'Pick for a green-tea daily PHA toner at a mid price if you want minimal exfoliation', effect: 'PHA, the gentlest acid family, loosens only surface flakes', feel: 'Gentle enough for sensitive or dry skin to use daily — the PHA % is not disclosed' },
+      { brand: 'The Ordinary', name: 'Glycolic Acid 7% Toning Solution', asin: 'B071914GGL', size: '240 ml', price: '$12.82', per10: '$0.53', unit: 'ml', pos: 2, count: 44, disclosed: '7%', note: '', texture: 'Watery toner', avoid: 'glycolic is the smallest AHA and stings most; daily use needs SPF', pick: 'Pick for body and scalp use too — cheapest per 10 ml at a real 7%', effect: 'Glycolic acid 7% loosens built-up flakes and rough texture fast', feel: 'Stings the most of the AHA family — start twice a week, sunscreen the next morning' },
+      { brand: 'Paula\'s Choice', name: 'Skin Perfecting 2% BHA Liquid', asin: 'B00949CTQQ', size: '118 ml', price: '$23.31', per10: '$1.98', unit: 'ml', pos: 4, count: 10, disclosed: '2%', note: '', texture: 'Watery liquid', avoid: 'aspirin allergy; drying if used daily on dry skin', pick: 'For clogged pores and blackheads — 2-3x a week to start', effect: '2% salicylic acid dissolves oil and dead skin inside pores to clear clogged pores', feel: 'Fast on pores and blackheads, but dryness and stinging can follow — start 2-3 nights a week' },
+    ]
+  },
 ];
 
 /* Default routine for days with no saved concern */
@@ -11692,6 +12296,121 @@ Object.keys(EN_HOME_EXTRA).forEach(function (id) { HOME[id] = EN_HOME_EXTRA[id];
     }
   }
 })();
+
+/* ---------------- 2026-12-22 toner guide result cards (5 skin states) ----------------
+   Same UX as the cleanser guide (kind 'wash') — kind 'toner'. Each card carries a one-line
+   core effect on top, and a 3-product comparison card per state (cmp, COMPARE) below. */
+RESULTS.push(
+  {
+    id: 'toner-hydration', name: 'Hydration · dehydrated skin toner', short: 'Toner · hydration', badge: 'Toner guide', status: 'ok', kind: 'toner', cat: 'dry',
+    act: 'toner-hydration',
+    shopIds: ['toner-dokdo', 'toner-isntree-ha', 'toner-haru-hyalu'],
+    shopHead: 'Hydrating toners — 3-product comparison',
+    effect: 'Stops moisture loss after cleansing · opens the water channel',
+    effectNote: 'Fill the skin with water right after cleansing, before it evaporates',
+    ing: 'Hyaluronic acid · beta-glucan · glycerin hydrating toner',
+    ingNote: 'Combine humectants that pull water in (HA, glycerin) with ones that hold it (beta-glucan) to ease post-cleanse tightness',
+    prod: 'Hyaluronic acid · glycerin · beta-glucan', dose: 'Twice a day · right after cleansing',
+    how: ['Pat in with your palms within 3 minutes of washing', 'Layer 2-3 times when it feels tight inside', 'Seal with a moisturizer once it absorbs'],
+    bans: ['Alcohol high on the ingredient list', 'Rubbing with a cotton pad'],
+    why: 'An alcohol toner does not stop water from evaporating, and rubbing irritates the thinned outer layer',
+    tip: 'Patting in with your hands uses less toner and less friction. If tightness continues, seal it with a cream.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-soothing', name: 'Calming · redness · sensitive toner', short: 'Toner · calm & redness', badge: 'Toner guide', status: 'sensitive', kind: 'toner', cat: 'heat',
+    act: 'toner-soothing',
+    shopIds: ['toner-anua-heartleaf', 'toner-skin1004-toning', 'toner-etude-soonjung'],
+    shopHead: 'Soothing toners — 3-product comparison',
+    effect: 'Calms heat and irritation · balances pH',
+    effectNote: 'Heartleaf, centella and panthenol settle redness and irritation first',
+    ing: 'Cica · panthenol · heartleaf fragrance-free toner',
+    ingNote: 'When redness or heat flares up, press on a low-pH calming toner without fragrance or alcohol for 20 seconds',
+    prod: 'Heartleaf · centella · panthenol · allantoin', dose: 'Twice a day · right after cleansing',
+    how: ['Pat in with your hands, or press on like a pad with cotton', 'Chill in the fridge and leave on 3-5 minutes when skin feels hot', 'Rinse with lukewarm water and moisturize only on stinging days'],
+    bans: ['Fragrance, essential oils or menthol high on the list', 'Starting several new products at once'],
+    why: 'Fragrance and menthol add irritation to already reactive skin',
+    tip: 'Patch test a new toner on the inner arm for 3 days first; rinse with lukewarm water and moisturize only if it turns red or stings.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-barrier', name: 'Barrier · very dry skin toner', short: 'Toner · barrier & dry', badge: 'Toner guide', status: 'sensitive', kind: 'toner', cat: 'dry',
+    act: 'toner-barrier',
+    shopIds: ['toner-laneige-creamskin', 'toner-cerave-hydrating', 'toner-pyunkangyul'],
+    shopHead: 'Barrier & very dry toners — 3-product comparison',
+    effect: 'Replenishes lipids · layers a moisture film',
+    effectNote: 'Refill barrier lipids first with a ceramide or milky toner right after cleansing',
+    ing: 'Ceramides · panthenol · milky hydrating toner',
+    ingNote: 'For very dry skin or a damaged barrier, a milky or capsule toner seals in water better than a watery toner',
+    prod: 'Ceramide NP · cholesterol · panthenol · squalane', dose: 'Twice a day · right after cleansing',
+    how: ['Pat off only the water and spread on damp skin', 'Add a second layer to very dry areas', 'Seal with a cream once it absorbs'],
+    bans: ['Alcohol toners and acid toners', 'Waiting until the skin is fully dry'],
+    why: 'Acid or alcohol toners add irritation and dryness when the barrier is thin',
+    tip: 'Itchy little bumps that keep coming back may be folliculitis - skip toner pads and milky toners and see a dermatologist first.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-oily', name: 'Oily · breakout · pore toner', short: 'Toner · oily & pores', badge: 'Toner guide', status: 'ok', kind: 'toner', cat: 'pore',
+    act: 'toner-oily',
+    shopIds: ['toner-paulas-bha', 'toner-cosrx-ahabha', 'toner-somebymi'],
+    shopHead: 'Oily & pore toners — 3-product comparison',
+    effect: 'Balances oil · smooths light texture',
+    effectNote: 'Niacinamide, low-pH water and low-dose salicylic acid gently sort shine and clogged pores',
+    ing: 'Niacinamide · low-pH watery toner · low-dose salicylic acid',
+    ingNote: 'For oily, breakout-prone skin choose a light watery toner low in alcohol; start salicylic acid (BHA) at 0.5% or less, 2-3 times a week',
+    prod: 'Niacinamide · salicylic acid (BHA) 0.5% · tea tree', dose: 'Once or twice a day · BHA toner 2-3 nights a week',
+    how: ['Swipe lightly or pat in after cleansing', 'Salicylic toner at night, starting 2-3 times a week', 'Sunscreen every morning after'],
+    bans: ['Alcohol or menthol high on the list', 'Rubbing daily with toner pads'],
+    why: 'Rubbing to wipe oil away damages the outer layer and makes oil come back faster',
+    tip: 'Itchy little bumps may be folliculitis - skip toner pads and milky toners. Start salicylic toner two or three nights a week.',
+    am: [], pm: []
+  },
+  {
+    id: 'toner-exfol', name: 'Flakes · rough texture toner', short: 'Toner · flakes & texture', badge: 'Toner guide', status: 'ok', kind: 'toner', cat: 'pore',
+    act: 'toner-exfol',
+    shopIds: ['toner-exfol-pha', 'toner-exfol-aha', 'toner-exfol-bha'],
+    shopHead: 'Flake & rough texture toners — PHA · AHA · BHA comparison',
+    effect: 'Loosens built-up flakes · clears clogged pores',
+    effectNote: 'PHA, AHA and BHA toners smooth built-up flakes and rough texture and relieve clogged pores',
+    ing: 'PHA (gluconolactone) · AHA (glycolic) · BHA (salicylic) exfoliating toner',
+    ingNote: 'Start with gentle PHA, use AHA for thick flakes and BHA for pores and blackheads - one a day, never on the same night',
+    prod: 'Gluconolactone (PHA) 1% · glycolic acid 7% · salicylic acid 0.5%', dose: '2-3 times a week · at night',
+    how: ['Swipe on at night after cleansing', 'Start twice a week and cut back if it stings', 'Sunscreen is essential the next morning'],
+    bans: ['Layering AHA and BHA on the same day', 'Acid toner right after shaving or waxing'],
+    why: 'Overlapping acids thin the outer layer, so stinging and redness grow',
+    tip: 'Sun protection is essential the day after an acid toner. Stop and moisturize only if stinging lasts more than 3 days.',
+    am: [], pm: []
+  }
+);
+
+HOME['toner-hydration'] = ['Toner within 3 minutes of cleansing', 'Seal with a moisturizer after the toner', 'Skip alcohol toners'];
+HOME['toner-soothing'] = ['Patch test a new toner on the inner arm', 'Chill the toner when skin feels hot', 'Avoid fragrance and menthol'];
+HOME['toner-barrier'] = ['Pat off water and apply toner and cream right away', 'Never wait until the skin is fully dry', 'Stop acid and alcohol toners'];
+HOME['toner-oily'] = ['Pat toner in with your hands', 'Start salicylic toner 2-3 times a week', 'Change pillowcases often'];
+HOME['toner-exfol'] = ['Acid toner at night, 2-3 times a week', 'Sunscreen the next morning', 'Do not pick at flakes'];
+
+/* 2026-12-22 toner slot added to the synergy base care - cleanse > toner > serum > cream */
+SYNERGY.groups[0].toner = [
+  { id: 'toner-cosrx-ahabha', role: 'Toner · AHA/BHA clarifying' },
+  { id: 'toner-paulas-bha', role: 'Toner · 2% BHA liquid' },
+  { id: 'toner-somebymi', role: 'Toner · AHA·BHA·PHA + niacinamide' }
+];
+SYNERGY.groups[1].toner = [
+  { id: 'toner-laneige-creamskin', role: 'Toner · ceramide milky' },
+  { id: 'toner-cerave-hydrating', role: 'Toner · 3 ceramides + HA' },
+  { id: 'toner-pyunkangyul', role: 'Toner · astragalus essence' }
+];
+SYNERGY.groups[2].toner = [
+  { id: 'toner-anua-heartleaf', role: 'Toner · heartleaf 77%' },
+  { id: 'toner-etude-soonjung', role: 'Toner · panthenol + madecassoside' },
+  { id: 'toner-skin1004-toning', role: 'Toner · centella + niacinamide' }
+];
+SYNERGY.groups[3].toner = [
+  { id: 'toner-skin1004-toning', role: 'Toner · centella + niacinamide' },
+  { id: 'toner-anua-heartleaf', role: 'Toner · heartleaf 77%' },
+  { id: 'toner-exfol-pha', role: 'Toner · green tea PHA' }
+];
+
 /* ISG-DATA:EN:END */
 
 /* ---------------- Dry body skin · body wash screen (2026-12-17) ----------------

@@ -7101,3 +7101,78 @@ html:not([data-theme]) .tblres-count { color: #8C4857; }
   .tblsearch-ico { left: 10px; width: calc(16px * var(--fs)); height: calc(16px * var(--fs)); }
   .tblres-row { padding: 10px 10px 11px 12px; }
 }
+
+
+/* ---------------- 2026-12-22 토너 추천 가이드 ----------------
+   카드 맨 위 핵심 효과 배지(.toner-eff) · 3제품 비교 카드의 기대 효과/체감 줄 ·
+   추천 묶음(.syn-eff)과 통합 루틴(.combo-eff)의 효과 한 줄. */
+.toner-eff {
+  margin: 10px 0 2px;
+  padding: 9px 11px 10px;
+  border: 1px solid var(--honey-line);
+  border-radius: 12px;
+  background: var(--accent-wash);
+}
+.toner-eff-k {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.6;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.toner-eff-v {
+  display: inline;
+  font-size: calc(14px * var(--fs));
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.toner-eff-n {
+  display: block;
+  margin-top: 4px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.prc-line.prc-effect { color: var(--ink); }
+.prc-line.prc-feel { color: var(--ink); }
+.prc-line.prc-feel b { color: var(--amber); }
+.syn-eff {
+  margin: 1px 0 5px;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.syn-eff b {
+  margin-right: 4px;
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--accent);
+}
+.combo-eff {
+  margin: 3px 0 0;
+  font-size: calc(11.5px * var(--fs));
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.combo-eff b {
+  margin-right: 4px;
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--accent);
+}
