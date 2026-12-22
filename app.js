@@ -5431,6 +5431,9 @@
     var out = [], i;
     out.push('<div class="combo-pickbox">');
     out.push('<p class="cpk-h">' + esc(comboPick('이 단계 고민 추천', 'Picked for your concerns')) + '</p>');
+    /* 2026-12-23 사용자 요청 — 고민·성분 설명 카드를 먼저 읽고 아래에서 제품을 보도록 순서를 바꿨습니다.
+       (전: 제품 카드 → 약국 연고 카드 → 고민 설명 / 후: 고민 설명 → 제품 카드 → 약국 연고 카드) */
+    for (i = 0; i < notes.length; i++) out.push(comboConcernNoteHtml(notes[i]));
     for (i = 0; i < prods.length; i++) {
       out.push('<div class="cpk-i">' + comboPickChips(prods[i].chips) +
         '<div class="shop-row">' + shopAnchorShort(prods[i].link) + shopDescHtml(prods[i].link) + prcMoreHtml(prods[i].link) + '</div>' +
@@ -5439,7 +5442,6 @@
     for (i = 0; i < otc.length; i++) {
       out.push('<div class="cpk-i cpk-otc">' + comboPickChips(otc[i].chips) + comboOtcCardHtml(otc[i].o) + '</div>');
     }
-    for (i = 0; i < notes.length; i++) out.push(comboConcernNoteHtml(notes[i]));
     out.push('</div>');
     return out.join('');
   }
