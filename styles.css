@@ -6695,6 +6695,28 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
   color: var(--muted);
   word-break: keep-all;
 }
+/* 2026-12-23 — 통합 루틴 4단계(토너 → 세럼 → 크림 → 마무리) 위에 한 줄로 놓는 세안 팁 */
+.combo-wash {
+  margin: 7px 0 0;
+  font-size: calc(11px * var(--fs));
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.combo-wash-k {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: calc(9px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .02em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
 .combo-picks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .combo-pick {
   display: inline-block;

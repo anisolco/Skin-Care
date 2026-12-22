@@ -33,7 +33,8 @@ var FLOW = {
          '미백 · 색소침착 관리 성분'은 미백·색소침착 관리 성분 9종으로 들어가는 독립 묶음,
          '주름 · 탄력 관리 성분'·'각질 · 모공 관리 성분'·'진정 · 민감 피부 성분'·'항산화 · 보호 성분'은
          PART 4~7 성분 8·6·9·4종으로 들어가는 독립 묶음,
-         맨 아래 '세안제 · 클렌징'은 세안제 항목 하나만 따로 놓은 독립 묶음입니다. */
+         2026-12-23 — Q1의 '세안제 · 클렌징'·'토너 · 첫 수분' 묶음과 각 항목은 없앴습니다.
+         세안제·토너 추천은 각 피부 고민 결과 카드 안의 기본 기초 줄(SYNERGY)에서 보여 줍니다. */
       groups: [
         { id: 'acne', label: '여드름 · 흔적' },
         { id: 'rash', label: '발진 · 모낭 트러블' },
@@ -54,8 +55,6 @@ var FLOW = {
 
         { id: 'inner', label: '이너뷰티 · 피부 영양제' },
 
-        { id: 'wash', label: '세안제 · 클렌징' },
-        { id: 'toner', label: '토너 · 첫 수분' },
         { id: 'tools', label: '뷰티 디바이스 · 도구' }
       ],
       /* 2026-12-10 첫 화면 — 다섯 카테고리(피부 · 바디 · 두피 · 헤어 · 관리).
@@ -66,7 +65,7 @@ var FLOW = {
          2026-12-10 밤 — 한 카드에 묶여 있던 `두피·헤어`를 `두피`(비듬·뾰루지)와
          `헤어`(머릿결 4종) 두 카드로 나눠 다섯 카드가 됩니다. */
       categories: [
-        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin', 'wash', 'toner'] },
+        { id: 'skin', label: '피부', emoji: '🫧', hint: '얼굴 · 여드름 · 세안', groups: ['acne', 'rash', 'scar', 'care', 'itch', 'pore', 'eyeskin'] },
         { id: 'body', label: '바디', emoji: '🧴', hint: '몸 · 팔다리 · 발', options: ['body-dry', 'kp', 'body-bacne', 'underarm', 'body-elbows', 'callus',
           'body-ingrown', 'body-odor', 'stretchred', 'stretchwhite', 'cellulite'] },
         { id: 'scalp', label: '두피', emoji: '💆', hint: '비듬 · 기름 · 건조 · 탈모 · 열감', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -137,8 +136,6 @@ var FLOW = {
         { id: 'innerdry', label: '영양제로 건조·장벽을 채우고 싶어요', short: '건조 영양제', icon: 'pill', group: 'inner', hint: '세라마이드·히알루론산', result: 'inner-dry' },
         { id: 'innertone', label: '영양제로 기미·칙칙함을 챙기고 싶어요', short: '기미 영양제', icon: 'pill', group: 'inner', hint: '비타민C·E', result: 'inner-tone' },
         { id: 'innerlift', label: '영양제로 탄력·주름을 챙기고 싶어요', short: '탄력 영양제', icon: 'pill', group: 'inner', hint: '콜라겐·비타민C', result: 'inner-lift' },
-        { id: 'wash', label: '세안제 뭐사야하나요?', short: '세안제 추천', icon: 'foam', group: 'wash', next: 'q2w' },
-        { id: 'toner', label: '토너 뭐사야하나요?', short: '토너 추천', icon: 'drop', group: 'toner', hint: '수분·진정·장벽·각질·지성', next: 'q2tn' },
         { id: 'guasha-face', label: '크림·오일 바른 뒤 괄사로 눈가·얼굴 붓기를 쓸어내리고 싶어요', short: '얼굴 괄사', icon: 'ring', group: 'tools', hint: '붓기·결 정리', result: 'tool-guasha-face' },
         { id: 'guasha-body', label: '허벅지·엉덩이 셀룰라이트 결을 괄사로 부드럽게 밀고 싶어요', short: '바디 괄사', icon: 'line', group: 'tools', hint: '셀룰라이트·붓기', result: 'tool-guasha-body' },
         { id: 'cooling-tool', label: '열감·붓기를 냉찜질 쿨러로 가라앉히고 싶어요', short: '냉찜질 쿨러', icon: 'heat', group: 'tools', hint: '열감·붓기 진정', result: 'tool-cooling' },
@@ -3844,7 +3841,7 @@ var SYNERGY = {
   groups: [
     {
       key: 'trouble', name: '트러블 · 좁쌀 · 지성 · 모공',
-      ids: ['blackhead', 'red', 'pus', 'mild', 'redness', 'flake-oil', 'pore-oily',
+      ids: ['blackhead', 'red', 'pus', 'mild', 'redness', 'flake-oil', 'pore-oily', 'open',
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
@@ -3897,7 +3894,7 @@ var SYNERGY = {
     {
       key: 'soothe', name: '민감 · 홍조 · 열감',
       ids: ['flush', 'heat-sun', 'heat-flush', 'heat-sudden', 'cd-face', 'itch-contact', 'burn', 'pie',
-        'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
+        'itch-heat', 'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
         '열감·붉은기는 장벽이 예민해져 아무것도 못 바르게 되기 쉬워요.',
@@ -3919,7 +3916,7 @@ var SYNERGY = {
     },
     {
       key: 'tone', name: '색소 · 미백 · 탄력',
-      ids: ['mark', 'wrinkle-lift', 'pore-loose',
+      ids: ['mark', 'wrinkle-lift', 'pore-loose', 'scar-raised', 'eye-wrinkle',
         'bright-vitaminc', 'bright-niacinamide', 'bright-arbutin', 'bright-tranexamic',
         'bright-azelaic', 'bright-kojic', 'bright-glutathione', 'bright-bisabolol',
         'bright-butylresorcinol',
@@ -6703,8 +6700,6 @@ var FLOW = {
 
         { id: 'inner', label: 'Inner beauty · supplements' },
 
-        { id: 'wash', label: 'Cleansers' },
-        { id: 'toner', label: 'Toners' },
         { id: 'tools', label: 'Beauty devices & tools' }
       ],
       /* 2026-12-10 first screen — five categories (Skin · Body · Scalp · Hair ·
@@ -6714,7 +6709,7 @@ var FLOW = {
          2026-12-10 night — the single `Scalp & Hair` card became `Scalp`
          (flakes and bumps) and `Hair` (four hair-texture concerns). */
       categories: [
-        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin', 'wash', 'toner'] },
+        { id: 'skin', label: 'Skin', emoji: '🫧', hint: 'Face · acne · cleansers', groups: ['acne', 'rash', 'care', 'itch', 'pore', 'eyeskin'] },
         { id: 'body', label: 'Body', emoji: '🧴', hint: 'Body · arms · legs · feet', options: ['body-dry', 'kp', 'body-bacne', 'underarm', 'body-elbows', 'callus',
           'body-ingrown', 'body-odor', 'stretchred', 'stretchwhite', 'cellulite'] },
         { id: 'scalp', label: 'Scalp', emoji: '💆', hint: 'Flakes · oil · dryness · shedding · heat', options: ['dandruff', 'scalpacne', 'scalp-greasy', 'scalp-tight', 'scalp-hairloss', 'scalp-heat'] },
@@ -6783,8 +6778,6 @@ var FLOW = {
         { id: 'innerdry', label: 'I want to support dryness and the barrier from inside', short: 'Dryness supplement', icon: 'pill', group: 'inner', hint: 'Ceramides · hyaluronic acid', result: 'inner-dry' },
         { id: 'innertone', label: 'I want to support spots and dull tone from inside', short: 'Brightening supplement', icon: 'pill', group: 'inner', hint: 'Vitamin C · E', result: 'inner-tone' },
         { id: 'innerlift', label: 'I want to support firmness and lines from inside', short: 'Firmness supplement', icon: 'pill', group: 'inner', hint: 'Collagen · vitamin C', result: 'inner-lift' },
-        { id: 'wash', label: 'Which cleanser should I buy?', short: 'Cleanser pick', icon: 'foam', group: 'wash', next: 'q2w' },
-        { id: 'toner', label: 'Which toner should I get?', short: 'Toner guide', icon: 'drop', group: 'toner', hint: 'Hydration · calm · barrier · flakes · oil', next: 'q2tn' },
         { id: 'guasha-face', label: 'I want to sweep away eye and face puffiness with a gua sha after cream', short: 'Face gua sha', icon: 'ring', group: 'tools', hint: 'Puffiness and texture', result: 'tool-guasha-face' },
         { id: 'guasha-body', label: 'I want to smooth thigh and hip cellulite with a body gua sha', short: 'Body gua sha', icon: 'line', group: 'tools', hint: 'Cellulite and puffiness', result: 'tool-guasha-body' },
         { id: 'cooling-tool', label: 'I want to calm heat and puffiness with a cooling gel pack', short: 'Cooling pack', icon: 'heat', group: 'tools', hint: 'Heat and puffiness', result: 'tool-cooling' },
@@ -10158,7 +10151,7 @@ var SYNERGY = {
   groups: [
     {
       key: 'trouble', name: 'Breakouts · whiteheads · oil · pores',
-      ids: ['blackhead', 'red', 'pus', 'mild', 'redness', 'flake-oil', 'pore-oily',
+      ids: ['blackhead', 'red', 'pus', 'mild', 'redness', 'flake-oil', 'pore-oily', 'open',
         'comedo-black', 'comedo-white', 'itch-follicle', 'foll-shave', 'pore-hair',
         'pore-hair-shave', 'heat-inflamed', 'nodule'],
       why: [
@@ -10211,7 +10204,7 @@ var SYNERGY = {
     {
       key: 'soothe', name: 'Sensitivity · redness · heat',
       ids: ['flush', 'heat-sun', 'heat-flush', 'heat-sudden', 'cd-face', 'itch-contact', 'burn', 'pie',
-        'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
+        'itch-heat', 'so-centella', 'so-madecassoside', 'so-asiaticoside', 'so-allantoin', 'so-greentea',
         'so-oatmeal', 'so-aloe', 'so-licorice', 'so-bisabolol'],
       why: [
         'Heat and redness mean the barrier is already irritated.',
@@ -10233,7 +10226,7 @@ var SYNERGY = {
     },
     {
       key: 'tone', name: 'Dark spots · brightening · firmness',
-      ids: ['mark', 'wrinkle-lift', 'pore-loose',
+      ids: ['mark', 'wrinkle-lift', 'pore-loose', 'scar-raised', 'eye-wrinkle',
         'bright-vitaminc', 'bright-niacinamide', 'bright-arbutin', 'bright-tranexamic',
         'bright-azelaic', 'bright-kojic', 'bright-glutathione', 'bright-bisabolol',
         'bright-butylresorcinol',
