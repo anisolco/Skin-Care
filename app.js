@@ -4384,6 +4384,13 @@
     out.push(answerChips('full'));
     out.push(kitBadgeHtml([item]));
     out.push(safetyTopHtml(r));
+    /* 2026-12-23 사용자 요청 — 단일 얼굴 고민에도 같은 5단계 루틴(1. 세안 → 5. 마무리)을 맨 위에 놓고,
+       그 고민의 추천 제품·연고·비교 카드를 단계 안에 넣습니다. 아래 따로 붙이던 대표 상품 카드와
+       기본 기초 줄은 루틴과 겹치므로 얼굴 고민에선 그리지 않습니다.
+       몸·두피·헤어·눈가·이너뷰티·도구·화장품 결과는 예전 화면 그대로입니다. */
+    var faceRoutine = isFaceRoutineResult(r);
+    var routineHtml = faceRoutine ? comboRoutineHtml([item]) : '';
+    if (routineHtml) out.push(routineHtml);
     out.push(resultHtml(r));
     /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
     var homeShop = !noShopScreen(r);
@@ -4391,14 +4398,16 @@
        화면 아래 대표 상품 블록을 또 붙이지 않습니다 (2026-12-17). */
     var selfCompare = (r.id === 'body-dry-wash' && BODY_WASH);
     var shops = selfCompare ? [] : shopLinksForResult(r);
-    /* 그 증상·성분과 함께 쓰는 기본 기초(세안·토너·세럼·크림) — 제목·별도 카드 없이 대표 상품
-       카드 안에 얇은 구분선 아래 줄로 이어 붙입니다 (2026-12-23 사용자 요청). 대표 상품과 겹치지 않게
-       taken 을 넘겨 다음 후보를 고릅니다. */
-    var synTaken = {};
-    for (var si = 0; si < shops.length; si++) shopMarkTaken(synTaken, shops[si]);
-    var synHtml = (r.status === 'alert' || selfCompare || partOf(r) !== 'face') ? '' : synergyInlineHtml(synergiesFor(r), synTaken,
-      { allow: synCleanserAllow([r]) });
-    var shopHtml = shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r, synHtml);
+    var synTaken = {}, synHtml = '', shopHtml = '';
+    if (!routineHtml) {
+      /* 그 증상·성분과 함께 쓰는 기본 기초(세안·토너·세럼·크림) — 제목·별도 카드 없이 대표 상품
+         카드 안에 얇은 구분선 아래 줄로 이어 붙입니다 (2026-12-23 사용자 요청). 대표 상품과 겹치지 않게
+         taken 을 넘겨 다음 후보를 고릅니다. */
+      for (var si = 0; si < shops.length; si++) shopMarkTaken(synTaken, shops[si]);
+      synHtml = (r.status === 'alert' || selfCompare || partOf(r) !== 'face') ? '' : synergyInlineHtml(synergiesFor(r), synTaken,
+        { allow: synCleanserAllow([r]) });
+      shopHtml = shopBlock(shops, shopTitle(r, shops), shopDiffHtml(shops), r, synHtml);
+    }
     if (shopHtml) out.push(shopHtml);
     /* 대표 상품 링크가 없어 카드가 비면(약국 일반의약품 등) 제목 없이 기본 기초 줄만 작게 따로 */
     else if (synHtml) out.push('<section class="syn-solo">' + synHtml + '</section>');
@@ -4411,7 +4420,8 @@
     out.push('</div>');
     out.push(medNotice());
     out.push(footNote(true));
-    if (shops.length || synHtml || isCos || (homeShop && homeBaseHasShop())) out.push(shopNoteHtml());
+    if (shops.length || synHtml || isCos || (homeShop && homeBaseHasShop()) ||
+      (routineHtml && comboShownShopIds([item]).length)) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
@@ -4479,6 +4489,115 @@
     if (COMBO_SKIP_KINDS[r.kind || '']) return false;
     if (r.cat === 'inner' || r.cat === 'tool' || r.cat === 'eye') return false;
     return partOf(r) === 'face';
+  }
+
+  /* 2026-12-23 사용자 요청 — 「고민별 추천」을 5단계 루틴 안으로 옮기며, 고민마다 붙어 있는
+     SHOP_LINKS 제품을 어느 단계에서 보여 줄지 정합니다.
+     표에 있는 id 는 표대로, 없으면 제품 이름·성분의 말로 찾습니다.
+     1 세안·클렌징 / 2 토너·첫 수분 / 3 세럼·집중 케어 / 4 크림·보습·장벽 / 5 마무리·선크림 / 연고 */
+  var COMBO_SHOP_STEP = {
+    /* 1. 세안 · 클렌징 */
+    'cleanser-beplain': 1, 'cleanser-dry': 1, 'cleanser-estra': 1, 'cleanser-acne': 1,
+    'cleansing-oil': 1, 'micellar': 1, 'shave-gel': 1,
+    /* 2. 토너 · 첫 수분 */
+    'bha': 2, 'lha-pad': 2, 'pha-toner': 2, 'aha-toner': 2, 'butylene-glycol': 2,
+    'toner-dokdo': 2, 'toner-torriden-ha': 2, 'toner-bringgreen-hyd': 2,
+    'toner-anua-heartleaf': 2, 'toner-numbuzin-toner': 2, 'toner-skin1004-centella': 2,
+    'toner-aestura-capsule': 2, 'toner-laneige-creamskin': 2, 'toner-illiyoon-skin': 2,
+    'toner-paulas-bha': 2, 'toner-innisfree-bha': 2, 'toner-bringgreen-teatree': 2,
+    'toner-exfol-pha': 2, 'toner-exfol-aha': 2, 'toner-exfol-bha': 2,
+    /* 3. 세럼 · 집중 케어 */
+    'niacinamide': 3, 'panthenol': 3, 'madecassoside': 3, 'ha-serum': 3, 'lactic': 3,
+    'bakuchiol': 3, 'retinol': 3, 'retinal': 3, 'peptide': 3, 'adenosine': 3,
+    'glycerin-serum': 3, 'betaglucan': 3, 'trehalose': 3, 'cholesterol': 3,
+    'vitaminc': 3, 'alpha-arbutin': 3, 'tranexamic': 3, 'kojic-acid': 3, 'glutathione': 3,
+    'vitamin-e': 3, 'ferulic': 3, 'coq10': 3, 'resveratrol': 3, 'astaxanthin': 3,
+    'green-tea': 3, 'catechin': 3, 'licorice': 3, 'aloe': 3, 'mandelic': 3,
+    /* 4. 크림 · 보습·장벽 */
+    'ceramide': 4, 'squalane': 4, 'egf-cream': 4, 'urea-lotion': 4, 'sodium-pca': 4,
+    'propanediol': 4, 'fatty-acids': 4, 'shea-butter': 4, 'phytosphingosine': 4,
+    'vaseline': 4, 'mineral-oil': 4, 'dimethicone': 4, 'oatmeal': 4, 'allantoin': 4,
+    /* 5. 마무리 · 선크림 / 연고 */
+    'sun-cream': 5, 'patch': 5
+  };
+
+  function comboShopStep(l) {
+    if (!l) return 0;
+    var hit = COMBO_SHOP_STEP[l.id];
+    if (hit) return hit;
+    var hay = [l.id || '', l.ing || '', l.head || '', l.short || '', l.brief || '', l.product || ''].join(' ');
+    var acts = l.acts || [];
+    if (acts.indexOf('patch') > -1 || /선크림|sunscreen|spf/i.test(hay)) return 5;
+    if (/cleanser|micellar|cleansing|클렌저|클렌징|세안|쉐이빙|shaving|shave/i.test(hay)) return 1;
+    if (/toner|토너|패드|\bpad\b/i.test(hay)) return 2;
+    if (/세럼|앰플|에센스|serum|ampoule|essence|레티놀|바쿠치올|나이아신|판테놀|병풀|마데카소사이드/i.test(hay)) return 3;
+    if (/크림|로션|밤|버터|오일|cream|lotion|balm|butter|oil|세라마이드|ceramide/i.test(hay)) return 4;
+    return 3;
+  }
+
+  /* 연고·성분만 있는 고민(제품 링크가 없는 고민)을 단계로 맞출 때 쓰는 기본값 */
+  function comboActStep(act) {
+    var map = { bha: 2, aha: 2, pha: 2, lha: 2, barrier: 4, occlusive: 4, urea: 4, ceramide: 4,
+      bpo: 5, nsaid: 5, azelaic: 5, hydroquinone: 5, patch: 5 };
+    return map[act] || 3;
+  }
+
+  /* 고민 하나의 핵심 정보(card)를 5단계 안으로 나눠 담습니다 —
+     · 제품 링크: 제품 분류(comboShopStep)에 맞는 단계의 prods 로 (같은 링크면 한 번만, chips 에 고민 이름)
+     · 약국 연고(r.oint): 5. 마무리 단계의 otc 카드로
+     · 고민의 글이 담긴 카드(추천 성분·사용법·피할 것·팁): 중심 단계(primary)에 concerns 로 한 번 */
+  function comboPickPlan(face, facePairs) {
+    var byStep = {}, s, i, j;
+    for (s = 1; s <= 5; s++) byStep[s] = { prods: [], otc: [], concerns: [] };
+    for (i = 0; i < face.length; i++) {
+      var r = face[i], it = facePairs[i] || {}, q;
+      var chip = r.short || r.name || '';
+      var tag = it.item ? q1Short(it.item) : '';
+      var links = shopLinksForResult(r);
+      var stepLinks = {}, firstStep = 0;
+      for (j = 0; j < links.length; j++) {
+        s = comboShopStep(links[j]) || 3;
+        if (!stepLinks[s]) stepLinks[s] = [];
+        stepLinks[s].push(links[j]);
+        if (!firstStep) firstStep = s;
+      }
+      var primary = r.oint ? 5 : (firstStep || comboActStep(r.act) || 3);
+      byStep[primary].concerns.push({
+        id: r.id, item: it.item || '', chip: chip, tag: tag, name: r.name || '',
+        ing: r.ing || '', ingNote: r.ingNote || '',
+        prod: r.prod || '', dose: r.dose || '',
+        how: (r.how || []).slice(), ban: (r.bans && r.bans[0]) || '',
+        tip: tipWithOint(r) || '', flag: r.flag || '', caution: r.caution || '',
+        alt: r.alt || '', altOintHead: r.altOintHead || '', altOintNote: r.altOintNote || '',
+        altOint: r.altOint || null, ointId: r.oint || '', primary: primary
+      });
+      for (s in stepLinks) {
+        if (!Object.prototype.hasOwnProperty.call(stepLinks, s)) continue;
+        var box = byStep[s].prods, arr = stepLinks[s];
+        for (j = 0; j < arr.length; j++) {
+          var lk = arr[j], hit = null;
+          for (q = 0; q < box.length; q++) if (shopLinkTaken(box[q].taken, lk)) { hit = box[q]; break; }
+          if (hit) {
+            if (hit.chips.indexOf(chip) === -1) hit.chips.push(chip);
+            if (hit.rids.indexOf(r.id) === -1) hit.rids.push(r.id);
+          } else {
+            var tk = {};
+            shopMarkTaken(tk, lk);
+            box.push({ link: lk, chips: [chip], rids: [r.id], taken: tk });
+          }
+        }
+      }
+      if (r.oint) {
+        var o = ointById(r.oint);
+        if (o) {
+          var oc = byStep[5].otc, oh = null;
+          for (j = 0; j < oc.length; j++) if (oc[j].o.id === o.id) { oh = oc[j]; break; }
+          if (oh) { if (oh.chips.indexOf(chip) === -1) oh.chips.push(chip); }
+          else oc.push({ o: o, chips: [chip], rid: r.id });
+        }
+      }
+    }
+    return byStep;
   }
 
   var COMBO_BADGE_T = {
@@ -4633,7 +4752,7 @@
 
   /* 줄 하나의 추천 제품 패널 — 최대 3개(링크 제품 + 약국 연고) */
   function comboProdsHtml(ln) {
-    var prods = (ln && ln.prods && ln.prods.length) ? ln.prods : comboKeyShops(ln && ln.keys);
+    var prods = (ln && ln.prods) ? ln.prods : comboKeyShops(ln && ln.keys);
     if (!prods || !prods.length) return '';
     var items = '', count = 0, otcN = 0, altNote = '', i, tok, l, o, j, rem, seen = {};
     for (i = 0; i < prods.length && count < 3; i++) {
@@ -4677,12 +4796,19 @@
      않도록, comboProdsHtml 과 같은 규칙(줄마다 최대 3개 · alt-bright 확장 · 약국 연고는 링크 없음)으로
      그려지는 제품 id 만 추립니다. */
   function comboShownShopIds(list) {
-    var co = comboRoutine(list), out = [], seen = {}, i, j, s, l, ln, prods, count, tok, lk, rem;
+    var co = comboRoutine(list), out = [], seen = {}, i, j, s, l, ln, prods, count, tok, lk, rem, pp;
     if (!co) return out;
+    function add(id) {
+      if (!id || seen[id]) return false;
+      seen[id] = true; out.push(id); return true;
+    }
     for (s = 0; s < co.steps.length; s++) {
+      /* 2026-12-23 — 단계 안 「고민별 추천」 제품(고민의 shopIds)도 화면에 보이는 제품입니다 */
+      pp = co.steps[s].pickProds || [];
+      for (i = 0; i < pp.length; i++) add(pp[i].link && pp[i].link.id);
       for (l = 0; l < co.steps[s].lines.length; l++) {
         ln = co.steps[s].lines[l];
-        prods = (ln && ln.prods && ln.prods.length) ? ln.prods : comboKeyShops(ln && ln.keys);
+        prods = (ln && ln.prods) ? ln.prods : comboKeyShops(ln && ln.keys);
         count = 0;
         for (i = 0; prods && i < prods.length && count < 3; i++) {
           tok = prods[i];
@@ -4690,15 +4816,15 @@
             rem = 3 - count;
             for (j = 0; j < COMBO_BRIGHT_ALT.length && rem > 0; j++) {
               lk = shopById(COMBO_BRIGHT_ALT[j]);
-              if (!lk || seen[lk.id]) continue;
-              seen[lk.id] = true; out.push(lk.id); count++; rem--;
+              if (!lk || !add(lk.id)) continue;
+              count++; rem--;
             }
             continue;
           }
           if (tok.indexOf('otc:') === 0) { count++; continue; }
           lk = shopById(tok);
-          if (!lk || seen[lk.id]) continue;
-          seen[lk.id] = true; out.push(lk.id); count++;
+          if (!lk || !add(lk.id)) continue;
+          count++;
         }
       }
     }
@@ -4868,16 +4994,18 @@
     var washRes = null;
     for (i = 0; i < face.length; i++) if (face[i].kind === 'wash') { washRes = face[i]; break; }
     var drySens = dry || barrierBroken || soothing;
-    var l1 = { combo: '', why: '', badges: [], keys: [], prods: [] };
+    var l1 = { combo: '', why: '', eff: '', badges: [], keys: [], prods: [] };
     if (drySens && acne) {
       l1.combo = comboPick('약산성 아미노산 클렌저 (밀크·젤)', 'Low-pH amino-acid cleanser (milk or gel)');
       l1.why = comboPick('건조·장벽은 지키고 피지는 부드럽게 씻어내요', 'Protects the dry barrier while rinsing oil gently');
+      l1.eff = comboPick('건조·장벽 보호 · 피지 부드럽게 세정', 'Protects the dry barrier · gently melts oil');
       l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
         txtBadge('pm', comboPick('저녁 약산성 클렌저', 'PM low-pH cleanser'))];
       l1.prods = ['cleanser-dry', 'cleanser-estra', 'cleanser-acne', 'cleanser-beplain'];
     } else if (acne || oily) {
       l1.combo = comboPick('약산성 젤 클렌저 (+ 살리실산 0.5% 주 2~3회)', 'Low-pH gel cleanser (+ 0.5% salicylic, 2–3× a week)');
       l1.why = comboPick('피지·각질은 녹이고 피부 산도는 지켜요', 'Melts oil and dead skin without stripping the acid mantle');
+      l1.eff = comboPick('피지·각질 세정 · 약산성 pH 지키기', 'Clears oil and flakes · keeps the acid mantle');
       l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
         txtBadge('pm', comboPick('저녁 젤 클렌저', 'PM gel cleanser'))];
       l1.keys = ['salicylic'];
@@ -4885,26 +5013,27 @@
     } else if (drySens) {
       l1.combo = comboPick('약산성 밀크·크림 클렌저 (무향)', 'Low-pH milk or cream cleanser (fragrance-free)');
       l1.why = comboPick('피지막을 남겨 세안 뒤 당김을 줄여요', 'Leaves the skin’s oil film intact so it does not feel tight after washing');
+      l1.eff = comboPick('피지막 보존 · 세안 후 당김 완화', 'Keeps the oil film · less tightness after washing');
       l1.badges = [txtBadge('am', comboPick('아침 미온수', 'AM water only')),
         txtBadge('pm', comboPick('저녁 약산성 클렌저', 'PM low-pH cleanser'))];
       l1.prods = ['cleanser-dry', 'cleanser-estra', 'micellar', 'cleanser-acne'];
     } else {
       l1.combo = comboPick('약산성 젤 클렌저', 'Low-pH gel cleanser');
       l1.why = comboPick('자극 없이 가볍게 씻어요', 'A gentle, low-irritation wash');
+      l1.eff = comboPick('자극 없이 가볍게 세정', 'A gentle, low-irritation cleanse');
       l1.badges = [badge('both')];
       l1.prods = ['cleanser-acne', 'cleanser-beplain', 'cleanser-estra', 'cleanser-dry'];
     }
     if (washRes) {
       if (washRes.ing) l1.combo = washRes.ing;
       if (washRes.ingNote) l1.why = washRes.ingNote;
+      if (washRes.effect) l1.eff = washRes.effect;
       l1.keys = [];
       l1.prods = (washRes.shopIds || []).slice();
     }
-    /* 2026-12-23 사용자 요청 — 통합 루틴은 `토너 → 세럼 → 크림 → 마무리` 4단계.
-       세안은 번호 단계에서 빼고 맨 위 한 줄 팁으로만 가볍게 안내합니다. */
-    var washBadges = [];
-    for (i = 0; i < l1.badges.length; i++) washBadges.push(l1.badges[i].t);
-    var washTip = (washBadges.length ? washBadges.join(' → ') + ' · ' : '') + l1.combo + (l1.why ? ' — ' + l1.why : '');
+    /* 2026-12-23 사용자 요청 — 통합 루틴을 다시 `1. 세안 → 2. 토너 → 3. 세럼 → 4. 크림 → 5. 마무리`
+       5단계로 되돌리고, 맨 위 세안 팁 한 줄 대신 1단계로 정식 편입합니다(단일 고민도 같은 5단계). */
+    steps.push({ n: '1', title: comboPick('세안 · 클렌징', 'Cleanser · gentle wash'), lines: [l1] });
 
     /* ---------- 2. 토너 · 첫 수분 ---------- */
     var acidAct = hasAct('pha') ? 'pha' : (hasAct('bha') ? 'bha' : (hasAct('aha') ? 'aha' : ''));
@@ -4988,7 +5117,7 @@
     if (acidOk && !acidShown) {
       step2Lines.push({ combo: acidName, why: acidWhy, eff: acidEff, badges: actBadges(acidAct, ['pm', 'every2']), keys: [acidKey], prods: acidProds.slice() });
     }
-    steps.push({ n: '1', title: comboPick('토너 · 첫 수분', 'Toner · first hydration'), lines: step2Lines });
+    steps.push({ n: '2', title: comboPick('토너 · 첫 수분', 'Toner · first hydration'), lines: step2Lines });
 
     /* ---------- 3. 세럼 · 집중 케어 ---------- */
     var step3Lines = [];
@@ -5088,7 +5217,7 @@
         eff: comboPick('수분 충전 · 다음 단계 받침', 'Adds moisture · preps next layers'),
         badges: [badge('both')], keys: ['ha', 'panthenol'], prods: ['ha-serum', 'panthenol'] });
     }
-    steps.push({ n: '2', title: comboPick('세럼 · 집중 케어', 'Serum · targeted care'), lines: step3Lines });
+    steps.push({ n: '3', title: comboPick('세럼 · 집중 케어', 'Serum · targeted care'), lines: step3Lines });
 
     /* ---------- 4. 크림 · 장벽 보습 ---------- */
     var dryBarrier = dry || barrierBroken || !!kinds.bar || anyAct(['barrier', 'panthenol']);
@@ -5125,7 +5254,7 @@
       l4.prods = ['panthenol', 'ceramide', 'soothing'];
     }
     l4.badges = [badge('both')];
-    steps.push({ n: '3', title: comboPick('크림 · 보습·장벽', 'Cream · moisture & barrier'), lines: [l4] });
+    steps.push({ n: '4', title: comboPick('크림 · 보습·장벽', 'Cream · moisture & barrier'), lines: [l4] });
 
     /* ---------- 5. 마무리 · 스팟 / 자외선 차단 ---------- */
     var step5Lines = [];
@@ -5163,7 +5292,7 @@
         badges: [badge('pm')], keys: ['squalane'], prods: ['squalane']
       });
     }
-    steps.push({ n: '4', title: comboPick('마무리 · 선크림 / 연고', 'Finish · sunscreen / ointment'), lines: step5Lines });
+    steps.push({ n: '5', title: comboPick('마무리 · 선크림 / 연고', 'Finish · sunscreen / ointment'), lines: step5Lines });
 
     /* 안내 — 충돌한 조합과 우선순위를 짧게 */
     var notes = [];
@@ -5198,25 +5327,121 @@
     }
     notes.push(comboPick('따갑거나 붉어지면 바로 멈추고 보습만 하세요.', 'Stop at once if it stings or turns red and go back to plain moisturizer only.'));
 
-    /* 줄별 추천 제품 토큰을 실제 제품(최대 3개)으로 맞춥니다 */
+    /* 2026-12-23 사용자 요청 — `고민별 추천` 카드를 없애고 고민의 핵심 정보·제품·연고를
+       각 단계 안으로 직접 옮깁니다. 단계마다 같은 제품(같은 링크, 다른 id 포함)은 한 번만
+       보여 주고 어느 고민 때문인지 칩(고민 short)으로 표시합니다.
+       ① 고민별 추천 제품·연고를 먼저 전역으로 잡고 ② 단계 순서대로 줄의 「자세히 보기」 제품에서
+       겹치는 링크·연고를 빼서, 한 화면에 같은 제품이 두 번 나오지 않게 합니다. */
+    var pickPlan = comboPickPlan(face, facePairs);
+    var seenLink = {}, seenOtc = {};
+    function markLink(l) {
+      if (!l) return true;
+      if (shopLinkTaken(seenLink, l)) return true;
+      shopMarkTaken(seenLink, l);
+      return false;
+    }
+    for (i = 0; i < steps.length; i++) {
+      var sp = pickPlan[steps[i].n] || { prods: [], otc: [], concerns: [] };
+      steps[i].pickProds = sp.prods;
+      steps[i].pickOtc = sp.otc;
+      steps[i].pickConcerns = sp.concerns;
+      for (k = 0; k < sp.prods.length; k++) markLink(sp.prods[k].link);
+      for (k = 0; k < sp.otc.length; k++) seenOtc[sp.otc[k].o.id] = true;
+    }
     for (i = 0; i < steps.length; i++) {
       for (k = 0; k < steps[i].lines.length; k++) {
-        steps[i].lines[k].prods = comboFitProds(steps[i].lines[k].prods || comboKeyShops(steps[i].lines[k].keys));
+        var lnFit = steps[i].lines[k];
+        var fitted = comboFitProds(lnFit.prods || comboKeyShops(lnFit.keys));
+        var keep = [], tok, lk, j, oid, ab;
+        for (j = 0; j < fitted.length; j++) {
+          tok = fitted[j];
+          if (tok === 'alt-bright') {
+            var anyAlt = false;
+            for (ab = 0; ab < COMBO_BRIGHT_ALT.length; ab++) {
+              lk = shopById(COMBO_BRIGHT_ALT[ab]);
+              if (lk && !shopLinkTaken(seenLink, lk)) { shopMarkTaken(seenLink, lk); anyAlt = true; }
+            }
+            if (anyAlt) keep.push(tok);
+            continue;
+          }
+          if (tok.indexOf('otc:') === 0) {
+            oid = tok.slice(4);
+            if (seenOtc[oid]) continue;
+            seenOtc[oid] = true;
+            keep.push(tok);
+            continue;
+          }
+          lk = shopById(tok);
+          if (!lk || markLink(lk)) continue;
+          keep.push(tok);
+        }
+        lnFit.prods = keep;
       }
     }
 
+    var isSingle = list.length === 1;
     return {
-      title: comboPick('복합 고민 통합 루틴', 'Your combined routine'),
-      sub: comboPick('토너 → 세럼 → 크림 → 마무리 · 고른 고민을 한 줄로 합쳤어요',
-        'Toner → serum → cream → finish · your concerns merged into one flow'),
-      aria: comboPick('복합 고민 통합 루틴 (토너 → 마무리)', 'Combined routine (toner → finish)'),
-      washK: comboPick('세안 팁', 'Cleanse tip'),
-      washTip: washTip,
+      single: isSingle,
+      eyebrow: isSingle ? 'SKINCARE ROUTINE' : 'COMBO ROUTINE',
+      title: isSingle ? comboPick('맞춤 스킨케어 루틴', 'Your skincare routine')
+        : comboPick('복합 고민 통합 루틴', 'Combined routine'),
+      sub: isSingle ? comboPick('세안 → 토너 → 세럼 → 크림 → 마무리', 'Cleanser → toner → serum → cream → finish')
+        : comboPick('세안 → 토너 → 세럼 → 크림 → 마무리 · 고른 고민을 한 줄로 합쳤어요',
+          'Cleanser → toner → serum → cream → finish · your concerns merged into one flow'),
+      aria: isSingle ? comboPick('맞춤 스킨케어 루틴 (세안 → 마무리)', 'Your skincare routine (cleanse → finish)')
+        : comboPick('복합 고민 통합 루틴 (세안 → 마무리)', 'Combined routine (cleanse → finish)'),
       concerns: concerns,
       keys: comboHighlights(steps),
       steps: steps,
       notes: notes
     };
+  }
+
+  /* 2026-12-23 — 각 단계 안 「이 단계 고민 추천」: 고민별 추천 제품(같은 제품은 한 번만, 어느 고민 때문인지
+     칩으로 표시), 약국 연고 카드(5단계), 그리고 고민 카드의 핵심 정보(추천 성분·대표 제품·사용법·
+     피할 것·팁)를 그 고민의 중심 단계에 한 번 놓습니다. 단일 고민에서는 카드 정보는 resultHtml 이
+     맡으므로 제품·연고만 보여 줍니다. */
+  function comboPickChips(chips) {
+    var out = '', i;
+    for (i = 0; i < (chips || []).length; i++) out += '<span class="cc-chip">' + esc(chips[i]) + '</span>';
+    return out ? '<div class="cc-chips">' + out + '</div>' : '';
+  }
+
+  function comboConcernNoteHtml(c) {
+    var out = '<article class="cpk-c">';
+    out += '<div class="cpk-chead">' + comboPickChips([c.chip]) +
+      (c.tag ? '<span class="mix-tag">' + esc(c.tag) + '</span>' : '') +
+      '<b class="cpk-cname">' + esc(c.name) + '</b></div>';
+    if (c.ing) out += '<p class="cpk-ing"><b>' + esc(c.ing) + '</b>' + (c.ingNote ? '<span>' + esc(c.ingNote) + '</span>' : '') + '</p>';
+    if (c.prod) out += '<p class="cpk-prod"><b>' + esc(c.prod) + '</b>' + (c.dose ? '<em>' + esc(c.dose) + '</em>' : '') + '</p>';
+    if (c.how && c.how.length) out += '<ul class="cpk-how">' + c.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (c.altOint && c.altOint.length) out += altOintHtml(c);
+    if (c.ban) out += '<p class="cpk-ban"><i>✕</i>' + esc(c.ban) + '</p>';
+    if (c.alt) out += '<p class="cpk-alt">' + esc(c.alt) + '</p>';
+    if (c.tip) out += '<p class="cpk-tip"><b>!</b>' + esc(c.tip) + '</p>';
+    if (c.flag) out += '<p class="cpk-flag"><b class="cpk-flag-k">RED FLAG</b>' + esc(c.flag) + '</p>';
+    if (c.caution) out += '<p class="cpk-caution"><b>!</b>' + esc(c.caution) + '</p>';
+    out += '</article>';
+    return out;
+  }
+
+  function comboStepPicksHtml(st, co) {
+    var prods = st.pickProds || [], otc = st.pickOtc || [], notes = (co.single ? [] : (st.pickConcerns || []));
+    if (!prods.length && !otc.length && !notes.length) return '';
+    var out = [], i;
+    out.push('<div class="combo-pickbox">');
+    out.push('<p class="cpk-h">' + esc(comboPick('이 단계 고민 추천', 'Picked for your concerns')) + '</p>');
+    for (i = 0; i < prods.length; i++) {
+      out.push('<div class="cpk-i">' + comboPickChips(prods[i].chips) +
+        '<div class="shop-row">' + shopAnchorShort(prods[i].link) + shopDescHtml(prods[i].link) + prcMoreHtml(prods[i].link) + '</div>' +
+        '</div>');
+    }
+    for (i = 0; i < otc.length; i++) {
+      out.push('<div class="cpk-i cpk-otc">' + comboPickChips(otc[i].chips) + comboOtcCardHtml(otc[i].o) + '</div>');
+    }
+    for (i = 0; i < notes.length; i++) out.push(comboConcernNoteHtml(notes[i]));
+    out.push('</div>');
+    return out.join('');
   }
 
   function comboRoutineHtml(list) {
@@ -5271,17 +5496,15 @@
       }
       stepsHtml += '<li class="combo-step">' +
         '<span class="combo-n" aria-hidden="true">' + esc(st.n) + '</span>' +
-        '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + '</div></li>';
+        '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + comboStepPicksHtml(st, co) + '</div></li>';
     }
     var notes = '';
     for (n = 0; n < co.notes.length; n++) notes += '<p class="combo-note">' + esc(co.notes[n]) + '</p>';
     return '<section class="combo" aria-label="' + esc(co.aria) + '">' +
       '<div class="combo-top">' +
-      '<span class="combo-k">COMBO ROUTINE</span>' +
+      '<span class="combo-k">' + esc(co.eyebrow || '') + '</span>' +
       '<h2 class="combo-h">' + esc(co.title) + '</h2>' +
       '<p class="combo-sub">' + esc(co.sub) + '</p>' +
-      (co.washTip ? '<p class="combo-wash"><b class="combo-wash-k">' + esc(co.washK) + '</b>' +
-        '<span class="combo-wash-t">' + esc(co.washTip) + '</span></p>' : '') +
       '<div class="combo-picks">' + picks.join('') + '</div>' +
       '</div>' +
       keysHtml +
@@ -5296,9 +5519,6 @@
     var tags = banTagsAfterWarnings(list);
     var ids = list.map(function (x) { return x.id; });
     var saved = sameSet(S.saved, ids);
-    /* 2026-12-10 — 상품은 각 고민 카드 안에 두 개씩 들어가므로, 화면 아래에 따로
-       떨어진 `고른 고민 대표 상품` 박스는 두지 않습니다(중복·길어짐 방지). */
-    var cardShop = false;
     var out = [];
 
     out.push(mast());
@@ -5331,35 +5551,12 @@
       }).join('') + '</div>' : '') +
       '</section>');
 
-    /* ② 고민별 추천 — 카드마다 그 고민의 인기 제품 2개 + 차이 (mixShopHtml)
-       2026-12-17 사용자 요청으로 복합 해결책의 아침 · 저녁 루틴은 그리지 않습니다.
-       2026-12-23 사용자 요청: `함께 쓰면 시너지 나는 기본 기초` 제목·별도 카드를 없애고, 그 기본 기초
-       항목을 각 고민별 추천 카드(.mix-i) 안에 기본 기초 줄로 직접 합칩니다.
-       같은 화면에 같은 제품이 두 번 나오지 않도록 모든 카드의 대표 제품(shopPair)과
-       복합 고민 통합 루틴(자세히 보기) 제품(comboShownShopIds)을 먼저 전역 usedIds 에 넣고,
-       카드 순서대로 기본 기초 줄을 채워 나갑니다. */
-    var usedIds = {}, whyShown = {}, ci2, rr2, pp2, pi2;
-    for (ci2 = 0; ci2 < list.length; ci2++) {
-      rr2 = resultById(list[ci2].id);
-      if (!rr2) continue;
-      pp2 = shopPair(rr2);
-      for (pi2 = 0; pi2 < pp2.length; pi2++) shopMarkTaken(usedIds, pp2[pi2]);
-    }
-    pp2 = comboShownShopIds(list);
-    for (pi2 = 0; pi2 < pp2.length; pi2++) {
-      usedIds[pp2[pi2]] = true;
-      var cl2 = shopById(pp2[pi2]);
-      if (cl2) shopMarkTaken(usedIds, cl2);
-    }
-    var cardsHtml = list.map(function (it2) { return mixCard(it2, usedIds, whyShown); }).join('');
-    var anySyn = cardsHtml.indexOf('class="syn syn-inline"') > -1;
+    /* 2026-12-23 사용자 요청(2차) — 아래에 따로 있던 「고민별 추천」 섹션을 없애고,
+       고민마다의 핵심 정보(고민 라벨·추천 성분/연고·대표 제품·3제품 비교·충돌 경고·사용법)는
+       위 5단계 루틴의 알맞은 단계 안(comboStepPicksHtml)으로 옮겼습니다.
+       아침·저녁 루틴은 2026-12-17 사용자 요청대로 그리지 않습니다. */
 
-    out.push('<section class="mix">' +
-      '<h2 class="mix-h">고민별 추천</h2>' +
-      cardsHtml +
-      '</section>');
-
-    /* ④ 충돌 주의 — 추천·상품 아래로 내립니다 */
+    /* ④ 충돌 주의 — 루틴 아래에 둡니다 */
     out.push(warnBadgeHtml(list));
 
     /* ⑤ 통합 금지 조합 */
@@ -5382,11 +5579,8 @@
     out.push('</div>');
     out.push(medNotice());
     out.push(footNote(true));
-    /* 카드에 상품 링크가 하나라도 보이면 공정위 고지를 한 번 붙입니다 */
-    for (var ci = 0; ci < list.length; ci++) {
-      if (shopPair(resultById(list[ci].id)).length) { cardShop = true; break; }
-    }
-    if (cardShop || anySyn) out.push(shopNoteHtml());
+    /* 루틴 안에 상품 링크가 하나라도 보이면 공정위 고지를 한 번 붙입니다 */
+    if (comboShownShopIds(list).length) out.push(shopNoteHtml());
     return '<div class="view">' + out.join('') + '</div>';
   }
 
