@@ -10398,6 +10398,7 @@ var NAVER_NOTE = '';
 var SHOP_LINKS = [
   {
     id: 'panthenol', cmp: 'panthenol', amz: 'B0060OUV5Y', ing: 'Panthenol',
+    ih: { url: 'https://iherb.pxf.io/6kODXV', product: 'Purito, Mighty Bamboo Panthenol Cream, 100 ml' },
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
     desc: '5% panthenol with shea in a thick balm that seals cracked, flaky skin and calms redness — it can look faintly white, so keep it thin on oily skin.',
     vs: { 'ceramide': "The panthenol 5% balm is for small, raw patches; the ceramide cream comes in 230 ml for daily face and body — balm for stinging days, ceramide for everyday moisture.", 'madecassoside': "The 5% panthenol balm (Cicaplast) seals cracked, flaky skin; Madeca is lighter for red, oily days — dryness calls for the balm, redness for Madeca." },
@@ -10416,6 +10417,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ceramide', cmp: 'ceramide', amz: 'B00TTD9BRC', ing: 'Ceramides',
+    ih: { url: 'https://iherb.pxf.io/E0mWGe', product: 'CosRx, Balancium Comfort Ceramide Cream, 80 g' },
     short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
     desc: 'Three ceramides with hyaluronic acid in a fragrance-free cream that is thick yet absorbs well — a daily face-and-body barrier pick.',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
@@ -10423,6 +10425,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'niacinamide', cmp: 'niacinamide', amz: 'B01MDTVZTZ', ing: 'Niacinamide',
+    ih: { url: 'https://iherb.pxf.io/2REJXg', product: 'Advanced Clinicals, 5% Niacinamide Serum, 52 ml' },
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
     desc: '10% niacinamide with 1% zinc in a watery serum. It targets oil and uneven tone but can sting — start with a small amount once a day.',
     vs: { 'alpha-arbutin': "Niacinamide for broad tone and oil, alpha-arbutin for isolated dark patches on folds — niacinamide all over, arbutin spot by spot." },
