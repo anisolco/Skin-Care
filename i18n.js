@@ -86,7 +86,9 @@ var ISG_UI = {
       /* 테무(Temu) 제휴 상품 — 시장마다 버튼 문구가 다릎니다 (2026-12-11) */
       viewOnTemu: '테무에서 보기', miniTemu: '테무 보기', ariaTemu: ' 테무에서 보기',
       /* 쇼핑몰별 가격 비교 행 (2026-12-11 사용자 요청) */
-      market: { coupang: '쿠팡', naver: '네이버 스토어', oliveyoung: '올리브영', temu: '테무', iherb: 'iHerb' },
+      market: { coupang: '쿠팡', naver: '네이버 스토어', oliveyoung: '올리브영', temu: '테무', iherb: 'iHerb', plain: '일반 링크' },
+      /* 2026-12-23 — 제휴 링크가 아직 없는 제품의 실제 판매 페이지를 표시하는 태그 */
+      plainK: '일반 링크',
       cmpK: '가격 비교', cmpBest: '최저가', gift: '사은품', giftNone: '사은품 없음',
       giftUnknown: '사은품 확인 전', ariaIn: '에서 보기',
       /* 성분별 3제품 캐러셀 비교 (2026-12-13) — 자료가 들어오면 한국어판도 같은 카드로 그립니다 */
@@ -248,7 +250,9 @@ var ISG_UI = {
     shop: { viewOn: 'View on Amazon', mini: 'Amazon', blockK: 'AMAZON', blockAria: 'Amazon picks', homeK: 'Amazon', ariaSuffix: ' on Amazon',
       viewOnTemu: 'View on Temu', miniTemu: 'Temu', ariaTemu: ' on Temu',
       /* 영어판의 대표 판매처는 아마존입니다 — 비교 행이 'Coupang'으로 보이지 않게 (2026-12-12) */
-      market: { coupang: 'Amazon', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu', iherb: 'iHerb' },
+      market: { coupang: 'Amazon', naver: 'Naver', oliveyoung: 'Olive Young', temu: 'Temu', iherb: 'iHerb', plain: 'Retailer' },
+      /* 2026-12-23 — non-affiliate retail page label */
+      plainK: 'plain link',
       cmpK: 'Price check', cmpBest: 'Lowest', gift: 'Gift', giftNone: 'No gift',
       giftUnknown: 'Gift not checked', ariaIn: ' on',
       /* 성분별 3제품 캐러셀 비교 (2026-12-13) */

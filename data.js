@@ -4511,6 +4511,62 @@ var SHOP_LINKS = [
 
     acts: [], care: [], kit: []
   },
+  /* 2026-12-23 — 민감·건조·붉은기(장벽 예민) 세안제 4종 추가.
+     제휴 링크가 없어 실제 판매 페이지 주소를 `gen`(일반 링크)에 담습니다 — 쿠팡 파트너스·올리브영
+     쿠레이터 링크를 지어내지 않습니다. 가격·용량은 2026-12-23 각 판매 페이지에서 확인한 값입니다. */
+  {
+    id: 'cleanser-dmt', ing: '무향·15성분 초미니멀 아미노산계 클렌징 젤', head: '아미노산 젤',
+    short: '피지오겔 DMT 클렌징 젤', feel: '무향·15성분 초미니멀 아미노산계',
+    brief: '피지오겔 DMT 클렌징 젤',
+    desc: '전성분 15개 초미니멀 젤. 무향·에센셜오일 Free, 소듐코코일알라니네이트·글루타메이트 아미노산계 세정에 글리세린·세라마이드NP·스쿠알란을 담았어요. 약산성(pH 4.5~5.5)이라 세안 뒤 당김이 적어요.',
+    size: 150, su: 'ml',
+    product: '피지오겔 DMT 클렌징 젤, 150ml, 1개',
+    price: 16000,
+    gen: [
+      {store: '마켓컬리', url: 'https://www.kurly.com/goods/5062266', product: '피지오겔 DMT 클렌징젤 150ml', price: 16000, size: 150, su: 'ml', gift: ''},
+      {store: '올리브영', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000145526', product: '피지오겔 DMT 클렌징 젤 150ml', price: 19500, size: 150, su: 'ml', gift: ''}
+    ],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleanser-toleriane', ing: '무향·8성분 초저자극 노린스 클렌저', head: '노린스 더모 클렌저',
+    short: '라로슈포제 똘러리앙 더모 클렌저', feel: '무향·8성분 초저자극 노린스',
+    brief: '라로슈포제 똘러리앙 더모 클렌저',
+    desc: '전성분 8개(정제수·에틸헥실팔미테이트·글리세린 등)의 초저자극 로션. 무향이고 헹구지 않고 화장솜으로 닦아 내 마찰과 자극을 줄여요. 국내 정식 판매가 아닌 해외직구 상품이라 배송 기간이 길어요.',
+    size: 200, su: 'ml',
+    product: '라로슈포제 똘러리앙 더모 클렌저, 200ml, 1개',
+    price: 32300,
+    gen: [
+      {store: '스트로베리넷', url: 'https://www.strawberrynet.com/ko-KR/la-roche-posay-toleriane-dermo-cleanser-200ml-6-76oz/110518', product: '라로슈포제 똘러리앙 더모 클렌저 200ml', price: 32300, size: 200, su: 'ml', gift: ''}
+    ],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleanser-avene', ing: '무향 노린스 · 온천수 진정 클렌저', head: '똘레랑스 젠틀',
+    short: '아벤느 똘레랑스 익스트림리 젠틀 클렌저', feel: '무향 노린스 · 온천수 진정',
+    brief: '아벤느 똘레랑스 익스트림리 젠틀 클렌저',
+    desc: '아벤느 온천수에 디센시노즈(포스트바이오틱)와 코코-글루코사이드를 담은 무향 노린스 젤 로션. 헹굼 없이 닦아 내고 눈·입술에도 쓸 수 있어요. 해외직구 상품이라 배송 기간이 길어요.',
+    size: 200, su: 'ml',
+    product: '아벤느 똘레랑스 익스트림리 젠틀 클렌저, 200ml, 1개',
+    price: 34900,
+    gen: [
+      {store: '스트로베리넷', url: 'https://www.strawberrynet.com/ko-KR/avene-tolerance-extremely-gentle-cleanser-face-eyes-for-sensitive-to-reactive-skin-200ml-6-7oz/267766', product: '아벤느 똘레랑스 익스트림리 젠틀 클렌저 200ml', price: 34900, size: 200, su: 'ml', gift: ''}
+    ],
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleanser-cerave-hyd', ing: '무향·세라마이드 3종 로션 클렌저', head: '하이드레이팅 클렌저',
+    short: '세라비 하이드레이팅 클렌저', feel: '무향 로션 · 세라마이드 3종 장벽 보습',
+    brief: '세라비 하이드레이팅 클렌저',
+    desc: '세라마이드 3종(NP·AP·EOP)+콜레스테롤+피토스핑고신+히알루론산을 담은 무향 비거품 로션 클렌저. 건조·민감 피부의 세안 뒤 당김을 줄여요.',
+    size: 236, su: 'ml',
+    product: '세라비 하이드레이팅 클렌저, 236ml, 1개',
+    price: 19270,
+    gen: [
+      {store: '쿠팡', url: 'https://www.coupang.com/vp/products/9032064928', product: '세라비 하이드레이팅 클렌저, 236ml, 1개', price: 19270, size: 236, su: 'ml', gift: ''}
+    ],
+    acts: [], care: [], kit: []
+  },
   {
     id: 'body-wash', ing: '등드름·모공각화증 각질제거 바디워시',
     head: '등드름 바디워시',
