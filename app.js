@@ -5051,11 +5051,17 @@
       otcN++;
     }
     if (!items) return '';
+    /* 2026-12-23 — 극민감·붉은기 랭킹에서 에센셜오일 든 클렌저를 뺀 이유를 숨기지 않고 적어 둡니다 */
+    var eoNote = (ln && (ln.fit === 'cl-dry' || ln.fit === 'cl-dry-acne'))
+      ? '<p class="cp-note cp-eo-note">' + esc(comboPick(
+        '독도 클렌저·독도 밀크·메이크프렘 클렌징 밀크는 캐모마일·베르가못·로즈마리 같은 에센셜 오일이 들어 있어 극민감·붉은기 순위에서는 뺐어요.',
+        'Dokdo Cleanser, Dokdo Milk and Make P:rem Cleansing Milk contain essential oils (chamomile, bergamot, rosemary), so they are left out of the ultra-sensitive redness ranking.')) + '</p>'
+      : '';
     return '<div class="combo-prods">' +
       '<p class="cp-head">' + esc(comboPick('이 단계 추천 제품', 'Recommended for this step')) +
       (ranked ? fitNoteHtml() : '') +
       (otcN ? '<span class="cp-otc-note">' + esc(comboPick('약국 일반의약품은 쇼핑 링크를 붙이지 않아요', 'OTC medicines have no shopping link')) + '</span>' : '') +
-      '</p>' + altNote + items + '</div>';
+      '</p>' + altNote + items + eoNote + '</div>';
   }
 
   /* 복합 고민 통합 루틴의 단계별 추천 제품(「자세히 보기」 패널)에 실제로 그려지는 SHOP_LINKS id.
