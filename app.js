@@ -1786,9 +1786,17 @@
      제품(기기·도구 등)은 단가를 지어내지 않고 용량 표기만 하거나 아무것도 쓰지 않습니다. */
   function sizeLabel(l) {
     if (!l) return '';
-    if (l.size && (l.su === 'ml' || l.su === 'g')) return numFmt(l.size) + l.su;
-    if (l.pk && l.pu) return numFmt(l.pk) + l.pu;
+    /* 영어권 표기는 숫자와 단위 사이에 띄어 씁니다(250 ml) — 2026-12-23 iHerb USD 행 */
+    var sp = LANG === 'en' ? ' ' : '';
+    if (l.size && (l.su === 'ml' || l.su === 'g')) return numFmt(l.size) + sp + l.su;
+    if (l.pk && l.pu) return numFmt(l.pk) + sp + l.pu;
     return '';
+  }
+
+  /* 달러 금액 — 영어판 iHerb 가격·단가 (2026-12-23). $23.00 · $0.92 */
+  function usd(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return '$' + v.toFixed(2);
   }
 
   /* 가격 ÷ 용량 × 10 (또는 가격 ÷ 매수) — 확인된 값만으로 계산.
@@ -1798,7 +1806,13 @@
     if (!l) return '';
     var p = Number(l.price) || 0;
     if (!p) return '';
+    /* iHerb 영어판(USD)은 달러 소수 둘째 자리로 단가를 씁니다 ($0.92 / 10 ml) */
+    var isUsd = l.cur === 'USD';
     if (Number(l.unit)) {
+      if (isUsd) {
+        var ud = Number(l.unit);
+        return LANG === 'en' ? usd(ud) + ' / 10 ml' : '10ml당 약 ' + usd(ud);
+      }
       var u = Math.round(Number(l.unit));
       if (LANG === 'en') return 'KRW ' + numFmt(u) + ' / 10ml';
       return '10ml당 약 ' + won(u);
@@ -1806,6 +1820,10 @@
     if (l.size && (l.su === 'ml' || l.su === 'g')) {
       var v = Number(l.size) || 0;
       if (!v) return '';
+      if (isUsd) {
+        var perd = p / v * 10;
+        return LANG === 'en' ? usd(perd) + ' / 10 ' + l.su : '10' + l.su + '당 약 ' + usd(perd);
+      }
       var per = Math.round(p / v * 10);
       if (LANG === 'en') return 'KRW ' + numFmt(per) + ' / 10' + l.su;
       return '10' + l.su + '당 약 ' + won(per);
@@ -1813,11 +1831,23 @@
     if (l.pk && l.pu) {
       var c = Number(l.pk) || 0;
       if (!c) return '';
+      if (isUsd) {
+        var eachd = p / c;
+        return LANG === 'en' ? usd(eachd) + ' / ' + l.pu : '1' + l.pu + '당 약 ' + usd(eachd);
+      }
       var each = Math.round(p / c);
       if (LANG === 'en') return 'KRW ' + numFmt(each) + ' / ' + l.pu;
       return '1' + l.pu + '당 약 ' + won(each);
     }
     return '';
+  }
+
+  /* 판매가 표시 — 원화는 `22,438원`, 영어판 iHerb(USD)은 `$23.00` (2026-12-23) */
+  function offerPriceText(o) {
+    var p = Number(o && o.price) || 0;
+    if (!p) return '';
+    if (o.cur === 'USD') return usd(p);
+    return won(p);
   }
 
   /* '40ml · 10ml당 약 5,523원' — 용량만 확인되면 용량만 */
@@ -1855,9 +1885,11 @@
         su: n.su, pk: n.pk, pu: n.pu, unit: n.unit, sizeText: n.sizeText, gift: n.gift, note: n.note });
     });
     /* 2026-12-23 iHerb 제휴(Impact) — 딥링크는 data.js `ih`(url · product · note).
-       가격은 iHerb 로케일·할인마다 달라 data에 넣지 않습니다. */
+       2026-12-23 밤 — 실제 상품 페이지에서 확인한 판매가·용량·단가·배송 안내를 함께 넣습니다.
+       한국어 `ih`는 kr.iherb.com 원화(price), 영어 `ih`는 www.iherb.com 달러(cur: 'USD'). */
     if (l.ih) {
-      out.push({ market: 'iherb', url: l.ih.url, product: l.ih.product || l.product, price: l.ih.price, note: l.ih.note });
+      out.push({ market: 'iherb', url: l.ih.url, product: l.ih.product || l.product, price: l.ih.price,
+        cur: l.ih.cur, size: l.ih.size, su: l.ih.su, pk: l.ih.pk, pu: l.ih.pu, ship: l.ih.ship, note: l.ih.note });
     }
     /* 2026-12-23 — 제휴 링크가 아직 없는 제품의 실제 판매 페이지(일반 링크). data.js `gen` 배열.
        쿠팡 파트너스·올리브영 쿠레이터 링크를 지어내지 않고, 화면에도 `일반 링크`로 표시합니다. */
@@ -1933,12 +1965,13 @@
       '<span class="shop-k shop-mall">' + esc(mName) + '</span>' +
       (isPlain ? '<span class="shop-plain">' + esc(UI.shop.plainK) + '</span>' : '') +
       (isBest ? '<span class="shop-best">' + esc(UI.shop.cmpBest) + '</span>' : '') +
-      (price ? '<b class="shop-price">' + won(price) + '</b>' : '') +
+      (price ? '<b class="shop-price">' + esc(offerPriceText(o)) + '</b>' : '') +
       (size ? '<span class="shop-size">' + esc(size) + '</span>' : '') +
       '</span>' +
       (withName && o.product ? '<span class="shop-pname">' + esc(o.product) + '</span>' : '') +
       '<span class="shop-row-sub">' +
       (unit ? '<span class="shop-u">' + esc(unit) + '</span>' : '') +
+      (o.market === 'iherb' && o.ship ? '<span class="shop-ship">' + esc(o.ship) + '</span>' : '') +
       (showGift ? '<span class="shop-gift' + (o.gift ? ' shop-gift-y' : '') + '">' + esc(gift) + '</span>' : '') +
       (o.note ? '<span class="shop-stock">' + esc(o.note) + '</span>' : '') +
       '</span>' +
@@ -1950,7 +1983,11 @@
     var sorted = (offs || []).filter(function (o) { return o && o.url; });
     sorted.sort(function (a, b) { return offerUnitNum(a) - offerUnitNum(b); });
     if (!sorted.length) return '';
-    var best = sorted[0], bestNum = offerUnitNum(best);
+    /* 2026-12-23 — '최저가'는 단가를 확인한 판매처가 둘 이상일 때만 붙입니다.
+       영어판 아마존 행에는 가격이 없어 iHerb만 가격이 있는 경우가 많은데, 그때 iHerb를
+       '최저가'라고 하면 비교하지 않은 것과 다르지 않습니다. */
+    var priced = sorted.filter(function (o) { return isFinite(offerUnitNum(o)); });
+    var comparable = priced.length > 1;
     /* 묶음 머리 — 판매처 행에는 쇼핑몰·가격만 있어 어떤 제품인지 알 수 없으므로
        `brief`(브랜드 + 핵심 제품명)를 위에 한 줄 적습니다 (2026-12-12 사용자 요청).
        판매처마다 용량·기획 구성이 달라도 공통으로 알아볼 수 있는 짧은 이름만 씁니다.
@@ -1961,9 +1998,9 @@
     var lead = '';
     if (!compact) {
       lead = '<p class="shop-cmp-lead">' + esc(UI.shop.cmpK);
-      if (isFinite(bestNum)) {
-        lead += ' · ' + esc(UI.shop.cmpBest) + ' <b>' + esc(offerMarket(best)) + '</b> ' +
-          esc(unitPrice(best) || won(Number(best.price) || 0));
+      if (comparable) {
+        lead += ' · ' + esc(UI.shop.cmpBest) + ' <b>' + esc(offerMarket(priced[0])) + '</b> ' +
+          esc(unitPrice(priced[0]) || offerPriceText(priced[0]));
       }
       lead += '</p>';
     }
@@ -1971,8 +2008,8 @@
       sorted.map(function (o, i) {
         /* 판매처가 하나뿐이면 '최저가'를 붙이지 않습니다 (2026-12-12) */
         /* 영어 아마존은 가격·용량·사은품이 없어 한 줄이 비므로, 제품명을 그 줄에 널습니다 */
-        /* iHerb 행은 가격을 넣지 않아(로케일·할인마다 달라서) 비지 않게 제품명을 그 줄에 널습니다 (2026-12-23) */
-        return shopOfferRow(o, sorted.length > 1 && i === 0 && isFinite(offerUnitNum(o)),
+        /* iHerb 행은 제품명을 그 줄에 널어 어떤 상품인지 바로 보이게 합니다 (2026-12-23) */
+        return shopOfferRow(o, comparable && i === 0 && isFinite(offerUnitNum(o)),
           !compact || LANG === 'en' || o.market === 'iherb');
       }).join('') + '</div>';
   }

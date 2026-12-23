@@ -4091,7 +4091,7 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · iHerb 제휴(어필리에이트) 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-12 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다.';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · iHerb 제휴(어필리에이트) 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-12 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다. · iHerb 가격은 2026-12-23에 확인했습니다(kr.iherb.com 원화 기준).';
 /* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
 var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
@@ -5507,7 +5507,7 @@ var SHOP_LINKS = [
      식후 복용·과다 복용 주의 문구는 결과 카드에 그대로 둡니다. */
   {
     id: 'zinc-bio', ing: '아연 15mg', inner: true,
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsolaray-bio-zinc-15-mg-100-vegcaps%2F23606&partnerpropertyid=9292943', product: 'Solaray, Bio Zinc, 15 mg, 100 VegCaps' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsolaray-bio-zinc-15-mg-100-vegcaps%2F23606&partnerpropertyid=9292943', product: 'Solaray, Bio Zinc, 15 mg, 100 VegCaps', price: 6789, pk: 100, pu: '캡슐', ship: '₩40,000 이상 무료배송' },
     short: '아연 15mg 100캡슐', feel: '단일 아연 · 1일 1캡슐',
     brief: 'Solaray 아연 15mg',
     good: '아연 15mg 한 알 · 1일 1캡슐 · 100일분',
@@ -5519,7 +5519,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'b5-jarrow', ing: '판토텐산(B5) 500mg', inner: true,
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fjarrow-formulas-pantothenic-acid-b5-100-veggie-caps%2F276&partnerpropertyid=9292943', product: 'Jarrow Formulas, Pantothenic Acid B5, 500 mg, 100 Veggie Caps' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fjarrow-formulas-pantothenic-acid-b5-100-veggie-caps%2F276&partnerpropertyid=9292943', product: 'Jarrow Formulas, Pantothenic Acid B5, 500 mg, 100 Veggie Caps', price: 19427, pk: 100, pu: '정', ship: '₩40,000 이상 무료배송' },
     short: '판토텐산 500mg 100정', feel: 'B5 단일 · 1일 1정',
     brief: '재로우 판토텐산 B5',
     good: '판토텐산(B5) 500mg 단일 · 1일 1정 · 100일분',
@@ -5565,7 +5565,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ceramide-phyto', ing: '피토세라마이드 350mg', inner: true,
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsports-research-phytoceramides-mini-gels-350-mg-30-softgels%2F72052&partnerpropertyid=9292943', product: 'Sports Research, Phytoceramides Mini-Gels, 350 mg, 30 Softgels' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsports-research-phytoceramides-mini-gels-350-mg-30-softgels%2F72052&partnerpropertyid=9292943', product: 'Sports Research, Phytoceramides Mini-Gels, 350 mg, 30 Softgels', price: 29406, pk: 30, pu: '정', ship: '₩40,000 이상 무료배송' },
     short: '피토세라마이드 30정', feel: '식물성 세라마이드 · 1일 1정',
     brief: '스포츠리서치 피토세라마이드',
     good: '식물성(피토)세라마이드 350mg · 1일 1정 · 30일분',
@@ -5577,7 +5577,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ha-nutricost', ing: '히알루론산 100mg', inner: true,
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fnutricost-hyaluronic-acid-100-mg-120-capsules%2F128923&partnerpropertyid=9292943', product: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fnutricost-hyaluronic-acid-100-mg-120-capsules%2F128923&partnerpropertyid=9292943', product: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', price: 16443, pk: 120, pu: '정', ship: '₩40,000 이상 무료배송' },
     short: '히알루론산 100mg 120정', feel: '저분자 · 1일 1정',
     brief: '뉴트리코스트 히알루론산',
     good: '히알루론산 100mg · 1일 1정 · 120일분',
@@ -5692,7 +5692,7 @@ var SHOP_LINKS = [
      `cmp` = 상태별 3제품 비교 카드 키(COMPARE). `effect`/`feel` = 기대 효과 · 체감·주의 한 줄(2026-12-22 사용자 요청). */
   {
     id: 'toner-dokdo', cmp: 'toner-hydration', ing: '부틸렌글라이콜 수분 토너',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fround-lab-1025-dokdo-toner-16-9-fl-oz-500-ml%2F144755&partnerpropertyid=9292943', product: 'Round Lab, 1025 Dokdo Toner, 500 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fround-lab-1025-dokdo-toner-16-9-fl-oz-500-ml%2F144755&partnerpropertyid=9292943', product: 'Round Lab, 1025 Dokdo Toner, 500 ml', price: 30850, size: 500, su: 'ml', ship: '₩40,000 이상 무료배송' },
     head: '수분 토너',
     short: '라운드랩 독도 토너', feel: '부틸렌글라이콜·글리세린 산뜻 수분',
     brief: '라운드랩 1025 독도 토너',
@@ -5735,7 +5735,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-anua-heartleaf', cmp: 'toner-soothing', ing: '어성초 진정 수분 토너',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-77-soothing-toner-8-45-fl-oz-250-ml%2F154842&partnerpropertyid=9292943', product: 'Anua, Heartleaf 77% Soothing Toner, 250 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-77-soothing-toner-8-45-fl-oz-250-ml%2F154842&partnerpropertyid=9292943', product: 'Anua, Heartleaf 77% Soothing Toner, 250 ml', price: 22438, size: 250, su: 'ml', ship: '₩40,000 이상 무료배송' },
     head: '진정 토너',
     short: '아누아 어성초 77 토너', feel: '어성초수 77% · 350ml',
     brief: '아누아 어성초 77 히알루론산 수분 진정 토너',
@@ -5764,7 +5764,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-skin1004-centella', cmp: 'toner-soothing', ing: '병풀·나이아신 토닝 토너',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-toning-toner-7-1-fl-oz-210-ml%2F108346&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Toning Toner, 210 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-toning-toner-7-1-fl-oz-210-ml%2F108346&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Toning Toner, 210 ml', price: 20495, size: 210, su: 'ml', ship: '₩40,000 이상 무료배송' },
     head: '진정·토닝 토너',
     short: '스킨1004 센텔라 토닝토너', feel: '병풀추출물 3번째 · 210ml',
     brief: '스킨1004 마다가스카르 센텔라 토닝토너',
@@ -10448,13 +10448,13 @@ var CONFLICT_WARN = [
    q: search query · amz: ASIN · ing: ingredient label · product: product line shown to the reader
    acts: same family as the result card · care/kit/…: ids on the tabs that link here */
 
-var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Temu links are affiliate links and may earn a commission. iHerb links are affiliate links and may earn a commission. Product links are for ingredient reference only, not medical advice.';
+var SHOP_NOTE = 'As an Amazon Associate I earn from qualifying purchases. Temu links are affiliate links and may earn a commission. iHerb links are affiliate links and may earn a commission. Product links are for ingredient reference only, not medical advice. iHerb prices were checked on 2026-12-23 (iHerb US store, USD) and may change.';
 var NAVER_NOTE = '';
 
 var SHOP_LINKS = [
   {
     id: 'panthenol', cmp: 'panthenol', amz: 'B0060OUV5Y', ing: 'Panthenol',
-    ih: { url: 'https://iherb.pxf.io/6kODXV', product: 'Purito, Mighty Bamboo Panthenol Cream, 100 ml' },
+    ih: { url: 'https://iherb.pxf.io/6kODXV', product: 'Purito, Mighty Bamboo Panthenol Cream, 100 ml', price: 18.00, cur: 'USD', size: 100, su: 'ml', ship: 'Free shipping over $25' },
     short: 'Cicaplast Baume B5+', feel: 'rich barrier balm for dry, tight skin',
     desc: '5% panthenol with shea in a thick balm that seals cracked, flaky skin and calms redness — it can look faintly white, so keep it thin on oily skin.',
     vs: { 'ceramide': "The panthenol 5% balm is for small, raw patches; the ceramide cream comes in 230 ml for daily face and body — balm for stinging days, ceramide for everyday moisture.", 'madecassoside': "The 5% panthenol balm (Cicaplast) seals cracked, flaky skin; Madeca is lighter for red, oily days — dryness calls for the balm, redness for Madeca." },
@@ -10463,7 +10463,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'madecassoside', cmp: 'centella', amz: 'B07ZKHPV9Y', ing: 'Centella · madecassoside',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-ampoule-1-85-fl-oz-55-ml%2F104715&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Ampoule, 55 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-ampoule-1-85-fl-oz-55-ml%2F104715&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Ampoule, 55 ml', price: 13.77, cur: 'USD', size: 55, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Centella',
     short: 'SKIN1004 Centella ampoule', feel: 'light centella soothing ampoule',
     desc: 'Centella ampoule — madecassic acid and asiaticoside in a watery base. Light and calming for redness, and easy to layer under a cream.',
@@ -10473,7 +10473,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'ceramide', cmp: 'ceramide', amz: 'B00TTD9BRC', ing: 'Ceramides',
-    ih: { url: 'https://iherb.pxf.io/E0mWGe', product: 'CosRx, Balancium Comfort Ceramide Cream, 80 g' },
+    ih: { url: 'https://iherb.pxf.io/E0mWGe', product: 'CosRx, Balancium Comfort Ceramide Cream, 80 g', price: 34.00, cur: 'USD', size: 80, su: 'g', ship: 'Free shipping over $25' },
     short: 'CeraVe Moisturizing Cream', feel: 'daily ceramide barrier cream',
     desc: 'Three ceramides with hyaluronic acid in a fragrance-free cream that is thick yet absorbs well — a daily face-and-body barrier pick.',
     product: 'CeraVe Moisturizing Cream', q: 'CeraVe Moisturizing Cream',
@@ -10481,7 +10481,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'niacinamide', cmp: 'niacinamide', amz: 'B01MDTVZTZ', ing: 'Niacinamide',
-    ih: { url: 'https://iherb.pxf.io/2REJXg', product: 'Advanced Clinicals, 5% Niacinamide Serum, 52 ml' },
+    ih: { url: 'https://iherb.pxf.io/2REJXg', product: 'Advanced Clinicals, 5% Niacinamide Serum, 52 ml', price: 13.99, cur: 'USD', size: 52, su: 'ml', ship: 'Free shipping over $25' },
     short: 'The Ordinary Niacinamide 10%', feel: 'light serum for oil and marks',
     desc: '10% niacinamide with 1% zinc in a watery serum. It targets oil and uneven tone but can sting — start with a small amount once a day.',
     vs: { 'alpha-arbutin': "Niacinamide for broad tone and oil, alpha-arbutin for isolated dark patches on folds — niacinamide all over, arbutin spot by spot." },
@@ -10609,7 +10609,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'vitaminc', cmp: 'vitamin-c', amz: 'B0FWQGLTQV', ing: 'High-strength vitamin C serum',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcosrx-advanced-the-vitamin-c-23-serum-0-7-oz-20-g%2F156821&partnerpropertyid=9292943', product: 'COSRX, Advanced The Vitamin C 23 Serum, 20 g' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcosrx-advanced-the-vitamin-c-23-serum-0-7-oz-20-g%2F156821&partnerpropertyid=9292943', product: 'COSRX, Advanced The Vitamin C 23 Serum, 20 g', price: 20.00, cur: 'USD', size: 20, su: 'g', ship: 'Free shipping over $25' },
     short: 'COSRX Vitamin C 23', feel: 'brightening antioxidant serum',
     desc: 'A 23% vitamin C serum, strong on tone and oxidation. Start with a little at night, expect some sting, and keep it cold once opened.',
     product: 'COSRX The Vitamin C 23 Serum', q: 'COSRX Vitamin C 23 serum',
@@ -10644,7 +10644,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'cleansing-oil', amz: 'B0BN2PX8V3', ing: 'Cleansing oil for pores',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-pore-control-cleansing-oil-6-76-fl-oz-200-ml%2F131860&partnerpropertyid=9292943', product: 'Anua, Heartleaf Pore Control Cleansing Oil, 200 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-pore-control-cleansing-oil-6-76-fl-oz-200-ml%2F131860&partnerpropertyid=9292943', product: 'Anua, Heartleaf Pore Control Cleansing Oil, 200 ml', price: 20.61, cur: 'USD', size: 200, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Cleansing oil',
     short: 'Anua Heartleaf cleansing oil', feel: 'pore cleansing oil',
     desc: 'A heartleaf cleansing oil — it melts sunscreen and sebum and rinses clean, so work it 30 seconds into a blackhead-prone nose and chin.',
@@ -10717,7 +10717,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'eye-retinal-cream', amz: 'B0B45LL4DD', ing: 'Retinal · ginseng',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fbeauty-of-joseon-revive-eye-serum-ginseng-retinal-1-01-fl-oz-30-ml%2F115901&partnerpropertyid=9292943', product: 'Beauty of Joseon, Revive Eye Serum, Ginseng + Retinal, 30 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fbeauty-of-joseon-revive-eye-serum-ginseng-retinal-1-01-fl-oz-30-ml%2F115901&partnerpropertyid=9292943', product: 'Beauty of Joseon, Revive Eye Serum, Ginseng + Retinal, 30 ml', price: 16.16, cur: 'USD', size: 30, su: 'ml', ship: 'Free shipping over $25' },
     short: 'Beauty of Joseon retinal eye cream', feel: 'evening lines and firmness',
     desc: 'Retinal with ginseng in a soft cream for fine lines around the eyes — evening only, and start two or three nights a week.',
     product: 'Beauty of Joseon Revive Eye Serum Ginseng + Retinal', q: 'Beauty of Joseon Revive Eye Serum Ginseng Retinal',
@@ -11339,7 +11339,7 @@ var SHOP_LINKS = [
      `cmp` = comparison card key (COMPARE). `effect` / `feelPoint` = expected effect and feel/caution lines. */
   {
     id: 'toner-dokdo', cmp: 'toner-hydration', amz: 'B08FM1DL19', ing: 'Butylene glycol hydrating toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fround-lab-1025-dokdo-toner-16-9-fl-oz-500-ml%2F144755&partnerpropertyid=9292943', product: 'Round Lab, 1025 Dokdo Toner, 500 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fround-lab-1025-dokdo-toner-16-9-fl-oz-500-ml%2F144755&partnerpropertyid=9292943', product: 'Round Lab, 1025 Dokdo Toner, 500 ml', price: 25.24, cur: 'USD', size: 500, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Hydrating toner',
     short: 'Round Lab 1025 Dokdo Toner', feel: 'light butylene glycol hydrating toner',
     desc: 'A light butylene-glycol hydrating toner. Effect: pulls water in after cleansing to ease tight, dehydrated skin. Feel: light enough for oily and combination layering - seal with a cream when very dry.',
@@ -11350,7 +11350,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-isntree-ha', cmp: 'toner-hydration', amz: 'B073J5NV5V', ing: 'Hyaluronic acid toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fisntree-hyaluronic-acid-toner-6-76-fl-oz-200-ml%2F99428&partnerpropertyid=9292943', product: 'ISNtree, Hyaluronic Acid Toner, 200 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fisntree-hyaluronic-acid-toner-6-76-fl-oz-200-ml%2F99428&partnerpropertyid=9292943', product: 'ISNtree, Hyaluronic Acid Toner, 200 ml', price: 18.91, cur: 'USD', size: 200, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Hydrating toner',
     short: 'IsNtree Hyaluronic Acid Toner', feel: '5 kinds of hyaluronic acid',
     desc: 'A watery toner with five forms of hyaluronic acid. Effect: refills surface and inner moisture right after cleansing. Feel: thin and non-sticky - good for layering on oily or combination skin.',
@@ -11361,7 +11361,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-haru-hyalu', cmp: 'toner-hydration', amz: 'B0971YC8W1', ing: 'Black rice hyaluronic toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fharuharu-wonder-black-rice-hyaluronic-toner-5-1-fl-oz-150-ml%2F97259&partnerpropertyid=9292943', product: 'Haruharu, Wonder, Black Rice Hyaluronic Toner, 150 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fharuharu-wonder-black-rice-hyaluronic-toner-5-1-fl-oz-150-ml%2F97259&partnerpropertyid=9292943', product: 'Haruharu, Wonder, Black Rice Hyaluronic Toner, 150 ml', price: 19.80, cur: 'USD', size: 150, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Hydrating toner',
     short: 'haruharu Black Rice Toner', feel: 'alcohol-free, fragrance-free',
     desc: 'A fragrance-free, alcohol-free toner with fermented black rice and hyaluronic acid. Effect: hydrates without alcohol or added fragrance. Feel: gentle enough for easily flushed skin - layer twice for more moisture.',
@@ -11372,7 +11372,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-anua-heartleaf', cmp: 'toner-soothing', amz: 'B08CMS8P67', ing: 'Heartleaf soothing toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-77-soothing-toner-8-45-fl-oz-250-ml%2F154842&partnerpropertyid=9292943', product: 'Anua, Heartleaf 77% Soothing Toner, 250 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fanua-heartleaf-77-soothing-toner-8-45-fl-oz-250-ml%2F154842&partnerpropertyid=9292943', product: 'Anua, Heartleaf 77% Soothing Toner, 250 ml', price: 23.00, cur: 'USD', size: 250, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Soothing toner',
     short: 'Anua Heartleaf 77% Soothing Toner', feel: 'heartleaf 77% - 250 ml',
     desc: 'Heartleaf (Houttuynia cordata) extract 77% in a fragrance-free toner. Effect: calms heat and redness and helps balance pH (about 5.5-6). Feel: light and non-sticky - patch test first if you are allergic to heartleaf.',
@@ -11383,7 +11383,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-skin1004-toning', cmp: 'toner-soothing', amz: 'B07NS3T4W2', ing: 'Centella + niacinamide toning toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-toning-toner-7-1-fl-oz-210-ml%2F108346&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Toning Toner, 210 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fskin1004-madagascar-centella-toning-toner-7-1-fl-oz-210-ml%2F108346&partnerpropertyid=9292943', product: 'SKIN1004, Madagascar Centella Toning Toner, 210 ml', price: 16.45, cur: 'USD', size: 210, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Soothing & toning toner',
     short: 'SKIN1004 Centella Toning Toner', feel: 'centella #3 - 210 ml',
     desc: 'A toning toner with centella extract (#3 of 15), niacinamide (#5) and mild PHA (gluconolactone #7). Effect: centella calms redness while niacinamide and a gentle PHA even out dull tone. Feel: thin and fragrance-free - mild enough for daily wiping.',
@@ -11394,7 +11394,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-etude-soonjung', cmp: 'toner-soothing', amz: 'B0921NXR2V', ing: 'Panthenol + madecassoside toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fetude-soonjung-ph-5-5-relief-toner-6-76-fl-oz-200-ml%2F106757&partnerpropertyid=9292943', product: 'ETUDE, SoonJung, pH 5.5 Relief Toner, 200 ml', note: 'iHerb out of stock (Dec 2026)' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fetude-soonjung-ph-5-5-relief-toner-6-76-fl-oz-200-ml%2F106757&partnerpropertyid=9292943', product: 'ETUDE, SoonJung, pH 5.5 Relief Toner, 200 ml', note: 'iHerb: only 5 left', price: 18.00, cur: 'USD', size: 200, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Soothing toner',
     short: 'ETUDE SoonJung pH 5.5 Relief Toner', feel: 'pH 5.5 - fragrance-free',
     desc: 'A pH 5.5 toner with panthenol (#5) and madecassoside (#11). Effect: panthenol and madecassoside calm irritated, red skin. Feel: watery and fragrance-free, free of alcohol and silicone - mild enough for daily use.',
@@ -11425,7 +11425,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-pyunkangyul', cmp: 'toner-barrier', amz: 'B06ZZK3YJY', ing: 'Astragalus essence toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fpyunkang-yul-essence-toner-6-76-fl-oz-200-ml%2F80173&partnerpropertyid=9292943', product: 'Pyunkang Yul, Essence Toner, 200 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fpyunkang-yul-essence-toner-6-76-fl-oz-200-ml%2F80173&partnerpropertyid=9292943', product: 'Pyunkang Yul, Essence Toner, 200 ml', price: 32.95, cur: 'USD', size: 200, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Barrier toner',
     short: 'Pyunkang Yul Essence Toner', feel: 'minimal formula - 200 ml',
     desc: 'A short, essence-type toner centred on astragalus root extract. Effect: astragalus root water and a minimal ingredient list calm and hydrate a weakened barrier. Feel: a viscous essence toner - a small amount spreads far and layers well.',
@@ -11446,7 +11446,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-cosrx-ahabha', cmp: 'toner-oily', amz: 'B073P6BPF5', ing: 'AHA/BHA clarifying toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcosrx-aha-bha-clarifying-treatment-toner-5-07-fl-oz-150-ml%2F73953&partnerpropertyid=9292943', product: 'COSRX, AHA/BHA, Clarifying Treatment Toner, 150 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcosrx-aha-bha-clarifying-treatment-toner-5-07-fl-oz-150-ml%2F73953&partnerpropertyid=9292943', product: 'COSRX, AHA/BHA, Clarifying Treatment Toner, 150 ml', price: 27.00, cur: 'USD', size: 150, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Oily & pore toner',
     short: 'COSRX AHA/BHA Treatment Toner', feel: 'AHA + BHA mist - 150 ml',
     desc: 'A pH-adjusting AHA/BHA toner mist. Effect: AHA and BHA loosen surface flakes and oil in the pores. Feel: mild for a leave-on acid toner, but it can sting on broken or sensitive skin - patch test first.',
@@ -11457,7 +11457,7 @@ var SHOP_LINKS = [
   },
   {
     id: 'toner-somebymi', cmp: 'toner-oily', amz: 'B07BYJF7L7', ing: 'AHA BHA PHA multi-acid toner',
-    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsome-by-mi-aha-bha-pha-30-days-miracle-toner-5-07-fl-oz-150-ml%2F84615&partnerpropertyid=9292943', product: 'SOME BY MI, AHA·BHA·PHA 30 Days Miracle Toner, 150 ml' },
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsome-by-mi-aha-bha-pha-30-days-miracle-toner-5-07-fl-oz-150-ml%2F84615&partnerpropertyid=9292943', product: 'SOME BY MI, AHA·BHA·PHA 30 Days Miracle Toner, 150 ml', price: 18.00, cur: 'USD', size: 150, su: 'ml', ship: 'Free shipping over $25' },
     head: 'Oily & pore toner',
     short: 'SOME BY MI 30 Days Miracle Toner', feel: 'AHA+BHA+PHA - 150 ml',
     desc: 'A toner with AHA, BHA and PHA plus niacinamide. Effect: three mild acids loosen flakes and oil while niacinamide helps with oil and tone. Feel: cheap per 10 ml, but it contains peppermint oil and can sting on broken skin.',

@@ -3075,6 +3075,8 @@ html[lang="en"] .day-part { grid-template-columns: 48px 1fr; }
 }
 .shop-row-sub .shop-u { margin: 0; }
 .shop-gift { word-break: keep-all; }
+/* iHerb 무료배송 기준 — 같은 줄에 작게 (2026-12-23) */
+.shop-ship { word-break: keep-all; }
 
 /* 올리브영 재고·옵션 안내 */
 .shop-stock {
