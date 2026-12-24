@@ -56,6 +56,7 @@
     mycKey: '',      /* 방금 담은 내 고민 조합 (같은 조합은 다시 저장하지 않음) */
     ing: false,      /* 오늘의 성분 — 자세히 보기 펼침 */
     comboOpen: {},   /* 복합 고민 통합 루틴 — 줄별 「자세히 보기」 추천 제품 펼침 (키 → true) */
+    folds: {},       /* 결과 화면 접힘 섹션 — 펼친 섹션 id → true (2026-12-24 결과 화면 개편) */
     lvDraft: null,   /* 오늘 기록 네 항목 입력 초안 (null = 저장 값 그대로) */
     toastTimer: null
   };
@@ -1371,7 +1372,7 @@
     var q = queue();
     if (!q.length) {
       /* 세부 질문 없이 바로 결과가 나오는 고민만 골랐을 때 */
-      if (S.picked.length) { S.saved = []; S.stage = 'result'; S.comboOpen = {}; mycRemember(); render(); return; }
+      if (S.picked.length) { S.saved = []; S.stage = 'result'; S.comboOpen = {}; S.folds = {}; mycRemember(); render(); return; }
       showToast('고민을 하나 이상 골라 주세요'); return;
     }
     var first = -1;
@@ -1379,7 +1380,7 @@
       if (!S.answers[q[i].step]) { first = i; break; }
     }
     S.saved = [];
-    if (first === -1) { S.stage = 'result'; S.comboOpen = {}; mycRemember(); }
+    if (first === -1) { S.stage = 'result'; S.comboOpen = {}; S.folds = {}; mycRemember(); }
     else { S.stage = 'ask'; S.idx = first; }
     render();
   }
@@ -1393,7 +1394,7 @@
     var at = -1;
     for (var i = 0; i < q.length; i++) if (q[i].step === stepId) at = i;
     if (at < 0) return;
-    if (at + 1 >= q.length) { S.stage = 'result'; S.comboOpen = {}; mycRemember(); }
+    if (at + 1 >= q.length) { S.stage = 'result'; S.comboOpen = {}; S.folds = {}; mycRemember(); }
     else { S.stage = 'ask'; S.idx = at + 1; }
     render();
   }
@@ -1428,6 +1429,7 @@
     S.stage = 'q1';
     S.saved = [];
     S.comboOpen = {};
+    S.folds = {};
     S.mycKey = '';   /* 같은 고민 조합을 다시 저장할 수 있게 (2026-12-11) */
     render();
   }
@@ -3831,22 +3833,28 @@
     return items.map(homeItem);
   }
 
-  function homeHtml(items, title) {
+  function homeListHtml(items) {
     if (!items || !items.length) return '';
     var lis = items.map(function (raw) {
       var it = homeItem(raw);
       var tag = it.tag ? '<span class="home-tag">' + esc(it.tag) + '</span>' : '';
       return '<li>' + tag + '<span class="home-t">' + esc(it.text) + '</span></li>';
     }).join('');
+    return '<ul class="home-list">' + lis + '</ul>';
+  }
+
+  function homeHtml(items, title) {
+    var list = homeListHtml(items);
+    if (!list) return '';
     return '<section class="home" aria-label="홈케어">' +
       '<div class="home-top"><span class="home-k">HOME CARE</span>' +
       '<h2 class="home-h">' + esc(title || '오늘 집에서 이렇게') + '</h2></div>' +
-      '<ul class="home-list">' + lis + '</ul>' +
+      list +
       '</section>';
   }
 
   /* 매일 지키는 공통 홈케어 5 — 모든 결과 화면과 성분표 탭에 함께 */
-  function homeBaseHtml(title, withShop) {
+  function homeBaseListHtml(withShop) {
     var list = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
     if (!list.length) return '';
     var lis = list.map(function (b) {
@@ -3856,10 +3864,16 @@
         (d ? '<span>' + esc(d) + '</span>' : '') +
         (typeof b === 'string' || withShop === false ? '' : homeShopHtml(b.shops)) + '</span></li>';
     }).join('');
+    return '<ul class="home-list">' + lis + '</ul>';
+  }
+
+  function homeBaseHtml(title, withShop) {
+    var list = homeBaseListHtml(withShop);
+    if (!list) return '';
     return '<section class="home base" aria-label="매일 지키는 홈케어">' +
       '<div class="home-top"><span class="home-k">EVERY DAY</span>' +
       '<h2 class="home-h">' + esc(title || '매일 지키는 홈케어 5') + '</h2></div>' +
-      '<ul class="home-list">' + lis + '</ul>' +
+      list +
       '</section>';
   }
 
@@ -4408,10 +4422,216 @@
     return viewResultMix(list);
   }
 
+  /* ---------------- 2026-12-24 결과 화면 개편 — 대표 제품 먼저 · 나머지 접기 · 큰 글씨 ----------------
+     사용자가 고른 세 방향(① 접어 두기 · ③ 문장 줄이기 + 글자 키우기 · ④ 제품 중심으로)을 합쳤습니다.
+     - 맨 위 「대표 제품」 카드만 펼친 채로 열리고, 나머지 섹션은 제목 + 한 줄 요약만 보이는 <details> 접힘.
+       (예: 「사용법 · 하루 2~3번」) 각 섹션을 누르면 펼쳐집니다.
+     - 순서: 대표 제품 → 한 줄 이유 → 사용법 · 같이 쓰면 피할 것 · 성분 설명(접힘) → 5단계 루틴 …
+     - 안전·의료 안내(RED FLAG · 주의 · 연고 안전 정보 · 루틴 주의 문구 · 충돌 경고)는 접지 않습니다. */
+
+  function foldOpen(id) { return !!(S.folds && S.folds[id]); }
+
+  function foldHtml(id, opt, body) {
+    if (!body) return '';
+    opt = opt || {};
+    var open = opt.open !== undefined ? !!opt.open : foldOpen(id);
+    var k = opt.k ? '<span class="fold-k">' + esc(opt.k) + '</span>' : '';
+    var s = opt.s ? '<span class="fold-s">' + esc(opt.s) + '</span>' : '';
+    return '<details class="fold' + (opt.cls ? ' ' + opt.cls : '') + '" id="fold-' + esc(id) + '" data-fold="' + esc(id) + '"' + (open ? ' open' : '') + '>' +
+      '<summary class="fold-sum"><span class="fold-h">' + k +
+      '<b class="fold-t">' + esc(opt.t) + '</b>' + s + '</span>' +
+      '<i class="fold-ico" aria-hidden="true"></i></summary>' +
+      '<div class="fold-b">' + body + '</div></details>';
+  }
+
+  /* 접힘 섹션 펼침 상태를 S.folds에 기록 — render()로 다시 그려도 상태가 유지됩니다 */
+  function foldToggle(e) {
+    var el = e && e.target;
+    if (!el || el.tagName !== 'DETAILS' || !el.getAttribute) return;
+    var id = el.getAttribute('data-fold');
+    if (!id) return;
+    if (typeof document !== 'undefined' && el.id && document.getElementById(el.id) !== el) return;
+    if (!S.folds) S.folds = {};
+    S.folds[id] = !!el.open;
+  }
+
+  /* 대표 제품 고르기 — 5단계 루틴에서 맨 먼저 나오는 「이 단계 고민 추천」 1위 제품,
+     없으면 같은 자리의 약국 일반의약품, 그것도 없으면 루틴의 첫 링크 제품. */
+  function heroPick(co) {
+    if (!co || !co.steps) return null;
+    var s, i, j, st, pp, otc, ln, prods, tok, ids, srt, l, o, idBy, idl, sorted;
+    for (s = 0; s < co.steps.length; s++) {
+      st = co.steps[s];
+      pp = st.pickProds || [];
+      if (pp.length) {
+        idBy = {}; idl = [];
+        for (i = 0; i < pp.length; i++) {
+          if (!pp[i] || !pp[i].link) continue;
+          idBy[pp[i].link.id] = pp[i]; idl.push(pp[i].link.id);
+        }
+        sorted = fitRankIds(idl, st.fit, st.n);
+        if (sorted.length) {
+          return { type: 'prod', link: idBy[sorted[0]].link, step: st, fit: st.fit,
+            ranked: sorted.length >= 2, why: fitWhy(st.fit, sorted[0], st.n) };
+        }
+      }
+      otc = st.pickOtc || [];
+      for (i = 0; i < otc.length; i++) {
+        if (otc[i] && otc[i].o) return { type: 'otc', o: otc[i].o, step: st, why: otc[i].o.key || '' };
+      }
+    }
+    for (s = 0; s < co.steps.length; s++) {
+      st = co.steps[s];
+      for (j = 0; j < st.lines.length; j++) {
+        ln = st.lines[j];
+        prods = (ln && ln.prods) ? ln.prods : comboKeyShops(ln.keys || []);
+        ids = []; o = null;
+        for (i = 0; i < prods.length; i++) {
+          tok = prods[i];
+          if (!tok || tok === 'alt-bright') continue;
+          if (tok.indexOf('otc:') === 0) { if (!o) o = comboOintById(tok.slice(4)); continue; }
+          if (shopById(tok) && ids.indexOf(tok) === -1) ids.push(tok);
+        }
+        if (ids.length) {
+          srt = fitRankIds(ids, ln.fit, st.n);
+          l = shopById(srt[0]);
+          if (l) return { type: 'prod', link: l, step: st, line: ln, fit: ln.fit,
+            ranked: srt.length >= 2, why: fitWhy(ln.fit, srt[0], st.n) };
+        }
+        if (o) return { type: 'otc', o: o, step: st, line: ln, why: o.key || '' };
+      }
+    }
+    return null;
+  }
+
+  /* 대표 제품 카드 — 결과 화면에서 유일하게 펼쳐 두는 카드.
+     제품 이름 → 한 줄 이유(적합도 1위 이유) → 판매처·가격 링크. */
+  function heroHtml(h, r) {
+    var out = [], isOtc = !!(h && h.type === 'otc'), kick, meta, l, name, o, prodTxt;
+    if (!h) {
+      kick = (r && r.cat) ? comboPick('대표 스킨케어', 'Skincare pick') : comboPick('대표 약국 연고', 'OTC treatment');
+      prodTxt = (r && (r.prod || r.ing)) || '';
+      if (!prodTxt) return '';
+      return '<section class="pick-hero plain" aria-label="' + esc(kick) + '">' +
+        '<div class="ph-top"><span class="ph-k">' + esc(kick) + '</span>' +
+        (r.dose ? '<span class="ph-dose">' + esc(r.dose) + '</span>' : '') + '</div>' +
+        '<h2 class="ph-name">' + esc(prodTxt) + '</h2>' +
+        (r.ingNote ? '<p class="ph-why">' + esc(r.ingNote) + '</p>' : '') + '</section>';
+    }
+    kick = isOtc ? comboPick('대표 약국 연고', 'OTC treatment')
+      : ((r && r.prodK) ? r.prodK : comboPick('대표 스킨케어', 'Skincare pick'));
+    out.push('<section class="pick-hero' + (isOtc ? ' otc' : '') + '" aria-label="' + esc(kick) + '">');
+    out.push('<div class="ph-top"><span class="ph-k">' + esc(kick) + '</span>' +
+      ' ' + (r && r.dose ? '<span class="ph-dose">' + esc(r.dose) + '</span>' : '') + '</div>');
+    if (isOtc) {
+      o = h.o || {};
+      out.push('<h2 class="ph-name">' + esc(o.name || '') + '</h2>');
+      meta = [o.ing, o.when, o.use].filter(function (x) { return !!x; }).join(' · ');
+      if (meta) out.push('<p class="ph-meta">' + esc(meta) + '</p>');
+      if (h.why) out.push('<p class="ph-why">' + esc(h.why) + '</p>');
+      if (o.warn) out.push('<p class="ph-warn"><b>!</b>' + esc(o.warn) + '</p>');
+    } else {
+      l = h.link || {};
+      name = l.brief || l.short || l.product || '';
+      out.push('<p class="fit-row ph-rank">' + (h.ranked ? fitBadge(0) : '') +
+        (h.why ? '<span class="fit-why">' + esc(h.why) + '</span>' : '') + '</p>');
+      out.push('<h2 class="ph-name">' + esc(name) + '</h2>');
+      out.push('<div class="ph-buy">' + shopAnchorShort(l, true) + prcMoreHtml(l) + '</div>');
+    }
+    out.push('</section>');
+    return out.join('');
+  }
+
+  /* 얼굴 고민 결과 — 2026-12-24 결과 화면 개편(대표 제품 먼저 · 나머지 접기 · 큰 글씨).
+     plain = 일반 처방 카드(rx). kind 가 있는 성분·세안제·토너 결과는 그 카드를 그대로 보여 줍니다. */
+  function viewResultFold(item, r, saved) {
+    var plain = !r.kind;
+    var co = comboRoutine([item]);
+    /* kind 결과(성분·세안제·토너)는 그 성분의 상품 링크가 없으면 루틴의 아무 제품(세안제 등)을 대표로
+       세우지 않고, rx의 「대표 스킨케어」 문구(r.prod)를 대표 자리에 둡니다 */
+    var hero = (!plain && !shopLinksForResult(r).length) ? null : heroPick(co);
+    var out = [], k, head, sub, howLis, bans, banTags, banSum, tipTxt, homeShop, homes, baseList, cmpBody;
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    /* 2026-12-24 개편 — 「고민 확인 완료」 배너는 접힌 화면에서 첫 화면을 길게 해서 뺐습니다
+       (고른 답변은 바로 아래 고민 이름·칩으로 그대로 보입니다) */
+    if (plain) {
+      out.push('<div class="res-head"><span class="rx-badge">' + esc(r.badge) + '</span>' +
+        '<h1 class="qh res-name">' + esc(r.name) + '</h1>' +
+        '<p class="qsub">지금 상태에 맞춘 성분 · 연고 · 홈케어예요.</p></div>');
+    } else {
+      k = r.kind;
+      if (k === 'wash') { head = '세안제는 이렇게 고르세요'; sub = '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'; }
+      else if (k === 'toner') { head = '토너는 이렇게 고르세요'; sub = '지금 피부 상태에 맞춘 토너 제형 · 핵심 효과 · 성분 · 피할 것 · 사용 팁이에요.'; }
+      else { head = '이 성분을 이렇게 쓰세요'; sub = '성분 역할 · 추천 피부 · 궁합 · 주의사항을 한 장에 정리했어요.'; }
+      out.push('<h1 class="qh">' + head + '</h1>');
+      out.push('<p class="qsub">' + sub + '</p>');
+    }
+    out.push(answerChips('full'));
+    out.push(kitBadgeHtml([item]));
+    out.push(safetyTopHtml(r));
+    /* 대표 제품 — 제품 이름 · 한 줄 이유 · 판매처·가격 */
+    out.push(heroHtml(hero, r));
+    if (r.alt) out.push('<p class="rx-alt rx-alt-vis">' + esc(r.alt) + '</p>');
+    out.push(altOintHtml(r));
+    out.push(ointSafetyHtml(r));
+    tipTxt = tipWithOint(r);
+    if (tipTxt) out.push('<p class="rx-tip rx-tip-vis"><b>!</b>' + esc(tipTxt) + '</p>');
+    /* 루틴 주의 문구 — 안전 안내라 접지 않고 늘 펼쳐 둡니다 */
+    out.push(comboNotesHtml(co));
+    if (plain) {
+      howLis = (r.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      out.push(foldHtml('how', { t: comboPick('사용법', 'How to use'), s: r.dose || '' },
+        howLis ? '<ul class="rx-how">' + howLis + '</ul>' : ''));
+      bans = r.bans || [];
+      banTags = bans.map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+      banSum = bans.length ? bans[0] + (bans.length > 1
+        ? comboPick(' 외 ' + (bans.length - 1) + '개', ' +' + (bans.length - 1) + ' more') : '') : '';
+      out.push(foldHtml('bans', { t: comboPick('같이 쓰면 피할 것', 'Avoid together'), s: banSum },
+        banTags ? '<div class="tags">' + banTags + '</div>' : ''));
+      out.push(foldHtml('ing', { t: comboPick('성분 설명', 'Ingredients'), s: r.ing || '' },
+        (r.prod ? '<p class="rx-prodline"><span class="rx-prodk">' + esc(r.prodK || comboPick('대표 스킨케어', 'Skincare pick')) + '</span>' +
+          '<b>' + esc(r.prod) + '</b>' + (r.dose ? '<em>' + esc(r.dose) + '</em>' : '') + '</p>' : '') +
+        '<div class="rx-v"><b class="big">' + esc(r.ing) + '</b>' +
+        (r.ingNote ? '<span class="rx-note">' + esc(r.ingNote) + '</span>' : '') + '</div>' +
+        comboKeysHtml(co)));
+    } else {
+      out.push(resultHtml(r));
+    }
+    out.push(foldHtml('routine', {
+      k: (co && co.eyebrow) || 'SKINCARE ROUTINE',
+      t: comboPick('5단계 루틴', '5-step routine'),
+      s: (co && co.sub) || ''
+    }, comboStepsHtml(co)));
+    if (plain && r.cmp) {
+      cmpBody = cmpHtml(r);
+      out.push(foldHtml('cmp', { t: comboPick('구별법', 'How to tell'), s: (r.cmp && r.cmp.head) || '' }, cmpBody));
+    }
+    out.push(warnBadgeHtml([item]));
+    homeShop = !noShopScreen(r);
+    homes = homesOf(r.id);
+    out.push(foldHtml('home', { k: 'HOME CARE', t: '오늘 집에서 이렇게',
+      s: homes.length ? (LANG === 'en' ? homes.length + ' tips' : homes.length + '가지') : '' }, homeListHtml(homes)));
+    baseList = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
+    out.push(foldHtml('daily', { k: 'EVERY DAY', t: '매일 지키는 홈케어 5',
+      s: baseList.length ? (LANG === 'en' ? baseList.length + ' habits' : baseList.length + '가지') : '' }, homeBaseListHtml(homeShop)));
+    out.push(actsHtml(saved, [r.id]));
+    out.push('</div>');
+    out.push(medNotice());
+    out.push(footNote(true));
+    if ((co && comboShownShopIds([item]).length) || hero || (homeShop && homeBaseHasShop()) ||
+      (!plain && shopLinksForResult(r).length)) out.push(shopNoteHtml());
+    return '<div class="view fv">' + out.join('') + '</div>';
+  }
+
   function viewResultOne(item) {
     var r = resultById(item.id);
     if (!r) return viewAsk();
     var saved = sameSet(S.saved, [r.id]);
+    /* 2026-12-24 결과 화면 개편 — 얼굴 고민(5단계 루틴) 결과는 「대표 제품 먼저 + 나머지 접기」 화면으로.
+       몸·두피·헤어·눈가·이너뷰티·도구·화장품 결과는 예전 화면 그대로입니다. */
+    if (isFaceRoutineResult(r)) return viewResultFold(item, r, saved);
     var out = [];
     out.push(mast());
     out.push('<div class="quiz">');
@@ -5792,14 +6012,10 @@
     return out.join('');
   }
 
-  function comboRoutineHtml(list) {
-    var co = comboRoutine(list);
+  /* 카드 상단 「핵심 성분 · 역할」 — 아래 5단계에 실제로 나온 성분만 이름 + 짧은 역할로 먼저 보여 줍니다 */
+  function comboKeysHtml(co) {
     if (!co) return '';
-    var i, l, b, s, n;
-    var picks = [];
-    for (i = 0; i < co.concerns.length; i++) picks.push('<span class="combo-pick">' + esc(co.concerns[i]) + '</span>');
-    /* 카드 상단 「핵심 성분 · 역할」 — 아래 5단계에 실제로 나온 성분만 이름 + 짧은 역할로 먼저 보여 줍니다 */
-    var keyItems = '';
+    var i, keyItems = '';
     for (i = 0; i < (co.keys || []).length; i++) {
       var K = COMBO_KEYS[co.keys[i]];
       if (!K) continue;
@@ -5808,24 +6024,30 @@
         '<span class="combo-key-r">' + esc(comboPick(K.rko, K.ren)) + '</span>' +
         '</li>';
     }
-    var keysHtml = keyItems ? '<div class="combo-keys">' +
+    return keyItems ? '<div class="combo-keys">' +
       '<div class="combo-keys-h">' + esc(comboPick('핵심 성분 · 역할', 'Key ingredients · what they do')) + '</div>' +
       '<ul class="combo-keys-list">' + keyItems + '</ul>' +
       '</div>' : '';
+  }
+
+  /* 1. 세안 → 5. 마무리 — 단계별 줄 · 「자세히 보기」 제품 · 「이 단계 고민 추천」 */
+  function comboStepsHtml(co) {
+    if (!co) return '';
+    var l, b, s, lines, pid, pOpen, panel, moreHtml, moreTxt, ln, st, bs;
     var stepsHtml = '';
     for (s = 0; s < co.steps.length; s++) {
-      var st = co.steps[s], lines = '';
+      st = co.steps[s]; lines = '';
       for (l = 0; l < st.lines.length; l++) {
-        var ln = st.lines[l], bs = '';
+        ln = st.lines[l]; bs = '';
         for (b = 0; b < ln.badges.length; b++) {
           bs += '<span class="cbd cbd-' + esc(ln.badges[b].k) + '">' + esc(ln.badges[b].t) + '</span>';
         }
-        var pid = 'cp-' + s + '-' + l;
-        var pOpen = !!(S.comboOpen && S.comboOpen[pid]);
-        var panel = comboProdsHtml(ln, st.n);
-        var moreHtml = '';
+        pid = 'cp-' + s + '-' + l;
+        pOpen = !!(S.comboOpen && S.comboOpen[pid]);
+        panel = comboProdsHtml(ln, st.n);
+        moreHtml = '';
         if (panel) {
-          var moreTxt = pOpen ? comboPick('접기', 'Hide') : comboPick('자세히 보기', 'See products');
+          moreTxt = pOpen ? comboPick('접기', 'Hide') : comboPick('자세히 보기', 'See products');
           moreHtml = '<button type="button" class="combo-more-btn' + (pOpen ? ' on' : '') + '"' +
             ' data-act="combo-more" data-val="' + esc(pid) + '" aria-expanded="' + (pOpen ? 'true' : 'false') + '"' +
             (pOpen ? ' aria-controls="' + esc(pid) + '"' : '') +
@@ -5846,8 +6068,22 @@
         '<span class="combo-n" aria-hidden="true">' + esc(st.n) + '</span>' +
         '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + comboStepPicksHtml(st, co) + '</div></li>';
     }
-    var notes = '';
+    return '<ol class="combo-steps">' + stepsHtml + '</ol>';
+  }
+
+  /* 루틴 아래 주의 문구 — 안전 안내라 접지 않고 늘 펼쳐 둡니다 */
+  function comboNotesHtml(co) {
+    if (!co) return '';
+    var n, notes = '';
     for (n = 0; n < co.notes.length; n++) notes += '<p class="combo-note">' + esc(co.notes[n]) + '</p>';
+    return notes ? '<div class="combo-foot">' + notes + '</div>' : '';
+  }
+
+  function comboRoutineHtml(list) {
+    var co = comboRoutine(list);
+    if (!co) return '';
+    var i, picks = [];
+    for (i = 0; i < co.concerns.length; i++) picks.push('<span class="combo-pick">' + esc(co.concerns[i]) + '</span>');
     return '<section class="combo" aria-label="' + esc(co.aria) + '">' +
       '<div class="combo-top">' +
       '<span class="combo-k">' + esc(co.eyebrow || '') + '</span>' +
@@ -5855,9 +6091,9 @@
       '<p class="combo-sub">' + esc(co.sub) + '</p>' +
       '<div class="combo-picks">' + picks.join('') + '</div>' +
       '</div>' +
-      keysHtml +
-      '<ol class="combo-steps">' + stepsHtml + '</ol>' +
-      '<div class="combo-foot">' + notes + '</div>' +
+      comboKeysHtml(co) +
+      comboStepsHtml(co) +
+      comboNotesHtml(co) +
       '</section>';
   }
 
@@ -5867,7 +6103,9 @@
     var tags = banTagsAfterWarnings(list);
     var ids = list.map(function (x) { return x.id; });
     var saved = sameSet(S.saved, ids);
-    var out = [];
+    var co = comboRoutine(list);
+    var hero = heroPick(co);
+    var out = [], mixFlags = [], mixHomes, baseList;
 
     out.push(mast());
     out.push('<div class="quiz">');
@@ -5878,7 +6116,6 @@
     out.push(answerChips('q1'));
     out.push(kitBadgeHtml(list));
     /* 고른 고민 중 위험 신호·주의가 있는 카드가 있으면 맨 위에 한 번 모아 보여 줍니다 */
-    var mixFlags = [];
     for (var fi = 0; fi < list.length; fi++) {
       var fr = resultById(list[fi].id);
       if (fr && fr.flag) mixFlags.push(fr.flag);
@@ -5888,48 +6125,53 @@
         '<b class="rx-flag-k">RED FLAG</b>' +
         '<span class="rx-flag-t">' + esc(mixFlags[0]) + '</span></section>');
     }
-    /* 2026-12-21 사용자 요청 — 복합 고민을 '세안 → 토너 → 세럼 → 크림 → 마무리' 통합 루틴 한 장으로 (개별 카드 위) */
-    out.push(comboRoutineHtml(list));
-    out.push('<section class="strat" aria-label="핵심 복합 전략">' +
-      '<div class="strat-k">핵심 복합 전략</div>' +
-      '<h2 class="strat-t">' + esc(strat.primary.title) + '</h2>' +
-      '<ul class="strat-b">' + strat.primary.body.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+    /* 2026-12-24 결과 화면 개편 — 대표 제품만 펼치고 나머지(5단계 루틴 · 전략 · 피할 조합 · 홈케어)는 접힘 */
+    out.push(heroHtml(hero, null));
+    out.push(comboNotesHtml(co));
+    out.push(foldHtml('routine', {
+      k: (co && co.eyebrow) || 'SKINCARE ROUTINE',
+      t: comboPick('5단계 루틴', '5-step routine'),
+      s: (co && co.sub) || ''
+    }, comboStepsHtml(co)));
+    out.push(foldHtml('strat', {
+      k: 'STRATEGY',
+      t: '핵심 복합 전략',
+      s: strat.primary.title
+    }, '<ul class="strat-b">' + strat.primary.body.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (strat.extras.length ? '<div class="strat-x">' + strat.extras.map(function (e) {
         return '<p><b>' + esc(e.title) + '</b><span>' + esc(e.short) + '</span></p>';
-      }).join('') + '</div>' : '') +
-      '</section>');
+      }).join('') + '</div>' : '')));
 
-    /* 2026-12-23 사용자 요청(2차) — 아래에 따로 있던 「고민별 추천」 섹션을 없애고,
-       고민마다의 핵심 정보(고민 라벨·추천 성분/연고·대표 제품·3제품 비교·충돌 경고·사용법)는
-       위 5단계 루틴의 알맞은 단계 안(comboStepPicksHtml)으로 옮겼습니다.
-       아침·저녁 루틴은 2026-12-17 사용자 요청대로 그리지 않습니다. */
-
-    /* ④ 충돌 주의 — 루틴 아래에 둡니다 */
+    /* ④ 충돌 주의 — 안전 안내라 접지 않습니다 */
     out.push(warnBadgeHtml(list));
 
     /* ⑤ 통합 금지 조합 */
     if (tags.length) {
-      out.push('<section class="mix-bans" aria-label="같은 날 겹치면 자극이 커질 수 있음">' +
-        '<h2 class="mb-h">같은 날 겹치면 자극이 커질 수 있음</h2>' +
-        '<div class="tags">' + tags.map(function (t) {
+      out.push(foldHtml('bans', {
+        t: '같은 날 겹치면 자극이 커질 수 있음',
+        s: tags[0].tag + (tags.length > 1 ? comboPick(' 외 ' + (tags.length - 1) + '개', ' +' + (tags.length - 1) + ' more') : '')
+      }, '<div class="tags">' + tags.map(function (t) {
           return '<span class="tag-x">' + esc(t.tag) + '</span>';
         }).join('') + '</div>' +
         '<p class="mb-note">' + esc(tags[0].line) + '</p>' +
-        '<p class="mb-note">' + esc('자극·건조가 걱정되면 초보자는 격일이나 아침·저녁으로 나눠 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 의료진 처방 아래 함께 쓰는 조합도 있고, 트레티노인 등 일부 제형은 벤조일퍼옥사이드와 동시에 바르면 안정성이 떨어질 수 있어요.') + '</p>' +
-        '</section>');
+        '<p class="mb-note">' + esc('자극·건조가 걱정되면 초보자는 격일이나 아침·저녁으로 나눠 쓰세요. 아다팔렌+벤조일퍼옥사이드처럼 의료진 처방 아래 함께 쓰는 조합도 있고, 트레티노인 등 일부 제형은 벤조일퍼옥사이드와 동시에 바르면 안정성이 떨어질 수 있어요.') + '</p>'));
     }
 
     /* ⑥ 홈케어 — 고민마다 할 일을 겹치지 않게 모아 + 매일 지키는 5 (맨 아래) */
-    out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
-    out.push(homeBaseHtml('', false));
+    mixHomes = mixHome(list);
+    out.push(foldHtml('home', { k: 'HOME CARE', t: '오늘 집에서 이렇게',
+      s: mixHomes.length ? (LANG === 'en' ? mixHomes.length + ' tips' : mixHomes.length + '가지') : '' }, homeListHtml(mixHomes)));
+    baseList = (typeof HOMECARE_BASE !== 'undefined') ? HOMECARE_BASE : [];
+    out.push(foldHtml('daily', { k: 'EVERY DAY', t: '매일 지키는 홈케어 5',
+      s: baseList.length ? (LANG === 'en' ? baseList.length + ' habits' : baseList.length + '가지') : '' }, homeBaseListHtml(false)));
 
     out.push(actsHtml(saved, ids));
     out.push('</div>');
     out.push(medNotice());
     out.push(footNote(true));
     /* 루틴 안에 상품 링크가 하나라도 보이면 공정위 고지를 한 번 붙입니다 */
-    if (comboShownShopIds(list).length) out.push(shopNoteHtml());
-    return '<div class="view">' + out.join('') + '</div>';
+    if (comboShownShopIds(list).length || hero) out.push(shopNoteHtml());
+    return '<div class="view fv">' + out.join('') + '</div>';
   }
 
   function actsHtml(saved, ids) {
@@ -8103,6 +8345,8 @@
       app.addEventListener('click', onClick);
       app.addEventListener('input', onInput);
       app.addEventListener('keydown', onKey);
+      /* 결과 화면 접힘 섹션 — 펼침 상태를 S.folds에 기록해 다시 그려도 유지합니다 (2026-12-24) */
+      app.addEventListener('toggle', foldToggle, true);
     }
     if (typeof document !== 'undefined' && document.querySelectorAll) {
       var tabs = document.querySelectorAll('.tab');
