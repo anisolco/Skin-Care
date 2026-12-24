@@ -176,7 +176,7 @@ var FLOW = {
       sub: '피가 나는지, 막 닫혔는지만 봐 주세요.',
       options: [
         { id: 'open', label: '피·진물이 나는 열린 상처', short: '열린 상처', icon: 'drop', result: 'open' },
-        { id: 'closed', label: '상처가 막 닫힌 직후', short: '막 닫힘', icon: 'ring', hint: '딱지가 떨어진 뒤', result: 'healed' }
+        { id: 'closed', label: '상처가 막 닫힌 직후', short: '상처 아뭄 직후', icon: 'ring', hint: '딱지가 떨어진 뒤', result: 'healed' }
       ]
     },
 
@@ -625,7 +625,7 @@ var RESULTS = [
     am: ['터진 곳에 패치'], pm: ['패치 교체']
   },
   {
-    id: 'healed', name: '막 닫힌 상처', short: '막 닫힘', badge: '보습 + 차단', status: 'ok',
+    id: 'healed', name: '막 닫힌 상처', short: '상처 아뭄 직후', badge: '보습 + 차단', status: 'ok',
     act: 'barrier',
     /* 딱지가 떨어진 뒤(아문 뒤)라야 흉터 연고(scar)가 붙습니다 */
     acts: ['barrier', 'scar'],
