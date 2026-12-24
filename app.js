@@ -7,6 +7,7 @@
   var LOG_PREFIX = 'sg_log_';   /* 기존 버전과 같은 키 (호환 유지) */
   var KIT_PREFIX = 'sg_kit_';   /* 내 제품함 — 제품 하나에 키 하나 */
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
+  var ORDER_KEY = 'sg_order';   /* 「이 순서 저장」 — 고민 하나의 5단계 순서(제품·보유·오늘 체크) 한 덩어리 */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
@@ -57,6 +58,7 @@
     ing: false,      /* 오늘의 성분 — 자세히 보기 펼침 */
     comboOpen: {},   /* 복합 고민 통합 루틴 — 줄별 「자세히 보기」 추천 제품 펼침 (키 → true) */
     folds: {},       /* 결과 화면 접힘 섹션 — 펼친 섹션 id → true (2026-12-24 결과 화면 개편) */
+    ordPick: '',     /* 오늘 바를 순서 — 제품 바꾸기 열어 둔 단계 번호 ('' = 닫힘) */
     lvDraft: null,   /* 오늘 기록 네 항목 입력 초안 (null = 저장 값 그대로) */
     toastTimer: null
   };
@@ -4571,6 +4573,10 @@
     out.push(answerChips('full'));
     out.push(kitBadgeHtml([item]));
     out.push(safetyTopHtml(r));
+    /* 2026-12-25 — 이 순서 저장. 연고 안전 정보 같은 안내가 대표 카드 바로 뒤에 오는 고민은
+       그 안내를 지나친 뒤에 두고, 그렇지 않은 고민은 대표 카드 바로 아래에 두어 첫 화면에 보이게 합니다. */
+    var ordBlock = co ? orderSaveHtml([item]) : '';
+    var hasSafetyAfter = !!(r.alt || altOintHtml(r) || ointSafetyHtml(r) || tipWithOint(r));
     /* 대표 제품 — 제품 이름 · 한 줄 이유 · 판매처·가격 */
     out.push(heroHtml(hero, r));
     if (r.alt) out.push('<p class="rx-alt rx-alt-vis">' + esc(r.alt) + '</p>');
@@ -4578,8 +4584,10 @@
     out.push(ointSafetyHtml(r));
     tipTxt = tipWithOint(r);
     if (tipTxt) out.push('<p class="rx-tip rx-tip-vis"><b>!</b>' + esc(tipTxt) + '</p>');
+    if (ordBlock && !hasSafetyAfter) { out.push(ordBlock); ordBlock = ''; }
     /* 루틴 주의 문구 — 안전 안내라 접지 않고 늘 펼쳐 둡니다 */
     out.push(comboNotesHtml(co));
+    if (ordBlock) out.push(ordBlock);
     if (plain) {
       howLis = (r.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
       out.push(foldHtml('how', { t: comboPick('사용법', 'How to use'), s: r.dose || '' },
@@ -5016,19 +5024,21 @@
     'tn-acid': [
       ['pha-toner', 'PHA(글루코노락톤) 순하게 각질 정돈', 'PHA (gluconolactone) · gentle flakes'],
       ['aha-toner', 'AHA(글라이콜릭) 각질 녹여 결 정돈', 'AHA (glycolic) · smooths texture'],
-      ['bha', 'BHA(살리실산 0.5%) 모공 속 피지', 'BHA (0.5% salicylic) · pores']
+      ['bha', 'BHA(살리실산 0.5%) 모공 속 피지', 'BHA 2% · pores and oil']
     ],
     /* ── 3. 세럼 · 집중 케어 ── */
     'se-base-hyd': [
-      ['ha-serum', '히알루론산 7종 + 아데노신', '7 hyaluronic acids + adenosine'],
+      /* 영어판 ha-serum 상품은 The Ordinary HA 2% + B5 — 한국어판(웰라쥬 7종) 수치를 쓰면 안 됩니다 */
+      ['ha-serum', '히알루론산 7종 + 아데노신', 'Hyaluronic acid 2% + B5'],
       ['betaglucan', '베타글루칸 보습·진정', 'Beta-glucan · soothing moisture']
     ],
     'se-base-soothe': [
-      ['madecassoside', '병풀 40.4% 진정 크림', 'Centella 40.4% · calming'],
+      /* 영어판 madecassoside 상품은 SKIN1004 병풀 앰플 — 병풀 함량이 공개되지 않아 한국어판 닥터지(40.4%) 수치를 쓰면 안 됩니다 */
+      ['madecassoside', '병풀 40.4% 진정 크림', 'Light centella · calming ampoule'],
       ['panthenol', '판테놀+마데카소사이드 재생', 'Panthenol + madecassoside repair']
     ],
     'se-base-soothe-dry': [
-      ['ha-serum', '히알루론산 7종 + 판테놀', '7 hyaluronic acids + panthenol'],
+      ['ha-serum', '히알루론산 7종 + 판테놀', 'Hyaluronic acid 2% + B5'],
       ['panthenol', '판테놀+마데카소사이드 재생', 'Panthenol + madecassoside repair'],
       ['betaglucan', '베타글루칸 보습·진정', 'Beta-glucan · soothing moisture']
     ],
@@ -5058,7 +5068,7 @@
       ['resveratrol', '레스베라트롤 산화 방어', 'Resveratrol antioxidant']
     ],
     'se-default': [
-      ['ha-serum', '히알루론산 7종 + 판테놀', '7 hyaluronic acids + panthenol'],
+      ['ha-serum', '히알루론산 7종 + 판테놀', 'Hyaluronic acid 2% + B5'],
       ['panthenol', '판테놀+마데카소사이드 재생', 'Panthenol + madecassoside repair']
     ],
     /* ── 4. 크림 · 보습·장벽 ── */
@@ -5078,7 +5088,8 @@
       ['ceramide', '세라마이드 장벽 크림', 'Ceramide barrier cream']
     ],
     'cr-soothe': [
-      ['madecassoside', '병풀 40.4% 진정 크림', 'Centella 40.4% · calming'],
+      /* 영어판 madecassoside 상품은 SKIN1004 병풀 앰플 — 병풀 함량이 공개되지 않아 한국어판 닥터지(40.4%) 수치를 쓰면 안 됩니다 */
+      ['madecassoside', '병풀 40.4% 진정 크림', 'Light centella · calming ampoule'],
       ['panthenol', '판테놀·마데카소사이드 재생', 'Panthenol + madecassoside repair'],
       ['soothing', '무향 저자극 수딩 크림', 'Fragrance-free soothing cream']
     ],
@@ -5089,7 +5100,7 @@
     ],
     /* ── 5. 마무리 · 선크림 / 연고 ── */
     'fn-sun': [
-      ['sun-cream', '순한 선크림 SPF50+ · 매일', 'Gentle sunscreen SPF 50+ · daily']
+      ['sun-cream', '순한 선크림 SPF50+ · 매일', 'Daily sunscreen SPF 60']
     ],
     'fn-patch': [
       ['patch', '진물 흡수 하이드로콜로이드', 'Hydrocolloid spot patch']
@@ -5578,7 +5589,7 @@
     var acidOk = !!acidAct && oily && !barrierBroken && !oint && !follic;
     var acidName = acidAct === 'pha' ? comboPick('PHA(글루코노락톤) 토너', 'PHA (gluconolactone) toner')
       : acidAct === 'aha' ? comboPick('AHA(글라이콜릭) 토너', 'AHA (glycolic) toner')
-      : comboPick('BHA(살리실산 0.5%) 토너', 'BHA (0.5% salicylic) toner');
+      : comboPick('BHA(살리실산 0.5%) 토너', 'BHA (2% salicylic) toner');
     var acidWhy = acidAct === 'pha' ? comboPick('각질을 부드럽게 녹여 결을 정돈해요', 'Gently loosens flakes and smooths texture')
       : comboPick('모공 속 피지·각질을 녹여 정돈해요', 'Dissolves sebum and dead skin inside pores');
     var l2 = { combo: '', why: '', eff: '', badges: [], keys: [], prods: [], fit: '' };
@@ -6128,6 +6139,8 @@
     /* 2026-12-24 결과 화면 개편 — 대표 제품만 펼치고 나머지(5단계 루틴 · 전략 · 피할 조합 · 홈케어)는 접힘 */
     out.push(heroHtml(hero, null));
     out.push(comboNotesHtml(co));
+    /* 2026-12-25 — 이 순서 저장(제품함 「오늘 바를 순서」로) */
+    if (co) out.push(orderSaveHtml(list));
     out.push(foldHtml('routine', {
       k: (co && co.eyebrow) || 'SKINCARE ROUTINE',
       t: comboPick('5단계 루틴', '5-step routine'),
@@ -7301,6 +7314,398 @@
       '</div>';
   }
 
+  /* ---------------- 2026-12-25 「이 순서 저장」 · 「오늘 바를 순서」 ----------------
+     사용자 요청: 세안제부터 마무리까지 추천된 제품을 그 순서 그대로 저장해 두고,
+     내가 가진/쓰는 제품을 골라 매일 그 순서를 보며 체크할 수 있게.
+     · 결과 화면(단일·복합) — 「이 순서 저장」 버튼 → 고민 이름 + 5단계(세안→…→마무리)
+       단계별 추천 제품·설명·사용 시점을 sg_order 한 덩어리로 저장 (한·영 두 벌 문구를 함께 저장)
+     · 제품함(viewKit) 최상단 — 「오늘 바를 순서」 카드: 단계별 제품(바꾸기·직접 입력),
+       보유 중 토글, 오늘 날짜(YYYY-MM-DD) 기준 발랐어요 체크 + 진행률
+     · 오늘 체크는 기존 루틴 체크 키(sg_rt_<날짜>_ord_<단계>)를 써서 날짜가 바뀌면 자동으로 새로 시작하고,
+       저장한 순서·고른 제품은 그대로 남습니다. */
+
+  function orderKeyOf(list) {
+    return (list || []).map(function (x) { return x && x.id ? x.id : String(x || ''); })
+      .filter(function (x) { return !!x; }).join(',');
+  }
+
+  function orderGet() {
+    var raw = safeGet(ORDER_KEY), o = null;
+    if (!raw) return null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || !o.steps || !o.steps.length) return null;
+    return o;
+  }
+
+  function ordText(v, lang) {
+    if (v && typeof v === 'object') return v[lang || LANG] || v.ko || v.en || '';
+    return (v === undefined || v === null) ? '' : String(v);
+  }
+
+  function ordStepOf(o, n) {
+    for (var i = 0; i < o.steps.length; i++) if (String(o.steps[i].n) === String(n)) return o.steps[i];
+    return null;
+  }
+
+  function ordShopName(l) {
+    return l ? (l.brief || l.short || l.product || '') : '';
+  }
+
+  /* 한 언어의 5단계 루틴을 저장용 자료로 — 그 언어 상태(useLang)에서 comboRoutine(list)을 불러 만듭니다.
+     단계마다 후보 제품을 「이 단계 고민 추천」(적합도 순) → 줄별 추천 → 약국 연고 순으로 모으고,
+     첫 후보를 기본 제품(defKey)으로 둡니다. */
+  function ordSnapFor(list, lang) {
+    var co = comboRoutine(list);
+    if (!co || !co.steps || co.steps.length < 5) return null;
+    var steps = [], s, i, j, st, ln, tok, lk, oo, o;
+    for (s = 0; s < co.steps.length; s++) {
+      st = co.steps[s];
+      var cands = [], seen = {};
+      function addCand(c) {
+        if (!c || !c.key || seen[c.key]) return;
+        seen[c.key] = true;
+        cands.push(c);
+      }
+      var pp = st.pickProds || [], ids = [], byId = {};
+      for (i = 0; i < pp.length; i++) {
+        if (pp[i] && pp[i].link) { ids.push(pp[i].link.id); byId[pp[i].link.id] = pp[i]; }
+      }
+      var sorted = fitRankIds(ids, st.fit, st.n);
+      for (i = 0; i < sorted.length; i++) {
+        lk = byId[sorted[i]].link;
+        addCand({ key: 'p:' + lk.id, type: 'prod', id: lk.id, name: ordShopName(lk),
+          why: fitWhy(st.fit, sorted[i], st.n), when: '' });
+      }
+      var whens = [];
+      for (i = 0; i < st.lines.length; i++) {
+        ln = st.lines[i];
+        var bs = [];
+        for (j = 0; j < (ln.badges || []).length; j++) {
+          if (ln.badges[j] && ln.badges[j].t) bs.push(ln.badges[j].t);
+        }
+        for (j = 0; j < bs.length; j++) if (whens.indexOf(bs[j]) === -1) whens.push(bs[j]);
+        var prods = ln.prods || [];
+        for (j = 0; j < prods.length; j++) {
+          tok = prods[j];
+          if (!tok || tok === 'alt-bright') continue;
+          if (tok.indexOf('otc:') === 0) {
+            oo = comboOintById(tok.slice(4));
+            if (oo) addCand({ key: 'o:' + oo.id, type: 'otc', id: oo.id, name: oo.name || '',
+              why: oo.key || '', when: bs.join(' · ') });
+            continue;
+          }
+          lk = shopById(tok);
+          if (lk) addCand({ key: 'p:' + lk.id, type: 'prod', id: lk.id, name: ordShopName(lk),
+            why: fitWhy(st.fit, tok, st.n) || ln.why || '', when: bs.join(' · ') });
+        }
+      }
+      var po = st.pickOtc || [];
+      for (i = 0; i < po.length; i++) {
+        o = po[i] && po[i].o;
+        if (o) addCand({ key: 'o:' + o.id, type: 'otc', id: o.id, name: o.name || '',
+          why: o.key || '', when: whens.join(' · ') });
+      }
+      var l0 = st.lines[0] || {};
+      steps.push({
+        n: String(st.n),
+        title: st.title || '',
+        line: l0.combo || '',
+        lineWhy: l0.why || '',
+        when: whens.join(' · '),
+        cands: cands,
+        defKey: cands.length ? cands[0].key : ''
+      });
+    }
+    return { lang: lang, steps: steps };
+  }
+
+  /* 고민 이름 — 한·영 두 벌 (결과 id로 그 언어 자료에서 찾습니다) */
+  function ordTitleFor(list, lang) {
+    var pack = (typeof ISG_DATA !== 'undefined' && ISG_DATA) ? ISG_DATA[lang] : null;
+    if (!pack || !pack.f || !pack.f.resultById) return '';
+    var names = [], i, r;
+    for (i = 0; i < list.length; i++) {
+      r = pack.f.resultById(list[i].id);
+      if (!r) continue;
+      names.push(list.length === 1 ? (r.name || '') : (r.short || r.name || ''));
+    }
+    if (!names.length) return '';
+    if (list.length === 1) return names[0];
+    var base = lang === 'en' ? 'Combined plan' : '복합 해결책';
+    return base + ' · ' + names.slice(0, 2).join(' · ') +
+      (names.length > 2 ? (lang === 'en' ? ' +' + (names.length - 2) : ' 외 ' + (names.length - 2)) : '');
+  }
+
+  /* 한·영 스냅샷을 합쳐 저장용 순서를 만듭니다 */
+  function orderBuild(list) {
+    var cur = LANG, other = cur === 'ko' ? 'en' : 'ko';
+    var a = ordSnapFor(list, cur);
+    if (!a) return null;
+    var b = null;
+    try {
+      useLang(other);
+      b = ordSnapFor(list, other);
+    } catch (e) { b = null; }
+    finally { useLang(cur); }
+    var steps = [], i, j, sa, sb, c, m;
+    for (i = 0; i < a.steps.length; i++) {
+      sa = a.steps[i];
+      sb = (b && b.steps[i]) ? b.steps[i] : null;
+      var map = {}, cands = [];
+      function take(lang, sc) {
+        for (var k = 0; k < sc.cands.length; k++) {
+          var cc = sc.cands[k];
+          m = map[cc.key];
+          if (!m) {
+            m = map[cc.key] = { key: cc.key, type: cc.type, id: cc.id, name: {}, why: {}, when: {} };
+            cands.push(m);
+          }
+          if (!m.name[lang]) m.name[lang] = cc.name || '';
+          if (!m.why[lang]) m.why[lang] = cc.why || '';
+          if (!m.when[lang]) m.when[lang] = cc.when || '';
+        }
+      }
+      take(cur, sa);
+      if (sb) take(other, sb);
+      function pair(v1, v2) {
+        var o = {};
+        o[cur] = v1 || '';
+        if (sb) o[other] = v2 || '';
+        if (!o.ko) o.ko = o.en || '';
+        if (!o.en) o.en = o.ko || '';
+        return o;
+      }
+      var dk = {};
+      dk[cur] = sa.defKey || '';
+      if (sb && sb.defKey) dk[other] = sb.defKey;
+      if (!dk.ko) dk.ko = dk.en || '';
+      if (!dk.en) dk.en = dk.ko || '';
+      steps.push({
+        n: sa.n,
+        title: pair(sa.title, sb ? sb.title : ''),
+        line: pair(sa.line, sb ? sb.line : ''),
+        lineWhy: pair(sa.lineWhy, sb ? sb.lineWhy : ''),
+        when: pair(sa.when, sb ? sb.when : ''),
+        defKey: dk,
+        cands: cands,
+        choice: null,
+        owned: true
+      });
+    }
+    return {
+      v: 1,
+      key: orderKeyOf(list),
+      ids: list.map(function (x) { return x.id; }),
+      savedAt: new Date().toISOString(),
+      title: { ko: ordTitleFor(list, 'ko'), en: ordTitleFor(list, 'en') },
+      steps: steps
+    };
+  }
+
+  /* 오늘 체크 키 — 기존 RT_PREFIX 를 그대로 써서 날짜가 바뀌면 자동으로 새로 시작합니다 */
+  function ordCheckKey(date, n) { return RT_PREFIX + date + '_ord_' + n; }
+  function ordChecked(date, n) { return safeGet(ordCheckKey(date, n)) === '1'; }
+
+  function ordToggleCheck(n) {
+    var date = todayISO(), k = ordCheckKey(date, n);
+    if (safeGet(k) === '1') safeRemove(k);
+    else safeSet(k, '1');
+    return true;
+  }
+
+  function ordProgress(o, date) {
+    var n = 0, i;
+    var d = date || todayISO();
+    for (i = 0; i < (o ? o.steps.length : 0); i++) if (ordChecked(d, o.steps[i].n)) n++;
+    return { n: n, total: o ? o.steps.length : 0 };
+  }
+
+  function ordClearChecks() {
+    var keys = allKeys(RT_PREFIX), i;
+    for (i = 0; i < keys.length; i++) {
+      if (/^\d{4}-\d{2}-\d{2}_ord_/.test(keys[i].slice(RT_PREFIX.length))) safeRemove(keys[i]);
+    }
+  }
+
+  function orderSave(list) {
+    var built = orderBuild(list);
+    if (!built) return false;
+    var prev = orderGet(), i, ps;
+    if (prev && prev.key === built.key) {
+      for (i = 0; i < built.steps.length; i++) {
+        ps = ordStepOf(prev, built.steps[i].n);
+        if (!ps) continue;
+        built.steps[i].choice = ps.choice || null;
+        built.steps[i].owned = ps.owned !== false;
+      }
+    } else if (prev) {
+      ordClearChecks();   /* 다른 고민의 순서로 바뀌면 오늘 체크도 새로 */
+    }
+    return safeSet(ORDER_KEY, JSON.stringify(built));
+  }
+
+  function orderClear() {
+    ordClearChecks();
+    safeRemove(ORDER_KEY);
+    S.ordPick = '';
+    return true;
+  }
+
+  function ordToggleOwn(n) {
+    var o = orderGet();
+    if (!o) return false;
+    var st = ordStepOf(o, n);
+    if (!st) return false;
+    st.owned = st.owned === false ? true : false;
+    return safeSet(ORDER_KEY, JSON.stringify(o));
+  }
+
+  function ordCurrent(st) {
+    if (!st) return null;
+    if (st.choice) return st.choice;
+    var dk = st.defKey ? (st.defKey[LANG] || st.defKey.ko || st.defKey.en || '') : '';
+    var i;
+    if (dk) for (i = 0; i < st.cands.length; i++) if (st.cands[i].key === dk) return st.cands[i];
+    return st.cands.length ? st.cands[0] : null;
+  }
+
+  function ordSetChoice(n, key) {
+    var o = orderGet(), st = o ? ordStepOf(o, n) : null;
+    if (!st) return false;
+    for (var i = 0; i < st.cands.length; i++) {
+      if (st.cands[i].key === key) {
+        st.choice = st.cands[i];
+        st.owned = true;
+        return safeSet(ORDER_KEY, JSON.stringify(o));
+      }
+    }
+    return false;
+  }
+
+  function ordSetCustom(n, name) {
+    var o = orderGet(), st = o ? ordStepOf(o, n) : null;
+    if (!st) return false;
+    var clean = String(name === undefined || name === null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!clean) return false;
+    st.choice = { key: 'c', type: 'custom', id: '', name: { ko: clean, en: clean }, why: {}, when: {} };
+    st.owned = true;
+    return safeSet(ORDER_KEY, JSON.stringify(o));
+  }
+
+  /* 결과 화면의 「이 순서 저장」 카드 — 대표 제품 카드 바로 아래(첫 화면에 보이도록 슬림하게).
+     연고 안전 정보가 있는 고민은 viewResultFold에서 그 안내 뒤로 보냅니다. */
+  function orderSaveHtml(list) {
+    var key = orderKeyOf(list);
+    var o = orderGet();
+    var same = !!(o && o.key === key);
+    var out = [];
+    out.push('<section class="ord-save' + (same ? ' on' : '') + '" aria-label="' + esc(comboPick('이 순서 저장', 'Save this order')) + '">');
+    out.push('<div class="ord-save-top"><span class="ord-save-k">DAILY ORDER</span>' +
+      '<span class="ord-save-seq">' + esc(comboPick('세안 → 토너 → 세럼 → 크림 → 마무리', 'Cleanse → toner → serum → cream → finish')) + '</span></div>');
+    if (same) {
+      out.push('<p class="ord-save-t">' + esc(comboPick('제품함에 이 순서가 저장돼 있어요', 'This order is saved in My Shelf')) + '</p>');
+    } else if (o) {
+      out.push('<p class="ord-save-s">' + esc(comboPick('제품함에 다른 순서가 저장돼 있어요. 저장하면 이 순서로 바뀌어요.', 'Another order is saved in My Shelf. Saving will replace it.')) + '</p>');
+    }
+    out.push('<div class="ord-save-btns">');
+    if (same) {
+      out.push('<button type="button" class="ord-b solid" data-act="ord-view">' + esc(comboPick('저장된 순서 보기', 'View saved order')) + '</button>');
+      out.push('<button type="button" class="ord-b" data-act="ord-save" data-val="' + esc(key) + '">' + esc(comboPick('순서 업데이트', 'Update order')) + '</button>');
+    } else {
+      out.push('<button type="button" class="ord-b solid" data-act="ord-save" data-val="' + esc(key) + '">' + esc(comboPick('이 순서 저장', 'Save this order')) + '</button>');
+      if (o) out.push('<button type="button" class="ord-b" data-act="ord-view">' + esc(comboPick('저장된 순서 보기', 'View saved order')) + '</button>');
+    }
+    out.push('</div></section>');
+    return out.join('');
+  }
+
+  function ordChooserHtml(st) {
+    var cur = ordCurrent(st);
+    var out = ['<div class="torder-choose">'];
+    out.push('<p class="torder-choose-h">' + esc(comboPick('이 단계 추천 제품', 'Recommended for this step')) + '</p>');
+    out.push('<div class="torder-opts">');
+    for (var i = 0; i < st.cands.length; i++) {
+      var c = st.cands[i], on = !!(cur && cur.key === c.key);
+      var nm = ordText(c.name, LANG) || c.id || '';
+      out.push('<button type="button" class="torder-opt' + (on ? ' on' : '') + '" data-act="ord-select"' +
+        ' data-val="' + esc(st.n + '|' + c.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<b>' + esc(nm) + '</b>' +
+        (c.type === 'otc' ? '<em>' + esc(comboPick('약국 연고', 'OTC treatment')) + '</em>' : '') + '</button>');
+    }
+    out.push('</div>');
+    out.push('<div class="torder-custom"><label class="torder-cl" for="ordNew-' + esc(st.n) + '">' +
+      esc(comboPick('직접 입력', 'Or type your own')) + '</label>' +
+      '<div class="torder-crow"><input id="ordNew-' + esc(st.n) + '" class="torder-input" type="text" maxlength="40" autocomplete="off"' +
+      ' placeholder="' + esc(comboPick('예) 내가 쓰는 크림', 'e.g. my own cream')) + '">' +
+      '<button type="button" class="ord-b solid" data-act="ord-custom" data-val="' + esc(st.n) + '">' +
+      esc(comboPick('저장', 'Save')) + '</button></div></div>');
+    out.push('</div>');
+    return out.join('');
+  }
+
+  /* 제품함(viewKit) 최상단 — 「오늘 바를 순서」 카드 */
+  function orderTodayHtml() {
+    var o = orderGet(), today = todayISO(), i;
+    var out = ['<section class="torder" aria-label="' + esc(comboPick('오늘 바를 순서', 'Today’s order')) + '">'];
+    if (!o) {
+      out.push('<div class="torder-top">' +
+        '<div class="torder-headrow"><span class="torder-k">TODAY’S ORDER</span></div>' +
+        '<h2 class="torder-h">' + esc(comboPick('오늘 바를 순서', 'Today’s order')) + '</h2>' +
+        '<p class="torder-empty">' + esc(comboPick('아직 저장한 순서가 없어요. 고민 결과 화면에서 「이 순서 저장」을 누르면 세안부터 마무리까지 5단계가 여기에 담겨요.',
+          'No saved order yet. Tap “Save this order” on a result and your five steps from cleanse to finish show up here.')) + '</p>' +
+        '<button type="button" class="ord-b solid torder-go" data-act="go-pick">' +
+        esc(comboPick('고민 질문 하러 가기', 'Go to the concern check')) + '</button>' +
+        '</div>');
+      out.push('</section>');
+      return out.join('');
+    }
+    var prog = ordProgress(o, today);
+    out.push('<div class="torder-top">' +
+      '<div class="torder-headrow"><span class="torder-k">TODAY’S ORDER</span>' +
+      '<span class="torder-date">' + esc(comboPick('오늘 · ', 'Today · ') + fmtDate(today)) + '</span></div>' +
+      '<h2 class="torder-h">' + esc(comboPick('오늘 바를 순서', 'Today’s order')) + '</h2>' +
+      '<p class="torder-sub">' + esc(ordText(o.title, LANG)) + '</p>' +
+      '<div class="torder-prog-row"><span class="torder-prog">' + esc(prog.n + ' / ' + prog.total + ' ' + comboPick('완료', 'done')) + '</span>' +
+      '<span class="torder-prog-n">' + esc(comboPick('바르고 나면 오른쪽 동그라미를 눌러 체크', 'Tap the circle after you apply')) + '</span></div>' +
+      '<div class="torder-bar" role="progressbar" aria-label="' + esc(comboPick('오늘 완료', 'Done today')) + '" aria-valuemin="0" aria-valuemax="' + prog.total + '" aria-valuenow="' + prog.n + '">' +
+      '<i style="width:' + Math.round(prog.total ? prog.n / prog.total * 100 : 0) + '%"></i></div>' +
+      '<div class="torder-acts">' +
+      '<button type="button" class="torder-act" data-act="go-pick">' + esc(comboPick('다른 고민으로 바꾸기', 'Change order')) + '</button>' +
+      '<button type="button" class="torder-act" data-act="ord-clear">' + esc(comboPick('순서 비우기', 'Clear order')) + '</button>' +
+      '</div></div>');
+    out.push('<ol class="torder-list">');
+    for (i = 0; i < o.steps.length; i++) {
+      var st = o.steps[i], cur = ordCurrent(st), done = ordChecked(today, st.n), owned = st.owned !== false;
+      var name = cur ? (ordText(cur.name, LANG) || cur.id || comboPick('제품', 'Product')) : comboPick('추천 제품 없음', 'No product');
+      var why = cur ? ordText(cur.why, LANG) : '';
+      var when = (cur && cur.when ? ordText(cur.when, LANG) : '') || ordText(st.when, LANG);
+      var stepTitle = ordText(st.title, LANG);
+      out.push('<li class="torder-step' + (done ? ' done' : '') + '">' +
+        '<span class="torder-n" aria-hidden="true">' + esc(st.n) + '</span>' +
+        '<div class="torder-body">' +
+        '<span class="torder-st">' + esc(stepTitle) + '</span>' +
+        '<b class="torder-prod">' + esc(name) + '</b>' +
+        (why ? '<span class="torder-why">' + esc(why) + '</span>' : '') +
+        (when ? '<span class="torder-when">' + esc(when) + '</span>' : '') +
+        '<div class="torder-tools">' +
+        '<button type="button" class="torder-own' + (owned ? ' on' : '') + '" data-act="ord-own" data-val="' + esc(st.n) + '"' +
+        ' aria-pressed="' + (owned ? 'true' : 'false') + '">' + (owned ? '✓ ' : '') + esc(comboPick(owned ? '보유 중' : '아직 없음', owned ? 'Using' : 'Not yet')) + '</button>' +
+        '<button type="button" class="torder-chg" data-act="ord-pick" data-val="' + esc(st.n) + '"' +
+        ' aria-expanded="' + (S.ordPick === st.n ? 'true' : 'false') + '">' +
+        esc(comboPick(S.ordPick === st.n ? '닫기' : '제품 바꾸기', S.ordPick === st.n ? 'Close' : 'Change product')) + '</button>' +
+        '</div>' +
+        (S.ordPick === st.n ? ordChooserHtml(st) : '') +
+        '</div>' +
+        '<button type="button" class="torder-check' + (done ? ' on' : '') + '" data-act="ord-check" data-val="' + esc(st.n) + '"' +
+        ' aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(stepTitle + ' · ' + comboPick(done ? '완료' : '발랐어요', done ? 'Done' : 'Mark done')) + '">' +
+        '<span class="torder-checkbox">' + (done ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>' : '') + '</span>' +
+        '<span class="torder-check-l">' + esc(comboPick(done ? '완료' : '발랐어요', done ? 'Done' : 'Applied')) + '</span>' +
+        '</button></li>');
+    }
+    out.push('</ol></section>');
+    return out.join('');
+  }
+
   function viewKit() {
     var owned = kitOwned();
     var counts = {};
@@ -7314,6 +7719,9 @@
       '<h1 class="mast-h">내 제품함</h1>' +
       '<p class="mast-p">집에 있는 연고·크림을 체크해 두면, 고민 결과에 바로 쓸 제품을 짚어 드려요.</p>' +
       '</header>');
+
+    /* 2026-12-25 — 「오늘 바를 순서」를 제품함 최상단에 */
+    out.push(orderTodayHtml());
 
     out.push('<div class="kit-bar"><span class="kit-count">보유 ' + owned.length + '개</span>' +
       '<span class="kit-hint">' + (owned.length ? '체크한 제품은 결과 맨 위에 떠요' : '하나라도 체크해 보세요') + '</span></div>');
@@ -7967,6 +8375,7 @@
     if (TABS.indexOf(tab) === -1) return;
     S.tab = tab;
     S.legal = '';
+    S.ordPick = '';
     /* 연고·성분표 탭은 늘 8개 카테고리 첫 화면에서 시작합니다 (2026-12-17) · 검색어도 비웁니다 (2026-12-22) */
     if (tab === 'table') { S.tbl = ''; S.tblQ = ''; tblClearSel(); }
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
@@ -8085,6 +8494,67 @@
       if (!S.comboOpen) S.comboOpen = {};
       S.comboOpen[val] = !S.comboOpen[val];
       render(true);
+      return;
+    }
+    /* 2026-12-25 「이 순서 저장」 · 「오늘 바를 순서」 */
+    if (act === 'ord-save') {
+      var oids = String(val || '').split(',').filter(function (x) { return !!x; });
+      if (!oids.length) return;
+      var olist = oids.map(function (id) { return { item: '', id: id }; });
+      if (!orderSave(olist)) { showToast(comboPick('저장하지 못했어요', 'Could not save')); return; }
+      S.ordPick = '';
+      render(true);
+      showToast(comboPick('이 순서를 저장했어요', 'Order saved'));
+      return;
+    }
+    if (act === 'ord-view') {
+      goTab('kit');
+      return;
+    }
+    if (act === 'ord-clear') {
+      orderClear();
+      render(true);
+      showToast(comboPick('저장한 순서를 비웠어요', 'Saved order cleared'));
+      return;
+    }
+    if (act === 'ord-own') {
+      ordToggleOwn(val);
+      render(true);
+      return;
+    }
+    if (act === 'ord-check') {
+      ordToggleCheck(val);
+      render(true);
+      var oo = orderGet();
+      if (oo) {
+        var pr = ordProgress(oo, todayISO());
+        if (pr.total && pr.n >= pr.total) showToast(comboPick('오늘 순서를 다 바랐어요!', 'You finished today’s order!'));
+      }
+      return;
+    }
+    if (act === 'ord-pick') {
+      S.ordPick = (S.ordPick === val) ? '' : val;
+      render(true);
+      return;
+    }
+    if (act === 'ord-select') {
+      var sv = String(val || '').split('|');
+      if (sv.length === 2 && ordSetChoice(sv[0], sv[1])) {
+        S.ordPick = '';
+        render(true);
+        showToast(comboPick('제품을 바꿨어요', 'Product changed'));
+      }
+      return;
+    }
+    if (act === 'ord-custom') {
+      var cin = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('ordNew-' + val) : null;
+      if (ordSetCustom(val, cin ? cin.value : '')) {
+        S.ordPick = '';
+        render(true);
+        showToast(comboPick('제품을 바꿨어요', 'Product changed'));
+      } else {
+        showToast(comboPick('제품 이름을 적어 주세요', 'Type a product name'));
+      }
       return;
     }
     if (act === 'go-log') {
@@ -8470,6 +8940,24 @@
       label: function (st) { return STATUS_LABEL[st] || ''; }
     },
     view: { kit: viewKit, log: viewLog },
+    /* 검수용 — 「이 순서 저장」 · 「오늘 바를 순서」 (2026-12-25) */
+    order: {
+      get: orderGet,
+      save: function (ids) {
+        var list = (ids || []).map(function (id) { return { item: '', id: id }; });
+        return orderSave(list);
+      },
+      clear: orderClear,
+      html: orderTodayHtml,
+      saveHtml: orderSaveHtml,
+      progress: function (date) { return ordProgress(orderGet(), date); },
+      check: ordToggleCheck,
+      checked: ordChecked,
+      own: ordToggleOwn,
+      current: function (n) { var o = orderGet(), st = o ? ordStepOf(o, n) : null; return st ? ordCurrent(st) : null; },
+      setChoice: ordSetChoice,
+      setCustom: ordSetCustom
+    },
     /* 검수용 — 다시 찾아오는 화면 (2026-12-12) */
     recap: {
       html: recapHtml,
