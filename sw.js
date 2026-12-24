@@ -1,4 +1,4 @@
-/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261223h 최종 (2026-12-23: iHerb 제휴 상품 23개(한국어 7·영어 16)에 실제 확인한 판매가·용량·10ml/1정당 단가·무료배송 기준 추가, 최저가 비교에 iHerb 포함(가격 확인 판매처가 둘 이상일 때만) · 단위 표기) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
+/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261224a 최종 (2026-12-24: 이너뷰티 4트랙 근거·주의 문구 정리, 임신 준비·임신 중 고용량 비타민A 주의 추가, iHerb 제휴 신규 4종(CollagenUP 206g·Gold C 1,000mg·Sunflower Vitamin E 400IU·Sports Research Omega-3 Triple Strength) 연결 — 제휴 상품 27개) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
    내용을 캐시하지 않고 그대로 네트워크로 넘긴다(항상 최신 성분 데이터를 보여 주기 위해).
    오프라인일 때만 짧은 안내 화면을 돌려준다. */
 self.addEventListener('install', event => {

@@ -2320,56 +2320,56 @@ var RESULTS = [
   {
     id: 'inner-acne', name: '이너뷰티 — 여드름·피지', short: '여드름 영양제', badge: '이너뷰티 · 여드름', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['zinc-bio', 'omega3-kirkland', 'b5-jarrow'],
-    rankWhy: '아연·오메가3·B5를 실제로 담았는지 → 1일 1정으로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['zinc-bio', 'omega3-kirkland', 'omega3-sr', 'b5-jarrow'],
+    rankWhy: '근거가 상대적으로 탄탄한 아연 → 오메가3(보조) → 판토텐산(B5, 근거 제한적) 순으로 두고, 아연 함량이 15~30mg인지 · 1일 1회로 끝나는지 · 1일 비용이 싼지 비교했어요.',
     ing: '아연 15~30mg · 오메가3 · 판토텐산(B5)',
-    ingNote: '아연이 피지와 염증 반응을, 오메가3가 균형을 도와요',
+    ingNote: '아연은 염증성 여드름에 보조 근거가 있고, 오메가3는 염증 반응 균형을 도와요',
     prod: '아연 15~30mg · 오메가3 · 판토텐산', prodK: '영양제', dose: '아연은 식후 1일 1회',
     how: ['아연은 공복에 먹으면 속이 쓰려요. 꼭 식후에', '비오틴·B12·유청단백질은 피지가 늘 수 있어요'],
     bans: ['아연을 공복에 고함량으로 먹기', '고함량 비오틴을 습관처럼 먹기'],
-    caution: '보조적인 건강정보 참고용이에요 · 판토텐산(B5) 고용량이 여드름을 개선한다는 근거는 제한적이고 개인차가 커요',
-    tip: '영양제는 치료가 아니에요. 8주를 넘겨도 그대로면 피부과 상담이 먼저예요. 아연을 3개월 넘게 고함량으로 먹으면 구리가 부족해질 수 있어요.',
+    caution: '보조적인 건강정보 참고용이에요 · 판토텐산(B5) 고용량이 여드름을 개선한다는 근거는 제한적이고, 아연도 연구마다 결과가 갈려요 · 임신 준비·임신 중에는 고용량 비타민A(레티놀) 제품을 피하고, 영양제는 복용 전 전문의·약사와 상의하세요',
+    tip: '영양제는 치료가 아니에요. 8주를 넘겨도 그대로면 피부과 상담이 먼저예요. 아연은 하루 35mg(한국인 상한섭취량)을 넘기지 말고, 3개월 넘게 고함량으로 먹으면 구리가 부족해질 수 있어요.',
     am: [], pm: []
   },
   {
     id: 'inner-dry', name: '이너뷰티 — 건조·장벽', short: '건조 영양제', badge: '이너뷰티 · 장벽', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['ceramide-phyto', 'ha-nutricost', 'omega3-kirkland'],
-    rankWhy: '세라마이드·히알루론산·오메가3를 실제로 담았는지 → 1일 1정인지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['ceramide-phyto', 'ha-nutricost', 'omega3-kirkland', 'omega3-sr'],
+    rankWhy: '세라마이드·히알루론산 → 오메가3 순으로 두고, 실제로 담았는지 · 1일 1회로 끝나는지 · 1일 비용이 싼지 비교했어요.',
     ing: '식물성 세라마이드 · 저분자 히알루론산 · 오메가3',
     ingNote: '세라마이드는 장벽 재료, 히알루론산은 수분을 붙잡아요',
     prod: '피토세라마이드 · 저분자 히알루론산 · 오메가3', prodK: '영양제', dose: '세라마이드 1일 1회',
     how: ['세라마이드는 지용성이라 식후에 먹어요', '히알루론산은 물 한 컵과 함께 드세요'],
     bans: ['물 없이 마시기', '여러 제품을 한꺼번에 겹쳐 먹기'],
-    caution: '보조적인 건강정보 참고용이에요 · 먹는 보습 성분의 근거는 제한적이고 개인차가 커요',
-    tip: '먹는 보습은 바르는 보습을 대신하지 못해요. 당김이 심하면 보습 크림을 먼저 늘리세요.',
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 보습 성분의 근거는 제한적이고 개인차가 커요 · 임신 준비·임신 중에는 고용량 비타민A(레티놀) 제품을 피하고, 영양제는 복용 전 전문의·약사와 상의하세요',
+    tip: '먹는 보습은 바르는 보습을 대신하지 못해요. 당김이 심하면 보습 크림을 먼저 늘리세요. 세라마이드·히알루론산은 8~12주 꾸준히 먹은 연구가 있어요.',
     am: [], pm: []
   },
   {
     id: 'inner-tone', name: '이너뷰티 — 기미·항산화', short: '기미 영양제', badge: '이너뷰티 · 항산화', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['vitc-koryo', 'gluta-lipo', 'vitc-sola-oy'],
-    rankWhy: '비타민C 500~1,000mg·글루타치온 함량 → 1일 1회로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['vitc-cgn', 'vitc-koryo', 'vitae-cgn', 'vitc-sola-oy', 'gluta-lipo'],
+    rankWhy: '비타민C와 비타민E(근거 상대적 탄탄)를 위에, 글루타치온(근거 제한적)을 아래에 두고, 1일 1회로 끝나는지 · 1일 비용이 싼지 비교했어요.',
     ing: '비타민C 500~1,000mg + 비타민E · 글루타치온',
     ingNote: '비타민C와 E는 함께 먹을 때 항산화가 더 오래가요',
     prod: '비타민C + 비타민E · 글루타치온', prodK: '영양제', dose: '식후 1일 1회 · 2~3개월',
     how: ['비타민C는 속이 쓰리면 식후에 드세요', '비타민E는 지용성이라 식사와 함께'],
     bans: ['고함량 비타민C를 공복에 먹기', '자외선 차단 없이 영양제만 믿기'],
-    caution: '보조적인 건강정보 참고용이에요 · 먹는 글루타치온의 미백 효과는 연구마다 결과가 달라 근거가 제한적이에요',
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 글루타치온의 미백 효과는 연구마다 결과가 달라 근거가 제한적이에요 · 임신 준비·임신 중에는 고용량 비타민A(레티놀) 제품을 피하고, 영양제는 복용 전 전문의·약사와 상의하세요',
     tip: '기미는 자외선 차단이 먼저예요. 영양제는 보조이고 2~3개월은 꾸준히 먹어야 해요. 신장 질환이 있으면 고함량 비타민C는 의사와 상의하세요.',
     am: [], pm: []
   },
   {
     id: 'inner-lift', name: '이너뷰티 — 탄력·주름', short: '탄력 영양제', badge: '이너뷰티 · 탄력', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
-    shopIds: ['collagen-everfit-oy', 'vitc-koryo'],
-    rankWhy: '저분자 콜라겐 2.5~5g과 비타민C 배합 → 1일 1포로 끝나는지 → 1일 비용이 싼지 순서로 비교했어요.',
+    shopIds: ['collagen-cgn', 'collagen-everfit-oy', 'vitc-koryo'],
+    rankWhy: '저분자 콜라겐 2.5~5g과 비타민C 배합 → 8~12주 꾸준히 먹을 수 있는 1일 1회인지 → 1일 비용이 싼지 순서로 비교했어요.',
     ing: '저분자 콜라겐 펩타이드 2.5~5g + 비타민C',
     ingNote: '콜라겐 합성에는 비타민C가 함께 필요해요',
     prod: '저분자 콜라겐 펩타이드 + 비타민C', prodK: '영양제', dose: '1일 2.5~5g · 8~12주',
     how: ['콜라겐은 시간보다 꾸준함이 중요해요', '비타민C와 같이 먹으면 도움이 돼요'],
     bans: ['콜라겐만 먹고 자외선 차단 빼기', '3개월 안에 효과 없다고 중단하기'],
-    caution: '보조적인 건강정보 참고용이에요 · 먹는 콜라겐의 주름·탄력 개선은 연구마다 결과가 갈려 개인차가 커요',
+    caution: '보조적인 건강정보 참고용이에요 · 먹는 콜라겐의 주름·탄력 개선은 연구마다 결과가 갈려요(8~12주 꾸준히 먹은 연구를 모은 메타분석에서는 탄력·수분이 조금 나아졌지만, 질 높은 연구만 보면 효과가 분명하지 않다는 분석도 있어요) · 임신 준비·임신 중에는 고용량 비타민A(레티놀) 제품을 피하고, 영양제는 복용 전 전문의·약사와 상의하세요',
     tip: '먹는 콜라겐은 8~12주 꾸준히 먹을 때 탄력 수치가 조금 나아졌다는 연구가 있어요. 다만 개인차가 크고, 흡연과 자외선은 그 효과를 지워요.',
     am: [], pm: []
   },
@@ -4091,7 +4091,7 @@ var CONFLICT_WARN = [
    약국·처방 영역이라 링크를 붙이지 않았습니다.
    acts: 결과 카드의 act 와 같은 계열 · care: 성분표(CARE) id · kit: 제품함(PRODUCTS) id */
 
-var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · iHerb 제휴(어필리에이트) 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-12 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다. · iHerb 가격은 2026-12-23에 확인했습니다(kr.iherb.com 원화 기준).';
+var SHOP_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 올리브영 쇼핑 큐레이터 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 테무(Temu) 제휴 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · iHerb 제휴(어필리에이트) 활동으로도 구매 시 일정액의 수수료를 제공받습니다. · 가격은 2026-12-12 기준이며 변동될 수 있습니다. · 올리브영 가격은 2026-12-11에 확인했습니다. · 이너뷰티·디바이스 도구 가격은 2026-12-12에 확인했습니다. · iHerb 가격은 2026-12-24에 확인했습니다(kr.iherb.com 원화 기준).';
 /* 네이버 쇼핑 커넥트 대가성 고지 — 한국어 화면에서만 씁니다(영어판은 빈 문자열). */
 var NAVER_NOTE = '네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
 
@@ -5523,7 +5523,7 @@ var SHOP_LINKS = [
     short: '판토텐산 500mg 100정', feel: 'B5 단일 · 1일 1정',
     brief: '재로우 판토텐산 B5',
     good: '판토텐산(B5) 500mg 단일 · 1일 1정 · 100일분',
-    desc: '비타민B5(판토텐산)만 담은 단일 제품이에요. 피지·장벽 관리용으로 B5만 따로 챙기고 싶을 때, 다른 B군과 함량이 겹치지 않게 먹기 좋아요.',
+    desc: '비타민B5(판토텐산)만 담은 단일 제품이에요. 피지·장벽 관리용으로 B5만 따로 챙기고 싶을 때, 다른 B군과 함량이 겹치지 않게 먹기 좋아요. 다만 고용량 B5가 여드름을 개선한다는 근거는 아직 제한적이에요.',
     product: '재로우 판토텐산 B5 500mg 캡슐, 100정, 1개',
     price: 19160, pk: 100, pu: '정',
     url: 'https://link.coupang.com/a/joO9x3iCHc',
@@ -5534,7 +5534,7 @@ var SHOP_LINKS = [
     short: '글루타치온 600mg 60정', feel: '리포좀 · 1일 1정',
     brief: '리포좀 글루타치온 600mg',
     good: '리포좀 글루타치온 600mg · 1일 1정 · 60일분',
-    desc: '리포좀 형태로 감싼 글루타치온 600mg을 한 정에 담았어요. 2개월 치라 꾸준히 먹어 보기 좋고, 비타민C와 함께 먹는 조합으로 많이 씁니다.',
+    desc: '리포좀 형태로 감싼 글루타치온 600mg을 한 정에 담았어요. 2개월 치라 꾸준히 먹어 보기 좋고, 비타민C와 함께 먹는 조합으로 많이 씁니다. 다만 먹는 글루타치온은 흡수율과 임상 결과가 엇갈려 보조로 보는 게 안전해요.',
     product: '글루타치온 정 리포좀 600mg x 60정, 1개',
     price: 21900, pk: 60, pu: '정',
     url: 'https://link.coupang.com/a/joPqHXRkpE',
@@ -5593,7 +5593,7 @@ var SHOP_LINKS = [
     short: '에버핏 콜라겐 60포 2통', feel: '저분자 콜라겐+비오틴+C · 120일분',
     brief: '에버핏 저분자 콜라겐',
     good: '저분자 콜라겐에 비오틴·비타민C까지 한 포 · 120일분',
-    desc: '저분자 콜라겐에 비오틴과 비타민C를 함께 담은 스틱형이에요. 콜라겐 합성에는 비타민C가 필요해서 따로 챙길 품목이 줄고, 60포 2통이면 4개월분이에요.',
+    desc: '저분자 콜라겐에 비오틴과 비타민C를 함께 담은 스틱형이에요. 콜라겐 합성에는 비타민C가 필요해서 따로 챙길 품목이 줄고, 60포 2통이면 4개월분이에요. 비오틴이 들어 있으니 다른 비오틴 제품과 겹치지 않게 확인하세요.',
     product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)',
     price: 31900, pk: 120, pu: '포',
     oy: [{ url: 'https://oy.run/vs5plSt6aTyUti', product: '에버핏 저분자 콜라겐 비오틴 비타민C 60포 2통 (4개월분)', price: 31900, pk: 120, pu: '포', gift: '' }],
@@ -5609,6 +5609,58 @@ var SHOP_LINKS = [
     product: '커클랜드 시그니춰 슈퍼 오메가3 rTG 대용량, 180정, 1개',
     price: 28240, pk: 180, pu: '캡슐',
     url: 'https://link.coupang.com/a/joQJdrHPie',
+    acts: [], care: [], kit: []
+  },
+  /* ---- 2026-12-24 이너뷰티 검증 보강 — iHerb 제휴(Impact) 4종 ----
+     kr.iherb.com 원화 1회 구매가 · 용량 · 1회(1캡슐·1정)당 단가는 2026-12-24에 상품 페이지에서 확인했습니다.
+     같은 상품의 www.iherb.com(달러) 페이지도 함께 확인해 링크(`u=`)가 실제로 열리는 상품입니다.
+     (CollagenUP 64903 · Gold C 240캡슐 61865 · Sunflower Vitamin E 90정 76864 · Sports Research Omega-3 120캡슐 109322) */
+  {
+    id: 'collagen-cgn', ing: '저분자 콜라겐 + 비타민C', inner: true,
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-collagenup-hydrolyzed-marine-collagen-peptides-with-hyaluronic-acid-unflavored-7-26-oz-206-g%2F64903&partnerpropertyid=9292943', product: 'California Gold Nutrition, CollagenUP, Hydrolyzed Marine Collagen Peptides with Hyaluronic Acid, Unflavored, 7.26 oz (206 g)', price: 23878, pk: 41, pu: '회', ship: '₩40,000 이상 무료배송' },
+    head: '저분자 콜라겐',
+    short: 'CGN 콜라겐UP 206g 41회분', feel: '저분자 해양 콜라겐 5g · 1일 1스쿱',
+    brief: 'CGN 콜라겐UP',
+    good: '저분자 콜라겐 5g + 히알루론산 60mg + 비타민C 90mg · 1일 1스쿱 · 41일분',
+    desc: '1스쿱(5g)에 저분자 해양 콜라겐 펩타이드 5g, 히알루론산 60mg, 비타민C 90mg이 들어 있어요. 비오틴은 넣지 않았고, 물이나 음료에 타서 하루 한 번 드시면 돼요.',
+    product: 'California Gold Nutrition CollagenUP 저분자 해양 콜라겐 펩타이드 206g',
+    price: 23878, pk: 41, pu: '회',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'vitc-cgn', ing: '비타민C 1,000mg', inner: true,
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-gold-c-usp-grade-vitamin-c-1-000-mg-240-veggie-capsules%2F61865&partnerpropertyid=9292943', product: 'California Gold Nutrition, Gold C, USP Grade Vitamin C, 1,000 mg, 240 Veggie Capsules', price: 21082, pk: 240, pu: '캡슐', ship: '₩40,000 이상 무료배송' },
+    head: '비타민C',
+    short: 'Gold C 1,000mg 240캡슐', feel: 'USP 등급 비타민C · 1일 1캡슐',
+    brief: 'CGN 골드C 1,000mg',
+    good: '비타민C 1,000mg 한 캡슐 · 1일 1캡슐 · 240일분',
+    desc: 'USP 등급 비타민C(아스코르브산) 1,000mg을 한 캡슐에 담았어요. 하루 한 캡슐로 8개월 치라 1일 비용이 가장 싼 편이고, 액상·젤리 대신 알약을 선호할 때 좋아요.',
+    product: 'California Gold Nutrition Gold C 비타민C 1,000mg 240 베지캡슐',
+    price: 21082, pk: 240, pu: '캡슐',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'vitae-cgn', ing: '비타민E 400 IU', inner: true,
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-sunflower-vitamin-e-with-mixed-tocopherols-400-iu-90-veggie-softgels%2F76864&partnerpropertyid=9292943', product: 'California Gold Nutrition, Sunflower Vitamin E with Mixed Tocopherols, 400 IU, 90 Veggie Softgels', price: 27049, pk: 90, pu: '정', ship: '₩40,000 이상 무료배송' },
+    head: '비타민E',
+    short: '비타민E 400IU 90정', feel: '해바라기 유래 천연 비타민E · 1일 1정',
+    brief: 'CGN 해바라기 비타민E',
+    good: '천연 비타민E 400IU + 혼합 토코페롤 · 1일 1정 · 90일분',
+    desc: '해바라기에서 얻은 천연 비타민E(d-알파 토코페롤) 400IU에 혼합 토코페롤을 더했어요. 지용성이라 식사와 함께 하루 한 정만 드시면 돼요.',
+    product: 'California Gold Nutrition 해바라기 비타민E 400IU 90 소프트젤',
+    price: 27049, pk: 90, pu: '정',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'omega3-sr', ing: '오메가3 rTG 1,055mg', inner: true,
+    ih: { url: 'https://iherb.pxf.io/c/8419926/1665867/19332?u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fsports-research-omega-3-fish-oil-triple-strength-120-softgels%2F109322&partnerpropertyid=9292943', product: 'Sports Research, Omega-3 Fish Oil, Triple Strength, 120 Softgels', price: 50577, pk: 120, pu: '캡슐', ship: '₩40,000 이상 무료배송' },
+    head: '오메가3',
+    short: '스포츠리서치 오메가3 120캡슐', feel: 'rTG 오메가3 1,055mg · 1일 1캡슐',
+    brief: '스포츠리서치 트리플 오메가3',
+    good: 'EPA 690mg + DHA 310mg · rTG · 1일 1캡슐 · 120일분',
+    desc: '한 캡슐에 EPA 690mg·DHA 310mg(오메가3 총 1,055mg)을 rTG 형태로 담았어요. 120캡슐이라 하루 한 캡슐로 4개월 치고, 혈전약을 먹는다면 의사와 먼저 상의하세요.',
+    product: 'Sports Research 트리플 스트렝스 오메가3 120 소프트젤',
+    price: 50577, pk: 120, pu: '캡슐',
     acts: [], care: [], kit: []
   },
   /* ---- 2026-12-12 뷰티 디바이스·도구 — 쿠팡 파트너스 · 올리브영 큐레이터 실발급 ---- */
@@ -8802,12 +8854,12 @@ var RESULTS = [
     id: 'inner-acne', name: 'Inner beauty — acne & oil', short: 'Acne supplement', badge: 'Inner beauty · acne', status: 'ok', cat: 'inner', kind: 'inner',
     act: 'inner', acts: [],
     ing: 'Zinc 15–30 mg · omega-3 · pantothenic acid (B5)',
-    ingNote: 'Zinc helps oil and inflammation, omega-3 balances it',
+    ingNote: 'Zinc has modest support for inflammatory acne, and omega-3 helps balance inflammation',
     prod: 'Zinc 15–30 mg · omega-3 · pantothenic acid', prodK: 'Supplement', dose: 'Zinc once a day, after food',
     how: ['Zinc on an empty stomach can upset it — take it after food', 'High-dose biotin, B12 or whey can raise oil'],
     bans: ['High-dose zinc on an empty stomach', 'Taking high-dose biotin out of habit'],
-    caution: 'General health information as support only · evidence that high-dose pantothenic acid (B5) improves acne is limited and varies by person',
-    tip: 'A supplement is not treatment. If nothing changes in 8 weeks, see a dermatologist first. Zinc above 30 mg for months can lower copper.',
+    caution: 'General health information as support only · evidence that high-dose pantothenic acid (B5) improves acne is limited, and zinc results vary between studies · If you are trying to conceive or are pregnant, avoid high-dose vitamin A (retinol) supplements and ask your doctor or pharmacist first',
+    tip: 'A supplement is not treatment. If nothing changes in 8 weeks, see a dermatologist first. Keep zinc under 35 mg a day — zinc above 30 mg for months can lower copper.',
     am: [], pm: []
   },
   {
@@ -8818,8 +8870,8 @@ var RESULTS = [
     prod: 'Phytoceramides · hyaluronic acid · omega-3', prodK: 'Supplement', dose: 'Ceramides once a day',
     how: ['Ceramides are fat-soluble — take them after food', 'Hyaluronic acid with a full glass of water'],
     bans: ['Swallowing them without water', 'Stacking several products at once'],
-    caution: 'General health information as support only · the evidence for oral moisture ingredients is limited and varies by person',
-    tip: 'A supplement does not replace a moisturiser. If tightness is strong, add a cream first.',
+    caution: 'General health information as support only · the evidence for oral moisture ingredients is limited and varies by person · If you are trying to conceive or are pregnant, avoid high-dose vitamin A (retinol) supplements and ask your doctor or pharmacist first',
+    tip: 'A supplement does not replace a moisturiser. If tightness is strong, add a cream first. Ceramides and hyaluronic acid were studied at 8–12 weeks of daily use.',
     am: [], pm: []
   },
   {
@@ -8830,7 +8882,7 @@ var RESULTS = [
     prod: 'Vitamin C + vitamin E · glutathione', prodK: 'Supplement', dose: 'Once a day after food · 2–3 months',
     how: ['Take vitamin C after food if it upsets your stomach', 'Vitamin E is fat-soluble — take it with a meal'],
     bans: ['High-dose vitamin C on an empty stomach', 'Relying on supplements without sunscreen'],
-    caution: 'General health information as support only · studies of oral glutathione for brightening disagree, so the evidence is limited',
+    caution: 'General health information as support only · studies of oral glutathione for brightening disagree, so the evidence is limited · If you are trying to conceive or are pregnant, avoid high-dose vitamin A (retinol) supplements and ask your doctor or pharmacist first',
     tip: 'Sunscreen comes first for pigment. A supplement is support and needs 2–3 months. With kidney disease, ask a doctor about high-dose vitamin C.',
     am: [], pm: []
   },
@@ -8842,7 +8894,7 @@ var RESULTS = [
     prod: 'Low-molecular collagen peptides + vitamin C', prodK: 'Supplement', dose: '2.5–5 g a day · 8–12 weeks',
     how: ['With collagen, consistency matters more than timing', 'Taking it with vitamin C helps'],
     bans: ['Collagen alone while skipping sunscreen', 'Stopping after 3 months with no change'],
-    caution: 'General health information as support only · studies of oral collagen for wrinkles and firmness disagree, so results vary a lot',
+    caution: 'General health information as support only · studies of oral collagen for wrinkles and firmness disagree — a meta-analysis found small elasticity and hydration gains after 8–12 weeks, while a review of higher-quality trials found no clear effect · If you are trying to conceive or are pregnant, avoid high-dose vitamin A (retinol) supplements and ask your doctor or pharmacist first',
     tip: 'Studies show small firmness gains after 8–12 weeks of daily collagen. Results vary a lot, and smoking and UV erase that effect.',
     am: [], pm: []
   },
