@@ -4521,9 +4521,8 @@ var SHOP_LINKS = [
     desc: '전성분 15개 초미니멀 젤. 무향·에센셜오일 Free, 소듐코코일알라니네이트·글루타메이트 아미노산계 세정에 글리세린·세라마이드NP·스쿠알란을 담았어요. 약산성(pH 4.5~5.5)이라 세안 뒤 당김이 적어요.',
     size: 150, su: 'ml',
     product: '피지오겔 DMT 클렌징 젤, 150ml, 1개',
-    price: 16000,
+    price: 16000, url: 'https://link.coupang.com/a/jK0JGH1d9g',
     gen: [
-      {store: '마켓컬리', url: 'https://www.kurly.com/goods/5062266', product: '피지오겔 DMT 클렌징젤 150ml', price: 16000, size: 150, su: 'ml', gift: ''},
       {store: '올리브영', url: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000145526', product: '피지오겔 DMT 클렌징 젤 150ml', price: 19500, size: 150, su: 'ml', gift: ''}
     ],
     acts: [], care: [], kit: []
@@ -4535,10 +4534,7 @@ var SHOP_LINKS = [
     desc: '전성분 8개(정제수·에틸헥실팔미테이트·글리세린 등)의 초저자극 로션. 무향이고 헹구지 않고 화장솜으로 닦아 내 마찰과 자극을 줄여요. 국내 정식 판매가 아닌 해외직구 상품이라 배송 기간이 길어요.',
     size: 200, su: 'ml',
     product: '라로슈포제 똘러리앙 더모 클렌저, 200ml, 1개',
-    price: 32300,
-    gen: [
-      {store: '스트로베리넷', url: 'https://www.strawberrynet.com/ko-KR/la-roche-posay-toleriane-dermo-cleanser-200ml-6-76oz/110518', product: '라로슈포제 똘러리앙 더모 클렌저 200ml', price: 32300, size: 200, su: 'ml', gift: ''}
-    ],
+    price: 32300, url: 'https://link.coupang.com/a/jK0VtQ1vEq',
     acts: [], care: [], kit: []
   },
   {
@@ -4548,10 +4544,7 @@ var SHOP_LINKS = [
     desc: '아벤느 온천수에 디센시노즈(포스트바이오틱)와 코코-글루코사이드를 담은 무향 노린스 젤 로션. 헹굼 없이 닦아 내고 눈·입술에도 쓸 수 있어요. 해외직구 상품이라 배송 기간이 길어요.',
     size: 200, su: 'ml',
     product: '아벤느 똘레랑스 익스트림리 젠틀 클렌저, 200ml, 1개',
-    price: 34900,
-    gen: [
-      {store: '스트로베리넷', url: 'https://www.strawberrynet.com/ko-KR/avene-tolerance-extremely-gentle-cleanser-face-eyes-for-sensitive-to-reactive-skin-200ml-6-7oz/267766', product: '아벤느 똘레랑스 익스트림리 젠틀 클렌저 200ml', price: 34900, size: 200, su: 'ml', gift: ''}
-    ],
+    price: 34900, url: 'https://link.coupang.com/a/jK0ZF0zYCy',
     acts: [], care: [], kit: []
   },
   {
@@ -4561,10 +4554,7 @@ var SHOP_LINKS = [
     desc: '세라마이드 3종(NP·AP·EOP)+콜레스테롤+피토스핑고신+히알루론산을 담은 무향 비거품 로션 클렌저. 건조·민감 피부의 세안 뒤 당김을 줄여요.',
     size: 236, su: 'ml',
     product: '세라비 하이드레이팅 클렌저, 236ml, 1개',
-    price: 19270,
-    gen: [
-      {store: '쿠팡', url: 'https://www.coupang.com/vp/products/9032064928', product: '세라비 하이드레이팅 클렌저, 236ml, 1개', price: 19270, size: 236, su: 'ml', gift: ''}
-    ],
+    price: 19270, url: 'https://link.coupang.com/a/jK0ESrcsKa',
     acts: [], care: [], kit: []
   },
   {
@@ -6641,7 +6631,7 @@ var BODY_WASH = {
       texture: '크리미한 무포말 클렌저 · 무향',
       pick: '씻자마자 따갑고 갈라지는 심한 건조함',
       url: 'https://link.coupang.com/a/jh5SMKWkjQ', linkStore: '쿠팡',
-      altUrl: 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000163999',
+      altUrl: 'https://oy.run/ZqqwDI1g59M6zj',
       altStore: '올리브영', altPrice: '19,500원', altSize: '473ml', altPer10: '412원'
     },
     {
