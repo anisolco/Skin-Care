@@ -7080,6 +7080,131 @@ SYNERGY.groups[3].toner = [
   for (i = 0; i < RESULTS.length; i++) if (RESULTS[i].id === 'body-bacne-lotion') RESULTS[i].shopHead = '등드름 로션·미스트 4종 성분 비교';
 })();
 
+/* ===== 2026-12-25 입술 · 립 고민 카테고리 (5갈래) — 한국어 =====
+   Q1 첫 화면에 `입술 · 립` 카테고리(👄)를 더하고 5가지 입술 고민을 FLOW → RESULTS → HOME 에 넣습니다.
+   · 결과 5종: lip-dry-peel · lip-blister-herpes · lip-corner-cheilitis · lip-bumps-fordyce · lip-uv-tint-lines
+   · 제품 링크는 이미 SHOP_LINKS 에 있던 `lip-vaseline-therapy`(바세린 립테라피 스틱)만 재사용합니다.
+     1제품뿐이라 비교 카드(COMPARE)는 만들지 않고, 제품 수를 속이지 않는 shopHead 만 씁니다.
+   · 수포·물집(포진)은 OINTMENTS 의 기존 `acyclovir`(아시클로버크림 5%)를 그대로 연결하고 상품 링크는 붙이지 않습니다. */
+(function () {
+  var Q1 = FLOW.steps.q1, i;
+  function hasCat(id) { for (i = 0; i < Q1.categories.length; i++) if (Q1.categories[i].id === id) return Q1.categories[i]; return null; }
+  function addOpt(o) { for (i = 0; i < Q1.options.length; i++) if (Q1.options[i].id === o.id) return; Q1.options.push(o); }
+  var hasGroup = false;
+  for (i = 0; i < Q1.groups.length; i++) if (Q1.groups[i].id === 'lip') hasGroup = true;
+  if (!hasGroup) Q1.groups.push({ id: 'lip', label: '입술 · 립 케어' });
+  if (!hasCat('lip')) {
+    var LIPCAT = { id: 'lip', label: '입술 · 립', emoji: '👄', hint: '건조 · 수포 · 입꼬리 · 자외선',
+      options: ['lip-dry-peel', 'lip-blister-herpes', 'lip-corner-cheilitis', 'lip-bumps-fordyce', 'lip-uv-tint-lines'] };
+    var at = -1;
+    for (i = 0; i < Q1.categories.length; i++) if (Q1.categories[i].id === 'skin') at = i;
+    if (at > -1) Q1.categories.splice(at + 1, 0, LIPCAT); else Q1.categories.push(LIPCAT);
+  }
+  addOpt({ id: 'lip-dry-peel', label: '입술이 건조하고 각질이 일거나 갈라져요', short: '건조·각질 입술', icon: 'flake', group: 'lip', hint: '각질 · 갈라짐 · 찢어짐', result: 'lip-dry-peel' });
+  addOpt({ id: 'lip-blister-herpes', label: '입술에 수포·물집이 잡히고 따끔거려요', short: '수포·물집', icon: 'drop', group: 'lip', hint: '포진 · 작은 물집', result: 'lip-blister-herpes' });
+  addOpt({ id: 'lip-corner-cheilitis', label: '입꼬리가 짓무르고 붉게 갈라져요', short: '입꼬리 짓무름', icon: 'blush', group: 'lip', hint: '구각염 · 접촉 자극', result: 'lip-corner-cheilitis' });
+  addOpt({ id: 'lip-bumps-fordyce', label: '입술에 작은 하얀·노란 돌기가 있어요', short: '작은 돌기', icon: 'dots', group: 'lip', hint: '포다이스반 · 뾰루지 구별', result: 'lip-bumps-fordyce' });
+  addOpt({ id: 'lip-uv-tint-lines', label: '입술 자외선 차단·립틴트 착색·잔주름이 신경 쓰여요', short: '자외선·착색·주름', icon: 'shield', group: 'lip', hint: 'SPF · 착색 · 잔주름', result: 'lip-uv-tint-lines' });
+
+  var LR = [
+    {
+      id: 'lip-dry-peel', name: '입술 건조 · 각질 · 갈라짐', short: '건조·각질 입술', badge: '립 보습 케어',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['lip-vaseline-therapy'], shopHead: '무향 페트롤라툼 립밤',
+      ing: '무향 페트롤라툼 립밤',
+      ingNote: '페트롤라툼이 수분 증발을 막아 각질·갈라짐을 덜어요',
+      prod: '바세린 립테라피 스틱 오리지널', prodK: '립밤',
+      dose: '하루 여러 번 · 불린 뒤 덧바르기',
+      how: [
+        '미온수로 입술을 3~5분 불린 뒤 부드러운 티슈로 각질을 살살 정돈',
+        '물기가 남은 입술에 얇게 바르고 한 겹 더 덮어 밀폐'
+      ],
+      bans: ['각질 뜯기 · 침 바르기', '향료 · 멘톨 · 색소 립밤', '입술이 트는 날 립틴트 덧바르기'],
+      tip: '입술은 피지선이 없어 스스로 보습막을 만들지 못해요. 침을 바르면 아밀라아제 같은 소화효소가 각질을 더 말려 박탈성 구순염이 될 수 있고, 각질을 뜯으면 찢어져 잘 낫지 않아요. 향료·멘톨·색소를 뺀 무향 밀폐제로 반복해 덮어 주세요.',
+      am: ['무향 립밤 (두껍게)'], pm: ['불린 뒤 티슈 정돈 → 무향 립밤 밀폐']
+    },
+    {
+      id: 'lip-blister-herpes', name: '입술 수포 · 물집 · 포진', short: '수포·물집', badge: '항바이러스 연고',
+      status: 'sensitive', cat: 'lip', act: 'antiviral', acts: ['antiviral'], tone: 'alert',
+      oint: 'acyclovir', shopIds: [],
+      flag: '단순 건조와 달라요 — 물집이 생기면 립밤·화장품을 공용하지 말고 터뜨리지 마세요. 눈 근처로 번지거나 발열·고름이 보이면 오늘 안에 피부과·이비인후과 진료를 받으세요.',
+      ing: '아시클로버 5% 크림',
+      ingNote: '항바이러스제가 헤르페스 바이러스 증식을 줄여 회복을 앞당겨요',
+      prod: '아시클로버크림 5%', prodK: '약국 연고',
+      dose: '4시간마다 하루 5번 · 5일(필요 시 5일 더)',
+      how: [
+        '딱지가 생기기 전 따끔·가려움이 느껴질 때부터 면봉으로 얇게',
+        '면봉은 한 번 쓰고 버리고, 바른 뒤 손을 씻어 다른 부위를 만지지 않기'
+      ],
+      bans: ['수포 터뜨리기 · 딱지 뜯기', '립밤 · 컵 · 수건 공용', '활동성 수포에 스테로이드 연고 · 두꺼운 밀폐제 덮기'],
+      tip: '입술 수포는 대부분 단순포진(헤르페스)이라 건조 각질과 달라요. 아시클로버 연고는 증상이 시작되는 첫 1~2일 안에 바를수록 효과가 커요. 눈에 닿으면 각막포진 위험이 있어 눈 근처에는 바르지 말고, 눈이 붉거나 시리면 안과 진료를 받으세요.',
+      am: ['아시클로버 연고 (면봉으로)'], pm: ['아시클로버 연고 (면봉으로)']
+    },
+    {
+      id: 'lip-corner-cheilitis', name: '입꼬리 짓무름 · 구각염', short: '입꼬리 짓무름', badge: '입꼬리 염증 케어',
+      status: 'sensitive', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['lip-vaseline-therapy'], shopHead: '무향 페트롤라툼 립밤',
+      ing: '무향 페트롤라툼 립밤',
+      ingNote: '무향 밀폐제가 짓무른 입꼬리를 자극 없이 보호해요',
+      prod: '바세린 립테라피 스틱 오리지널', prodK: '립밤',
+      dose: '하루 여러 번 · 양치·식사 뒤',
+      how: [
+        '입꼬리에 침이 고이지 않게 양치 뒤 물기를 꼭 닦고 얇게 보호',
+        '향료·멘톨·시트러스·계피가 든 립제품과 의심되는 치약은 바로 중단'
+      ],
+      bans: ['향료 · 멘톨 · 시트러스 · 계피 립제품', '입꼬리 핥기 · 침 바르기', '향·발포제 많은 자극적인 치약'],
+      tip: '입꼬리 짓무름은 진균(칸디다)·세균 감염(구각구순염), 비타민B·철분 부족, 향료·치약·시트러스·계피 자극(접촉구순염)이 섞여 생겨요. 무향 보습으로 보호해도 2주 이상 지속되면 피부과·이비인후과에서 원인(진균·영양 결핍)을 확인하세요.',
+      am: ['무향 립밤 (입꼬리까지)'], pm: ['양치 뒤 입꼬리 물기 닦기 → 무향 립밤']
+    },
+    {
+      id: 'lip-bumps-fordyce', name: '입술 작은 돌기 · 포다이스반', short: '작은 돌기', badge: '입술 돌기 구분',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: [],
+      cmp: { head: '포다이스반 vs 뾰루지 · 수포', rows: [
+        { k: '포다이스반', v: '하얗거나 노란 자잘한 알갱이 · 통증 없음 · 양쪽에 여러 개 · 짜지 마세요' },
+        { k: '뾰루지(모낭염)', v: '붉고 아프게 부어오름 · 짜면 악화 · 항생제 연고는 약사와 상의' },
+        { k: '수포(포진)', v: '물집이 모여 생기고 따끔·가려움 → 증상 시작 시 아시클로버 연고' }
+      ] },
+      ing: '무자극 세안 + 무향 보습',
+      ingNote: '포다이스반은 정상 피지선이 비쳐 보이는 것이라 압출·치료가 필요 없어요',
+      prod: '무향 립밤 · 순한 세안', prodK: '홈케어',
+      dose: '하루 2~3번 · 가볍게',
+      how: ['입술을 문지르지 말고 미온수로 가볍게 씻어 내기', '무향 보습으로 입술이 건조하지 않게 유지'],
+      bans: ['압출 · 바늘로 찌르기 · 뜯기', '립 스크럽 · 각질제 · 필링', '진한 유색 립제품 반복 도포'],
+      tip: '입술에 하얗거나 노란 자잘한 알갱이가 촘촘히 보이고 통증·가려움이 없으면 포다이스반(정상 피지선)일 가능성이 커요. 없애려 짜면 염증·흉터만 남아요. 크기가 커지거나 붉어지고 통증·출혈·진물이 생기면 피부과 진료를 받으세요.',
+      am: ['가벼운 무향 보습'], pm: ['가벼운 무향 보습']
+    },
+    {
+      id: 'lip-uv-tint-lines', name: '입술 자외선 · 착색 · 잔주름', short: '자외선·착색', badge: '립 자외선 케어',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['lip-vaseline-therapy'], shopHead: '무향 페트롤라툼 립밤',
+      ing: 'SPF 립밤 + 무향 보습',
+      ingNote: 'SPF 립밤이 광선구순염을 막고, 무향 밀폐 보습이 잔주름을 도와요',
+      prod: 'SPF 15~30 립밤 (외출 시)', prodK: '립 케어',
+      dose: '외출 20분 전 · 2시간마다 덧바르기',
+      how: [
+        '외출 20분 전 SPF 15~30 립밤을 바르고 2시간마다 덧바르기',
+        '립틴트·립스틱은 전용 리무버로 남김없이 지우고 밤에는 무향 보습을 덮어 밀폐'
+      ],
+      bans: ['자외선 차단 없는 윤광 립밤만으로 야외 활동', '립틴트를 세안으로 대충 지우기', '향료 · 멘톨 · 레티놀 립제품'],
+      tip: '입술은 피부보다 멜라닌 세포가 적어 자외선 손상을 잘 받고, 광선구순염·착색·잔주름으로 이어져요. 봄·여름뿐 아니라 겨울 눈·구름 낀 날에도 SPF 립밤을 바르세요. 밤에는 펩타이드·세라마이드·무향 보습으로 밀폐하면 잔주름 완화에 도움이 돼요.',
+      am: ['SPF 립밤'], pm: ['립 리무버 → 무향 립밤 밀폐']
+    }
+  ];
+  var has = {};
+  for (i = 0; i < RESULTS.length; i++) has[RESULTS[i].id] = true;
+  for (i = 0; i < LR.length; i++) if (!has[LR[i].id]) RESULTS.push(LR[i]);
+
+  var LH = {
+    'lip-dry-peel': ['침 바르지 말고 무향 립밤 덧바르기', '각질은 뜯지 말고 불려서 정돈', '실내 습도 40~60% 유지하고 물 자주 마시기'],
+    'lip-blister-herpes': ['수포·물집은 터뜨리지 말고 그대로 두기', '립밤·컵·수건은 따로 쓰기', '면봉으로 얇게 바르고 손 씻기 · 눈에 닿지 않게'],
+    'lip-corner-cheilitis': ['입꼬리 핥지 말고 양치 뒤 물기 닦기', '향료·멘톨·시트러스 립제품 잠시 중단', '무향 보습 얇게 · 2주 넘으면 진료'],
+    'lip-bumps-fordyce': ['돌기는 짜거나 찌르지 말기', '립 스크럽·각질제 대신 무향 보습', '크기·통증·출혈이 생기면 피부과 진료'],
+    'lip-uv-tint-lines': ['외출 20분 전 SPF 립밤, 2시간마다 덧바르기', '립틴트는 전용 리무버로 남김없이 지우기', '밤에는 무향 립밤으로 밀폐 보습']
+  };
+  for (var k in LH) if (LH.hasOwnProperty(k)) HOME[k] = LH[k];
+})();
+
 /* ISG-DATA:KO:END */
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE, BODY_WASH: BODY_WASH },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
@@ -13233,6 +13358,132 @@ var COSMETIC_PICKS = [
     acts: [], care: [], kit: []
   }
 ];
+
+/* ===== 2026-12-25 Lip care category (5 concerns) — English =====
+   Adds the `Lip care` category (👄) to the Q1 home and five lip concerns to FLOW -> RESULTS -> HOME.
+   · Results: lip-dry-peel · lip-blister-herpes · lip-corner-cheilitis · lip-bumps-fordyce · lip-uv-tint-lines
+   · Product link reuses the existing EN SHOP_LINKS entry `vaseline` (Vaseline Healing Jelly, 100% petrolatum,
+     already described for lips). There is no EN lip-balm affiliate entry, so nothing new is invented and no
+     comparison card is created — the shopHead names a single product.
+   · Cold sores link to the existing OINTMENTS `abreva` (docosanol 10%, OTC antiviral) and carry no shop link. */
+(function () {
+  var Q1 = FLOW.steps.q1, i;
+  function hasCat(id) { for (i = 0; i < Q1.categories.length; i++) if (Q1.categories[i].id === id) return Q1.categories[i]; return null; }
+  function addOpt(o) { for (i = 0; i < Q1.options.length; i++) if (Q1.options[i].id === o.id) return; Q1.options.push(o); }
+  var hasGroup = false;
+  for (i = 0; i < Q1.groups.length; i++) if (Q1.groups[i].id === 'lip') hasGroup = true;
+  if (!hasGroup) Q1.groups.push({ id: 'lip', label: 'Lip care' });
+  if (!hasCat('lip')) {
+    var LIPCAT = { id: 'lip', label: 'Lip care', emoji: '👄', hint: 'Dry · cold sores · corners · UV',
+      options: ['lip-dry-peel', 'lip-blister-herpes', 'lip-corner-cheilitis', 'lip-bumps-fordyce', 'lip-uv-tint-lines'] };
+    var at = -1;
+    for (i = 0; i < Q1.categories.length; i++) if (Q1.categories[i].id === 'skin') at = i;
+    if (at > -1) Q1.categories.splice(at + 1, 0, LIPCAT); else Q1.categories.push(LIPCAT);
+  }
+  addOpt({ id: 'lip-dry-peel', label: 'My lips are dry, peeling or cracked', short: 'Dry, peeling lips', icon: 'flake', group: 'lip', hint: 'Chapping · splitting', result: 'lip-dry-peel' });
+  addOpt({ id: 'lip-blister-herpes', label: 'I have a cold sore or small blisters on my lip', short: 'Cold sores & blisters', icon: 'drop', group: 'lip', hint: 'Tingling · fluid-filled blisters', result: 'lip-blister-herpes' });
+  addOpt({ id: 'lip-corner-cheilitis', label: 'The corners of my mouth are sore and cracked', short: 'Sore lip corners', icon: 'blush', group: 'lip', hint: 'Angular cheilitis · irritation', result: 'lip-corner-cheilitis' });
+  addOpt({ id: 'lip-bumps-fordyce', label: 'I have tiny white or yellow bumps on my lips', short: 'Small lip bumps', icon: 'dots', group: 'lip', hint: 'Fordyce spots · pimples', result: 'lip-bumps-fordyce' });
+  addOpt({ id: 'lip-uv-tint-lines', label: 'I want to protect my lips from sun and lip tint stains', short: 'Sun · tint · lines', icon: 'shield', group: 'lip', hint: 'SPF · staining · fine lines', result: 'lip-uv-tint-lines' });
+
+  var LR = [
+    {
+      id: 'lip-dry-peel', name: 'Dry, peeling and chapped lips', short: 'Dry, peeling lips', badge: 'Lip moisture care',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['vaseline'], shopHead: 'Fragrance-free petrolatum for lips',
+      ing: 'Fragrance-free petrolatum lip balm',
+      ingNote: 'Petrolatum stops water evaporating so flakes and cracks can heal',
+      prod: 'Vaseline Healing Jelly (a thin layer on lips)', prodK: 'Lip balm',
+      dose: 'Several times a day · after soaking',
+      how: [
+        'Soak lips with lukewarm water for 3–5 minutes, then gently wipe loosened flakes with a soft tissue',
+        'Put a thin layer on damp lips and seal with one more layer'
+      ],
+      bans: ['Picking flakes or licking your lips', 'Fragrance, menthol or colour lip balms', 'Layering lip tint when lips are already chapped'],
+      tip: 'Lips have no oil glands, so they cannot make their own moisture barrier. Licking leaves salivary amylase and other enzymes that dry them further and can lead to exfoliative cheilitis, and picking tears the skin so it heals slowly. Seal with a fragrance-free petrolatum balm, over and over.',
+      am: ['Fragrance-free lip balm (thick)'], pm: ['Soak and wipe flakes → seal with lip balm']
+    },
+    {
+      id: 'lip-blister-herpes', name: 'Cold sores and blisters on the lip', short: 'Cold sores & blisters', badge: 'Antiviral cream',
+      status: 'sensitive', cat: 'lip', act: 'antiviral', acts: ['antiviral'], tone: 'alert',
+      oint: 'abreva', shopIds: [],
+      flag: 'This is not ordinary dryness — do not share lip balms or cosmetics and never pop the blisters. If it spreads near the eyes or you have a fever or pus, see a doctor today.',
+      ing: 'Docosanol 10% cream',
+      ingNote: 'An antiviral that shortens a cold sore when you start it at the first tingle',
+      prod: 'Abreva (Docosanol 10%)', prodK: 'Pharmacy ointment',
+      dose: '5 times a day · up to 10 days · start at the first tingle',
+      how: [
+        'From the first tingle, before the blister forms, dab a thin layer with a cotton swab',
+        'Use each swab once and wash your hands so you do not spread it to other spots'
+      ],
+      bans: ['Popping blisters or picking the crust', 'Sharing lip balm, cups or towels', 'Steroid cream or a thick occlusive balm over an active blister'],
+      tip: 'A lip blister is usually a cold sore (herpes simplex), not dry skin. An antiviral works best in the first 1–2 days. Keep it away from the eyes — corneal herpes is a risk — and see an eye doctor if your eye turns red or stings.',
+      am: ['Antiviral cream (with a cotton swab)'], pm: ['Antiviral cream (with a cotton swab)']
+    },
+    {
+      id: 'lip-corner-cheilitis', name: 'Sore, cracked mouth corners (cheilitis)', short: 'Sore lip corners', badge: 'Mouth-corner care',
+      status: 'sensitive', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['vaseline'], shopHead: 'Fragrance-free petrolatum for lips',
+      ing: 'Fragrance-free petrolatum lip balm',
+      ingNote: 'A plain occlusive protects the raw corners without stinging',
+      prod: 'Vaseline Healing Jelly (a thin layer on lips)', prodK: 'Lip balm',
+      dose: 'Several times a day · after brushing and meals',
+      how: [
+        'After brushing, dry the corners well so saliva does not pool there, then seal with a thin layer',
+        'Stop the lip product you suspect and any fragranced or menthol products right away'
+      ],
+      bans: ['Fragrance, menthol, citrus or cinnamon lip products', 'Licking your lip corners', 'Harsh toothpaste with strong flavour or foaming agents'],
+      tip: 'Cracked corners mix fungal (Candida) or bacterial infection (angular cheilitis), low vitamin B or iron, and irritation from fragrance, toothpaste, citrus or cinnamon (contact cheilitis). If fragrance-free moisture has not helped in 2 weeks, see a dermatologist or ENT doctor to check the cause.',
+      am: ['Fragrance-free lip balm (corners too)'], pm: ['Dry corners after brushing → lip balm']
+    },
+    {
+      id: 'lip-bumps-fordyce', name: 'Tiny bumps on the lips (Fordyce spots)', short: 'Small lip bumps', badge: 'Lip bumps — tell apart',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: [],
+      cmp: { head: 'Fordyce spots vs pimple · cold sore', rows: [
+        { k: 'Fordyce spots', v: 'Tiny white or yellow dots · painless · often in groups on both sides · do not squeeze' },
+        { k: 'Pimple (folliculitis)', v: 'Red, swollen and sore · squeezing makes it worse · ask a pharmacist about an antibiotic ointment' },
+        { k: 'Cold sore', v: 'Clustered blisters that tingle or itch → start an antiviral cream at the first tingle' }
+      ] },
+      ing: 'Gentle cleansing + fragrance-free moisture',
+      ingNote: 'Fordyce spots are normal oil glands showing through — no squeezing or treatment needed',
+      prod: 'Fragrance-free lip balm · gentle cleansing', prodK: 'Home care',
+      dose: '2–3 times a day · lightly',
+      how: ['Do not rub your lips — rinse gently with lukewarm water', 'Keep lips from drying out with fragrance-free moisture'],
+      bans: ['Squeezing, pricking with a needle or picking', 'Lip scrub, exfoliants or peeling', 'Layering heavy colour lip products'],
+      tip: 'Small white or yellow dots in a cluster with no pain or itch are most likely Fordyce spots (normal oil glands). They do not fade, but they do no harm — squeezing only leaves inflammation and scars. See a doctor if a bump grows, turns red, bleeds or oozes.',
+      am: ['Light fragrance-free moisture'], pm: ['Light fragrance-free moisture']
+    },
+    {
+      id: 'lip-uv-tint-lines', name: 'Lip sun damage, tint stains and fine lines', short: 'Sun · tint · lines', badge: 'Lip UV care',
+      status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
+      shopIds: ['vaseline'], shopHead: 'Fragrance-free petrolatum for lips',
+      ing: 'SPF lip balm + fragrance-free moisture',
+      ingNote: 'SPF prevents actinic cheilitis, while plain occlusive moisture softens fine lines',
+      prod: 'SPF 15–30 lip balm (outdoors)', prodK: 'Lip care',
+      dose: '20 minutes before going out · reapply every 2 hours',
+      how: [
+        'Apply SPF 15–30 lip balm 20 minutes before going outside and reapply every 2 hours',
+        'Remove lip tint and lipstick fully with a dedicated remover, then seal with fragrance-free balm at night'
+      ],
+      bans: ['Relying on a shiny balm without SPF outdoors', 'Wiping off lip tint with water only', 'Fragrance, menthol or retinol lip products'],
+      tip: 'Lips have fewer melanin cells than skin, so UV hits them hard and leads to actinic cheilitis, staining and fine lines. Wear SPF lip balm in spring and summer, and on snowy or cloudy winter days too. At night, sealing with peptides, ceramides or plain petrolatum helps soften fine lines.',
+      am: ['SPF lip balm'], pm: ['Lip remover → seal with fragrance-free balm']
+    }
+  ];
+  var has = {};
+  for (i = 0; i < RESULTS.length; i++) has[RESULTS[i].id] = true;
+  for (i = 0; i < LR.length; i++) if (!has[LR[i].id]) RESULTS.push(LR[i]);
+
+  var LH = {
+    'lip-dry-peel': ['Do not lick your lips — top up a fragrance-free balm instead', 'Soak flakes before gently wiping — never pick', 'Keep indoor humidity at 40–60% and drink water often'],
+    'lip-blister-herpes': ['Leave blisters alone — do not pop them', 'Use your own lip balm, cup and towel', 'Dab with a cotton swab and wash hands · keep it away from the eyes'],
+    'lip-corner-cheilitis': ['Do not lick the corners — dry them after brushing', 'Pause fragranced, menthol or citrus lip products', 'Thin fragrance-free moisture · see a doctor if it lasts over 2 weeks'],
+    'lip-bumps-fordyce': ['Do not squeeze or prick the bumps', 'Skip lip scrub and exfoliants — use fragrance-free moisture', 'See a doctor if it grows, hurts or bleeds'],
+    'lip-uv-tint-lines': ['SPF lip balm 20 minutes before going out, reapply every 2 hours', 'Remove lip tint fully with a dedicated remover', 'Seal with fragrance-free balm at night']
+  };
+  for (var k in LH) if (LH.hasOwnProperty(k)) HOME[k] = LH[k];
+})();
 
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE, BODY_WASH: BODY_WASH },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };

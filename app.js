@@ -3099,7 +3099,7 @@
       var ra = actsOf(resultById(rids[i]));
       for (m = 0; m < ra.length; m++) racts[ra[m]] = true;
     }
-    var pool = { face: [], scalp: [], hair: [], body: [] };
+    var pool = { face: [], scalp: [], hair: [], body: [], lip: [] };
     for (i = 0; i < owned.length; i++) {
       var p = owned[i], st = kitStageOf(p);
       if (!st) { out.ask.push(p); continue; }
@@ -3319,7 +3319,7 @@
      부위별 줄로 나눠 보여 줍니다. 한 부위만 골랐을 때는 예전처럼
      아침·저녁 두 줄 그대로입니다. */
 
-  var PART_KEYS = ['face', 'scalp', 'hair', 'body'];
+  var PART_KEYS = ['face', 'scalp', 'hair', 'body', 'lip'];
 
   /* 목록에 없는 결과는 cat을 보고, 그것도 아니면 얼굴로 봅니다. */
   var PART_IDS = {
@@ -3328,7 +3328,9 @@
     hair: ['hair-dry', 'hair-damaged', 'hair-frizzy', 'hair-flat',
       'hair-heat', 'hair-shine', 'hair-color', 'hair-tangle', 'hair-static'],
     body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
-      'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body']
+      'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body'],
+    /* 2026-12-25 — 입술 · 립 고민 5갈래는 얼굴 5단계 루틴(세안~마무리) 밖의 별도 부위로 둡니다 */
+    lip: ['lip-dry-peel', 'lip-blister-herpes', 'lip-corner-cheilitis', 'lip-bumps-fordyce', 'lip-uv-tint-lines']
   };
 
   function partOf(r) {
@@ -3337,9 +3339,11 @@
     for (i = 0; i < PART_IDS.hair.length; i++) if (PART_IDS.hair[i] === r.id) return 'hair';
     for (i = 0; i < PART_IDS.scalp.length; i++) if (PART_IDS.scalp[i] === r.id) return 'scalp';
     for (i = 0; i < PART_IDS.body.length; i++) if (PART_IDS.body[i] === r.id) return 'body';
+    for (i = 0; i < PART_IDS.lip.length; i++) if (PART_IDS.lip[i] === r.id) return 'lip';
     if (r.cat === 'hair') return 'hair';
     if (r.cat === 'scalp') return 'scalp';
     if (r.cat === 'body') return 'body';
+    if (r.cat === 'lip') return 'lip';
     return 'face';
   }
 
@@ -3566,7 +3570,7 @@
     }
 
     /* ① 고른 고민의 단계를 부위별로 모읍니다 */
-    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, hair: { am: [], pm: [] }, body: { am: [], pm: [] } };
+    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, hair: { am: [], pm: [] }, body: { am: [], pm: [] }, lip: { am: [], pm: [] } };
     var allAm = [], allPm = [];
     for (i = 0; i < list.length; i++) {
       var r = resultById(list[i].id);
@@ -3602,19 +3606,21 @@
         key: key,
         am: key === 'face' ? faceLine(true, amSteps, hint)
           : key === 'scalp' ? scalpLine(true, amSteps)
-          : key === 'hair' ? scalpLine(true, amSteps) : bodyLine(true, amSteps),
+          : key === 'hair' ? scalpLine(true, amSteps)
+          : key === 'lip' ? orderSteps(amSteps) : bodyLine(true, amSteps),
         pm: key === 'face' ? faceLine(false, pmSteps, hint)
           : key === 'scalp' ? scalpLine(false, pmSteps)
-          : key === 'hair' ? scalpLine(false, pmSteps, noWash) : bodyLine(false, pmSteps)
+          : key === 'hair' ? scalpLine(false, pmSteps, noWash)
+          : key === 'lip' ? orderSteps(pmSteps) : bodyLine(false, pmSteps)
       };
       parts.push(item);
       byKey[key] = item;
     }
 
     /* ③ 기록·체크리스트가 쓰는 한 줄 — 아침은 얼굴부터, 저녁은 머리 → 얼굴 → 몸 */
-    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'hair', 'body'];
+    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'hair', 'body', 'lip'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) amFlat = amFlat.concat(byKey[order[i]].am);
-    order = ['scalp', 'hair', 'face', 'body'];
+    order = ['scalp', 'hair', 'face', 'body', 'lip'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) pmFlat = pmFlat.concat(byKey[order[i]].pm);
     if (!parts.length) {
       amFlat = ROUTINE_BASE.am.slice();
@@ -7908,7 +7914,7 @@
     /* 머릿결 고민(hair-*)은 헤어 영역 — 두피와 따로 세어 케어 순서를 나눕니다 */
     if (/^hair-/.test(r.id) || r.cat === 'hair') return 'hair';
     var p = partOf(r);
-    return p === 'scalp' ? 'scalp' : p === 'hair' ? 'hair' : p === 'body' ? 'body' : 'skin';
+    return p === 'scalp' ? 'scalp' : p === 'hair' ? 'hair' : p === 'body' ? 'body' : p === 'lip' ? 'lip' : 'skin';
   }
 
   function areaMeta(id) {
@@ -8077,7 +8083,7 @@
 
   function careOrderHtml() {
     var items = mycLoad(), ids = [], by = {}, live = [], i;
-    var AREAS = ['skin', 'scalp', 'hair', 'body', 'care'];
+    var AREAS = ['skin', 'lip', 'scalp', 'hair', 'body', 'care'];
     for (i = 0; i < AREAS.length; i++) by[AREAS[i]] = [];
     for (i = 0; i < items.length; i++) {
       var id = items[i].r[0];
