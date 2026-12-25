@@ -3,6 +3,13 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 61가지 · 결과 카드 151개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
+## 신규 쿠팡 파트너스 링크 17종 반영 (2026-12-25)
+
+- **요청**: 사용자가 직접 발급해 보낸 쿠팡 파트너스 링크 17종(클렌징 5 · 선크림 5 · 세럼 3 · 립케어 1 · 등드름 바디 미스트 1 · 두피 세럼·토닉 2)을 "어플에 적용해줘"로 지시했습니다.
+- **반영**: `SHOP_LINKS` 17종(링크 `link.coupang.com/a/…` 원문 그대로) + 새 비교 카드 5장(`cleansing-oil` 5종 · `sunscreen-mild` 6종 · `serum-ampoule` 3종 · `lip-care` · `scalp-hairloss-care` 2종) + `body-bacne-lotion` 비교 카드를 4종으로 확장(아크네스 추가). `RESULTS`의 `shopIds`에 새 링크를 이어 붙여 `comedo-black`·`dry`·`dry-tight`·`wr-peptide`·`hyd-panthenol`·`so-allantoin`·`scalp-hairloss`·`foll-body`·`wash-*` 카드에서 보이게 했고, 5단계 루틴 `FIT_PROFILES`(cl-oily·cl-dry-acne·se-peptide·fn-sun)·`COMBO_SHOP_STEP`·단계 표시 한도(1단계 12종·5단계 6종)를 갱신했습니다. 비교 카드(cmp)는 `comboProdsHtml`·`comboStepPicksHtml`에서 한 화면에 한 번만 접혀 보입니다.
+- **가격 기준**: 2026-12-24~25 확인가(로우차트·다나와·루틴남·에누리 등). 더마비 선스크린은 쿠팡 판매가 미확인(에누리 최저 10,350원 기준만 표기), 시드물 엑토인 앰플은 공식몰 12,800원 기준임을 항목에 적었습니다.
+- **캐시** `20261225e` → `20261225f`.
+
 ## 피부 인스타 아이디를 `an.isols`로 교체 (2026-12-25)
 
 - **요청**: 사용자가 2026-12-25 "인스타 아이디 an.isols로 바꿔서 다른 아이디로 적혀있는 부분도 전부 바꿔줘"라고 지시했습니다. 피부 가이드 인스타가 `@isol.skin` → **`@an.isols`**(`https://instagram.com/an.isols`)로 바뀌었습니다.

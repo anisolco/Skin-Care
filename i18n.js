@@ -97,7 +97,7 @@ var ISG_UI = {
       cmpPrice: '판매가', cmpAvoid: '피할 피부', cmpPick: '고를 때',
       /* 2026-12-22 토너 추천 — 기대 효과 · 체감·주의 한 줄, 토너 효과 배지, 시너지/루틴 효과 라벨 */
       cmpEffect: '기대 효과', cmpFeel: '체감 · 주의', effK: '효과', tonerEff: '토너 효과',
-      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-22',
+      cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-25',
       cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
       cmpCheaper: '더 싸요', cmpPriceCmp: '쿠팡 · 올리브영 가격 비교',
       cmpOpen: '{n}개 제품 비교',
@@ -260,7 +260,7 @@ var ISG_UI = {
       cmpPer: 'Per 10 ml', cmpPerG: 'Per 10 g', cmpPerPad: 'Per pad', cmpPerPadUnit: 'pad',
       cmpPrice: 'Price', cmpAvoid: 'Avoid', cmpPick: 'Pick',
       cmpEffect: 'Expected effect', cmpFeel: 'Feel & caution', effK: 'Effect', tonerEff: 'Toner effect',
-      cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-22',
+      cmpSwipe: 'Swipe to see all', cmpChecked: 'Prices checked 2026-12-25',
       cmpCheckedOn: ' checked', cmpViewStore: 'View on {s}',
       cmpCheaper: 'cheaper', cmpPriceCmp: 'Coupang vs Olive Young',
       cmpOpen: 'Compare {n} products',

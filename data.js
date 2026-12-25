@@ -6764,6 +6764,334 @@ SYNERGY.groups[3].toner = [
   { id: 'toner-exfol-pha', role: '토너 · PHA 각질 정돈' }
 ];
 
+/* ===== 2026-12-25 신규 쿠팡 파트너스 링크 17종 반영 (사용자 발급 · link.coupang.com/a/…) =====
+   사용자가 직접 발급해 보낸 17종(클렌징 5 · 선크림 5 · 세럼 3 · 립케어 1 · 등드름 바디 미스트 1 · 두피 세럼·토닉 2)을
+   SHOP_LINKS(쇼핑 링크)·COMPARE(비교 카드)·RESULTS(shopIds)에 넣습니다.
+   · 가격은 2026-12-24~25 확인가(로우차트·다나와·루틴남·에누리 등 추적·가격비교 기준)이며 변동될 수 있습니다.
+   · 더마비 선스크린은 쿠팡 판매가를 확인하지 못해 price 를 비우고(에누리 최저 10,350원 기준만 메모),
+     시드물 엑토인 앰플은 시드물 공식몰 12,800원 기준임을 desc·note 에 밝혔습니다.
+   · 성분 주의 — 셀퓨전씨(혼합자차)·스킨1004(유기자차)·더마비(무기 분류·부틸옥틸살리실레이트 보조 필터)는
+     '100% 무기자차'로 적지 않았고, 향료(아누아 오일·바닐라코·메디큐브 PDRN)·에센셜오일(마녀공장·메이크프렘)·
+     에탄올(아크네스 바디미스트·닥터포헤어 세럼)·원액 희석(나노레시피 D-판테놀)을 각 항목에 명시했습니다.
+   · 기존 제휴 링크는 삭제·덮어쓰기 없이 그대로 두고 새 항목만 더합니다. */
+(function () {
+  var NL = [
+  {
+    id: 'cleansing-oil-beplain', cmp: 'cleansing-oil', ing: '무향 녹두 클렌징 오일',
+    head: '클렌징 오일',
+    short: '비플레인 녹두 클렌징 오일', feel: '무향 · 전성분 16개 · 녹차씨오일 5번째',
+    brief: '비플레인 녹두 클렌징 오일',
+    desc: '전성분 16개의 무향 클렌징 오일이에요. 효과: 녹차씨오일(5번째)과 녹두 추출물 4종이 선크림·피지를 부드럽게 녹이고, 알란토인(15번째)·판테놀(16번째)이 세안 뒤 당김을 줄여요. 체감: 향료가 없어 향 예민한 피부의 1차 세안에 알맞아요 — 145ml 13,410원(10ml당 925원).',
+    size: 145, su: 'ml',
+    product: '비플레인 녹두 클렌징 오일, 145ml, 1개',
+    price: 13410, url: 'https://link.coupang.com/a/jK9DxxKBj2',
+    effect: '무향 녹차씨오일이 선크림·피지를 녹여요',
+    feelPoint: '향료 없는 순한 오일 · 녹두 추출물 4종 · 145ml 10ml당 925원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleansing-oil-anua', cmp: 'cleansing-oil', ing: '어성초 포어 컨트롤 클렌징 오일',
+    head: '클렌징 오일',
+    short: '아누아 어성초 클렌징 오일', feel: '에틸헥실팔미테이트 베이스 · 향료 6번째',
+    brief: '아누아 어성초 포어 컨트롤 클렌징 오일',
+    desc: '가벼운 에스터 오일에 약모밀(어성초)추출물(18번째)·토코페롤·호호바·올리브·포도씨오일을 더한 22성분 클렌징 오일이에요. 효과: 선크림·피지를 녹여 1차 세안을 해요. 체감: 향료가 전성분 6번째라 향에 예민하거나 민감한 피부는 주의하세요 — 마른 손에 2~3펌프, 30초 유화 뒤 미온수로 헹구세요. 200ml 14,610원(10ml당 731원).',
+    size: 200, su: 'ml',
+    product: '아누아 어성초 포어 컨트롤 클렌징 오일, 200ml, 1개',
+    price: 14610, url: 'https://link.coupang.com/a/jK9AsXe9wi',
+    effect: '에스터 오일이 선크림·피지를 녹여 모공을 비워요',
+    feelPoint: '가볍게 녹는 오일 · 향료 6번째(향 예민·민감 피부 주의) · 200ml 10ml당 731원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleansing-oil-manyo', cmp: 'cleansing-oil', ing: '식물성 오일 16종 클렌징 오일',
+    head: '클렌징 오일',
+    short: '마녀공장 퓨어 클렌징 오일', feel: '식물성 오일 16종 · 돌콩오일 1번째',
+    brief: '마녀공장 퓨어 클렌징 오일',
+    desc: '돌콩오일을 1번째로 포도씨·올리브·동백·호호바·아르간·달맞이꽃 등 식물성 오일 16종을 담은 33성분 클렌징 오일이에요. 효과: 진한 선크림·피지도 부드럽게 녹여요. 체감: 향료 표기는 없지만 라벤더·오렌지껍질·티트리 오일과 리모넨·리날룰(향 성분)이 들어 있어 향 예민하면 패치 테스트하세요. 200ml 12,500원(10ml당 625원)으로 관측 최저가 수준이에요.',
+    size: 200, su: 'ml',
+    product: '마녀공장 퓨어 클렌징 오일, 200ml, 1개',
+    price: 12500, url: 'https://link.coupang.com/a/jK9BNh64eO',
+    effect: '식물성 오일 16종이 선크림과 피지를 부드럽게 녹여요',
+    feelPoint: '라벤더·티트리 오일과 리모넨 포함(향 예민 주의) · 200ml 10ml당 625원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleansing-balm-banila', cmp: 'cleansing-oil', ing: '클린 잇 제로 클렌징 밤',
+    head: '클렌징 밤',
+    short: '바닐라코 클린 잇 제로 클렌징 밤', feel: '고체 밤 · 18성분 · 향료 1% 이하',
+    brief: '바닐라코 클린 잇 제로 클렌징 밤 오리지널',
+    desc: '세틸에틸헥사노에이트(1번째)·에틸헥실스테아레이트 베이스에 올리브오일·호호바씨오일·아스코빅애씨드를 담은 고체 클렌징 밤이에요. 효과: 진한 선크림·메이크업을 마사지하듯 녹여 내요. 체감: 향료(1% 이하)와 합성왁스·PEG 유화제가 들어 있어 향 예민하면 주의하세요 — 마른 손에 덜어 30초 녹인 뒤 물로 유화해 헹구세요. 180ml 17,200원(10ml당 956원).',
+    size: 180, su: 'ml',
+    product: '바닐라코 클린 잇 제로 클렌징 밤 오리지널, 180ml, 1개',
+    price: 17200, url: 'https://link.coupang.com/a/jK9GJpgB0C',
+    effect: '고체 밤이 진한 선크림·메이크업을 녹여요',
+    feelPoint: '향료 1% 이하·합성왁스·PEG 유화제 포함 · 180ml 10ml당 956원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'cleansing-milk-makeprem', cmp: 'cleansing-oil', ing: '세이프 미 클렌징 밀크',
+    head: '클렌징 밀크',
+    short: '메이크프렘 세이프 미 클렌징 밀크', feel: '올리브오일 베이스 · 에센셜오일 포함',
+    brief: '메이크프렘 세이프 미 릴리프 모이스처 클렌징 밀크',
+    desc: '올리브오일·잇꽃씨오일 베이스에 세라마이드NP(13번째)·하이알루론산(14번째)·판테놀(16번째)·알란토인·베타인살리세이트를 담은 32성분 클렌징 밀크예요. 효과: 거품 없이 닦아 내 건조·민감 피부의 세안 뒤 당김을 줄여요. 체감: 베르가못·클레리 오일(에센셜 오일)이 들어 있어 향 예민하면 패치 테스트하세요. 200ml 15,780원(10ml당 789원).',
+    size: 200, su: 'ml',
+    product: '메이크프렘 세이프 미 릴리프 모이스처 클렌징 밀크, 200ml, 1개',
+    price: 15780, url: 'https://link.coupang.com/a/jK9FiPSSqa',
+    effect: '밀크 타입이 피지막을 남겨 세안 뒤 당김을 줄여요',
+    feelPoint: '건조·민감 데일리 밀크 · 베르가못·클레리 에센셜오일 포함(향 예민 주의)',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-drg-greenmild', cmp: 'sunscreen-mild', ing: '무향 무기자차 선크림 SPF50+',
+    head: '무기자차 선크림',
+    short: '닥터지 그린 마일드 업 선 플러스', feel: '무향·무에탄올 · 징크옥사이드 단독',
+    brief: '닥터지 그린 마일드 업 선 플러스',
+    desc: '징크옥사이드 단독으로 막는 무기자차 SPF50+ PA++++예요. 향료·에탄올이 없고 병풀·어성초·엑토인·소듐하이알루로네이트를 담은 35~36성분 구성이에요. 체감: 실리콘(사이클로헥사실록세인 등)이 들어 있고 백탁이 올 수 있어요 — 부틸옥틸살리실레이트가 보조 필터로 함께 들어가며 버전별 성분 변동 이력이 있어요. 50ml 12,010원(10ml당 2,402원).',
+    size: 50, su: 'ml',
+    product: '닥터지 그린 마일드 업 선 플러스, 50ml, 1개',
+    price: 12010, url: 'https://link.coupang.com/a/jK9HHpT1Pw',
+    effect: '징크옥사이드 단독 무기자차가 자외선을 막아요',
+    feelPoint: '무향·무에탄올 무기자차 · 실리콘 포함·백탁 가능 · 50ml 10ml당 2,402원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-avene-mineral', cmp: 'sunscreen-mild', ing: '무기자차 톤업 선크림 SPF50+',
+    head: '무기자차 톤업',
+    short: '아벤느 선 미네랄 톤업 선크림', feel: '100% 무기(티타늄디옥사이드) · 무향',
+    brief: '아벤느 선 미네랄 무기자차 톤업 선크림',
+    desc: '티타늄디옥사이드 단독인 100% 무기자차 SPF50+ PA++++에 황색·적색산화철을 더한 톤업 선크림이에요. 향료가 없고 아벤느 온천수가 들어 있어요. 체감: 피치베이지 톤업이라 백탁·톤보정이 생기고 10ml당 단가가 높은 편이에요 — 50ml 16,850원(10ml당 3,370원).',
+    size: 50, su: 'ml',
+    product: '아벤느 선 미네랄 무기자차 톤업 선크림, 50ml, 1개',
+    price: 16850, url: 'https://link.coupang.com/a/jK9I5FxPfo',
+    effect: '티타늄디옥사이드 단독 무기자차가 톤업까지 해요',
+    feelPoint: '무향 100% 무기자차 · 피치베이지 톤업(백탁·톤보정 주의) · 10ml당 3,370원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-dermab-mild', cmp: 'sunscreen-mild', ing: '무향 마일드 선스크린 SPF50+',
+    head: '무향 선스크린',
+    short: '더마비 에브리데이 마일드 선스크린', feel: '무향 · 징크옥사이드 무기자차 + 보조 필터',
+    brief: '더마비 에브리데이 마일드 선스크린',
+    desc: '징크옥사이드 무기자차에 오이·보검선인장·소듐하이알루로네이트·마데카소사이드·판테놀을 담은 무향 선스크린 SPF50+ PA++++예요. 다만 전성분에 부틸옥틸살리실레이트(유기 필터 보조)가 들어 있어 완전 무기자차로 적지 않았어요. 쿠팡 판매가는 확인하지 못했고, 에누리 최저가는 10,350원(10ml당 2,070원·배송비 별도)이에요.',
+    size: 50, su: 'ml',
+    product: '더마비 에브리데이 마일드 선스크린, 50ml, 1개',
+    url: 'https://link.coupang.com/a/jK9KwSY2YC',
+    effect: '징크옥사이드 무향 선스크린이 자외선을 막아요',
+    feelPoint: '무향 저가 · 부틸옥틸살리실레이트 보조 필터(완전 무기자차 아님) · 쿠팡 판매가 미확인(에누리 최저 10,350원)',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-cellfusion-laser', cmp: 'sunscreen-mild', ing: '혼합자차 썬스크린 SPF50+',
+    head: '혼합자차 썬스크린',
+    short: '셀퓨전씨 레이저 유브이 썬스크린', feel: '혼합자차(무기+유기) · 향료 있음',
+    brief: '셀퓨전씨 레이저 유브이 썬스크린',
+    desc: '징크옥사이드·티타늄디옥사이드에 유기 필터를 더한 혼합자차 SPF50+ PA++++예요. 나이아신아마이드(9번째)·아데노신·토코페롤·카르노신을 담은 30성분 구성이고 미백·주름·자외선 차단 기능성이에요. 체감: 향료가 들어 있고 실리콘이 많아요 — 무기자차를 원하면 다른 제품을 고르세요. 50ml 14,460원(10ml당 2,892원).',
+    size: 50, su: 'ml',
+    product: '셀퓨전씨 레이저 유브이 썬스크린, 50ml, 1개',
+    price: 14460, url: 'https://link.coupang.com/a/jK9LDdcCbs',
+    effect: '무기+유기 필터가 자외선을 막고 나이아신아마이드가 톤을 도와요',
+    feelPoint: '혼합자차·향료 있음 · 실리콘 많음 · 50ml 10ml당 2,892원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'sun-skin1004-waterfit', cmp: 'sunscreen-mild', ing: '유기자차 워터핏 선세럼 SPF50+',
+    head: '유기자차 선세럼',
+    short: '스킨1004 워터핏 선세럼', feel: '유기자차 4필터 · 무향·무에탄올',
+    brief: '스킨1004 마다가스카르 센텔라 히알루-시카 워터핏 선세럼',
+    desc: '유기자차 필터 4종을 담은 SPF50+ PA++++ 워터리 선세럼이에요. 향료·에탄올이 없고 나이아신아마이드(8번째)·아데노신(26번째)·병풀추출물(28번째)·히알루론산 3종을 담은 42성분 구성이고 자외선·미백·주름 3중 기능성이에요. 체감: 실리콘이 들어 있어요 — 유기자차라 민감하면 패치 테스트부터 하세요. 50ml 14,150원(10ml당 2,830원).',
+    size: 50, su: 'ml',
+    product: '스킨1004 마다가스카르 센텔라 히알루-시카 워터핏 선세럼, 50ml, 1개',
+    price: 14150, url: 'https://link.coupang.com/a/jK9222oXeu',
+    effect: '유기자차 4필터가 막고 나이아신아마이드·병풀이 진정을 도와요',
+    feelPoint: '무향·무에탄올 유기자차 · 실리콘 포함 · 50ml 10ml당 2,830원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'serum-medicube-pdrn', cmp: 'serum-ampoule', ing: 'PDRN 핑크 펩타이드 세럼',
+    head: 'PDRN 세럼',
+    short: '메디큐브 PDRN 핑크 펩타이드 세럼', feel: 'PDRN 1.03% · 나이아신아마이드 · 펩타이드 5종',
+    brief: '메디큐브 PDRN 핑크 펩타이드 세럼',
+    desc: '소듐디엔에이(PDRN) 10,320ppm(약 1.03%)이 전성분 8번째이고 나이아신아마이드(6번째)·아데노신(22번째)·펩타이드 5종을 담은 40성분 세럼이에요. 미백·주름 2중 기능성. 체감: 향료가 20번째에 있고, 펩타이드 5종은 각 1ppm으로 소량이에요 — 펩타이드 고함량 문구는 주의하세요. 30ml 13,400원(10ml당 4,467원).',
+    size: 30, su: 'ml',
+    product: '메디큐브 PDRN 핑크 펩타이드 세럼, 30ml, 1개',
+    price: 13400, url: 'https://link.coupang.com/a/jK936zbBXU',
+    effect: 'PDRN·나이아신아마이드·아데노신이 톤과 탄력을 함께 케어해요',
+    feelPoint: 'PDRN 1.03% · 펩타이드 5종은 1ppm 소량 · 향료 20번째 · 30ml 10ml당 4,467원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'serum-nanorecipe-panthenol', cmp: 'serum-ampoule', ing: 'D-판테놀 75% 원액',
+    head: '판테놀 원액',
+    short: '나노레시피 D-판테놀 75% 원액', feel: 'D-판테놀 75% · 전성분 3개 · 원액 희석용',
+    brief: '나노레시피 D-판테놀 75% 원액',
+    desc: 'D-판테놀 75%·정제수·1,2-헥산다이올 3성분뿐인 원액이에요. 효과: 판테놀이 장벽 보습과 진정을 도와요. 체감: 원액이라 스킨케어에 1~2방울 희석해 쓰고 패치 테스트가 필수예요 — 그대로 바르면 끈적일 수 있어요. 33g 13,020원(10g당 3,945원), 13g 7,000원 옵션도 있어요.',
+    size: 33, su: 'g',
+    product: '나노레시피 D-판테놀 75% 원액, 33g, 1개',
+    price: 13020, url: 'https://link.coupang.com/a/jK96sJdElg',
+    effect: 'D-판테놀 75%가 장벽 보습과 진정을 도와요',
+    feelPoint: '원액이라 1~2방울 희석·패치 테스트 필수 · 33g 10g당 3,945원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'serum-sidmool-ectoin', cmp: 'serum-ampoule', ing: '엑토인 10% 더마 앰플',
+    head: '엑토인 앰플',
+    short: '시드물 엑토인 10% 더마 앰플', feel: '엑토인 10% · 전성분 5개',
+    brief: '시드물 엑토인 10% 더마 앰플',
+    desc: '엑토인 10%(100,000ppm)가 든 전성분 5개(정제수·엑토인·글리세레스-26·1,2-헥산다이올·잔탄검) 앰플이에요. 효과: 엑토인이 수분을 붙잡고 자극을 줄여요. 체감: 12ml 소용량이고 단독으로 쓰면 속건조하다는 후기가 있어 로션이나 크림에 1방울 섞어 쓰기 좋아요. 가격은 시드물 공식몰 12,800원(정가 13,500원·10ml당 10,667원) 기준이고 쿠팡 판매가는 확인하지 못했어요.',
+    size: 12, su: 'ml',
+    product: '시드물 엑토인 10% 더마 앰플, 12ml, 1개',
+    price: 12800, url: 'https://link.coupang.com/a/jK97xjf0bQ',
+    effect: '엑토인 10%가 수분을 붙잡고 자극을 줄여요',
+    feelPoint: '전성분 5개 · 단독보다 로션에 1방울 섞기 · 가격은 공식몰 12,800원 기준(쿠팡 판매가 미확인)',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'lip-vaseline-therapy', cmp: 'lip-care', ing: '페트롤라툼 립밤',
+    head: '립밤',
+    short: '바세린 립테라피 스틱', feel: '페트롤라툼 베이스 · 스틱형 4.8g',
+    brief: '바세린 립테라피 스틱 오리지널',
+    desc: '페트롤라툼 베이스의 스틱형 립밤이에요. 효과: 입술 수분 증발을 막아 건조·각질을 덜어요. 체감: 무색 오리지널이지만 유색(로지립스 등) 옵션도 있으니 확인하세요 — 입술 건조가 심하면 페트롤라툼 알러지 여부를 먼저 보세요. 4.8g 1개 2,360원(10g당 4,917원).',
+    size: 4.8, su: 'g',
+    product: '바세린 립테라피 스틱 오리지널, 4.8g, 1개',
+    price: 2360, url: 'https://link.coupang.com/a/jK98Jvtark',
+    effect: '페트롤라툼이 입술 수분 증발을 막아요',
+    feelPoint: '스틱형 4.8g · 페트롤라툼 알러지 확인 · 유색 옵션 주의 · 1개 2,360원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'body-mist-acnes', cmp: 'body-bacne-lotion', ing: '등드름 바디 미스트',
+    head: '등드름 바디 미스트',
+    short: '아크네스 릴리프 바디 미스트', feel: '나이아신아마이드 · 살리실산 · 에탄올 2번째',
+    brief: '아크네스 퍼펙트 솔루션 릴리프 바디 미스트',
+    desc: '나이아신아마이드(4번째)에 살리실산·카프릴로일살리실릭애씨드·글루코노락톤·티트리잎·병풀을 담은 41성분 바디 미스트예요(미백 기능성). 효과: 등·가슴 손이 안 닿는 곳에 뿌려 피지·트러블을 케어해요. 체감: 에탄올이 2번째, 향료가 8번째(리모넨·시트랄·리날룰)라 민감·향 예민 피부는 주의하세요. 210ml 10,430원(10ml당 497원).',
+    size: 210, su: 'ml',
+    product: '아크네스 퍼펙트 솔루션 릴리프 바디 미스트, 210ml, 1개',
+    price: 10430, url: 'https://link.coupang.com/a/jK99O4vwzc',
+    effect: '나이아신아마이드·살리실산·LHA·티트리가 등 트러블을 케어해요',
+    feelPoint: '손 안 닿는 등·가슴에 분사 · 에탄올 2번째·향료 8번째(민감 주의) · 210ml 10ml당 497원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-serum-drforhair', cmp: 'scalp-hairloss-care', ing: '탈모완화 두피 앰플 세럼',
+    head: '탈모완화 앰플',
+    short: '닥터포헤어 씨크닝 스칼프 세럼', feel: '탈모완화 기능성 · 변성알코올 2번째·멘톨',
+    brief: '닥터포헤어 폴리젠 씨크닝 스칼프 세럼',
+    desc: '탈모완화 도움 기능성화장품이에요. 비오틴·바쿠치올·카퍼트라이펩타이드-1·아세틸테트라펩타이드-3·소듐디엔에이(PDRN)·세라마이드NP·사발팜열매를 담았어요. 효과: 가르마·정수리 두피를 앰플로 케어해요. 체감: 변성알코올이 2번째, 멘톨이 들어 있어 건조·민감 두피는 따끔할 수 있고 가격대가 높아요 — 50ml 27,900원(10ml당 5,580원).',
+    size: 50, su: 'ml',
+    product: '닥터포헤어 폴리젠 씨크닝 스칼프 세럼, 50ml, 1개',
+    price: 27900, url: 'https://link.coupang.com/a/jLaaKm4mAe',
+    effect: '탈모완화 기능성 성분이 가르마·정수리 두피를 케어해요',
+    feelPoint: '변성알코올 2번째·멘톨(건조·민감 두피 주의) · 50ml 10ml당 5,580원',
+    acts: [], care: [], kit: []
+  },
+  {
+    id: 'scalp-tonic-drforhair', cmp: 'scalp-hairloss-care', ing: '폴리젠 두피 헤어토닉',
+    head: '헤어토닉',
+    short: '닥터포헤어 폴리젠 헤어토닉', feel: '토닉형 120ml · 리뷰 6,125개',
+    brief: '닥터포헤어 폴리젠 헤어토닉',
+    desc: '폴리젠 라인의 토닉형 두피 제품이에요. 효과: 샴푸 후 두피에 뿌려 가볍게 두피를 케어해요. 체감: 앰플보다 가볍게 쓰기 좋고 120ml 15,090원(10ml당 1,258원)으로 부담이 적어요 — 정수리 탈모 앰플이 부담스러우면 토닉부터.',
+    size: 120, su: 'ml',
+    product: '닥터포헤어 폴리젠 헤어토닉, 120ml, 1개',
+    price: 15090, url: 'https://link.coupang.com/a/jLac6YH2WW',
+    effect: '토닉형으로 두피를 가볍게 케어해요',
+    feelPoint: '가볍게 쓰는 토닉형 · 120ml 10ml당 1,258원',
+    acts: [], care: [], kit: []
+  }
+  ];
+  for (var i = 0; i < NL.length; i++) SHOP_LINKS.push(NL[i]);
+
+  /* 새 비교 카드 5장 — 2026-12-25 (클렌징 5 · 민감성 선크림 6(기존 독도 선크림 포함) · 세럼 3 · 립케어 1 · 두피 2) */
+  var NC = [
+  {
+    key: 'cleansing-oil', name: '1차 세안 클렌징 오일·밤·밀크 5종 비교',
+    lead: '1차 세안은 향료·에센셜오일 유무와 제형으로 고른다 — 무향 순한 오일(비플레인) → 가성비 오일(아누아·마녀공장) → 클렌징 밤(바닐라코) → 클렌징 밀크(메이크프렘).',
+    products: [
+      { brand: '비플레인', name: '비플레인 녹두 클렌징 오일', size: '145ml', price: '13,410원', store: '쿠팡', checked: '2026-12-24', per10: '925원', unit: 'ml', posText: '녹차씨오일 5번째 / 총 16개', disclosed: '미공개', note: '무향 · 녹두 추출물 4종 · 알란토인 15 · 판테놀 16번째', texture: '가벼운 오일', avoid: '향 있는 오일을 원할 때', pick: '무향 순한 오일 · 145ml 10ml당 925원', url: 'https://link.coupang.com/a/jK9DxxKBj2', linkStore: '쿠팡', effect: '무향 녹차씨오일이 선크림·피지를 녹여요', feel: '향료 없음 · 세안 뒤 당김 적음 · 145ml 13,410원' },
+      { brand: '아누아', name: '아누아 어성초 포어 컨트롤 클렌징 오일', size: '200ml', price: '14,610원', store: '쿠팡', checked: '2026-12-24', per10: '731원', unit: 'ml', posText: '에틸헥실팔미테이트 1번째 / 총 22개', disclosed: '미공개', note: '향료 6번째 · 약모밀(어성초)추출물 18 · 호호바·올리브·포도씨오일', texture: '가벼운 에스터 오일', avoid: '향 예민·민감 피부', pick: '어성초 오일 · 200ml 10ml당 731원', url: 'https://link.coupang.com/a/jK9AsXe9wi', linkStore: '쿠팡', effect: '에스터 오일이 선크림·피지를 녹여 모공을 비워요', feel: '가볍게 녹는 오일 · 향료 6번째라 향 예민하면 패치 테스트' },
+      { brand: '마녀공장', name: '마녀공장 퓨어 클렌징 오일', size: '200ml', price: '12,500원', store: '쿠팡', checked: '2026-12-25', per10: '625원', unit: 'ml', posText: '돌콩오일 1번째 · 식물성 오일 16종 / 총 33개', disclosed: '미공개', note: '라벤더·오렌지껍질·티트리 오일 · 리모넨·리날룰(향 성분)', texture: '식물성 오일', avoid: '향(에센셜오일·리모넨) 예민', pick: '식물성 오일 16종 · 200ml 10ml당 625원', url: 'https://link.coupang.com/a/jK9BNh64eO', linkStore: '쿠팡', effect: '식물성 오일 16종이 선크림과 피지를 부드럽게 녹여요', feel: '식물성 오일이라 부드러움 · 라벤더·티트리 오일과 리모넨 포함(향 예민 주의)' },
+      { brand: '바닐라코', name: '바닐라코 클린 잇 제로 클렌징 밤 오리지널', size: '180ml', price: '17,200원', store: '쿠팡', checked: '2026-12-25', per10: '956원', unit: 'ml', posText: '세틸에틸헥사노에이트 1번째 / 총 18개', disclosed: '미공개', note: '향료(1% 이하) · 합성왁스 · PEG 유화제 · 올리브·호호바씨오일 · 아스코빅애씨드', texture: '고체 클렌징 밤', avoid: '향 예민·PEG 유화제 회피', pick: '진한 선크림·메이크업 녹이기 · 180ml 10ml당 956원', url: 'https://link.coupang.com/a/jK9GJpgB0C', linkStore: '쿠팡', effect: '고체 밤이 진한 선크림·메이크업을 녹여요', feel: '진한 메이크업엔 밤 · 향료 1% 이하·PEG 유화제 포함' },
+      { brand: '메이크프렘', name: '메이크프렘 세이프 미 릴리프 모이스처 클렌징 밀크', size: '200ml', price: '15,780원', store: '쿠팡', checked: '2026-12-25', per10: '789원', unit: 'ml', posText: '올리브오일·잇꽃씨오일 베이스 / 총 32개', disclosed: '미공개', note: '베르가못·클레리 오일(에센셜오일) · 세라마이드NP 13 · 하이알루론산 14 · 판테놀 16번째', texture: '클렌징 밀크(무거품)', avoid: '향 예민(에센셜오일)·진한 피지 단독', pick: '건조·민감 데일리 밀크 · 200ml 10ml당 789원', url: 'https://link.coupang.com/a/jK9FiPSSqa', linkStore: '쿠팡', effect: '밀크 타입이 피지막을 남겨 세안 뒤 당김을 줄여요', feel: '건조·민감 데일리 밀크 · 베르가못·클레리 에센셜오일 포함(향 예민 주의)' }
+    ]
+  },
+  {
+    key: 'sunscreen-mild', name: '민감성 선크림 6종 비교',
+    lead: '무향·무기자차부터 고른다 — 징크 단독(닥터지) → 100% 무기 톤업(아벤느) → 무향 저가·보조 필터(더마비) → 무향 유기자차(독도·스킨1004) → 혼합자차(셀퓨전씨).',
+    products: [
+      { brand: '닥터지', name: '닥터지 그린 마일드 업 선 플러스', size: '50ml', price: '12,010원', store: '쿠팡', checked: '2026-12-24', per10: '2,402원', unit: 'ml', posText: '징크옥사이드 단독 · 총 35~36개', disclosed: '미공개', note: '무향·무에탄올 · 부틸옥틸살리실레이트 보조 · 병풀·어성초·엑토인·소듐하이알루로네이트 · 실리콘 포함', texture: '무기자차 크림(백탁 가능)', avoid: '백탁·실리콘 회피, 버전별 성분 변동 확인', pick: '무향 무기자차 1순위 · 50ml 10ml당 2,402원', url: 'https://link.coupang.com/a/jK9HHpT1Pw', linkStore: '쿠팡', effect: '징크옥사이드 단독 무기자차가 자외선을 막아요', feel: '무향·무에탄올 무기자차 · 실리콘 포함·백탁 가능' },
+      { brand: '아벤느', name: '아벤느 선 미네랄 무기자차 톤업 선크림', size: '50ml', price: '16,850원', store: '쿠팡', checked: '2026-12-25', per10: '3,370원', unit: 'ml', posText: '티타늄디옥사이드 단독(100% 무기)', disclosed: '미공개', note: '무향 · 황색·적색산화철 톤업 · 아벤느 온천수', texture: '톤업 크림(피치베이지)', avoid: '백탁·톤보정·10ml당 단가 높음', pick: '100% 무기+무향 톤업 · 50ml 10ml당 3,370원', url: 'https://link.coupang.com/a/jK9I5FxPfo', linkStore: '쿠팡', effect: '티타늄디옥사이드 단독 무기자차가 톤업까지 해요', feel: '무향 100% 무기자차 · 피치베이지라 백탁·톤보정이 생겨요' },
+      { brand: '더마비', name: '더마비 에브리데이 마일드 선스크린', size: '50ml', price: '쿠팡 가격 미확인', store: '쿠팡', checked: '2026-12-25', per10: '에누리 2,070원', unit: 'ml', posText: '징크옥사이드 무기자차 + 부틸옥틸살리실레이트 보조', disclosed: '미공개', note: '무향 · 오이·보검선인장·소듐하이알루로네이트·마데카소사이드·판테놀 · 쿠팡 판매가 미확인(에누리 최저 10,350원·배송비 별도)', texture: '무향 무기자차 크림', avoid: '완전 무기자차 표기 금지(보조 유기 필터)', pick: '무향 저가 · 에누리 최저 10,350원(10ml당 2,070원)', url: 'https://link.coupang.com/a/jK9KwSY2YC', linkStore: '쿠팡', effect: '징크옥사이드 무향 선스크린이 자외선을 막아요', feel: '무향 무기자차 · 부틸옥틸살리실레이트 보조 필터 · 쿠팡 판매가 미확인' },
+      { brand: '라운드랩', name: '라운드랩 1025 독도 선크림', size: '50ml', price: '13,990원', store: '쿠팡', checked: '2026-12-25', per10: '2,798원', unit: 'ml', posText: '유기자차 · 무향·무에탄올', disclosed: '미공개', note: '수분 제형 · 유기자차', texture: '수분 크림형 유기자차', avoid: '무기자차 선호 시', pick: '무향·무에탄올 수분 유기자차 · 50ml 10ml당 2,798원', url: 'https://link.coupang.com/a/jgBAL95MqG', linkStore: '쿠팡', effect: '무향·무에탄올 수분 제형이 매일 바르기 좋아요', feel: '유기자차를 매일 바르기 편한 수분 제형 · 무향·무에탄올' },
+      { brand: '스킨1004', name: '스킨1004 마다가스카르 센텔라 히알루-시카 워터핏 선세럼', size: '50ml', price: '14,150원', store: '쿠팡', checked: '2026-12-23', per10: '2,830원', unit: 'ml', posText: '나이아신아마이드 8번째 · 아데노신 26 · 병풀 28번째 / 총 42개', disclosed: '미공개(자외선·미백·주름 3중 기능성)', note: '유기자차 4필터 · 향료·에탄올 없음 · 실리콘 포함', texture: '워터리 선세럼', avoid: '유기자차 예민 시 패치 테스트 · 실리콘 회피', pick: '무향·무에탄올 유기자차 + 나이아신 · 50ml 10ml당 2,830원', url: 'https://link.coupang.com/a/jK9222oXeu', linkStore: '쿠팡', effect: '유기자차 4필터가 막고 나이아신아마이드·병풀이 진정을 도와요', feel: '무향·무에탄올 유기자차 · 실리콘 포함 · 유기자차라 민감하면 패치 테스트' },
+      { brand: '셀퓨전씨', name: '셀퓨전씨 레이저 유브이 썬스크린', size: '50ml', price: '14,460원', store: '쿠팡', checked: '2026-12-25', per10: '2,892원', unit: 'ml', posText: '징크옥사이드+티타늄디옥사이드 · 나이아신아마이드 9번째 / 총 30개', disclosed: '미공개(미백·주름·자외선 차단 기능성)', note: '혼합자차(유기 필터 포함) · 향료 있음 · 실리콘 포함', texture: '밀착형 혼합자차', avoid: '무기자차 선호·향료 예민', pick: '혼합자차·향료 있음 · 50ml 10ml당 2,892원', url: 'https://link.coupang.com/a/jK9LDdcCbs', linkStore: '쿠팡', effect: '무기+유기 필터가 자외선을 막고 나이아신아마이드가 톤을 도와요', feel: '혼합자차·향료 있음 · 실리콘 많음 · 무기자차 선호에는 부적합' }
+    ]
+  },
+  {
+    key: 'serum-ampoule', name: 'PDRN·고함량 판테놀·엑토인 세럼 3종 비교',
+    lead: '같은 세럼이라도 목적이 다르다 — PDRN·나이아신(톤·탄력) / D-판테놀 75% 원액(장벽 보습·희석 필수) / 엑토인 10%(수분·진정).',
+    products: [
+      { brand: '메디큐브', name: '메디큐브 PDRN 핑크 펩타이드 세럼', size: '30ml', price: '13,400원', store: '쿠팡', checked: '2026-12-25', per10: '4,467원', unit: 'ml', posText: '소듐디엔에이(PDRN) 10,320ppm 8번째 · 나이아신아마이드 6번째 / 총 40개', disclosed: 'PDRN 10,320ppm(약 1.03%)', note: '펩타이드 5종 각 1ppm · 아데노신 22번째 · 향료 20번째', texture: '끈적임 적은 세럼', avoid: '향료 예민·펩타이드 고함량 기대', pick: 'PDRN 1.03%+나이아신 기능성 · 30ml 10ml당 4,467원', url: 'https://link.coupang.com/a/jK936zbBXU', linkStore: '쿠팡', effect: 'PDRN·나이아신아마이드·아데노신이 톤과 탄력을 함께 케어해요', feel: 'PDRN 1.03% · 펩타이드 5종은 1ppm 소량 · 향료 20번째' },
+      { brand: '나노레시피', name: '나노레시피 D-판테놀 75% 원액', size: '33g', price: '13,020원', store: '쿠팡', checked: '2026-12-25', per10: '3,945원', unit: 'g', posText: 'D-판테놀 75% · 정제수 · 1,2-헥산다이올 / 총 3개', disclosed: 'D-판테놀 75%', note: '원액 — 스킨케어에 1~2방울 희석 · 패치 테스트 필수 · 13g 7,000원 옵션', texture: '진한 원액', avoid: '그대로 도포·패치 테스트 생략', pick: '전성분 3개 고함량 판테놀 · 33g 10g당 3,945원', url: 'https://link.coupang.com/a/jK96sJdElg', linkStore: '쿠팡', effect: 'D-판테놀 75%가 장벽 보습과 진정을 도와요', feel: '원액이라 1~2방울 희석·패치 테스트 필수 · 그대로 바르면 끈적일 수 있어요' },
+      { brand: '시드물', name: '시드물 엑토인 10% 더마 앰플', size: '12ml', price: '12,800원(공식몰)', store: '쿠팡', checked: '2026-12-25', per10: '10,667원', unit: 'ml', posText: '엑토인 10%(100,000ppm) 2번째 / 총 5개', disclosed: '엑토인 10%', note: '정제수·엑토인·글리세레스-26·1,2-헥산다이올·잔탄검 · 가격은 시드물 공식몰 기준(쿠팡 판매가 미확인)', texture: '묽은 앰플', avoid: '단독 사용 시 속건조 · 12ml 소용량', pick: '전성분 5개 엑토인 10% · 12ml 공식몰 12,800원(10ml당 10,667원)', url: 'https://link.coupang.com/a/jK97xjf0bQ', linkStore: '쿠팡', effect: '엑토인 10%가 수분을 붙잡고 자극을 줄여요', feel: '전성분 5개 · 단독보다 로션에 1방울 섞기 · 가격은 공식몰 12,800원 기준(쿠팡 판매가 미확인)' }
+    ]
+  },
+  {
+    key: 'lip-care', name: '립 케어 · 바세린 립테라피 스틱',
+    lead: '입술이 건조하고 각질이 일면 페트롤라툼 립밤으로 수분 증발을 막아요 — 하루 여러 번 덧바르고, 손으로 각질을 벗기지 마세요.',
+    products: [
+      { brand: '바세린', name: '바세린 립테라피 스틱 오리지널', size: '4.8g', price: '2,360원', store: '쿠팡', checked: '2026-12-24', per10: '4,917원', unit: 'g', posText: '페트롤라툼 베이스', disclosed: '미공개', note: '무색 오리지널 · 유색(로지립스 등) 옵션 주의 · 페트롤라툼 알러지 확인', texture: '스틱형 립밤', avoid: '페트롤라툼 알러지', pick: '4.8g 1개 2,360원(10g당 4,917원) · 최저가권', url: 'https://link.coupang.com/a/jK98Jvtark', linkStore: '쿠팡', effect: '페트롤라툼이 입술 수분 증발을 막아요', feel: '스틱형 4.8g · 페트롤라툼 알러지 확인 · 유색 옵션 주의' }
+    ]
+  },
+  {
+    key: 'scalp-hairloss-care', name: '닥터포헤어 폴리젠 두피 세럼·토닉 2종 비교',
+    lead: '탈모 고민은 기능성 앰플(닥터포헤어 씨크닝 — 변성알코올·멘톨 주의) → 가벼운 토닉형(닥터포헤어 헤어토닉) 순으로 고른다.',
+    products: [
+      { brand: '닥터포헤어', name: '닥터포헤어 폴리젠 씨크닝 스칼프 세럼', size: '50ml', price: '27,900원', store: '쿠팡', checked: '2026-12-24', per10: '5,580원', unit: 'ml', posText: '탈모완화 도움 기능성 · 비오틴·바쿠치올·펩타이드·PDRN·세라마이드NP', disclosed: '미공개(탈모완화 기능성화장품)', note: '변성알코올 2번째 · 멘톨', texture: '스칼프 앰플 세럼', avoid: '건조·민감 두피(변성알코올·멘톨)·가격', pick: '탈모완화 인증 앰플 · 50ml 10ml당 5,580원', url: 'https://link.coupang.com/a/jLaaKm4mAe', linkStore: '쿠팡', effect: '탈모완화 기능성 성분이 가르마·정수리 두피를 케어해요', feel: '변성알코올 2번째·멘톨(건조·민감 두피 주의) · 50ml 10ml당 5,580원' },
+      { brand: '닥터포헤어', name: '닥터포헤어 폴리젠 헤어토닉', size: '120ml', price: '15,090원', store: '쿠팡', checked: '2026-12-24', per10: '1,258원', unit: 'ml', posText: '토닉형 · 쿠팡 리뷰 6,125개', disclosed: '미공개', note: '가벼운 토닉형', texture: '가벼운 토닉', avoid: '기능성 앰플의 탈모완화 인증을 기대할 때', pick: '가볍게 쓰는 토닉형 · 120ml 10ml당 1,258원', url: 'https://link.coupang.com/a/jLac6YH2WW', linkStore: '쿠팡', effect: '토닉형으로 두피를 가볍게 케어해요', feel: '가볍게 쓰는 토닉형 · 120ml 10ml당 1,258원' }
+    ]
+  }
+  ];
+  for (i = 0; i < NC.length; i++) COMPARE.push(NC[i]);
+
+  /* 등드름 로션·미스트 비교 카드에 아크네스 릴리프 바디 미스트(210ml) 4번째로 추가 */
+  for (i = 0; i < COMPARE.length; i++) {
+    if (COMPARE[i].key !== 'body-bacne-lotion') continue;
+    COMPARE[i].name = '등드름·가슴드름 로션·미스트 4종 비교';
+    COMPARE[i].lead = '등드름 데일리 로션은 나이아신아마이드·살리실산(+)에 우레아·티트리오일까지 붙여 고르고, 손이 안 닿으면 미스트로 — 아크네스 미스트는 에탄올·향료가 있어 민감하면 주의하세요.';
+    COMPARE[i].products.push({ brand: '아크네스', name: '아크네스 퍼펙트 솔루션 릴리프 바디 미스트', size: '210ml', price: '10,430원', store: '쿠팡', checked: '2026-12-24', per10: '497원', unit: 'ml', posText: '나이아신아마이드 4번째 · 살리실산·카프릴로일살리실릭애씨드·글루코노락톤·티트리잎·병풀 / 총 41개', disclosed: '미공개(미백 기능성)', note: '에탄올 2번째 · 향료 8번째(리모넨·시트랄·리날룰)', texture: '분사형 워터 미스트(에탄올)', avoid: '에탄올·향료에 예민한 민감 피부', pick: '등·가슴 손 안 닿는 곳 분사 · 210ml 10ml당 497원', url: 'https://link.coupang.com/a/jK99O4vwzc', linkStore: '쿠팡', effect: '나이아신아마이드·살리실산·LHA·티트리가 등 트러블을 케어해요', feel: '손 안 닿는 등·가슴에 분사 · 에탄올 2번째·향료 8번째(민감 주의)' });
+  }
+
+  /* 기존 항목에 비교 키·표기만 잇기 (링크·가격은 그대로) */
+  for (i = 0; i < SHOP_LINKS.length; i++) {
+    var l = SHOP_LINKS[i];
+    if (l.id === 'sun-cream') l.cmp = 'sunscreen-mild';
+    if (l.id === 'body-bacne-lotion') {
+      l.short = '등드름·가슴드름 로션·미스트 4종';
+      l.brief = '등드름·가슴드름 로션·미스트 4종 비교';
+    }
+  }
+
+  /* 고민 카드(shopIds)에 새 링크 잇기 — 기존 link id는 그대로 두고 뒤에 더합니다 */
+  var ADD = {
+    'comedo-black': ['cleansing-oil-beplain', 'cleansing-oil-anua', 'cleansing-oil-manyo', 'cleansing-balm-banila'],
+    'wash-blackhead': ['cleansing-oil-beplain', 'cleansing-oil-anua', 'cleansing-oil-manyo', 'cleansing-balm-banila'],
+    'wash-dry': ['cleansing-milk-makeprem'],
+    'dry-tight': ['cleansing-milk-makeprem', 'lip-vaseline-therapy'],
+    'dry': ['cleansing-milk-makeprem', 'lip-vaseline-therapy'],
+    'wr-peptide': ['serum-medicube-pdrn'],
+    'hyd-panthenol': ['serum-nanorecipe-panthenol'],
+    'so-allantoin': ['serum-sidmool-ectoin'],
+    'scalp-hairloss': ['scalp-serum-drforhair', 'scalp-tonic-drforhair'],
+    'foll-body': ['body-mist-acnes']
+  };
+  for (i = 0; i < RESULTS.length; i++) {
+    var r = RESULTS[i], extra = ADD[r.id];
+    if (!extra) continue;
+    if (!r.shopIds) r.shopIds = [];
+    for (var k = 0; k < extra.length; k++) if (r.shopIds.indexOf(extra[k]) === -1) r.shopIds.push(extra[k]);
+  }
+  for (i = 0; i < RESULTS.length; i++) if (RESULTS[i].id === 'body-bacne-lotion') RESULTS[i].shopHead = '등드름 로션·미스트 4종 성분 비교';
+})();
+
 /* ISG-DATA:KO:END */
     return { d: { FLOW: FLOW, RESULTS: RESULTS, RED_FLAGS: RED_FLAGS, LOG_STATES: LOG_STATES, HOME: HOME, HOMECARE_BASE: HOMECARE_BASE, CONFLICTS: CONFLICTS, MIX_RULES: MIX_RULES, OINTMENTS: OINTMENTS, OINT_RULES: OINT_RULES, OINT_TIPS: OINT_TIPS, REVIEW_NOTE: REVIEW_NOTE, CARE: CARE, HYDRATION: HYDRATION, BARRIER: BARRIER, BRIGHT: BRIGHT, WRINKLE: WRINKLE, EXFOL: EXFOL, SOOTHE: SOOTHE, ANTIOX: ANTIOX, SYNERGY: SYNERGY, BANS: BANS, PRODUCTS: PRODUCTS, ACT_WORDS: ACT_WORDS, CONFLICT_WARN: CONFLICT_WARN, SHOP_NOTE: SHOP_NOTE, NAVER_NOTE: NAVER_NOTE, SHOP_LINKS: SHOP_LINKS, COSMETIC_PICKS: COSMETIC_PICKS, COMPARE: COMPARE, ROUTINE_BASE: ROUTINE_BASE, BODY_WASH: BODY_WASH },
              f: { actsOf: actsOf, guessActs: guessActs, homeOf: homeOf, productById: productById, resultById: resultById, stateById: stateById } };
