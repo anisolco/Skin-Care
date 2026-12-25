@@ -3,6 +3,12 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 61가지 · 결과 카드 151개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
+## 피부 인스타 아이디를 `an.isols`로 교체 (2026-12-25)
+
+- **요청**: 사용자가 2026-12-25 "인스타 아이디 an.isols로 바꿔서 다른 아이디로 적혀있는 부분도 전부 바꿔줘"라고 지시했습니다. 피부 가이드 인스타가 `@isol.skin` → **`@an.isols`**(`https://instagram.com/an.isols`)로 바뀌었습니다.
+- **바꾼 곳**: `index.html` JSON-LD `Person.sameAs`의 `https://instagram.com/isol.skin` → `https://instagram.com/an.isols`. 살림 계정 `https://instagram.com/minune_living`은 그대로입니다. `app.js`·`data.js`·`i18n.js`·`en/index.html`·`llms.txt`·`privacy.html`에는 옛 인스타 아이디가 없었고, 아마존 어소시에이츠 태그 `anisolskin-20`은 그대로입니다.
+- **캐시** `20261225d` → `20261225e`.
+
 ## 홈 '오늘의 성분' 제품 카드 + 비교 카드 단가 10ml·10g당 (2026-12-14)
 
 - **요청**: 사용자가 스쿠알란 `4개 제품 비교` 카드 캡처를 보내며 "제형 아래에 100ml당 말고 10ml당으로 바꿔줘. 전체검수해서 모두"라고 지시했습니다(18:10).
@@ -70,10 +76,10 @@
 - **배경**: `이솔`이 이미 상표등록되어 있어, 사용자가 2026-12-13 12:54 "지금 이솔/ISOL이라고 쓰고 있는 곳을 모두 ANISOL로 바꿔 달라"고 지시했습니다.
 - **바꾼 곳**: 화면 워드마크(머리·약관·개인정보)·문서 제목·OG/트위터 메타·JSON-LD(`WebSite`·`Person`·`SoftwareApplication`·`FAQPage`)·`manifest.json`(name·short_name)·이용약관·개인정보 처리방침·`llms.txt`·`robots.txt`·`en/index.html`·이 README·`og-image.png`(픽셀 폰트 Galmuri11 28px·자간 3.92px, 원래 자리에서 다시 그림)·`docs/play-billing-setup.md`.
 - **한글도 영문 이름으로 통일**: `이솔 스킨 가이드` → `ANISOL 스킨 가이드`, 운영자·상호 표기 `이솔스`·`안이솔`·`Isolseu` → `ANISOL`.
-- **그대로 둔 것**: 저장소·주소(`anisolco.github.io/Skin-Care/`), 아마존 태그 `anisolskin-20`, 검은망고 배지 링크(`?ref=skin-guide`)·드림보트 링크, 인스타 주소(`instagram.com/isol.skin` — 외부 계정), GoatCounter(`anisol.goatcounter.com`), 문의 이메일.
+- **그대로 둔 것**: 저장소·주소(`anisolco.github.io/Skin-Care/`), 아마존 태그 `anisolskin-20`, 검은망고 배지 링크(`?ref=skin-guide`)·드림보트 링크, 인스타 주소(`instagram.com/an.isols` — 외부 계정, 2026-12-25 `isol.skin`에서 변경), GoatCounter(`anisol.goatcounter.com`), 문의 이메일.
 - **좁은 화면 손질**: 이름이 한 자 길어져 `.wm`은 줄바꿈을 막고 419px 이하에서 자간 `.1em`·머리 간격 6px, 379px 이하에서 11.5px로 줄였습니다(390px에서 '피부 고민 질문' 배지가 한 줄). 검은망고 배지는 379px 이하에서 `FEATURED ON` 라벨을 숨겨 두 배지가 한 줄에 남고, 앱 이름 말줄임은 '글자 아주 크게'에서만 생깁니다.
 - **검사**: `run_tests.py` 1,219 · `lang_check.py` 73 · `geo_check.py` · `web_check.py`(390·320 라이트·다크) · `click_check.py` 19 모두 통과, 콘솔 오류 0. 캐시 `20261213c` → `20261213e`.
-- **외부에 남은 곳**(이 저장소에서 바꿀 수 없음): 인스타 `@isol.skin`, 유튜브 `@ISOLS`, 크몽 닉네임 `안이솔`·심사 중 상품명, 홈택스 사업자등록 상호 `이솔스`, Google Play 개발자 이름 `안이솔`.
+- **외부에 남은 곳**(이 저장소에서 바꿀 수 없음): 인스타 `@an.isols`(2026-12-25 변경), 유튜브 `@ISOLS`, 크몽 닉네임 `안이솔`·심사 중 상품명, 홈택스 사업자등록 상호 `이솔스`, Google Play 개발자 이름 `안이솔`.
 
 ## 영어 아마존 상품 링크 전수 점검 — ASIN 56개 · 한국어 올리브영 5/7 (2026-12-13)
 
@@ -249,7 +255,7 @@
 
 - **`index.html`** — `<title>`·`meta[name="description"]`·`og:title`·`og:description`·`twitter:*`에 60가지 고민·성분 54종·연고 20종·무료 3가지를 넣었습니다.
   JSON-LD `SoftwareApplication.description`의 옛 `40가지 고민 질문`을 **60가지**로, `featureList` 둘째 항을 `약국 연고 20종 · 성분표 54종`으로 고쳤습니다.
-  `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했고, 같은 주소가 한국어·영어를 함께 열므로 `WebSite`·`SoftwareApplication`의 `inLanguage`를 `["ko-KR", "en"]`로 적었습니다.
+  `Person.sameAs`에 피부 앱 전용 인스타 `https://instagram.com/isol.skin`을 더했고(2026-12-25 `https://instagram.com/an.isols`로 변경), 같은 주소가 한국어·영어를 함께 열므로 `WebSite`·`SoftwareApplication`의 `inLanguage`를 `["ko-KR", "en"]`로 적었습니다.
 - **`i18n.js`** — 화면이 언어에 따라 제목·설명을 바꾸는 `ISG_UI.ko.meta`·`ISG_UI.en.meta`도 같은 문구로 맞췄습니다(영어 제목은 검사 규칙에 맞춰 `ANISOL SKIN GUIDE — Skin …`으로 시작).
 - **`en/index.html`** — `/?lang=en`으로 보내는 안내 페이지의 제목·설명·OG·트위터 미리보기도 새 영어 문구로 맞췄습니다(색인은 `noindex`, 원본은 `?lang=en`).
 - **`app.js`** — 이용약관 제1조의 `나머지 23가지` → **57가지**, 연고 주석 7종 → 20·17종, 영어 전면 무료 주석 정정.
