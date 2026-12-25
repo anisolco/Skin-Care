@@ -3,6 +3,14 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 61가지 · 결과 카드 151개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
+## 전수조사 23건(🔴 5 · 🟡 18) 일괄 수정 (2026-12-25)
+
+- **근거**: `work/skin-guide-audit-20261225/report.md` 전수조사 보고서의 🔴 심각 5건 + 🟡 개선 18건을 한 번에 반영했습니다.
+- **🔴 심각**: R1 닥터지 선크림 "징크옥사이드 단독" 자기모순 정리(징크 주 필터 + 부틸옥틸살리실레이트 보조로 표기 통일, `sunscreen-mild` lead·카드·`FIT_PROFILES.fn-sun` why) · R2 EN 5단계 선크림 why `Fragrance-free, ethanol-free…` → `Chemical SPF 60 milk · light finish · contains alcohol denat.` · R3 EN `body-kp-red-lotion`에서 우레아 10% 로션 제거(세라마이드·오트밀 우선) · R4 EN `body-stretch-red-lotion`에서 레티놀 제거 + 임신·수유 주의(`caution`·`bans`) · R5 EN `wash-sensitive` 문구를 실제 링크(CeraVe Hydrating)에 맞춤.
+- **🟡 개선**: 12-25 신규 부착분 정비(메이크프렘 클렌징 밀크 `dry`·`dry-tight`·`wash-dry` 제거, 바세린 립테라피 `dry`·`dry-tight` 제거 및 1제품 비교 카드 `lip-care` 삭제, 아크네스 바디 미스트 `foll-body` 제거, 엑토인 앰플 `so-allantoin` 연결 해제, D-판테놀 75% 원액 희석·패치 테스트 안내 추가, 탈모 결과 변성알코올·멘톨 주의) · `pore-hair` 오일 클렌저 연결 · `scalp-folliculitis` 에탄올 1번째 티트리 토닉 → 시카 토닉 교체와 주의 문구 · EN 바디 `shopHead` "3-product comparison" → "product picks"(28건) · EN 바디 부적합 `shopIds` 15건 정비(세안 결과의 크림·얼굴 토너·아이크림·티트리 샴푸 등 제거) · EN `flush` 판테놀+병풀 통일(`act: panthenol`) · EN `mild`·`itch-follicle` 배지 `OTC active` → `Cosmetic active` 및 니아신아마이드 연고 항목 라벨 정정 · EN `se-bakuchiol` 레티놀 why 수정 · 바이오오일 임신 주의 · 비교카드↔`SHOP_LINKS` 가격·스토어 정합화 11건(아비브·바쿠치올·웨라쥬·비타민C·라네즈·알파알부틴·레티놀·펩타이드·티트리 2종·넘버즈인) · 시드물 엑토인 카드 가격 "쿠팡 가격 미확인"·공식몰 10,667원.
+- **검증**: `node --check` 4파일 통과 · ID 무결성(누락·고아 카드 0) · 23건 반영 확인 스크립트 65개 전부 PASS · Playwright 모바일 390×844 스모크(한·영 핵심 고민) 콘솔 오류 0·가로 넘침 0.
+- **캐시** `20261225f` → `20261225g`.
+
 ## 신규 쿠팡 파트너스 링크 17종 반영 (2026-12-25)
 
 - **요청**: 사용자가 직접 발급해 보낸 쿠팡 파트너스 링크 17종(클렌징 5 · 선크림 5 · 세럼 3 · 립케어 1 · 등드름 바디 미스트 1 · 두피 세럼·토닉 2)을 "어플에 적용해줘"로 지시했습니다.

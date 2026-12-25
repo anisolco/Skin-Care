@@ -4594,7 +4594,7 @@
     'cleansing-milk-makeprem': 1,
     'sun-drg-greenmild': 5, 'sun-avene-mineral': 5, 'sun-dermab-mild': 5, 'sun-cellfusion-laser': 5, 'sun-skin1004-waterfit': 5,
     'serum-medicube-pdrn': 3, 'serum-nanorecipe-panthenol': 3, 'serum-sidmool-ectoin': 3,
-    'lip-vaseline-therapy': 4, 'body-mist-acnes': 3
+    'body-mist-acnes': 3
   };
 
   function comboShopStep(l) {
@@ -4844,7 +4844,7 @@
     ],
     'se-bakuchiol': [
       ['bakuchiol', '바쿠치올 5% 순한 탄력', '5% bakuchiol · gentle firming'],
-      ['retinol', '레티놀 시카 · 모공 흔적', 'Retinol + cica · pores']
+      ['retinol', '레티놀 시카 · 모공 흔적', 'Retinol 0.3% emulsion · texture and lines']
     ],
     'se-peptide': [
       ['peptide', '펩타이드 탄력·결', 'Peptide · firmness'],
@@ -4890,10 +4890,10 @@
     /* ── 5. 마무리 · 선크림 / 연고 ── */
     'fn-sun': [
       /* 2026-12-25 신규 선크림 5종 + 독도 선크림 — 무향·무기자차부터, 향료 있거나 혼합자차인 제품은 뒤로 */
-      ['sun-drg-greenmild', '무향·무기자차(징크 단독) · 병풀·엑토인', 'Fragrance-free mineral zinc · centella · ectoin'],
+      ['sun-drg-greenmild', '무향·무에탄올 · 징크 주 필터+보조 필터 · 병풀·엑토인', 'Fragrance-free · zinc main + booster filter · centella · ectoin'],
       ['sun-avene-mineral', '100% 무기·무향 · 온천수 톤업', '100% mineral · fragrance-free · toning'],
-      ['sun-dermab-mild', '무향 무기자차 · 보조 필터 포함', 'Fragrance-free mineral · with a booster filter'],
-      ['sun-cream', '무향·무에탄올 수분 유기자차 · 매일', 'Fragrance-free, ethanol-free hydrating chemical sunscreen · daily'],
+      ['sun-dermab-mild', '무향 저가 · 징크 무기자차+보조 필터', 'Fragrance-free low-cost · zinc + booster filter'],
+      ['sun-cream', '무향·무에탄올 수분 유기자차 · 매일', 'Chemical SPF 60 milk · light finish · contains alcohol denat.'],
       ['sun-skin1004-waterfit', '무향 유기자차 4필터 · 나이아신·병풀', 'Fragrance-free 4-filter chemical · niacinamide · centella'],
       ['sun-cellfusion-laser', '혼합자차 · 향료 있음', 'Hybrid filters · contains fragrance']
     ],
@@ -4920,7 +4920,7 @@
       'resveratrol', 'kojic-acid', 'glutathione', 'azelaic', 'soothing', 'glycerin-serum', 'aloe',
       'serum-medicube-pdrn', 'serum-nanorecipe-panthenol', 'serum-sidmool-ectoin'],
     4: ['ceramide', 'panthenol', 'gel-cream', 'madecassoside', 'cholesterol', 'fatty-acids', 'squalane',
-      'soothing', 'egf-cream', 'allantoin', 'lip-vaseline-therapy'],
+      'soothing', 'egf-cream', 'allantoin'],
     5: ['sun-cream', 'sun-drg-greenmild', 'sun-avene-mineral', 'sun-dermab-mild', 'sun-cellfusion-laser',
       'sun-skin1004-waterfit', 'patch', 'squalane']
   };
