@@ -7739,8 +7739,8 @@ var RESULTS = [
     act: 'azelaic',
     oint: 'azelaic',
     shopIds: ['azelaic'],
-    ing: 'Azelaic acid 10–20%',
-    ingNote: "Azelaic acid evens out shedding and eases redness",
+    ing: 'Azelaic acid 10% (OTC) · 15–20% Rx',
+    ingNote: "Azelaic acid evens out shedding and eases redness · 15–20% requires a prescription (Rx) in the US",
     prod: 'The Ordinary Azelaic Acid 10% or Paula\'s Choice 10% Azelaic',
     dose: 'Twice a day',
     how: ['A thin layer over the red and broken-out areas', 'It can sting at first, so start once a day'],
@@ -7786,29 +7786,33 @@ var RESULTS = [
     act: 'soothing',
     /* The closed spot's red mark — the only place a scar mark product may follow */
     acts: ['soothing', 'scar'],
-    shopIds: ['madecassoside', 'panthenol'],
-    ing: 'Soothing moisture (cica · panthenol)',
-    ingNote: "Cica calms the redness left behind; panthenol seals the mark so it darkens less",
-    prod: 'Centella (cica) cream with panthenol',
-    dose: 'Twice a day',
-    how: ['A thin layer of moisturizer over the red marks', 'Sunscreen SPF 50+ PA++++ during the day'],
-    bans: ['Fading cream on red marks (it does not work here)', 'Daily exfoliation'],
-    alt: 'Fading creams do nothing for red marks — sunscreen comes first',
-    am: ['Moisturizer'], pm: ['Cica cream']
+    shopIds: ['madecassoside', 'panthenol', 'azelaic'],
+    ing: 'Panthenol · cica + azelaic acid 10%',
+    ingNote: "Cica and panthenol calm the redness left behind; azelaic acid 10% helps when the mark also turns brown — 15–20% needs a prescription (Rx) in the US",
+    prod: 'Centella (cica) cream with panthenol; add azelaic acid 10% once the bump has healed',
+    dose: 'Twice a day · azelaic at night, every other day to start',
+    how: ['A thin layer of moisturizer over the red marks', 'Sunscreen SPF 50+ PA++++ during the day', 'Once the spot is flat, add azelaic acid 10% at night'],
+    bans: ['Exfoliating the marks every day', 'Azelaic acid + AHA or BHA on the same night'],
+    alt: 'Red marks fade with time and sunscreen — creams only help them along',
+    am: ['Moisturizer'], pm: ['Cica cream · azelaic acid 10%']
   },
   {
-    id: 'mark', name: 'Brown or dark marks (PIH)', short: 'Brown marks', badge: 'OTC active', status: 'ok',
-    act: 'hydroquinone',
-    oint: 'hydroquinone',
-    shopIds: ['sun-cream'],
-    ing: 'Hydroquinone 2% + sunscreen',
-    ingNote: "Hydroquinone blocks new pigment; sunscreen stops UV from darkening the mark",
-    prod: 'Ambi Fade Cream (2% hydroquinone)',
-    dose: 'Nightly · on the marks only',
-    how: ['At night, a thin dab on the marks only', 'By day use SPF 50+ PA++++ generously and reapply every 2–3 hours'],
-    bans: ['Hydroquinone + exfoliation', 'Going out with no sunscreen'],
-    caution: 'Check the product label for its own course length · long-term use raises irritation and exogenous ochronosis (permanent pigmentation) risk, so ask a doctor or pharmacist · not while pregnant or breastfeeding',
-    am: [], pm: ['Hydroquinone on the marks (night)']
+    id: 'mark', name: 'Brown or dark marks (PIH)', short: 'Brown marks', badge: 'OTC brighteners + SPF', status: 'ok',
+    act: 'niacinamide',
+    acts: ['niacinamide', 'vitaminc', 'arbutin'],
+    shopIds: ['vitaminc', 'alpha-arbutin', 'niacinamide', 'sun-cream'],
+    shopHead: 'Vitamin C · alpha-arbutin · niacinamide + sunscreen',
+    prodK: 'OTC brightening pick',
+    ing: 'Vitamin C · alpha-arbutin · niacinamide (+ azelaic acid 10%) + sunscreen',
+    ingNote: "OTC brighteners fade new pigment over weeks; sunscreen is the one step that stops the mark from darkening",
+    prod: 'A vitamin C, alpha-arbutin or niacinamide serum — or azelaic acid 10% — one at a time, plus daily sunscreen',
+    dose: 'Twice a day · SPF 50+ every morning',
+    how: ['Pick one brightener and use it 8–12 weeks before judging', 'A thin layer on the marks at night; every morning finish with SPF 50+ and reapply every 2–3 hours', 'Do not stack several brighteners or acids on the same night'],
+    bans: ['Hydroquinone 2% without a prescription (Rx only in the US)', 'Going out with no sunscreen', 'Exfoliating the marks every day'],
+    tip: 'Hydroquinone 2–4% is prescription-only (Rx) in the US — OTC sales ended in 2020. If OTC brighteners show no change after 8–12 weeks, ask a doctor or pharmacist.',
+    caution: 'Not while pregnant or breastfeeding · 15–20% azelaic acid requires a prescription (Rx) in the US',
+    alt: 'Azelaic acid 10% or tranexamic acid are other OTC options — use one at a time with sunscreen',
+    am: ['Vitamin C serum', 'Sunscreen SPF 50+'], pm: ['Alpha-arbutin or niacinamide serum (or azelaic acid 10%)']
   },
   {
     id: 'dry', name: 'A little dry and flaky', short: 'Dry & flaky', badge: 'Moisture', status: 'sensitive',
@@ -9830,8 +9834,8 @@ var OINTMENTS = [
   },
   {
     id: 'azelaic',
-    name: 'Azelaic acid 10–20%',
-    ing: 'Azelaic acid 10% (Rx up to 20%)',
+    name: 'Azelaic acid 10% (OTC) · 15–20% Rx',
+    ing: 'Azelaic acid 10% · 15–20% requires a prescription (Rx) in the US',
     when: 'Breakouts with redness or marks',
     use: 'Once or twice a day',
     key: 'Handles bacteria, keratin and redness together',
@@ -9839,7 +9843,7 @@ var OINTMENTS = [
     cls: 'Non-steroidal · dicarboxylic acid',
     area: 'Face, spot or full face · not near eyes',
     term: 'Up to 8 weeks, then reassess',
-    warn: 'Early stinging and redness are common'
+    warn: '15–20% requires a prescription (Rx) in the US (Finacea 15% gel/foam, Azelex 20% cream) · early stinging and redness are common'
   },
   {
     id: 'hydroquinone',
@@ -10018,8 +10022,8 @@ var OINT_TIPS = [
     tip: 'Apply a thin layer after toner and serum, morning and evening; let it absorb 1–2 min, then follow with cream and sunscreen.'
   },
   {
-    id: 'azelaic', name: 'Azelaic acid 10–20%',
-    tip: 'Apply a small amount to fully dry skin after washing; let it absorb 3–5 min, then moisturize and add sunscreen. Damp skin stings more.'
+    id: 'azelaic', name: 'Azelaic acid 10% (OTC) · 15–20% Rx',
+    tip: 'Apply a small amount to fully dry skin after washing; let it absorb 3–5 min, then moisturize and add sunscreen. Damp skin stings more. In the US, 10% is the OTC strength sold without a prescription; 15–20% requires a prescription (Rx).'
   },
   {
     id: 'hydroquinone', name: 'Hydroquinone 2–4%',
@@ -10372,7 +10376,7 @@ var BRIGHT = [
     for: 'Acne · redness · dark spots',
     desc: 'It helps even out shedding and inhibits tyrosinase, used for tone care on red marks and dark spots in acne-prone skin.',
     pairs: ['Niacinamide', 'Panthenol'],
-    note: 'Start every other day with a small amount',
+    note: 'Start every other day with a small amount · 10% is OTC in the US; 15–20% requires a prescription (Rx)',
     shop: 'azelaic'
   },
   {
@@ -10772,7 +10776,7 @@ var SYNERGY = {
     },
     {
       key: 'tone', name: 'Dark spots · brightening · firmness',
-      ids: ['mark', 'wrinkle-lift', 'pore-loose', 'scar-raised', 'eye-wrinkle',
+      ids: ['mark', 'wrinkle-lift', 'pore-loose', 'scar-raised', 'scar-pitted', 'eye-wrinkle',
         'bright-vitaminc', 'bright-niacinamide', 'bright-arbutin', 'bright-tranexamic',
         'bright-azelaic', 'bright-kojic', 'bright-glutathione', 'bright-bisabolol',
         'bright-butylresorcinol',
@@ -11978,6 +11982,23 @@ var SHOP_LINKS = [
     effect: '2% salicylic acid dissolves oil and dead skin inside pores to clear clogged pores',
     feelPoint: 'Fast on pores and blackheads, but dryness and stinging can follow - start 2-3 nights a week',
     acts: ['toner-exfol'], care: [], kit: []
+  },
+  /* 2026-12-28 EN scar/mark audit — adapalene 0.1% (OTC, Differin Gel 15 g · ASIN B07L1PHSY9)
+     and ScarAway Silicone Scar Gel 10 g (0.35 oz · ASIN B0BZ7NQ4CD), both live on amazon.com.
+     Amazon links are built by app.js from `amz` and get tag=anisolskin-20. */
+  {
+    id: 'adapalene', amz: 'B07L1PHSY9', ing: 'Adapalene 0.1% (retinoid)',
+    head: 'Adapalene', short: 'Differin Gel 0.1%', feel: 'OTC adapalene gel for clogged pores and texture',
+    desc: 'Differin Gel — the over-the-counter adapalene 0.1% retinoid (15 g). It clears clogged pores and helps prevent new acne, and over months it can soften rough texture. Start 2–3 nights a week with a thin layer on dry skin, and wear sunscreen every morning.',
+    product: 'Differin Acne Retinoid Treatment Gel, 0.1% Adapalene, 15 g', q: 'Differin Acne Retinoid Treatment Gel 0.1% Adapalene 15g',
+    acts: ['bakuchiol'], care: [], kit: []
+  },
+  {
+    id: 'siliconegel', amz: 'B0BZ7NQ4CD', ing: 'Silicone gel',
+    head: 'Silicone gel', short: 'ScarAway Silicone Scar Gel', feel: 'clear silicone gel for raised scars',
+    desc: 'ScarAway Silicone Scar Gel — medical-grade silicone in a clear, self-drying gel (10 g). Apply a very thin coat twice a day on a closed scar and keep going for 8–12 weeks (60–90 days).',
+    product: 'ScarAway Silicone Scar Gel, 10 g (0.35 oz)', q: 'ScarAway Silicone Scar Gel 10g',
+    acts: ['scar'], care: [], kit: []
   }
 ];
 
@@ -12069,7 +12090,7 @@ var COMPARE = [
     ]
   },
   {
-    key: 'azelaic-acid', name: 'Azelaic Acid', lead: 'All three are 10%; the split is texture (silicone cream vs water serum) and whether you want a standalone serum or a booster.',
+    key: 'azelaic-acid', name: 'Azelaic Acid', lead: 'All three are 10% — the highest strength sold OTC in the US; 15–20% requires a prescription (Rx). The split is texture (silicone cream vs water serum) and whether you want a standalone serum or a booster.',
     products: [
       { brand: 'The Ordinary', name: 'Azelaic Acid Suspension 10%', asin: 'B06WD5J8KY', size: '30 ml', price: '$11.59', per10: '$3.86', unit: 'ml', pos: 4, count: 17, disclosed: '10%', note: '', texture: 'Silicone cream', avoid: 'silicone base pills under some sunscreens; tingles on application', pick: 'Cheapest 10% azelaic — pick for redness and bumpy texture on a budget' },
       { brand: 'Anua', name: 'Azelaic Acid 10 Hyaluron Redness Soothing Serum', asin: 'B0DG1DQ2S7', size: '30 ml', price: '$19.80', per10: '$6.60', unit: 'ml', pos: 2, count: 36, disclosed: '10%', note: '', texture: 'Water serum', avoid: '10% azelaic at pH-adjusted level still tingles; 36 ingredients', pick: 'Pick when you want azelaic in a light watery serum rather than a silicone cream' },
@@ -12725,6 +12746,7 @@ FLOW.steps.q1.groups.splice((function () {
 })(), 0, { id: 'scar', label: 'Scars & marks care' });
 
 FLOW.steps.q1.options.push({ id: 'scar-raised', label: 'A mark still red or raised after more than a week', short: 'Raised scar', icon: 'line', group: 'scar', hint: 'Scar after a week', result: 'scar-raised' });
+FLOW.steps.q1.options.push({ id: 'scar-pitted', label: 'Pitted or indented scars after acne (ice-pick, boxcar)', short: 'Pitted scars', icon: 'pores', group: 'scar', hint: 'Indented acne scars', result: 'scar-pitted' });
 
 (function () {
   var cats = FLOW.steps.q1.categories, i, k;
@@ -12773,15 +12795,16 @@ RESULTS.push(
   },
   {
     id: 'scar-raised', name: 'Red or raised scar older than a week', short: 'Raised scar', badge: 'Scar care', status: 'sensitive', cat: 'scar',
-    act: 'scar',
-    shopIds: [],
-    ing: 'Silicone scar gel',
-    ingNote: "A silicone film holds water in and stops a scar from rising",
-    prod: 'Silicone scar gel or sheet', dose: '12+ hours a day',
-    how: ['Cover the closed scar thinly for 8–12 weeks', 'If it reddens or grows, get seen first'],
+    act: 'scar', acts: ['scar', 'barrier'],
+    shopIds: ['siliconegel', 'ceramide'],
+    shopHead: 'Silicone scar gel + ceramide cream',
+    ing: 'Silicone scar gel + ceramide moisturizer',
+    ingNote: "A silicone film holds water in and flattens raised scars; ceramide keeps the skin around the scar calm and moist",
+    prod: 'ScarAway Silicone Scar Gel + a ceramide cream', dose: 'Silicone 12+ hours a day · ceramide twice a day',
+    how: ['Cover the closed scar thinly with silicone for 8–12 weeks', 'Moisturize the skin around it with ceramide twice a day', 'If it reddens or grows, get seen first'],
     bans: ['Open or infected wounds', 'Picking or rubbing it'],
     tip: 'If a scar is still red, raised or spreading after a week it may be hypertrophic or a keloid — a dermatologist comes first. Start silicone once the skin is closed and keep it on 12+ hours a day for 8–12 weeks.',
-    am: [], pm: ['Silicone gel on the scar (thin)']
+    am: ['Ceramide cream around the scar'], pm: ['Silicone gel on the scar (thin)']
   },
   {
     id: 'body-bacne-malassezia', name: 'Bacne · possible Malassezia', short: 'Itchy bacne', badge: 'OTC wash', status: 'sensitive', cat: 'body',
@@ -12805,6 +12828,29 @@ RESULTS.push(
   for (var i = 0; i < RESULTS.length; i++) if (add[RESULTS[i].id]) RESULTS[i].caution = add[RESULTS[i].id];
 })();
 
+/* 2026-12-28 EN only — pitted (indented) acne scars: adapalene 0.1% is the OTC retinoid step;
+   a cream only softens texture, so deep pits are pointed to a dermatologist. */
+RESULTS.push(
+  {
+    id: 'scar-pitted', name: 'Pitted or indented acne scars', short: 'Pitted scars', badge: 'Texture care', status: 'sensitive', cat: 'scar',
+    act: 'bakuchiol', acts: ['bakuchiol'],
+    shopIds: ['adapalene', 'sun-cream'],
+    shopHead: 'Adapalene gel + sunscreen',
+    ing: 'Adapalene 0.1% (OTC retinoid) + sunscreen',
+    ingNote: "Adapalene speeds up turnover and softens texture a little; sunscreen and not picking stop new scars — a cream cannot fill a deep pit",
+    prod: 'Differin Gel 0.1% (adapalene)', dose: 'Night · 2–3 times a week to start',
+    how: ['A thin layer over dry skin at night, 2–3 times a week to start', 'Moisturize first if it stings; sunscreen SPF 50+ every morning', 'Wait 8–12 weeks — deep pits need a dermatologist (laser, microneedling, subcision)'],
+    bans: ['Squeezing or picking at acne', 'AHA or BHA on the same night', 'Use while pregnant or breastfeeding'],
+    tip: 'A retinoid only softens the surface and helps prevent new scars. For ice-pick, boxcar or rolling scars, ask a dermatologist about laser, microneedling or subcision.',
+    am: ['Sunscreen SPF 50+'], pm: ['Adapalene (thin)']
+  }
+);
+
+EN_HOME_EXTRA['scar-pitted'] = [
+  'Sunscreen every morning — UV makes scars darker',
+  'Do not squeeze or pick at breakouts',
+  'Ask a dermatologist about laser, microneedling or subcision for deep pits'
+];
 EN_HOME_EXTRA['scar-raised'] = [
   'Keep it covered with silicone 12+ hours a day',
   'Do not pick or rub the scar',

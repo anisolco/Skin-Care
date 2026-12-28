@@ -4600,7 +4600,9 @@
     'cleansing-milk-makeprem': 1,
     'sun-drg-greenmild': 5, 'sun-avene-mineral': 5, 'sun-dermab-mild': 5, 'sun-cellfusion-laser': 5, 'sun-skin1004-waterfit': 5,
     'serum-medicube-pdrn': 3, 'serum-nanorecipe-panthenol': 3, 'serum-sidmool-ectoin': 3,
-    'body-mist-acnes': 3
+    'body-mist-acnes': 3,
+    /* 2026-12-28 EN scar care shop ids — silicone scar gel on step 5, adapalene on step 3 */
+    'siliconegel': 5, 'adapalene': 3
   };
 
   function comboShopStep(l) {
@@ -5560,8 +5562,8 @@
         badges: actBadges('nsaid', ['am', 'spot']), keys: ['nsaid'], prods: ['otc:' + comboOtcId('nsaid')] });
     }
     if (hasAct('azelaic')) {
-      step3Lines.push({ combo: comboPick('아젤라산 20% (얇게)', 'Azelaic acid 20% (thin layer)'),
-        why: comboPick('염증성 여드름과 붉은기를 함께 케어해요', 'Treats inflammatory acne and redness together'),
+      step3Lines.push({ combo: comboPick('아젤라산 20% (얇게)', 'Azelaic acid 10% (thin layer)'),
+        why: comboPick('염증성 여드름과 붉은기를 함께 케어해요', 'Treats inflammatory acne and redness together · 15–20% requires a prescription (Rx) in the US'),
         eff: comboPick('염증성 여드름·붉은기 케어', 'Inflammatory acne · redness'),
         badges: actBadges('azelaic', ['both']), keys: ['azelaic'],
         prods: shopById('azelaic') ? ['azelaic'] : ['otc:' + comboOtcId('azelaic')] });

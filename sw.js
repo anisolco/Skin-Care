@@ -1,4 +1,4 @@
-/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261225h 최종 (2026-12-25: 입술 · 립 고민 카테고리 5갈래 추가 — 건조·각질·갈라짐 / 수포·물집·포진 / 입꼬리 짓무름 / 포다이스반 / 자외선·착색·잔주름, 한·영) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
+/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261228a 최종 (2026-12-28: EN 자국·흉터 8성분 보강 — vitamin C·arbutin·niacinamide·azelaic 10% OTC/15–20% Rx·panthenol·adapalene·silicone gel·ceramide, EN 전용 pitted-scar 갈래, 아마존 링크 2종) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
    내용을 캐시하지 않고 그대로 네트워크로 넘긴다(항상 최신 성분 데이터를 보여 주기 위해).
    오프라인일 때만 짧은 안내 화면을 돌려준다. */
 self.addEventListener('install', event => {
