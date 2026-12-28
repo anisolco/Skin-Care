@@ -20,7 +20,7 @@ var ISG_UI = {
     tools: { reset: '선택 초기화', resetAria: '고른 고민 모두 초기화', home: '맨 앞으로', homeAria: '첫 화면으로' },
     summary: { am: '아침', pm: '저녁', part: '{name} {n}/{t}', done: '{name} 완료', all: '아침/저녁 완료', home: '홈케어 {n}/{t}' },
     /* 루틴을 부위별로 나눌 때의 칩 이름 (2026-12-10) */
-    part: { face: '얼굴', scalp: '두피', hair: '헤어', body: '바디', lip: '입술' },
+    part: { face: '얼굴', scalp: '두피', hair: '헤어', body: '바디', lip: '입술', daiso: '다이소' },
     /* 내 기록 탭 — 내 현재 고민 · 4개 영역 맞춤 케어 순서 (2026-12-10) */
     mycare: {
       title: '내 현재 고민',
@@ -31,7 +31,7 @@ var ISG_UI = {
       doneAria: '해결됨으로 지우기',
       toastDone: '해결됨으로 지웠어요',
       orderTitle: '나만의 케어 순서',
-      orderSub: '남은 고민 {n}개로 피부 · 입술 · 두피 · 헤어 · 바디 · 관리 순서를 다시 맞췄어요.',
+      orderSub: '남은 고민 {n}개로 피부 · 입술 · 다이소 · 두피 · 헤어 · 바디 · 관리 순서를 다시 맞췄어요.',
       am: '아침',
       pm: '저녁',
       avoid: '이건 피해요',

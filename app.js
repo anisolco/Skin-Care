@@ -24,7 +24,8 @@
       CONFLICTS = [], MIX_RULES = [], OINTMENTS = [], OINT_RULES = [], OINT_TIPS = [], REVIEW_NOTE = '', CARE = [],
       HYDRATION = [], BARRIER = [], BRIGHT = [], WRINKLE = [], EXFOL = [], SOOTHE = [], ANTIOX = [],
       BANS = [], PRODUCTS = [], ACT_WORDS = [], CONFLICT_WARN = [], SHOP_NOTE = '', NAVER_NOTE = '', SHOP_LINKS = [], COSMETIC_PICKS = [], COMPARE = [],
-      ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] }, BODY_WASH = null;
+      ROUTINE_BASE = { am: [], pm: [] }, SYNERGY = { title: '', groups: [] }, BODY_WASH = null,
+      DAISO = null;   /* 다이소 카테고리 (한국어판 전용 · 2026-12-28) — ko 자료에만 있습니다 */
   var actsOf = null, guessActs = null, homeOf = null, productById = null, resultById = null, stateById = null;
   var AMAZON_TAG = 'anisolskin-20';   /* 아마존 어소시에이츠 태그 */
 
@@ -241,6 +242,7 @@
     SHOP_LINKS = d.SHOP_LINKS; COSMETIC_PICKS = d.COSMETIC_PICKS || []; COMPARE = d.COMPARE || [];
     ROUTINE_BASE = d.ROUTINE_BASE; SYNERGY = d.SYNERGY || SYNERGY; CMP_INDEX = null;
     BODY_WASH = d.BODY_WASH || null;
+    DAISO = d.DAISO || null;
     actsOf = f.actsOf; guessActs = f.guessActs; homeOf = f.homeOf;
     productById = f.productById; resultById = f.resultById; stateById = f.stateById;
     refreshExposed();
@@ -260,6 +262,7 @@
     d.SYNERGY = SYNERGY;
     d.OINT_RULES = OINT_RULES; d.OINT_TIPS = OINT_TIPS; d.RED_FLAGS = RED_FLAGS;
     d.BODY_WASH = BODY_WASH;
+    d.DAISO = DAISO;
     d.stateById = stateById; d.resultById = resultById; d.homeOf = homeOf; d.guessActs = guessActs;
   }
 
@@ -3319,7 +3322,7 @@
      부위별 줄로 나눠 보여 줍니다. 한 부위만 골랐을 때는 예전처럼
      아침·저녁 두 줄 그대로입니다. */
 
-  var PART_KEYS = ['face', 'scalp', 'hair', 'body', 'lip'];
+  var PART_KEYS = ['face', 'scalp', 'hair', 'body', 'lip', 'daiso'];
 
   /* 목록에 없는 결과는 cat을 보고, 그것도 아니면 얼굴로 봅니다. */
   var PART_IDS = {
@@ -3330,7 +3333,9 @@
     body: ['kp-rough', 'kp-red', 'callus-thick', 'heel-crack', 'underarm-dark',
       'cellulite', 'stretch-red', 'stretch-white', 'foll-body', 'cd-hand', 'cd-metal', 'wash-body'],
     /* 2026-12-25 — 입술 · 립 고민 5갈래는 얼굴 5단계 루틴(세안~마무리) 밖의 별도 부위로 둡니다 */
-    lip: ['lip-dry-peel', 'lip-blister-herpes', 'lip-corner-cheilitis', 'lip-bumps-fordyce', 'lip-uv-tint-lines']
+    lip: ['lip-dry-peel', 'lip-blister-herpes', 'lip-corner-cheilitis', 'lip-bumps-fordyce', 'lip-uv-tint-lines'],
+    /* 2026-12-28 — 다이소 카테고리 8갈래(한국어판 전용)도 얼굴 5단계 루틴 밖의 별도 부위입니다 */
+    daiso: ['daiso-acne', 'daiso-tone', 'daiso-barrier', 'daiso-pore', 'daiso-soothe', 'daiso-sun', 'daiso-cleanser', 'daiso-exfol']
   };
 
   function partOf(r) {
@@ -3340,17 +3345,19 @@
     for (i = 0; i < PART_IDS.scalp.length; i++) if (PART_IDS.scalp[i] === r.id) return 'scalp';
     for (i = 0; i < PART_IDS.body.length; i++) if (PART_IDS.body[i] === r.id) return 'body';
     for (i = 0; i < PART_IDS.lip.length; i++) if (PART_IDS.lip[i] === r.id) return 'lip';
+    for (i = 0; i < PART_IDS.daiso.length; i++) if (PART_IDS.daiso[i] === r.id) return 'daiso';
     if (r.cat === 'hair') return 'hair';
     if (r.cat === 'scalp') return 'scalp';
     if (r.cat === 'body') return 'body';
     if (r.cat === 'lip') return 'lip';
+    if (r.cat === 'daiso') return 'daiso';
     return 'face';
   }
 
   function partLabel(key) {
     var P = UI.part || {};
     if (P[key]) return P[key];
-    return key === 'scalp' ? '두피' : key === 'hair' ? '헤어' : key === 'body' ? '바디' : '얼굴';
+    return key === 'scalp' ? '두피' : key === 'hair' ? '헤어' : key === 'body' ? '바디' : key === 'daiso' ? '다이소' : '얼굴';
   }
 
   /* 한 줄 안의 순서 — 세안 → 각질·수분 토너 → 수분 세럼·로션 → 보습 크림
@@ -3570,7 +3577,7 @@
     }
 
     /* ① 고른 고민의 단계를 부위별로 모읍니다 */
-    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, hair: { am: [], pm: [] }, body: { am: [], pm: [] }, lip: { am: [], pm: [] } };
+    var bucket = { face: { am: [], pm: [] }, scalp: { am: [], pm: [] }, hair: { am: [], pm: [] }, body: { am: [], pm: [] }, lip: { am: [], pm: [] }, daiso: { am: [], pm: [] } };
     var allAm = [], allPm = [];
     for (i = 0; i < list.length; i++) {
       var r = resultById(list[i].id);
@@ -3607,20 +3614,20 @@
         am: key === 'face' ? faceLine(true, amSteps, hint)
           : key === 'scalp' ? scalpLine(true, amSteps)
           : key === 'hair' ? scalpLine(true, amSteps)
-          : key === 'lip' ? orderSteps(amSteps) : bodyLine(true, amSteps),
+          : (key === 'lip' || key === 'daiso') ? orderSteps(amSteps) : bodyLine(true, amSteps),
         pm: key === 'face' ? faceLine(false, pmSteps, hint)
           : key === 'scalp' ? scalpLine(false, pmSteps)
           : key === 'hair' ? scalpLine(false, pmSteps, noWash)
-          : key === 'lip' ? orderSteps(pmSteps) : bodyLine(false, pmSteps)
+          : (key === 'lip' || key === 'daiso') ? orderSteps(pmSteps) : bodyLine(false, pmSteps)
       };
       parts.push(item);
       byKey[key] = item;
     }
 
     /* ③ 기록·체크리스트가 쓰는 한 줄 — 아침은 얼굴부터, 저녁은 머리 → 얼굴 → 몸 */
-    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'hair', 'body', 'lip'];
+    var amFlat = [], pmFlat = [], order = ['face', 'scalp', 'hair', 'body', 'lip', 'daiso'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) amFlat = amFlat.concat(byKey[order[i]].am);
-    order = ['scalp', 'hair', 'face', 'body', 'lip'];
+    order = ['scalp', 'hair', 'face', 'body', 'lip', 'daiso'];
     for (i = 0; i < order.length; i++) if (byKey[order[i]]) pmFlat = pmFlat.concat(byKey[order[i]].pm);
     if (!parts.length) {
       amFlat = ROUTINE_BASE.am.slice();
@@ -4074,7 +4081,9 @@
     out.push(barHtml());
     out.push('<h1 class="qh"><span class="qh-emoji" aria-hidden="true">' + esc(cat.emoji || '') + '</span>' +
       esc(cat.label) + '</h1>');
-    out.push('<p class="qsub">' + esc(FLOW.steps.q1.sub) + '</p>');
+    out.push('<p class="qsub">' + esc(cat.sub || FLOW.steps.q1.sub) + '</p>');
+    /* 카테고리 상단 안내 — 다이소 카테고리처럼 별도 고지가 필요한 곳에 한 줄 (2026-12-28) */
+    if (cat.note) out.push('<p class="cat-note">' + esc(cat.note) + '</p>');
     out.push(pickRowsHtml(catOptions(cat)));
     out.push('</div>');
     out.push(q1CtaHtml());
@@ -4365,7 +4374,96 @@
     return out.join('');
   }
 
+  /* ---------------- 다이소 카테고리 (한국어판 전용 · 2026-12-28) ----------------
+     다이소는 공식 제휴(수수료) 프로그램이 없어 수수료 없는 다이소몰 공식 상품 링크로만 연결합니다.
+     제품·가격·재고는 2026-12-28 다이소몰 확인 기준이고, 자료는 data.js ko 전용 `DAISO`에만 있습니다.
+     카드에는 기존 제품 카드 관례대로 제품명·용량·가격(10ml·10g·1매당 단가)·핵심 성분·어떤 고민에·
+     사용법·주의점을 담고, 링크는 일반 링크(rel="noopener", 제휴 아님)로 엽니다. */
+  function daisoGroup(r) {
+    if (!DAISO || !DAISO.groups || !r) return null;
+    for (var i = 0; i < DAISO.groups.length; i++) if (DAISO.groups[i].id === r.id) return DAISO.groups[i];
+    return null;
+  }
+
+  function daisoUnit(p) {
+    if (!p) return '';
+    var price = Number(p.price) || 0;
+    if (!price) return '';
+    if (p.sizeVal && (p.su === 'ml' || p.su === 'g')) {
+      var v = Number(p.sizeVal) || 0;
+      if (v) return '10' + p.su + '당 약 ' + won(Math.round(price / v * 10));
+    }
+    if (p.pk && p.pu) {
+      var c = Number(p.pk) || 0;
+      if (c) return '1' + p.pu + '당 약 ' + won(Math.round(price / c));
+    }
+    return '';
+  }
+
+  function daisoShopUrl(p) {
+    if (!p) return '';
+    if (p.url) return p.url;
+    return p.pdNo ? ('https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=' + encodeURIComponent(p.pdNo)) : '';
+  }
+
+  function daisoCardHtml(p) {
+    if (!p) return '';
+    var unit = daisoUnit(p), url = daisoShopUrl(p);
+    var facts = [
+      ['핵심 성분', p.ing, ''],
+      ['어떤 고민에', p.use, ''],
+      ['이렇게', p.how, ''],
+      ['주의', p.caution, ' ds-warn']
+    ].map(function (row) {
+      if (!row[1]) return '';
+      return '<div class="ds-fact' + row[2] + '"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('');
+    return '<article class="ds-card">' +
+      '<div class="ds-top"><span class="ds-brand">' + esc(p.brand || '다이소') + '</span>' +
+      '<span class="ds-size">' + esc(p.size || '') + '</span></div>' +
+      '<h3 class="ds-name">' + esc(p.name) + '</h3>' +
+      '<p class="ds-price"><b>' + won(p.price) + '</b>' +
+      (unit ? '<span class="ds-unit">' + esc(unit) + '</span>' : '') +
+      (p.rating ? '<span class="ds-rate">★ ' + esc(p.rating) + ' (' + numFmt(p.reviews || 0) + ')</span>' : '') +
+      '</p>' +
+      '<dl class="ds-facts">' + facts + '</dl>' +
+      (p.note ? '<p class="ds-note-line">' + esc(p.note) + '</p>' : '') +
+      (url ? '<a class="ds-go" href="' + esc(url) + '" target="_blank" rel="noopener"' +
+        ' title="다이소몰 품번 ' + esc(p.pdNo || '') + ' · 2026-12-28 확인"' +
+        ' aria-label="' + esc((p.brand || '') + ' ' + p.name + ' 다이소몰에서 보기') + '">' +
+        '<span>다이소몰에서 보기</span><b>' + won(p.price) + ' →</b></a>' : '') +
+      '</article>';
+  }
+
+  function daisoResultHtml(r) {
+    var g = daisoGroup(r);
+    if (!g) return '';
+    var prods = g.products || [];
+    var cards = prods.map(daisoCardHtml).join('');
+    var how = (g.how || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var bans = (g.bans || []).map(function (x) { return '<span class="tag-x">' + esc(x) + '</span>'; }).join('');
+    return '<section class="rx ds-rx" aria-label="' + esc(r.name) + ' 추천">' +
+      rxHead(r) +
+      '<p class="ds-notice">' + esc(DAISO.note) + '</p>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>1</i>다이소 추천 제품 ' + prods.length + '종' +(g.lead ? ' · ' + esc(g.lead) : '') + '</div>' +
+      '<div class="ds-list">' + cards + '</div>' +
+      '</div>' +
+      '<div class="rx-item">' +
+      '<div class="rx-k"><i>2</i>이렇게 쓰세요</div>' +
+      '<ul class="rx-how">' + how + '</ul>' +
+      (g.tip ? '<p class="rx-tip"><b>!</b>' + esc(g.tip) + '</p>' : '') +
+      '</div>' +
+      '<div class="rx-item banned">' +
+      '<div class="rx-k"><i>3</i>이건 피하세요</div>' +
+      '<div class="tags">' + bans + '</div>' +
+      '</div>' +
+      '</section>';
+  }
+
   function resultHtml(r) {
+    /* 2026-12-28 — 다이소 카테고리(한국어판 전용)는 전용 제품 카드로 */
+    if (r.kind === 'daiso' && DAISO) return daisoResultHtml(r);
     /* 2026-12-17 — 바디 건조함 · 바디워시는 네 영역 새 화면으로 */
     if (r.id === 'body-dry-wash' && BODY_WASH) return bodyWashResultHtml(r);
     if (r.kind === 'wash') return washResultHtml(r);
@@ -4413,18 +4511,48 @@
     var list = resolvedList();
     if (!list.length) return viewAsk();
     if (list.length === 1) return viewResultOne(list[0]);
+    /* 2026-12-28 — 다이소 카테고리(한국어판 전용)에서 고민을 2개 이상 골랐을 때:
+       복합 루틴 화면은 얼굴 5단계가 없으면 고민별 카드를 그러지 못해, 고민마다 다이소 제품 카드를 차례로 보여 줍니다. */
+    if (DAISO && list.every(function (x) { var rr = resultById(x.id); return rr && rr.kind === 'daiso'; })) return viewDaisoMix(list);
     return viewResultMix(list);
+  }
+
+  /* 다이소 고민 2개 이상 — 고민마다 제품 카드 4종이 붙은 결과 카드를 차례로 */
+  function viewDaisoMix(list) {
+    var out = [], i, r, ids = [];
+    for (i = 0; i < list.length; i++) ids.push(list[i].id);
+    out.push(mast());
+    out.push('<div class="quiz">');
+    out.push(barHtml());
+    out.push(doneCard('고른 고민에 맞춰 다이소 제품을 골랐어요'));
+    out.push('<h1 class="qh">다이소에서 이걸로 골라 보세요</h1>');
+    out.push('<p class="qsub">고른 고민 ' + list.length + '가지의 다이소 제품을 차례로 정리했어요 · 다이소몰에서 2026-12-28 현재 판매 중인 제품만 골랐어요.</p>');
+    out.push(answerChips('full'));
+    for (i = 0; i < list.length; i++) {
+      r = resultById(list[i].id);
+      if (!r) continue;
+      out.push(safetyTopHtml(r));
+      out.push(daisoResultHtml(r));
+    }
+    out.push(homeHtml(mixHome(list), '오늘 집에서 이렇게'));
+    out.push(homeBaseHtml('', false));
+    out.push(actsHtml(sameSet(S.saved, ids), ids));
+    out.push('</div>');
+    out.push(medNotice());
+    out.push(footNote(true));
+    return '<div class="view">' + out.join('') + '</div>';
   }
 
   function viewResultOne(item) {
     var r = resultById(item.id);
     if (!r) return viewAsk();
     var saved = sameSet(S.saved, [r.id]);
+    var isDs = r.kind === 'daiso' && !!DAISO;   /* 다이소 카테고리 (한국어판 전용 · 2026-12-28) */
     var out = [];
     out.push(mast());
     out.push('<div class="quiz">');
     out.push(barHtml());
-    out.push(doneCard());
+    out.push(doneCard(isDs ? '고른 고민에 맞춰 다이소 제품을 골랐어요' : ''));
     var isWash = r.kind === 'wash';
     var isToner = r.kind === 'toner';
     var isCos = r.kind === 'cosmetics';
@@ -4439,14 +4567,17 @@
     var isInner = r.kind === 'inner';
     var isIng = isHyd || isBar || isBri || isWr || isEx || isSo || isAo;
     var isBW = !!BODY_WASH && r.id === 'body-dry-wash';
-    out.push('<h1 class="qh">' + (isInner ? '이너뷰티는 이렇게 챙기세요'
+    out.push('<h1 class="qh">' + (isDs ? '다이소에서 이걸로 골라 보세요'
+      : isInner ? '이너뷰티는 이렇게 챙기세요'
       : isCos ? '화장품은 이렇게 고르세요'
       : isWash ? '세안제는 이렇게 고르세요'
       : isToner ? '토너는 이렇게 고르세요'
       : isEye ? '눈가는 이렇게 케어하세요'
       : isBW ? BODY_WASH.head
       : isIng ? '이 성분을 이렇게 쓰세요' : '이 조합으로 바르세요') + '</h1>');
-    out.push('<p class="qsub">' + (isInner
+    out.push('<p class="qsub">' + (isDs
+      ? '다이소몰에서 2026-12-28 현재 판매 중인 제품만 골랐어요 · 가격·재고는 달라질 수 있어요.'
+      : isInner
       ? '먹는 보조 · 식후 복용 · 과다 복용 주의'
       : isCos ? '릴스에서 고른 제품 · 바르는 법 · 피할 것을 한 장에 정리했어요.'
       : isWash ? '지금 피부 상태에 맞춘 제형 · 성분 · 피할 것 · 세안 팁이에요.'
@@ -4468,8 +4599,9 @@
     if (routineHtml) out.push(orderSaveHtml([item]));
     if (routineHtml) out.push(routineHtml);
     out.push(resultHtml(r));
-    /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다 */
-    var homeShop = !noShopScreen(r);
+    /* 약국 연고·병원 안내 화면에는 생활템 링크를 붙이지 않습니다.
+       다이소 카테고리(한국어판 전용)에는 쿠팡 등 다른 제휴 상품이 섞이지 않도록 생활템 링크를 붙이지 않습니다. */
+    var homeShop = !noShopScreen(r) && !isDs;
     /* 바디 건조함 · 바디워시는 ④ 성분 비교 제품 안에서 가격을 비교하므로
        화면 아래 대표 상품 블록을 또 붙이지 않습니다 (2026-12-17). */
     var selfCompare = (r.id === 'body-dry-wash' && BODY_WASH);
@@ -5966,6 +6098,17 @@
        고민마다의 핵심 정보(고민 라벨·추천 성분/연고·대표 제품·3제품 비교·충돌 경고·사용법)는
        위 5단계 루틴의 알맞은 단계 안(comboStepPicksHtml)으로 옮겼습니다.
        아침·저녁 루틴은 2026-12-17 사용자 요청대로 그리지 않습니다. */
+
+    /* 2026-12-28 — 복합 고민 중 다이소 카테고리(한국어판 전용) 결과가 섞여 있으면 다이소 제품 카드를 따로 붙입니다 */
+    if (DAISO) {
+      for (var di = 0; di < list.length; di++) {
+        var dr = resultById(list[di].id);
+        if (dr && dr.kind === 'daiso') {
+          out.push(safetyTopHtml(dr));
+          out.push(daisoResultHtml(dr));
+        }
+      }
+    }
 
     /* ④ 충돌 주의 — 루틴 아래에 둡니다 */
     out.push(warnBadgeHtml(list));
@@ -7916,7 +8059,7 @@
     /* 머릿결 고민(hair-*)은 헤어 영역 — 두피와 따로 세어 케어 순서를 나눕니다 */
     if (/^hair-/.test(r.id) || r.cat === 'hair') return 'hair';
     var p = partOf(r);
-    return p === 'scalp' ? 'scalp' : p === 'hair' ? 'hair' : p === 'body' ? 'body' : p === 'lip' ? 'lip' : 'skin';
+    return p === 'scalp' ? 'scalp' : p === 'hair' ? 'hair' : p === 'body' ? 'body' : p === 'lip' ? 'lip' : p === 'daiso' ? 'daiso' : 'skin';
   }
 
   function areaMeta(id) {
@@ -8085,7 +8228,7 @@
 
   function careOrderHtml() {
     var items = mycLoad(), ids = [], by = {}, live = [], i;
-    var AREAS = ['skin', 'lip', 'scalp', 'hair', 'body', 'care'];
+    var AREAS = ['skin', 'lip', 'daiso', 'scalp', 'hair', 'body', 'care'];
     for (i = 0; i < AREAS.length; i++) by[AREAS[i]] = [];
     for (i = 0; i < items.length; i++) {
       var id = items[i].r[0];
