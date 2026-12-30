@@ -313,10 +313,10 @@
   var FONT_KEY = 'sg_font';
   var THEME_KEY = 'sg_theme';
   var FONT_LEVELS = ['md', 'lg', 'xl'];
-  var THEME_LEVELS = ['pink', 'cream', 'sage', 'dark'];
+  var THEME_LEVELS = ['kitsch', 'cream', 'sage', 'dark'];
   var VIEW_FONT = 'md';
   var VIEW_THEME = '';
-  var THEME_PAPER = { pink: '#FAF3F0', cream: '#FBF8F2', sage: '#F4F6F1', dark: '#241C20' };
+  var THEME_PAPER = { kitsch: '#FBF6EB', cream: '#FBF8F2', sage: '#F4F6F1', dark: '#1B1512' };
 
   function readPref(key, allowed) {
     var v = null;
@@ -332,7 +332,7 @@
 
   /* 화면에 실제로 적용 중인 테마 — 저장 값이 없으면 기기 설정을 따릅니다 */
   function shownTheme() {
-    return VIEW_THEME || (systemDark() ? 'dark' : 'pink');
+    return VIEW_THEME || (systemDark() ? 'dark' : 'kitsch');
   }
 
   function applyView() {
@@ -389,7 +389,7 @@
       var on = shownTheme() === val;
       return '<button type="button" class="vp-theme' + (on ? ' on' : '') + '" data-act="theme" data-val="' + val +
         '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<i class="th-dot ' + (val === 'pink' ? '' : val) + '" aria-hidden="true"></i>' +
+        '<i class="th-dot ' + (val === 'kitsch' ? '' : val) + '" aria-hidden="true"></i>' +
         '<span>' + label + '</span></button>';
     }
     return '<div class="vpanel-wrap">' +
@@ -401,7 +401,7 @@
       '<div class="vp-fs">' + fsBtn('md', '보통', 'vp-a-md') + fsBtn('lg', '크게', 'vp-a-lg') +
       fsBtn('xl', '아주 크게', 'vp-a-xl') + '</div>' +
       '<p class="vpanel-k">컬러 테마</p>' +
-      '<div class="vp-th">' + thBtn('pink', '빈티지 핑크') + thBtn('cream', '크림 화이트') +
+      '<div class="vp-th">' + thBtn('kitsch', '에디토리얼 키치') + thBtn('cream', '크림 화이트') +
       thBtn('sage', '세이지 그린') + thBtn('dark', '다크 모드') + '</div>' +
       '<p class="vpanel-note">고른 설정은 이 기기에 저장돼요.</p>' +
       '</div></div>';
@@ -1203,19 +1203,19 @@
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
   var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
 
-  /* 픽셀 캐릭터 (ANISOL) — 헤더·시작 카드·완료 배너 */
+  /* 대표 로고 (ANISOL SKIN) — 헤더·시작 카드·완료 배너 (2026-12-30 볼드 산세리프 크림 스미어) */
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="silver-heart.jpg?v=20261210y" alt="픽셀 캐릭터" decoding="async"></span>';
+      '<img src="logo-anisol-skin.png?v=20261230b" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
-  /* 헤더 아이콘 — 거울 프레임 바깥 장식을 걷어내고 안쪽 얼굴·상반신만 확대한 크롭.
-     시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 거울 프레임 전체(silver-heart.jpg)를 그대로 씁니다. */
+  /* 헤더 아이콘 — 크림 스미어만 꽉 차게 자른 크롭(logo-anisol-skin-mark.png).
+     시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 로고 전체(full / 크롭)를 그대로 씁니다. */
   function headIcon() {
     return '<span class="mascot xs">' +
-      '<img src="silver-heart-head.jpg?v=20261210z" alt="픽셀 캐릭터" decoding="async"></span>';
+      '<img src="logo-anisol-skin-mark.png?v=20261230b" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
 

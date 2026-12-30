@@ -1,4 +1,4 @@
-/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261230a 최종 (2026-12-30: 바로가기 딥링크 — ?cmp=<COMPARE 키> · ?item=<제품·성분 id/브랜드명> · ?asin=<아마존 ASIN> 으로 앱을 열자마자 그 성분·제품 비교 카드를 펼치고 지목한 제품을 강조, 한·영 공통, 파라미터가 없거나 모르는 값이면 기존 홈 그대로) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
+/* ANISOL SKIN GUIDE 웹앱 서비스 워커 — 배포 버전 20261230b 최종 (2026-12-30: 1안 · 에디토리얼 키치 테마 + ANISOL SKIN 볼드 산세리프 크림 스미어 새 로고·아이콘·OG 이미지 전면 적용, 바로가기 딥링크 ?cmp= · ?item= · ?asin= 유지) — 앱 설치·스토어 패키징에 필요한 최소 통과(fetch) 워커.
    내용을 캐시하지 않고 그대로 네트워크로 넘긴다(항상 최신 성분 데이터를 보여 주기 위해).
    오프라인일 때만 짧은 안내 화면을 돌려준다. */
 self.addEventListener('install', event => {
@@ -22,10 +22,10 @@ self.addEventListener('fetch', event => {
       req.mode === 'navigate'
         ? new Response(
             '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-            '<title>ISOL SKIN GUIDE</title>' +
-            '<div style="font:16px/1.6 system-ui,sans-serif;padding:28px;color:#2b2b2b;background:#F7F5F1">' +
+            '<title>ANISOL SKIN GUIDE</title>' +
+            '<div style="font:16px/1.6 system-ui,sans-serif;padding:28px;color:#2A211F;background:#FBF6EB">' +
             '<h1 style="font-size:19px">인터넷 연결을 확인해 주세요</h1>' +
-            '<p>ISOL SKIN GUIDE는 성분·제품 정보를 항상 최신으로 불러옵니다. 연결된 뒤 다시 열어 주세요.</p>' +
+            '<p>ANISOL SKIN GUIDE는 성분·제품 정보를 항상 최신으로 불러옵니다. 연결된 뒤 다시 열어 주세요.</p>' +
             '</div>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           )

@@ -3,50 +3,63 @@
    플랫한 종이 카드 + 비리디안 2px 하드 엣지/베벨 + 픽셀 캐릭터(ANISOL). */
 
 :root {
-  /* 팔레트 (원색) */
-  --shell: #FAF3F0;
-  --stone: #EBD9D4;
-  --sky: #F6E2E5;
-  --honey: #F1E3D3;
-  --viridian: #4B3238;
-
-  /* 표면 */
-  --paper: var(--shell);
-  --surface: #FFFDFC;
-  --ink: var(--viridian);
-  --muted: #7A6167;
-  --line: var(--stone);
-  --line-soft: #F6E9E6;
-  --line-strong: #DEBFBD;
+  /* 팔레트 — 1안 · 에디토리얼 키치 (2026-12-30 사용자 확정)
+     빈티지 크림 종이 + 2px 하드 엣지·3px 오프셋 하드 섀도우, 버터 옐로우 형광펜,
+     토마토 레드 · 코발트 블루 · 라벤더 포인트. 본문 카드·성분표는 깨끗한 흰 종이. */
+  --paper: #FBF6EB;
+  --surface: #FFFDF7;
+  --ink: #2A211F;
+  --muted: #6B5B54;
+  --line: #E6D8BC;
+  --line-soft: #EFE5CF;
+  --line-strong: #D6C29B;
   /* 포인트 */
-  --accent: #A8606F;
-  --accent-soft: var(--sky);
-  --accent-wash: var(--honey);
-  --accent-line: #E3C0C4;
-  --honey-line: #E2CCB6;
+  --accent: #D94436;
+  --accent-soft: #FBE3D8;
+  --accent-wash: #FCEFC6;
+  --accent-line: #E7A095;
+  --honey-line: #E2C87F;
   --chrome-hi: #FFFFFF;
-  --chrome: var(--sky);
-  --chrome-lo: #9A6E78;
-  --edge: var(--line-strong);
-  --bevel: var(--stone);
-  --holo: rgba(246, 226, 229, 0.55);
-  /* 경고 — 웜 테라코타 */
-  --red: #A8493C;
-  --red-soft: #F8E9E3;
-  --red-line: #E6C0B4;
-  --amber: #8A6B33;
-  --amber-soft: var(--honey);
-  --grain: rgba(75, 50, 56, 0.05);
-  --shadow: 0 1px 2px rgba(75, 50, 56, 0.04), 0 10px 24px rgba(75, 50, 56, 0.06);
-  --rx-bg: #FFFDFC;
-  --bar: rgba(250, 243, 240, 0.94);
-  --on-accent: #FFFFFF;
-  --cta-fade: rgba(250, 243, 240, 0.97);
-  --cta-fade-0: rgba(250, 243, 240, 0);
-  --on-red: #FFFFFF;
+  --chrome: #F4D35E;
+  --chrome-lo: #9A7B33;
+  --edge: #D6C29B;
+  --bevel: #E6D8BC;
+  --holo: rgba(244, 211, 94, 0.26);
+  /* 경고 — 토마토 레드 계열 */
+  --red: #C43A2C;
+  --red-soft: #FBE3D8;
+  --red-line: #E7A095;
+  --amber: #8A6218;
+  --amber-soft: #FCEFC6;
+  --grain: rgba(42, 33, 31, 0.05);
+  --shadow: 3px 3px 0 #2A211F;
+  --rx-bg: #FFFDF7;
+  --bar: rgba(251, 246, 235, 0.97);
+  --on-accent: #FFFDF7;
+  --cta-fade: rgba(251, 246, 235, 0.97);
+  --cta-fade-0: rgba(251, 246, 235, 0);
+  --on-red: #FFFDF7;
   --cta-hi: #FFFFFF;
-  --cta-lo: var(--stone);
-  --cta-ink: var(--viridian);
+  --cta-lo: #E6D8BC;
+  --cta-ink: #2A211F;
+
+  /* 에디토리얼 키치 전용 토큰 — 라이트·다크·크림·세이지 테마마다 바꿔 끼웁니다 */
+  --hl: #F4D35E;                     /* 핵심 제목 형광펜 — 버터 옐로우 */
+  --cobalt: #2F5EA8;                 /* 코발트 블루 — 라벨·링크 */
+  --lav: #E4DBF5;                    /* 라벤더 — 태그·이모지 원 */
+  --hard-line: #2A211F;              /* 2px 하드 테두리 색 */
+  --hard-shadow: #2A211F;            /* 3px 3px 0 오프셋 하드 섀도우 색 */
+  --butter: #F4D35E;                 /* 버터 칩·스티커 바탕 (다크에서도 그대로) */
+  --on-butter: #2A211F;              /* 버터 위 잉크 글자 */
+  --stitch: rgba(42, 33, 31, 0.42);  /* 헤더 아래 스티치 점선 */
+  --stitch-soft: rgba(42, 33, 31, 0.26);
+  --edge-soft: rgba(42, 33, 31, 0.55);
+  --dot: rgba(42, 33, 31, 0.085);    /* 배경 14px 미세 도트 결 */
+  --glow: rgba(244, 211, 94, 0.22);  /* 위쪽 은은한 버터 광택 */
+  --checker: #2A211F;                /* 하단 네비 미니 체커보드 */
+  --prog-off: #EADCC0;               /* 진행 막대 빈 칸 */
+  --on-tomato: #FFFDF7;              /* 토마토 바탕 위 글자 */
+
   --mono: "JetBrains Mono", "Pretendard", monospace;
   --pixel: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
   --round: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
@@ -62,40 +75,54 @@ html[data-fs="xl"] { --fs: 1.26; }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #241C20;
-    --surface: #2E2429;
-    --ink: var(--shell);
-    --muted: #BDA6AB;
-    --line: #3E3036;
-    --line-soft: #362A30;
-    --line-strong: #4E3B42;
-    --accent: #E2A7B3;
-    --accent-soft: #3C2B31;
-    --accent-wash: #3B2A2E;
-    --accent-line: #4E3940;
-    --honey-line: #4E3F38;
-    --chrome-hi: #45343B;
-    --chrome: #4E3A41;
-    --chrome-lo: #CBAFB5;
-    --edge: #57424A;
-    --bevel: #1A1316;
-    --holo: rgba(226, 167, 179, 0.10);
-    --red: #E09280;
-    --red-soft: #3A2620;
-    --red-line: #5E3A31;
-    --amber: #D6C27F;
-    --amber-soft: #3A3226;
-    --grain: rgba(247, 237, 234, 0.03);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.34);
-    --rx-bg: #2E2429;
-    --bar: rgba(36, 28, 32, 0.94);
-    --on-accent: #2A1B20;
-    --cta-fade: rgba(36, 28, 32, 0.97);
-    --cta-fade-0: rgba(36, 28, 32, 0);
-    --on-red: #2A1712;
-    --cta-hi: #2E2429;
-    --cta-lo: #241C20;
-    --cta-ink: var(--shell);
+    --paper: #1B1512;
+    --surface: #241D19;
+    --ink: #F5ECDF;
+    --muted: #C2B1A1;
+    --line: #40342D;
+    --line-soft: #322924;
+    --line-strong: #57473D;
+    --accent: #F26A57;
+    --accent-soft: #3B2520;
+    --accent-wash: #3A3020;
+    --accent-line: #6B3B32;
+    --honey-line: #5A4B2C;
+    --chrome-hi: #6E5524;
+    --chrome: #6E5524;
+    --chrome-lo: #E3C679;
+    --edge: #57473D;
+    --bevel: #120D0B;
+    --holo: rgba(244, 211, 94, 0.10);
+    --red: #F47C68;
+    --red-soft: #3B211C;
+    --red-line: #6B3A30;
+    --amber: #E5C675;
+    --amber-soft: #3B3020;
+    --grain: rgba(245, 236, 223, 0.03);
+    --shadow: 3px 3px 0 #060403;
+    --rx-bg: #241D19;
+    --bar: rgba(27, 21, 18, 0.97);
+    --on-accent: #1B100D;
+    --cta-fade: rgba(27, 21, 18, 0.97);
+    --cta-fade-0: rgba(27, 21, 18, 0);
+    --on-red: #1B100D;
+    --cta-hi: #2A211D;
+    --cta-lo: #1B1512;
+    --cta-ink: #F5ECDF;
+
+    --hl: rgba(244, 211, 94, 0.30);
+    --cobalt: #9DBEF2;
+    --lav: #3B3457;
+    --hard-line: #E6D7BF;
+    --hard-shadow: #060403;
+    --stitch: rgba(245, 236, 223, 0.34);
+    --stitch-soft: rgba(245, 236, 223, 0.24);
+    --edge-soft: rgba(245, 236, 223, 0.45);
+    --dot: rgba(245, 236, 223, 0.055);
+    --glow: rgba(244, 211, 94, 0.10);
+    --checker: #E6D7BF;
+    --prog-off: #4A3C32;
+    --on-tomato: #1B100D;
   }
 }
 
@@ -106,11 +133,11 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--paper);
-  /* 실버 픽셀 모눈 + 위쪽 은은한 크롬 광택 */
+  /* 빈티지 크림 종이 + 14px 미세 도트 결 + 위쪽 은은한 버터 광택 */
   background-image:
-    radial-gradient(120% 55% at 50% -12%, var(--holo), transparent 72%),
-    linear-gradient(180deg, var(--paper) 0%, var(--paper) 100%);
-  background-size: 100% 100%, 100% 100%;
+    radial-gradient(var(--dot) 1px, transparent 1.25px),
+    radial-gradient(120% 50% at 50% -10%, var(--glow), transparent 70%);
+  background-size: 14px 14px, 100% 100%;
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--read);
@@ -5138,42 +5165,55 @@ html[lang="en"] .os-row { font-size: calc(11.5px * var(--fs)); }
    html[data-theme] 이 붙으면 기기 다크 모드보다 사용자가 고른 테마가 먼저입니다.
    data-theme 이 없으면 예전 그대로 기기 설정을 따릅니다(빈티지 핑크 · 다크 자동). */
 
-/* ① 빈티지 핑크 — 지금 디자인 그대로 (기본값) */
-html[data-theme="pink"] {
-  --paper: #FAF3F0;
-  --surface: #FFFDFC;
-  --ink: #4B3238;
-  --muted: #7A6167;
-  --line: #EBD9D4;
-  --line-soft: #F6E9E6;
-  --line-strong: #DEBFBD;
-  --accent: #A8606F;
-  --accent-soft: #F6E2E5;
-  --accent-wash: #F1E3D3;
-  --accent-line: #E3C0C4;
-  --honey-line: #E2CCB6;
+/* ① 에디토리얼 키치 — 기본 라이트 테마 (기기 다크 모드에서도 이 테마를 고르면 라이트로 고정) */
+html[data-theme="kitsch"] {
+  --paper: #FBF6EB;
+  --surface: #FFFDF7;
+  --ink: #2A211F;
+  --muted: #6B5B54;
+  --line: #E6D8BC;
+  --line-soft: #EFE5CF;
+  --line-strong: #D6C29B;
+  --accent: #D94436;
+  --accent-soft: #FBE3D8;
+  --accent-wash: #FCEFC6;
+  --accent-line: #E7A095;
+  --honey-line: #E2C87F;
   --chrome-hi: #FFFFFF;
-  --chrome: #F6E2E5;
-  --chrome-lo: #9A6E78;
-  --edge: #DEBFBD;
-  --bevel: #EBD9D4;
-  --holo: rgba(246, 226, 229, 0.55);
-  --red: #A8493C;
-  --red-soft: #F8E9E3;
-  --red-line: #E6C0B4;
-  --amber: #8A6B33;
-  --amber-soft: #F1E3D3;
-  --grain: rgba(75, 50, 56, 0.05);
-  --shadow: 0 1px 2px rgba(75, 50, 56, 0.04), 0 10px 24px rgba(75, 50, 56, 0.06);
-  --rx-bg: #FFFDFC;
-  --bar: rgba(250, 243, 240, 0.94);
-  --on-accent: #FFFFFF;
-  --cta-fade: rgba(250, 243, 240, 0.97);
-  --cta-fade-0: rgba(250, 243, 240, 0);
-  --on-red: #FFFFFF;
+  --chrome: #F4D35E;
+  --chrome-lo: #9A7B33;
+  --edge: #D6C29B;
+  --bevel: #E6D8BC;
+  --holo: rgba(244, 211, 94, 0.26);
+  --red: #C43A2C;
+  --red-soft: #FBE3D8;
+  --red-line: #E7A095;
+  --amber: #8A6218;
+  --amber-soft: #FCEFC6;
+  --grain: rgba(42, 33, 31, 0.05);
+  --shadow: 3px 3px 0 #2A211F;
+  --rx-bg: #FFFDF7;
+  --bar: rgba(251, 246, 235, 0.97);
+  --on-accent: #FFFDF7;
+  --cta-fade: rgba(251, 246, 235, 0.97);
+  --cta-fade-0: rgba(251, 246, 235, 0);
+  --on-red: #FFFDF7;
   --cta-hi: #FFFFFF;
-  --cta-lo: #EBD9D4;
-  --cta-ink: #4B3238;
+  --cta-lo: #E6D8BC;
+  --cta-ink: #2A211F;
+  --hl: #F4D35E;
+  --cobalt: #2F5EA8;
+  --lav: #E4DBF5;
+  --hard-line: #2A211F;
+  --hard-shadow: #2A211F;
+  --stitch: rgba(42, 33, 31, 0.42);
+  --stitch-soft: rgba(42, 33, 31, 0.26);
+  --edge-soft: rgba(42, 33, 31, 0.55);
+  --dot: rgba(42, 33, 31, 0.085);
+  --glow: rgba(244, 211, 94, 0.22);
+  --checker: #2A211F;
+  --prog-off: #EADCC0;
+  --on-tomato: #FFFDF7;
 }
 
 /* ② 크림 화이트 — 따뜻한 아이보리 미니멀 */
@@ -5202,7 +5242,7 @@ html[data-theme="cream"] {
   --amber: #8A6B33;
   --amber-soft: #F5EBD8;
   --grain: rgba(58, 49, 41, 0.05);
-  --shadow: 0 1px 2px rgba(58, 49, 41, 0.04), 0 10px 24px rgba(58, 49, 41, 0.06);
+  --shadow: 3px 3px 0 #3A3129;
   --rx-bg: #FFFDFB;
   --bar: rgba(251, 248, 242, 0.94);
   --on-accent: #FFFFFF;
@@ -5212,6 +5252,16 @@ html[data-theme="cream"] {
   --cta-hi: #FFFFFF;
   --cta-lo: #E9E1D4;
   --cta-ink: #3A3129;
+  --hard-line: #3A3129;
+  --hard-shadow: #3A3129;
+  --stitch: rgba(58, 49, 41, 0.40);
+  --stitch-soft: rgba(58, 49, 41, 0.24);
+  --edge-soft: rgba(58, 49, 41, 0.55);
+  --dot: rgba(58, 49, 41, 0.07);
+  --glow: rgba(244, 211, 94, 0.18);
+  --checker: #3A3129;
+  --prog-off: #E9E1D4;
+  --on-tomato: #FFFDFB;
 }
 
 /* ③ 세이지 그린 — 차분한 세이지 + 따뜻한 뉴트럴 */
@@ -5240,7 +5290,7 @@ html[data-theme="sage"] {
   --amber: #7E6A2F;
   --amber-soft: #EFF0DA;
   --grain: rgba(42, 58, 49, 0.05);
-  --shadow: 0 1px 2px rgba(42, 58, 49, 0.04), 0 10px 24px rgba(42, 58, 49, 0.06);
+  --shadow: 3px 3px 0 #2A3A31;
   --rx-bg: #FCFDFA;
   --bar: rgba(244, 246, 241, 0.94);
   --on-accent: #FFFFFF;
@@ -5250,44 +5300,67 @@ html[data-theme="sage"] {
   --cta-hi: #FFFFFF;
   --cta-lo: #DDE5D7;
   --cta-ink: #2A3A31;
+  --hard-line: #2A3A31;
+  --hard-shadow: #2A3A31;
+  --stitch: rgba(42, 58, 49, 0.40);
+  --stitch-soft: rgba(42, 58, 49, 0.24);
+  --edge-soft: rgba(42, 58, 49, 0.55);
+  --dot: rgba(42, 58, 49, 0.07);
+  --glow: rgba(244, 211, 94, 0.16);
+  --checker: #2A3A31;
+  --prog-off: #DDE5D7;
+  --on-tomato: #FCFDFA;
 }
 
 /* ④ 다크 모드 — 기기 설정과 상관없이 이 테마로 고정 */
 html[data-theme="dark"] {
-  --paper: #241C20;
-  --surface: #2E2429;
-  --ink: #FAF3F0;
-  --muted: #BDA6AB;
-  --line: #3E3036;
-  --line-soft: #362A30;
-  --line-strong: #4E3B42;
-  --accent: #E2A7B3;
-  --accent-soft: #3C2B31;
-  --accent-wash: #3B2A2E;
-  --accent-line: #4E3940;
-  --honey-line: #4E3F38;
-  --chrome-hi: #45343B;
-  --chrome: #4E3A41;
-  --chrome-lo: #CBAFB5;
-  --edge: #57424A;
-  --bevel: #1A1316;
-  --holo: rgba(226, 167, 179, 0.10);
-  --red: #E09280;
-  --red-soft: #3A2620;
-  --red-line: #5E3A31;
-  --amber: #D6C27F;
-  --amber-soft: #3A3226;
-  --grain: rgba(247, 237, 234, 0.03);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.34);
-  --rx-bg: #2E2429;
-  --bar: rgba(36, 28, 32, 0.94);
-  --on-accent: #2A1B20;
-  --cta-fade: rgba(36, 28, 32, 0.97);
-  --cta-fade-0: rgba(36, 28, 32, 0);
-  --on-red: #2A1712;
-  --cta-hi: #2E2429;
-  --cta-lo: #241C20;
-  --cta-ink: #FAF3F0;
+  --paper: #1B1512;
+  --surface: #241D19;
+  --ink: #F5ECDF;
+  --muted: #C2B1A1;
+  --line: #40342D;
+  --line-soft: #322924;
+  --line-strong: #57473D;
+  --accent: #F26A57;
+  --accent-soft: #3B2520;
+  --accent-wash: #3A3020;
+  --accent-line: #6B3B32;
+  --honey-line: #5A4B2C;
+  --chrome-hi: #6E5524;
+  --chrome: #6E5524;
+  --chrome-lo: #E3C679;
+  --edge: #57473D;
+  --bevel: #120D0B;
+  --holo: rgba(244, 211, 94, 0.10);
+  --red: #F47C68;
+  --red-soft: #3B211C;
+  --red-line: #6B3A30;
+  --amber: #E5C675;
+  --amber-soft: #3B3020;
+  --grain: rgba(245, 236, 223, 0.03);
+  --shadow: 3px 3px 0 #060403;
+  --rx-bg: #241D19;
+  --bar: rgba(27, 21, 18, 0.97);
+  --on-accent: #1B100D;
+  --cta-fade: rgba(27, 21, 18, 0.97);
+  --cta-fade-0: rgba(27, 21, 18, 0);
+  --on-red: #1B100D;
+  --cta-hi: #2A211D;
+  --cta-lo: #1B1512;
+  --cta-ink: #F5ECDF;
+  --hl: rgba(244, 211, 94, 0.30);
+  --cobalt: #9DBEF2;
+  --lav: #3B3457;
+  --hard-line: #E6D7BF;
+  --hard-shadow: #060403;
+  --stitch: rgba(245, 236, 223, 0.34);
+  --stitch-soft: rgba(245, 236, 223, 0.24);
+  --edge-soft: rgba(245, 236, 223, 0.45);
+  --dot: rgba(245, 236, 223, 0.055);
+  --glow: rgba(244, 211, 94, 0.10);
+  --checker: #E6D7BF;
+  --prog-off: #4A3C32;
+  --on-tomato: #1B100D;
 }
 
 /* ---------------- 맞춤 보기 버튼 (헤더 · EN 칩 옆) ---------------- */
@@ -5433,12 +5506,12 @@ html[data-theme="dark"] {
   flex: none;
   width: 16px; height: 16px;
   border-radius: 50%;
-  border: 2px solid #A8606F;
-  background: #FAF3F0;
+  border: 2px solid #2A211F;
+  background: #F4D35E;
 }
 .th-dot.cream { border-color: #7E5730; background: #FBF8F2; }
 .th-dot.sage { border-color: #46684C; background: #F4F6F1; }
-.th-dot.dark { border-color: #E2A7B3; background: #241C20; }
+.th-dot.dark { border-color: #E6D7BF; background: #1B1512; }
 
 .vpanel-note {
   margin: 11px 0 0;
@@ -5771,17 +5844,17 @@ html[data-theme="dark"] {
 
 /* ---- 2026-12-12 이너뷰티·도구 순위 카드 (사용자 요청) ---- */
 .rank-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.rank-card { border: 1px solid #eedfe2; border-radius: 14px; padding: 12px 12px 10px; background: #fffdfc; }
+.rank-card { border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 12px 12px 10px; background: var(--surface); }
 .rank-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.rank-name { font-weight: 700; font-size: 14px; color: #4a3a3d; }
+.rank-name { font-weight: 700; font-size: 14px; color: var(--ink); }
 .rank-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .2px; }
-.rank-chip.rank-1 { background: #A8606F; color: #fff; }
-.rank-chip.rank-2 { background: #f3dde1; color: #8d4c5a; }
-.rank-chip.rank-3 { background: #f7ecef; color: #9a7079; }
-.shop-good { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #6c5a5e; }
-.rank-why { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: #8a767b; }
-.rank-why b { color: #A8606F; margin-right: 2px; }
-.rank-list-tool .rank-card { background: #fcfaf9; }
+.rank-chip.rank-1 { background: var(--hard-line); color: var(--surface); }
+.rank-chip.rank-2 { background: var(--butter); color: var(--on-butter); }
+.rank-chip.rank-3 { background: var(--lav); color: var(--ink); }
+.shop-good { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.rank-why { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.rank-why b { color: var(--accent); margin-right: 2px; }
+.rank-list-tool .rank-card { background: var(--accent-wash); }
 
 /* ---------- 2026-12-12 안전·일관성 개선 ---------- */
 /* 결과 카드 맨 위 RED FLAG — 홍조·열감·가려움처럼 번질 수 있는 결과에만 */
@@ -6293,10 +6366,12 @@ html[lang="en"][data-fs="xl"] .tblcat-b b { font-size: calc(13px * var(--fs)); }
   line-height: 1.3;
   word-break: keep-all;
 }
-/* 빈티지 핑크는 accent-soft 위 accent 글자 대비가 3.7:1이라 배지 글자만 조금 진하게 (4.5:1 이상) */
-html[data-theme="pink"] .ingchip-role { color: #8C4857; }
+/* 토마토 레드(--accent #D94436)는 accent-soft 위에서 3.5:1이라 배지 글자만 조금 진하게 (4.5:1 이상) */
+html[data-theme="kitsch"] .ingchip-role { color: #B3352A; }
+html[data-theme="cream"] .ingchip-role { color: #7E5730; }
+html[data-theme="sage"] .ingchip-role { color: #3D5C43; }
 @media (prefers-color-scheme: light) {
-  html:not([data-theme]) .ingchip-role { color: #8C4857; }
+  html:not([data-theme]) .ingchip-role { color: #B3352A; }
 }
 .ingchip.on .ingchip-role { background: var(--surface); }
 
@@ -6566,8 +6641,8 @@ html[data-theme="pink"] .ingchip-role { color: #8C4857; }
   box-shadow: var(--shadow), 0 4px 14px rgba(0, 0, 0, .10);
 }
 .tblfab:active { background: var(--accent-soft); border-color: var(--accent); transform: translateY(1px); }
-html[data-theme="pink"] .tblfab,
-html:not([data-theme]) .tblfab { color: #8C4857; }
+html[data-theme="kitsch"] .tblfab,
+html:not([data-theme]) .tblfab { color: #B3352A; }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) .tblfab { color: var(--accent); }
 }
@@ -7009,8 +7084,8 @@ html:not([data-theme]) .tblfab { color: #8C4857; }
   letter-spacing: -.01em;
   color: var(--accent);
 }
-html[data-theme="pink"] .tblres-count,
-html:not([data-theme]) .tblres-count { color: #8C4857; }
+html[data-theme="kitsch"] .tblres-count,
+html:not([data-theme]) .tblres-count { color: #B3352A; }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) .tblres-count { color: var(--accent); }
 }
@@ -7369,9 +7444,9 @@ html:not([data-theme]) .tblres-count { color: #8C4857; }
   letter-spacing: .01em;
   white-space: nowrap;
 }
-.fit-rank.fit-1 { background: #A8606F; border-color: #A8606F; color: #FFFFFF; }
-.fit-rank.fit-2 { background: #F3DDE1; border-color: #F3DDE1; color: #8D4C5A; }
-.fit-rank.fit-3 { background: #F7ECEF; border-color: #F7ECEF; color: #9A7079; }
+.fit-rank.fit-1 { background: var(--accent); border-color: var(--hard-line); color: var(--on-tomato); }
+.fit-rank.fit-2 { background: var(--butter); border-color: var(--hard-line); color: var(--on-butter); }
+.fit-rank.fit-3 { background: var(--lav); border-color: var(--hard-line); color: var(--ink); }
 .fit-row {
   display: flex;
   align-items: center;
@@ -7855,3 +7930,208 @@ html:not([data-theme]) .tblres-count { color: #8C4857; }
   cursor: pointer;
 }
 .deepmore:active { background: var(--accent-soft); }
+
+/* ================================================================================
+   2026-12-30 1안 · 에디토리얼 키치 (Editorial Kitsch) — 사용자 확정 기본 라이트 테마
+   빈티지 크림 종이 + 14px 도트 결 · 2px 하드 테두리 + 3px 3px 0 오프셋 하드 섀도우 ·
+   버터 옐로우 형광펜 제목 · 토마토 레드 CTA · 코발트 블루 라벨 · 라벤더 태그.
+   색·선은 전부 :root 토큰이라 라이트·다크·크림·세이지에서 그대로 동작합니다.
+   ================================================================================ */
+
+/* ---------- 헤더: 스티치 점선 · 새 로고 아이콘 ---------- */
+.mast-top {
+  border-bottom: 2px dashed var(--stitch);
+  padding-bottom: 5px;
+}
+.mascot.xs {
+  border: 2px solid var(--hard-line);
+  border-radius: 10px;
+  background: var(--butter);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+}
+.mascot.md {
+  border: 2px solid var(--hard-line);
+  border-radius: 12px;
+  background: var(--butter);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+}
+.wm { letter-spacing: 0.13em; }
+.mast-sub {
+  background: var(--butter);
+  color: var(--on-butter);
+  border: 1.5px solid var(--hard-line);
+  font-weight: 700;
+  padding: 3px 9px;
+}
+.view-btn,
+.lang-btn {
+  border: 1.5px solid var(--hard-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+.view-btn:hover,
+.lang-btn:hover { color: var(--cobalt); border-color: var(--hard-line); }
+
+/* ---------- 오늘의 성분 카드 ---------- */
+.rc-ing {
+  border: 2px solid var(--hard-line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.rc-ico {
+  border: 2px solid var(--hard-line);
+  border-radius: 12px;
+  background: var(--butter);
+  color: var(--on-butter);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  transform: rotate(-3deg);
+}
+.rc-k { color: var(--cobalt); font-weight: 700; letter-spacing: 0.13em; }
+.rc-nm {
+  display: inline-block;
+  width: fit-content;
+  padding: 0 5px 1px 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 94%, transparent 94%);
+}
+.rc-en { color: var(--cobalt); }
+.rc-tags { margin-top: 9px; }
+.rc-tag {
+  border: 1.5px solid var(--hard-line);
+  border-radius: 999px;
+  background: var(--lav);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 2px 9px;
+}
+.rc-tag:nth-child(2n) { background: var(--hl); }
+.rc-sum { color: var(--ink); }
+.rc-toggle { border-top: 2px dashed var(--stitch-soft); color: var(--cobalt); font-weight: 700; }
+
+/* ---------- 질문 진행 ---------- */
+.qback { border: 2px solid var(--edge-soft); background: var(--surface); }
+.prog i { height: 6px; border-radius: 999px; background: var(--prog-off); }
+.prog i.on { background: var(--accent); }
+.step-n { color: var(--ink); font-weight: 600; }
+
+/* ---------- 주요 제목 형광펜 ---------- */
+.qh,
+.mast-h,
+.prc-h {
+  width: fit-content;
+  padding: 0 5px;
+  margin-left: -5px;
+  background: linear-gradient(transparent 50%, var(--hl) 50%, var(--hl) 94%, transparent 94%);
+}
+.qh { font-weight: 700; }
+.qsub { color: var(--muted); }
+.cat-lead { color: var(--cobalt); font-weight: 700; letter-spacing: 0.05em; }
+
+/* ---------- 카테고리 카드 ---------- */
+.catcard {
+  border: 2px solid var(--hard-line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.cat-emoji {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 2px;
+  border: 1.5px solid var(--hard-line);
+  border-radius: 50%;
+  background: var(--lav);
+  font-size: calc(17px * var(--fs));
+  line-height: 1;
+}
+.catcard:nth-child(2n) .cat-emoji { background: var(--hl); }
+.cat-name { margin-top: 2px; }
+.cat-n {
+  display: inline-block;
+  margin-top: auto;
+  padding: 2px 8px;
+  border: 1.5px solid var(--hard-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---------- 하단 CTA ---------- */
+.cta-btn,
+.cta-btn:disabled {
+  border: 2px solid var(--hard-line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.cta-btn:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-tomato);
+}
+.cta-btn:disabled { opacity: 1; color: var(--ink); }
+.cta-btn:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 var(--hard-shadow);
+}
+
+/* ---------- 하단 네비: 미니 체커보드 라인 ---------- */
+.tabbar {
+  border-top: 0;
+  padding-top: 11px;
+  background-color: var(--bar);
+  background-image: repeating-conic-gradient(var(--checker) 0 25%, transparent 0 50%);
+  background-size: 8px 6px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+.tab[aria-current="page"] { color: var(--accent); }
+.tab[aria-current="page"] span { border-bottom: 2px solid var(--accent); }
+
+/* ---------- 제품 비교 화면 ---------- */
+.tblnav { margin-bottom: 8px; }
+.tblback {
+  padding: 5px 11px;
+  border: 2px solid var(--hard-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+}
+.prc-count { color: var(--muted); }
+.prc-lead { color: var(--muted); }
+.prc-card {
+  border: 2px solid var(--hard-line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.prc-brand { color: var(--cobalt); font-weight: 700; }
+.prc-name { color: var(--ink); font-weight: 600; }
+.prc-v { color: var(--ink); }
+.prc-line b { color: var(--accent); }
+.prc-go { color: var(--accent); }
+.prc-card.is-hit { border-color: var(--hard-line); background: var(--accent-soft); box-shadow: 3px 3px 0 var(--hard-shadow); }
+.prc-hit-tag { border: 1.5px solid var(--hard-line); background: var(--accent); color: var(--on-tomato); }
+.deepmore {
+  border: 2px solid var(--hard-line);
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-tomato);
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.shop-note { border-top: 2px dashed var(--stitch-soft); }
+.review-note { border-top: 1px solid var(--line); }
+.legal-link { color: var(--muted); }
+
+/* ---------- 새 로고 헤더 아이콘 — 작은 크기에서 크림 스미어가 또렷하게 ---------- */
+.mast-top .mascot.xs { width: 30px; height: 30px; }
+.mast-top .mascot.xs img { object-fit: cover; }
