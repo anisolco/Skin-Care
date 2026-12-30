@@ -100,6 +100,7 @@ var ISG_UI = {
       cmpSwipe: '옆으로 넘겨 모두 보기', cmpChecked: '가격 확인 2026-12-25',
       cmpCheckedOn: ' 확인', cmpViewStore: '{s}에서 보기',
       cmpCheaper: '더 싸요', cmpPriceCmp: '쿠팡 · 올리브영 가격 비교',
+      cmpHit: '이 제품',
       cmpOpen: '{n}개 제품 비교',
       /* 전성분 순위는 함량·효능이 아니라는 고지 (2026-12-15) */
       cmpInciNote: '전성분은 1% 초과 성분을 먼저 적고 1% 이하 성분은 그 뒤에서 순서가 임의로 기재될 수 있어요. 순위가 곧 실제 함량이나 효능은 아니며, 함량이 공개되지 않은 제품은 참고용으로만 보세요.',
@@ -165,6 +166,13 @@ var ISG_UI = {
       searchEmptySub: '다른 이름이나 성분명으로 검색해 보세요. (예: 판테놀, 레티놀, 무피로신)',
       backSearch: '← 검색 결과로',
       foot: '연고·패치는 일반의약품, 성분은 스킨케어예요. 겹쳐 쓰기 전엔 확인해 주세요.'
+    },
+    /* 바로가기 딥링크 화면 — ?cmp= · ?item= · ?asin= (2026-12-30) */
+    deep: {
+      head: '제품 비교',
+      sub: '영상에서 소개한 성분·제품 비교 카드예요. 가격·함량을 한눈에 보고 판매처로 바로 넘어가세요.',
+      home: '← 홈으로',
+      more: '{name} 성분 자세히 보기 →'
     },
     legalMeta: { terms: '이용약관', privacy: '개인정보 처리방침' },
     meta: {
@@ -264,6 +272,7 @@ var ISG_UI = {
       cmpCheckedOn: ' checked', cmpViewStore: 'View on {s}',
       cmpCheaper: 'cheaper', cmpPriceCmp: 'Coupang vs Olive Young',
       cmpOpen: 'Compare {n} products',
+      cmpHit: 'This product',
       cmpInciNote: 'Ingredient lists name ingredients above 1% first; below 1% the order can be arbitrary. Rank is not the same as amount or effect, and products without a disclosed % are for reference only.',
       codeK: 'Temu discount code', codeHint: 'press and hold to copy',
       codeNote: 'New Temu app users · up to ₩30,000 off orders over ₩25,000. Enter the code at checkout in the Temu app.',
@@ -323,6 +332,13 @@ var ISG_UI = {
       searchEmptySub: 'Try another name or ingredient (e.g. Panthenol, Retinol, Mupirocin).',
       backSearch: '← Back to results',
       foot: 'Ointments and patches are OTC medicines; ingredients are skincare. Check before layering them.'
+    },
+    /* Quick-link (deep link) screen — ?cmp= · ?item= · ?asin= (2026-12-30) */
+    deep: {
+      head: 'Product comparison',
+      sub: 'The ingredient and product comparison from the video — check the facts and price at a glance, then jump to the store.',
+      home: '← Back to home',
+      more: 'See the full {name} guide →'
     },
     legalMeta: { terms: 'Terms', privacy: 'Privacy Policy' },
     meta: {

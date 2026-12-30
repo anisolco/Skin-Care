@@ -60,6 +60,10 @@
     comboOpen: {},   /* 복합 고민 통합 루틴 — 줄별 「자세히 보기」 추천 제품 펼침 (키 → true) */
     ordPick: '',     /* 오늘 바를 순서 — 제품 바꾸기 열어 둔 단계 번호 ('' = 닫힘) */
     lvDraft: null,   /* 오늘 기록 네 항목 입력 초안 (null = 저장 값 그대로) */
+    deep: '',        /* 바로가기 딥링크 — 펼쳐 보여 줄 COMPARE 키 ('' = 없음, 2026-12-30) */
+    deepHit: -1,     /* 바로가기 — 비교 카드 안에서 강조할 제품 index (-1 = 없음) */
+    deepItem: '',    /* 주소의 ?item= 값 (언어를 바꿔도 다시 찾도록 보관) */
+    deepAsin: '',    /* 주소의 ?asin= 값 */
     toastTimer: null
   };
 
@@ -481,6 +485,14 @@
     applyChrome();
     if (!opts.keepUrl && typeof history !== 'undefined' && history.replaceState) {
       try { history.replaceState(null, '', langUrl(lang)); } catch (e) { /* file:// 등 */ }
+    }
+    /* 바로가기 화면이면 바뀐 언어 자료에서 같은 비교 카드를 다시 찾습니다 (그 언어에 없으면 홈으로) */
+    if (S.deep) {
+      if (!prcOf({ cmp: S.deep })) { deepClose(); }
+      else if (S.deepItem || S.deepAsin) {
+        var dr = deepResolve(S.deep, S.deepItem, S.deepAsin);
+        if (dr.key === S.deep) S.deepHit = dr.hit;
+      }
     }
     if (changed || opts.force) render(true);
     if (lang === 'en') track('skin-en-visit', true);
@@ -1426,6 +1438,7 @@
   }
 
   function restart() {
+    if (S.deep) deepClose();
     S.q1cat = '';
     S.picked = [];
     S.answers = {};
@@ -1456,6 +1469,7 @@
      고른 고민(S.picked)과 답변은 그대로 두어, 홈에서 이어서 고르거나 `선택 초기화`로 지울 수
      있습니다 — `선택 초기화`는 고른 것을 비우는 버튼, `처음부터 다시 하기`는 전부 지우는 버튼. */
   function goStart() {
+    if (S.deep) { deepClose(); S.tab = 'pick'; }
     S.stage = 'q1';
     S.q1cat = '';
     S.idx = 0;
@@ -2066,7 +2080,7 @@
      링크가 없는 제품(다른 판매처 조사값만 있는 경우)은 카드만 보여 주고 링크 줄을 뺍니다.
      2026-12-16: 올리브영 병행 가격(altUrl)이 있는 제품은 카드 안에 쿠팡·올리브영 가격/단가를
      나란히 보여 주고, 카드 하단에 두 판매처 버튼을 따로 둡니다. altUrl이 없는 카드는 전과 같습니다. */
-  function prcCardHtml(p, rankIdx) {
+  function prcCardHtml(p, rankIdx, hit) {
     if (!p) return '';
     var url = p.asin
       ? 'https://www.amazon.com/dp/' + encodeURIComponent(p.asin) +
@@ -2084,7 +2098,8 @@
     /* 2026-12-23 적합성 랭킹 — 비교 카드도 자료의 순서(적합도 순)대로 1위·2위… 배지를 달고,
        옆의 `고를 때`·`기대 효과` 줄이 그 이유를 맡습니다. */
     var head = '<span class="prc-card-top">' +
-      '<span class="prc-card-id">' + (rankIdx !== undefined && rankIdx !== null ? fitBadge(rankIdx) : '') +
+      '<span class="prc-card-id">' + (hit ? '<span class="prc-hit-tag">' + esc(UI.shop.cmpHit || '이 제품') + '</span>' : '') +
+      (rankIdx !== undefined && rankIdx !== null ? fitBadge(rankIdx) : '') +
       '<span class="prc-brand">' + esc(p.brand) + '</span></span>' +
       '<span class="prc-pos">' + esc(posTxt) + '</span>' +
       '</span>' +
@@ -2123,7 +2138,7 @@
         '</span>';
       var cpGo = lvFill(UI.shop.cmpViewStore, ['s', p.linkStore || p.store || '']);
       var altGo = lvFill(UI.shop.cmpViewStore, ['s', altStore]);
-      return '<div class="prc-card prc-dual">' + head +
+      return '<div class="prc-card prc-dual' + (hit ? ' is-hit' : '') + '">' + head +
         facts + '</span>' +
         '<span class="prc-dual-cmp" role="group" aria-label="' + esc(UI.shop.cmpPriceCmp || '') + '">' + cpRow + altRow + '</span>' +
         lines +
@@ -2137,9 +2152,9 @@
     }
 
     var open = url
-      ? '<a class="prc-card" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
+      ? '<a class="prc-card' + (hit ? ' is-hit' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored"' +
         ' aria-label="' + esc(p.brand + ' ' + p.name + (p.linkStore ? ' ' + p.linkStore + '에서 보기' : UI.shop.ariaSuffix)) + '">'
-      : '<div class="prc-card">';
+      : '<div class="prc-card' + (hit ? ' is-hit' : '') + '">';
     return open + head +
       facts +
       prcFact(prcPerLabel(p), esc(prcPerText(p))) +
@@ -2152,7 +2167,7 @@
   }
 
   /* 성분 하나의 비교 블록 — 가로로 넘겨 2~3제품을 한눈에 (카드가 살짝 겹쳐 보여 넘길 곳을 알립니다) */
-  function prcCarouselHtml(l) {
+  function prcCarouselHtml(l, hitIdx) {
     var c = prcOf(l);
     if (!c || !c.products || !c.products.length) return '';
     var n = c.products.length;
@@ -2163,7 +2178,7 @@
       (c.lead ? '<p class="prc-lead">' + esc(c.lead) + '</p>' : '') +
       (UI.shop && UI.shop.cmpInciNote ? '<p class="prc-lead prc-inci">' + esc(UI.shop.cmpInciNote) + '</p>' : '') +
       '<div class="prc-track">' + c.products.map(function (p, i) {
-        return prcCardHtml(p, n >= 2 ? i : undefined);
+        return prcCardHtml(p, n >= 2 ? i : undefined, hitIdx === i);
       }).join('') + '</div>' +
       '<p class="prc-foot"><span>' + esc(UI.shop.cmpSwipe) + '</span>' +
       '<span>' + esc(UI.shop.cmpChecked) + '</span></p>' +
@@ -6741,6 +6756,295 @@
       '</article>';
   }
 
+  /* ---------------- 바로가기(딥링크) — ?cmp= · ?item= · ?asin= (2026-12-30) ----------------
+     쇼츠·릴스 설명의 주소로 들어오면 앱을 열자마자 그 성분·제품 비교 카드를 펼쳐 보여 줍니다.
+     · ?cmp=<COMPARE 키>   예) ?cmp=toner-hydration · ?cmp=ceramide · ?cmp=retinol
+     · ?item=<제품·성분 id 또는 브랜드/제품명>   예) ?item=toner-dokdo · ?item=retinol
+     · ?asin=<아마존 ASIN>   예) ?asin=B08FM1DL19
+     값이 없거나 자료에 없는 값이면 기존 홈 화면 그대로 열립니다.
+     언어는 ?lang=ko|en, 또는 /Skin-Care/en/?… 경로(en/index.html 이 ?lang=en 으로 넘김)로 정해집니다. */
+
+  function deepRaw(name) {
+    var q = '';
+    try { q = String(location.search || ''); } catch (e) { return ''; }
+    var m = q.match(new RegExp('[?&]' + name + '=([^&#]*)', 'i'));
+    if (!m) return '';
+    var v = m[1].replace(/\+/g, ' ');
+    try { v = decodeURIComponent(v); } catch (e) { /* 인코딩이 깨져 있어도 원문 그대로 */ }
+    return String(v || '').trim();
+  }
+
+  function deepNorm(v) {
+    return String(v === undefined || v === null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  /* 문자열 하나가 어떤 COMPARE 키를 가리키는지 — 키·이름(한·영 이름 모두)으로 찾습니다 */
+  function deepCmpKey(raw) {
+    var q = deepNorm(raw);
+    if (!q) return '';
+    var i, c, packs = [COMPARE], other;
+    for (i = 0; i < COMPARE.length; i++) if (deepNorm(COMPARE[i].key) === q) return COMPARE[i].key;
+    var slug = deepNorm(q.replace(/[\s_]+/g, '-'));
+    for (i = 0; i < COMPARE.length; i++) if (deepNorm(COMPARE[i].key) === slug) return COMPARE[i].key;
+    /* 지금 언어에 없는 이름은 다른 언어 자료의 이름으로 찾아 같은 키를 씁니다 */
+    if (typeof ISG !== 'undefined' && ISG && ISG.ko && ISG.en) {
+      other = LANG === 'en' ? ISG.ko : ISG.en;
+      if (other && other.d && other.d.COMPARE) packs.push(other.d.COMPARE);
+    }
+    for (var k = 0; k < packs.length; k++) {
+      for (i = 0; i < packs[k].length; i++) {
+        c = packs[k][i];
+        if (!prcIndex()[c.key]) continue;
+        var n = deepNorm(c.name);
+        if (q.length >= 2 && n && (n === q || n.indexOf(q) > -1 || q.indexOf(n) > -1)) return c.key;
+      }
+    }
+    return '';
+  }
+
+  /* 성분표(연고·성분표 탭) 성분 중 id 또는 이름이 맞는 것 */
+  function deepIngFind(raw) {
+    var q = deepNorm(raw);
+    if (!q) return null;
+    var k, i, arr, h, n, en;
+    for (k = 0; k < TBL_KEYS.length; k++) {
+      if (TBL_KEYS[k] === 'oint') continue;
+      arr = tblArr(TBL_KEYS[k]);
+      for (i = 0; i < arr.length; i++) if (deepNorm(arr[i].id) === q) return { cat: TBL_KEYS[k], item: arr[i] };
+    }
+    for (k = 0; k < TBL_KEYS.length; k++) {
+      if (TBL_KEYS[k] === 'oint') continue;
+      arr = tblArr(TBL_KEYS[k]);
+      for (i = 0; i < arr.length; i++) {
+        h = arr[i]; n = deepNorm(h.name); en = deepNorm(h.en || '');
+        if (q.length >= 2 && ((n && n === q) || (en && en === q))) return { cat: TBL_KEYS[k], item: h };
+      }
+    }
+    return null;
+  }
+
+  /* 그 비교 카드(COMPARE 키)에 해당하는 성분표 성분 — 「성분 자세히 보기」 버튼에 씁니다 */
+  function deepIngForCmp(key) {
+    if (!key) return null;
+    var k, i, arr, h, lk;
+    for (k = 0; k < TBL_KEYS.length; k++) {
+      if (TBL_KEYS[k] === 'oint') continue;
+      arr = tblArr(TBL_KEYS[k]);
+      for (i = 0; i < arr.length; i++) {
+        h = arr[i];
+        lk = h.shop ? shopById(h.shop) : null;
+        if (lk && lk.cmp === key) return { cat: TBL_KEYS[k], item: h };
+      }
+    }
+    return null;
+  }
+
+  /* 상품 링크(SHOP_LINKS)에서 id → 없으면 이름으로 찾기 */
+  function deepLinkFind(raw) {
+    var q = deepNorm(raw);
+    if (!q) return null;
+    var i, j, l, names, nm;
+    for (i = 0; i < SHOP_LINKS.length; i++) if (deepNorm(SHOP_LINKS[i].id) === q) return SHOP_LINKS[i];
+    for (i = 0; i < SHOP_LINKS.length; i++) {
+      l = SHOP_LINKS[i];
+      if (!l.cmp) continue;
+      names = [l.short, l.product, l.brief, l.q, l.ing];
+      for (j = 0; j < names.length; j++) {
+        nm = deepNorm(names[j]);
+        if (nm && q.length >= 3 && (nm === q || nm.indexOf(q) > -1 || q.indexOf(nm) > -1)) return l;
+      }
+    }
+    return null;
+  }
+
+  /* 비교 카드 안에서 그 상품 링크가 몇 번째 제품인지 (asin · 링크 · 이름 순) */
+  function deepHitOfLink(c, link) {
+    if (!c || !link) return -1;
+    var i, p;
+    for (i = 0; i < c.products.length; i++) {
+      p = c.products[i];
+      if (link.amz && p.asin && String(p.asin).toUpperCase() === String(link.amz).toUpperCase()) return i;
+      if (link.url && p.url && p.url === link.url) return i;
+      if (link.url && p.altUrl && p.altUrl === link.url) return i;
+    }
+    var ln = deepNorm([link.short, link.product, link.brief, link.q].filter(Boolean).join(' '));
+    if (ln) {
+      for (i = 0; i < c.products.length; i++) {
+        p = c.products[i];
+        var pn = deepNorm((p.brand || '') + ' ' + (p.name || ''));
+        if (pn && (pn === ln || pn.indexOf(ln) > -1 || ln.indexOf(pn) > -1)) return i;
+      }
+    }
+    return -1;
+  }
+
+  /* 비교 카드 안에서 브랜드·제품명에 그 낱말이 든 제품이 몇 번째인지 */
+  function deepHitOfText(c, raw) {
+    if (!c) return -1;
+    var q = deepNorm(raw);
+    if (!q) return -1;
+    var i, p, pn, bn;
+    for (i = 0; i < c.products.length; i++) {
+      p = c.products[i];
+      bn = deepNorm(p.brand || '');
+      pn = deepNorm((p.brand || '') + ' ' + (p.name || ''));
+      if (pn === q || bn === q || (pn && pn.indexOf(q) > -1) || (q.length >= 3 && pn && q.indexOf(pn) > -1)) return i;
+    }
+    return -1;
+  }
+
+  /* ?cmp= · ?item= · ?asin= 을 비교 키 하나(+ 강조할 제품 index)로 풀어 줍니다 */
+  function deepResolve(cmpRaw, itemRaw, asinRaw) {
+    var out = { key: '', hit: -1 }, i, j, c, lk, idx = prcIndex();
+    if (cmpRaw) out.key = deepCmpKey(cmpRaw);
+
+    var asin = String(asinRaw || '').trim().toUpperCase();
+    var it = String(itemRaw || '').trim();
+    if (!asin && /^B0[A-Z0-9]{8}$/.test(it.toUpperCase())) asin = it.toUpperCase();
+
+    if (asin) {
+      for (i = 0; i < COMPARE.length; i++) {
+        c = COMPARE[i];
+        for (j = 0; j < c.products.length; j++) {
+          if (String(c.products[j].asin || '').toUpperCase() !== asin) continue;
+          if (!out.key) out.key = c.key;
+          if (out.key === c.key) out.hit = j;
+        }
+        if (out.hit > -1) break;
+      }
+      if (!out.key) {
+        for (i = 0; i < SHOP_LINKS.length; i++) {
+          lk = SHOP_LINKS[i];
+          if (!lk.cmp || String(lk.amz || '').toUpperCase() !== asin) continue;
+          out.key = deepCmpKey(lk.cmp);
+          if (out.key) {
+            out.hit = deepHitOfLink(idx[out.key], lk);
+            if (out.hit < 0) out.hit = deepHitOfText(idx[out.key], [lk.short, lk.product].filter(Boolean).join(' '));
+          }
+          break;
+        }
+      }
+    }
+
+    if (it && !out.key) {
+      out.key = deepCmpKey(it);
+      if (!out.key) {
+        for (i = 0; i < COMPARE.length; i++) {
+          j = deepHitOfText(COMPARE[i], it);
+          if (j > -1) { out.key = COMPARE[i].key; out.hit = j; break; }
+        }
+      }
+      if (!out.key) {
+        lk = deepLinkFind(it);
+        if (lk && lk.cmp) { out.key = deepCmpKey(lk.cmp); if (out.key) out.hit = deepHitOfLink(idx[out.key], lk); }
+      }
+      if (!out.key) {
+        var ing = deepIngFind(it);
+        lk = ing && ing.item.shop ? shopById(ing.item.shop) : null;
+        if (lk && lk.cmp) { out.key = deepCmpKey(lk.cmp); if (out.key) out.hit = deepHitOfLink(idx[out.key], lk); }
+      }
+      if (!out.key) {
+        /* 고민 결과 id → 그 결과의 상품 링크 가운데 첫 비교 카드 */
+        var r = (typeof resultById === 'function') ? resultById(it) : null;
+        if (r && r.shopIds) {
+          for (i = 0; i < r.shopIds.length; i++) {
+            lk = shopById(r.shopIds[i]);
+            if (lk && lk.cmp) { out.key = deepCmpKey(lk.cmp); if (out.key) out.hit = deepHitOfLink(idx[out.key], lk); break; }
+          }
+        }
+      }
+    }
+
+    /* 키는 정해졌는데 강조할 제품이 아직 없으면 ?item= 값으로 한 번 더 찾습니다 */
+    if (out.key && out.hit < 0 && idx[out.key] && it) {
+      out.hit = deepHitOfText(idx[out.key], it);
+      if (out.hit < 0) { lk = deepLinkFind(it); if (lk) out.hit = deepHitOfLink(idx[out.key], lk); }
+    }
+    return out;
+  }
+
+  /* 앱을 열 때 주소의 바로가기 값을 읽어 화면 상태로 옮깁니다 */
+  function deepFromUrl() {
+    var cmpRaw = deepRaw('cmp'), itemRaw = deepRaw('item'), asinRaw = deepRaw('asin');
+    if (!cmpRaw && !itemRaw && !asinRaw) return;
+    var r = deepResolve(cmpRaw, itemRaw, asinRaw);
+    if (!r.key || !prcOf({ cmp: r.key })) return;   /* 모르는 값이면 기존 홈 그대로 */
+    S.deep = r.key;
+    S.deepHit = r.hit;
+    S.deepItem = itemRaw;
+    S.deepAsin = asinRaw;
+    S.tab = 'pick';
+    S.legal = '';
+  }
+
+  /* 주소에서 cmp·item·asin 꼬리표만 떼어 냅니다 (홈으로 돌아갈 때) */
+  function deepUrlClear() {
+    if (typeof history === 'undefined' || !history.replaceState) return;
+    try {
+      var href = String(location.href || '');
+      var hash = '', hAt = href.indexOf('#');
+      if (hAt > -1) { hash = href.slice(hAt); href = href.slice(0, hAt); }
+      var qAt = href.indexOf('?');
+      if (qAt === -1) return;
+      var base = href.slice(0, qAt), q = href.slice(qAt + 1), keep = [];
+      q.split('&').forEach(function (kv) {
+        if (!kv) return;
+        if (/^(cmp|item|asin)=/i.test(kv)) return;
+        keep.push(kv);
+      });
+      history.replaceState(null, '', base + (keep.length ? '?' + keep.join('&') : '') + hash);
+    } catch (e) { /* file:// 등에서는 그대로 둡니다 */ }
+  }
+
+  /* 바로가기 화면에서 빠져나오기 — 상태를 지우고 주소 꼬리표도 정리합니다 */
+  function deepClose() {
+    S.deep = '';
+    S.deepHit = -1;
+    S.deepItem = '';
+    S.deepAsin = '';
+    deepUrlClear();
+  }
+
+  /* 강조한 제품 카드로 스크롤 (가로 캐러셀 안에서도 보이도록) */
+  function deepPaint() {
+    if (typeof document === 'undefined') return;
+    var run = function () {
+      var el = document.querySelector('#app .prc-card.is-hit');
+      if (!el) return;
+      try { el.scrollIntoView({ block: 'center', inline: 'center' }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) { /* ignore */ } }
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(run); });
+    else if (typeof setTimeout === 'function') setTimeout(run, 60);
+  }
+
+  /* 바로가기 화면 — 비교 카드 하나를 펼쳐 보여 줍니다 */
+  function viewDeep() {
+    var c = prcOf({ cmp: S.deep });
+    if (!c) return '';
+    var d = UI.deep || {};
+    var hit = (S.deepHit >= 0 && S.deepHit < c.products.length) ? S.deepHit : -1;
+    var out = [];
+    out.push('<header class="mast small">' +
+      mastTop() +
+      '<h1 class="mast-h">' + esc(d.head || '제품 비교') + '</h1>' +
+      (d.sub ? '<p class="mast-p">' + esc(d.sub) + '</p>' : '') +
+      '</header>');
+    out.push('<section class="deepsec">');
+    out.push('<div class="tblnav"><button type="button" class="tblback" data-act="deep-home">' + esc(d.home || '← 홈으로') + '</button></div>');
+    out.push('<article class="deepcard" aria-label="' + esc(c.name) + '">' + prcCarouselHtml({ cmp: c.key }, hit) + '</article>');
+    var ing = deepIngForCmp(c.key);
+    if (ing) {
+      out.push('<button type="button" class="deepmore" data-act="deep-ing" data-val="' + esc(ing.cat + ':' + ing.item.id) + '">' +
+        esc(lvFill(d.more || '{name} 성분 자세히 보기 →', ['name', ing.item.name])) + '</button>');
+    }
+    out.push(shopNoteHtml());
+    out.push(reviewNoteHtml());
+    out.push(footNote());
+    out.push('</section>');
+    return '<div class="view deep-view">' + out.join('') + '</div>';
+  }
+
   /* ---------------- 연고·성분표 탭 — 8개 1차 카테고리 (2026-12-17 사용자 요청) --------------
      ① 연고: 기존 OINTMENTS·ointTips·ointRules·tripTip 그대로 보존 (새 화장품 제휴 링크를 붙이지 않음)
      ②~⑧ 화장품 성분: data.js의 성분표 7벌을 그대로 써서 카테고리 → 성분 → 상세로 들어갑니다.
@@ -8275,6 +8579,10 @@
 
   function viewHtml() {
     if (S.legal) return viewLegal(S.legal);
+    if (S.deep) {
+      if (prcOf({ cmp: S.deep })) return viewDeep();
+      S.deep = ''; S.deepHit = -1;
+    }
     if (S.tab === 'table') return viewTable();
     if (S.tab === 'kit') return viewKit();
     if (S.tab === 'log') return viewLog();
@@ -8297,6 +8605,7 @@
     app.innerHTML = trHtml(viewHtml() + (S.panel ? viewPanel() : ''), miss);
     for (var mi = 0; mi < miss.length; mi++) TR_MISSING[miss[mi]] = true;
     syncNav();
+    if (S.deep) deepPaint();   /* 바로가기로 강조한 제품 카드로 스크롤 */
     if (typeof window === 'undefined' || !window.scrollTo) return;
     if (keepScroll && y) window.scrollTo(0, y);
     else if (!keepScroll) window.scrollTo(0, 0);
@@ -8324,6 +8633,7 @@
 
   function goTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
+    if (S.deep) deepClose();
     S.tab = tab;
     S.legal = '';
     S.ordPick = '';
@@ -8377,6 +8687,31 @@
     if (act === 'legal-back') {
       S.legal = '';
       render(true);
+      return;
+    }
+    /* 바로가기 화면 — 홈으로 / 성분표의 그 성분 상세로 (2026-12-30) */
+    if (act === 'deep-home') {
+      deepClose();
+      S.tab = 'pick';
+      S.legal = '';
+      S.stage = 'q1';
+      S.q1cat = '';
+      try { sessionStorage.setItem(TAB_KEY, S.tab); } catch (e) { /* ignore */ }
+      render();
+      return;
+    }
+    if (act === 'deep-ing') {
+      var dv = String(val || '').split(':');
+      if (dv.length === 2 && TBL_KEYS.indexOf(dv[0]) > -1) {
+        deepClose();
+        S.tab = 'table';
+        S.legal = '';
+        S.tbl = dv[0];
+        S[dv[0]] = dv[1];
+        S.tblSrc = '';
+        try { sessionStorage.setItem(TAB_KEY, 'table'); } catch (e) { /* ignore */ }
+        render();
+      }
       return;
     }
     if (act === 'q1cat') {
@@ -8796,6 +9131,7 @@
     var saved = null;
     try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) { saved = null; }
     if (saved && TABS.indexOf(saved) > -1) S.tab = saved;
+    deepFromUrl();   /* ?cmp= · ?item= · ?asin= 바로가기 (없거나 모르는 값이면 그대로 홈) */
     render();
   }
 

@@ -3,6 +3,27 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 65가지 · 결과 카드 175개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
+## 바로가기(딥링크) URL — `?cmp=` · `?item=` · `?asin=` (2026-12-30)
+
+- **요청**: "앱 안에서 저 제품으로 바로 연결되게 할 수 있어?" — 쇼츠·릴스 설명에서 링크 하나로 앱을 열자마자 그 성분·제품 비교 카드가 펼쳐지게 합니다(한·영 공통).
+- **지원 파라미터**
+  - `?cmp=<COMPARE 키>` — 예) `?cmp=toner-hydration` · `?cmp=ceramide` · `?cmp=retinol` · `?cmp=bakuchiol` · `?cmp=body-dry-lotion`(KO 전용) → 그 비교 카드를 앱을 열자마자 펼쳐 보여 줍니다. 키는 대소문자 무시, 띄어쓰기·밑줄 대신 하이픈(`?cmp=toner_hydration`) 허용, 카드 이름(한·영 이름 모두, 예: `?cmp=세라마이드`, `?cmp=세라마이드` in EN)으로도 찾습니다.
+  - `?item=<제품·성분 id 또는 브랜드/제품명>` — 예) `?item=toner-dokdo` · `?item=retinol` · `?item=cerave` · `?item=dokdo` → 그 제품이 속한 비교 카드를 열고 그 제품 카드를 강조(`.is-hit` · `이 제품`/`This product` 배지)하고 `scrollIntoView`로 화면 가운데로 스크롤합니다. 찾는 순서: 비교 키 → 비교 카드 제품의 브랜드·제품명 → 상품 링크 id(`SHOP_LINKS`) → 성분표 성분 id·이름 → 고민 결과 id(그 결과의 첫 비교 카드).
+  - `?asin=<아마존 ASIN>` — 예) `?asin=B08FM1DL19` · `?asin=B00TTD9BRC` → 아마존 비교 카드 제품(`COMPARE[].products[].asin`)이나 `SHOP_LINKS[].amz`로 비교 카드를 찾고 그 제품을 강조합니다. `?item=B0…`(ASIN)도 같은 길로 갑니다.
+  - 함께 쓸 수 있음: `?lang=ko|en` (예: `/?lang=en&cmp=ceramide`) · `/Skin-Care/en/?cmp=…` 경로(기존처럼 `en/index.html`이 `../?lang=en&cmp=…`로 넘김, 나머지 파라미터 보존) · `?cmp=ceramide&asin=B00TTD9BRC`처럼 키+제품을 같이 주면 그 제품을 강조합니다.
+  - 값이 없거나 모르는 값(`?cmp=nonexistent`)이면 **기존 홈 화면 그대로** 열립니다(오류·빈 화면 없음).
+- **화면**: `viewDeep()` — 헤더(`제품 비교`/`Product comparison`) · `← 홈으로` 버튼 · 기존 `prcCarouselHtml` 비교 카드(같은 제품·가격·제휴 링크, 새 링크 없음) · 성분표에 같은 성분이 있으면 `{성분} 성분 자세히 보기 →` 버튼(`deep-ing` → 연고·성분표의 그 성분 상세) · `SHOP_NOTE`·`REVIEW_NOTE`·의학 고지·약관 링크.
+- **복귀**: `← 홈으로`(`deep-home`) · 로고(`go-start`) · 탭바(`goTab`) · 다시 시작(`restart`)을 누르면 딥링크 상태를 지우고 홈/그 탭으로 돌아가며 `history.replaceState`로 주소에서 `cmp`·`item`·`asin` 꼬리표를 뺍니다. 딥링크 화면에서 언어를 바꾸면 같은 비교 카드를 그 언어로 다시 찾고(제품 강조도 다시 찾음), 그 언어에 없는 키면(예: KO 전용 `body-dry-lotion` → EN) 그 언어의 홈으로 돌아갑니다.
+- **바꾸지 않은 것**: 제품·가격·제휴 링크·`data.js` 무변경. `app.js`(S.deep 상태·`deep*` 헬퍼·`viewDeep`·`prcCardHtml(…, hit)`·`prcCarouselHtml(…, hitIdx)`) · `i18n.js`(`UI.deep` 한·영, `UI.shop.cmpHit`) · `styles.css`(`.deepsec`·`.deepcard`·`.prc-card.is-hit`·`.prc-hit-tag`·`.deepmore`) · `index.html` 캐시 버스터 · `sw.js` 머리말.
+- **6위(토너)·7위(레티놀) 영상용 예시 URL**
+  - 6위 EN: `https://anisolco.github.io/Skin-Care/en/?cmp=toner-hydration` (독도 토너 비교 카드) · `https://anisolco.github.io/Skin-Care/en/?item=toner-dokdo` = `https://anisolco.github.io/Skin-Care/en/?asin=B08FM1DL19` (Round Lab 1025 Dokdo Toner 강조)
+  - 6위 EN(CeraVe 보습크림): `https://anisolco.github.io/Skin-Care/en/?asin=B00TTD9BRC` = `https://anisolco.github.io/Skin-Care/en/?item=cerave` → 세라마이드 비교 카드 + CeraVe Moisturizing Cream 강조
+  - 7위 EN: `https://anisolco.github.io/Skin-Care/en/?cmp=retinol` · `https://anisolco.github.io/Skin-Care/en/?asin=B0779YGB2G` (The Ordinary Retinol 1% in Squalane 강조)
+  - 7위 KR: `https://anisolco.github.io/Skin-Care/?cmp=retinol` · `https://anisolco.github.io/Skin-Care/?item=retinol` (이니스프리 레티놀 시카 모공 흔적 앰플 강조)
+  - 6위 KR: `https://anisolco.github.io/Skin-Care/?cmp=toner-hydration` · `https://anisolco.github.io/Skin-Care/?item=toner-dokdo`
+- **검증**: `work/skin-guide-deeplink/test_local.py`(로컬 서버 Playwright 390×844 — 17개 점검 전부 PASS: KR/EN `?cmp=` · `/en/` 경로 · `?asin=` · `?item=` · 없는 키 홈 폴백 · 파라미터 없음 회귀 · 홈 복귀·URL 정리 · 탭 이동 · 언어 전환/폴백 · 성분 상세 이동 · 약관 왕복 · 320 다크 · XL 글자) · `work/skin-guide-deeplink/test_edges.py`(대소문자·밑줄·한글 이름·결과 id·모르는 item/asin) · `test_live.py`(라이브 검증 + 스크린샷 `downloads/skinguide_deeplink_*.png`), 콘솔 오류 0 · 가로 넘침 0.
+- **캐시** `20261228b` → `20261230a` (`index.html` 4곳 · `sw.js` 머리말).
+
 ## 다이소 카테고리 신설 — 한국어판 전용 (2026-12-28)
 
 - **요청**: "내 피부 어플 안에 한국어 버전에만 다이소 카테고리를 따로 만들어서 그 안에 다시 고민에 따른 제품 설정을 해 줘. 혹시 다이소도 제휴 링크 프로그램이 있어?"

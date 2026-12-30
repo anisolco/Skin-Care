@@ -7808,3 +7808,50 @@ html:not([data-theme]) .tblres-count { color: #8C4857; }
   .ds-fact dt { font-size: calc(10px * var(--fs)); }
   .ds-name { font-size: calc(15px * var(--fs)); }
 }
+
+/* ================================================================================
+   2026-12-30 바로가기(딥링크) 화면 — ?cmp= · ?item= · ?asin=
+   앱을 열자마자 비교 카드 하나를 펼쳐 보여 주고, ?item= · ?asin= 으로 지목한
+   제품 카드(.prc-card.is-hit)에 「이 제품」 배지를 달아 강조합니다.
+   기존 색 토큰만 써서 테마 4종과 Aa 3단계(--fs)를 따릅니다.
+   ================================================================================ */
+.deepsec { min-width: 0; }
+.deepcard { margin: 2px 0 12px; }
+.deepcard .prc { margin-top: 0; }
+.prc-card.is-hit {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 8px 9px 7px;
+  box-shadow: 0 0 0 3px var(--accent-line);
+}
+.prc-hit-tag {
+  flex: none;
+  display: inline-block;
+  padding: 1px 7px 2px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.deepmore {
+  display: block;
+  width: 100%;
+  margin: 2px 0 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: calc(12.5px * var(--fs));
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-align: center;
+  cursor: pointer;
+}
+.deepmore:active { background: var(--accent-soft); }
