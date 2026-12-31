@@ -3,6 +3,16 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 65가지 · 결과 카드 175개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
+## 내 기록 '오늘 기록' 제거 + 올리브영 제휴 링크 5종 (2026-12-31)
+
+- **요청 1**: 사용자 스크린샷 + `"오늘 기록 빼기"` — `내 기록` 탭 맨 위의 `오늘 기록 · 10초` 입력 카드(붉은기·건조함·각질·트러블 · `오늘 기록 저장`)와 그 아래 `어제와 비교` 카드를 뺐습니다. 달력이 맨 위에 옵니다. 지난 기록·달력·내 고민·케어 순서·최근 기록과 기기에 저장된 `sg_log_d*` 기록은 그대로입니다. 영어판도 같은 화면(`viewLog`)을 쓰므로 함께 빠집니다.
+- **요청 2**: 사용자가 올리브영 큐레이터 대시보드에서 직접 발급해 보낸 `oy.run` 단축 링크 5종을 한국어판 `data.js`에만 등록(EN 아마존·iHerb 링크는 무변경).
+  - 립케어 4종 — 립 오일 `롬앤 쥬시 플래시 립 오일` 4.5g 10,900원(`oy.run/4PKb0V10oUcMIl`) · 립 밤 `바이오더마 아토덤 립스틱 1+1 기획` 4g×2 12,300원(`oy.run/RIrlUBmzhDoN4n`) · 립 마스크 `에뛰드 진저슈가 오버나이트 립 마스크` 15g 9,900원(`oy.run/bjeHk1DGP21YuX`) · 립 에센스 `토리든 솔리드인 세라마이드 립 에센스 11ml 어워즈 한정기획(+컬러 립 3ml)` 8,000원(`oy.run/wMmVqWrc1hObxy`) → SHOP_LINKS `lip-bioderma-atoderm` · `lip-etude-gingersugar-mask` · `lip-torriden-solidin-essence` · `lip-romand-juicy-oil` + 비교 카드 `lip-care`(5종, 기존 바세린 립테라피 스틱 포함) · `입술 건조·각질·갈라짐` 결과를 이 비교 카드로 연결.
+  - 베타글루칸 1종 — `앰플엔 센텔카밍샷 시카진정앰플` 100ml 19,900원(`oy.run/CQIHJ1p8lZ1b5T`, 전성분 3번째 글리세린 · 6번째 베타-글루칸) → SHOP_LINKS `ampoule-n-centella-shot` + 비교 카드 `beta-glucan`(기존 쿠팡 링크 아이유닉 베타글루칸 세럼과 2종 비교) · `베타글루칸 보습·진정` 결과와 보습 성분표 베타글루칸의 대표 제품을 이 카드로 변경.
+  - 딥링크: `?lang=ko&item=lip-bioderma-atoderm` · `?lang=ko&item=lip-etude-gingersugar-mask` · `?lang=ko&item=lip-torriden-solidin-essence` · `?lang=ko&item=lip-romand-juicy-oil` · `?lang=ko&item=ampoule-n-centella-shot` · `?lang=ko&cmp=lip-care` · `?lang=ko&cmp=beta-glucan`. `app.js` 의 `deepHitOfLink` 가 쿠팡 `url` 없이 `oy` 배열만 있는 제품도 그 카드로 강조하도록 보강.
+  - 전성분 순위를 확인하지 못한 립 제품·아이유닉은 `disclosed`·`posText` 를 `미확인`으로 두었습니다(지어내지 않음).
+- **캐시**: `20261230b` → `20261231a` (`index.html`·`en/index.html` 포함, `manifest.json`·`sw.js` 머리말·`privacy.html`·`app.js` 로고 `?v=`).
+
 ## 1안 · 에디토리얼 키치 테마 + 새 로고 (2026-12-30)
 
 - **요청**: 사용자가 앱 테마 **`1안 · 에디토리얼 키치`**(미리보기 CSS `work/skinguide-soli-preview/opt1.css`)와 대표 로고 **`2안 · 볼드 산세리프 크림 스미어`**(`downloads/icon_cream_2_anisol_sans_bold.png`)를 확정해 앱·공개 웹·피클 미니앱에 한 번에 반영했습니다.

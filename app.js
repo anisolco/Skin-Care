@@ -1208,14 +1208,14 @@
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="logo-anisol-skin.png?v=20261230b" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="logo-anisol-skin.png?v=20261231a" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
   /* 헤더 아이콘 — 크림 스미어만 꽉 차게 자른 크롭(logo-anisol-skin-mark.png).
      시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 로고 전체(full / 크롭)를 그대로 씁니다. */
   function headIcon() {
     return '<span class="mascot xs">' +
-      '<img src="logo-anisol-skin-mark.png?v=20261230b" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="logo-anisol-skin-mark.png?v=20261231a" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
 
@@ -6866,6 +6866,10 @@
       if (link.amz && p.asin && String(p.asin).toUpperCase() === String(link.amz).toUpperCase()) return i;
       if (link.url && p.url && p.url === link.url) return i;
       if (link.url && p.altUrl && p.altUrl === link.url) return i;
+      /* 2026-12-31 — 쿠팡 link.url 없이 올리브영 oy 배열만 있는 제품도 ?item=<id> 로 그 카드를 강조 */
+      if (link.oy) for (var k = 0; k < link.oy.length; k++) {
+        if (link.oy[k] && link.oy[k].url && (p.url === link.oy[k].url || p.altUrl === link.oy[k].url)) return i;
+      }
     }
     var ln = deepNorm([link.short, link.product, link.brief, link.q].filter(Boolean).join(' '));
     if (ln) {
@@ -8560,11 +8564,9 @@
       '<p class="mast-p">' + dateWithDay(todayISO()) + '</p>' +
       '</header>');
 
-    /* 오늘 네 항목 입력 → 어제와 비교 → 달력 순서 (2026-12-12) */
-    out.push(recCardHtml());
-    out.push(rcCmpCardHtml());
-
-    /* 달력은 지난 기록을 한눈에 보는 자리 — 그 아래로 내 고민과 케어 순서가 이어집니다 */
+    /* 2026-12-31 사용자 요청("오늘 기록 빼기") — 오늘 네 항목 입력(오늘 기록 · 10초)과 그 아래
+       어제와 비교 카드를 내 기록 탭에서 뺐습니다. 달력이 맨 위에 오고, 지난 기록·달력·내 고민·
+       케어 순서·최근 기록은 그대로입니다. 저장된 sg_log_d* 기록은 지우지 않습니다. */
     out.push(calHtml(logs));
     out.push(myConcernsHtml());
     out.push(careOrderHtml());

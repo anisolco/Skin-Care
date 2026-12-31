@@ -1736,7 +1736,7 @@ var RESULTS = [
   {
     id: 'hyd-betaglucan', name: '베타글루칸 보습·진정', short: '베타글루칸', badge: '수분 케어 성분', status: 'sensitive', kind: 'hyd', cat: 'dry',
     hydId: 'betaglucan', act: 'betaglucan',
-    shopIds: ['betaglucan'],
+    shopIds: ['ampoule-n-centella-shot'],
     ing: '베타글루칸', ingNote: "귀리·효모에서 온 다당류로 수분을 잡고 진정해요",
     prod: '아이유닉 베타글루칸 파워 모이스처 세럼', dose: '하루 2번',
     how: ['붉은 부위에 먼저 얇게 바르기', '그 위에 보습 크림으로 덮기'],
@@ -3306,7 +3306,7 @@ var HYDRATION = [
     for: '건성 · 민감성',
     desc: '귀리나 효모 등에서 얻는 다당류 성분. 피부에 수분을 공급하면서 장벽 관리와 진정을 함께 도와요.',
     pairs: ['판테놀', '히알루론산'],
-    shop: 'betaglucan'
+    shop: 'ampoule-n-centella-shot'
   },
   {
     id: 'urea', name: '우레아', en: 'Urea',
@@ -7110,7 +7110,7 @@ SYNERGY.groups[3].toner = [
     {
       id: 'lip-dry-peel', name: '입술 건조 · 각질 · 갈라짐', short: '건조·각질 입술', badge: '립 보습 케어',
       status: 'ok', cat: 'lip', act: 'lipcare', acts: ['lipcare'],
-      shopIds: ['lip-vaseline-therapy'], shopHead: '무향 페트롤라툼 립밤',
+      shopIds: ['lip-bioderma-atoderm'], shopHead: '립 케어 5종 비교 (립밤 · 립 마스크 · 립 에센스 · 립 오일)',
       ing: '무향 페트롤라툼 립밤',
       ingNote: '페트롤라툼이 수분 증발을 막아 각질·갈라짐을 덜어요',
       prod: '바세린 립테라피 스틱 오리지널', prodK: '립밤',
@@ -8006,6 +8006,116 @@ var DAISO = {
       note: DAISO.note, options: ids
     });
   }
+})();
+
+/* ===== 2026-12-31 올리브영 쇼핑 큐레이터 단축 링크 5종 (한국어판 전용) =====
+   사용자가 올리브영 큐레이터 대시보드에서 직접 발급해 보낸 oy.run 단축 링크 5종입니다.
+   · 립케어 4종 — 립 오일(롬앤 쥬시 플래시 립 오일) · 립 밤(바이오더마 아토덤 립스틱 1+1 기획) ·
+     립 마스크(에뛰드 진저슈가 오버나이트 립 마스크) · 립 에센스(토리든 솔리드인 세라마이드 립 에센스)
+     → 비교 카드 `lip-care` (기존 바세린 립테라피 스틱과 5종 비교)
+   · 베타글루칸 1종 — 앰플엔 센텔카밍샷 시카진정앰플 100ml(전성분 3번째 글리세린 · 6번째 베타-글루칸)
+     → 비교 카드 `beta-glucan` (기존 쿠팡 링크 아이유닉 베타글루칸 세럼과 2종 비교)
+   · 상품명·용량·가격(정가 포함)은 2026-12-31 사용자가 보낸 올리브영 상품 정보만 적었고,
+     전성분 순위를 확인하지 못한 제품은 disclosed·posText 에 '미확인'으로 둡니다(지어내지 않음).
+   · 쿠팡 파트너스 링크·영어판(ISG-DATA:EN)은 건드리지 않습니다. */
+(function () {
+  var NS = [
+    {
+      id: 'lip-bioderma-atoderm', cmp: 'lip-care', ing: '저자극 고보습 립밤',
+      head: '립밤',
+      short: '바이오더마 아토덤 립스틱 1+1', feel: '아토덤 립스틱 1+1 기획 · 4g×2(8g)',
+      brief: '바이오더마 아토덤 립스틱 1+1 기획',
+      desc: '아토덤 립스틱 1+1 기획(4g×2 = 8g)이에요. 올리브영 판매가 12,300원(정가 20,000원 · 10g당 15,375원)이고, 쿠팡 파트너스 링크는 아직 없어 올리브영 쇼핑 큐레이터 링크로 연결돼요.',
+      size: 8, su: 'g',
+      product: '바이오더마 아토덤 립스틱 1+1 기획 (저자극 고보습 립밤), 4g×2, 1세트',
+      price: 12300,
+      oy: [{ url: 'https://oy.run/RIrlUBmzhDoN4n', product: '바이오더마 아토덤 립스틱 1+1 기획 (저자극 고보습 립밤)', price: 12300, size: 8, su: 'g', gift: '' }],
+      effect: '저자극·고보습 립스틱이 입술을 덮어요',
+      feelPoint: '1+1 기획(4g×2=8g) · 10g당 15,375원',
+      acts: [], care: [], kit: []
+    },
+    {
+      id: 'lip-etude-gingersugar-mask', cmp: 'lip-care', ing: '오버나이트 립 마스크',
+      head: '립 마스크',
+      short: '에뛰드 진저슈가 립 마스크', feel: '진저슈가 오버나이트 립 마스크 · 15g',
+      brief: '에뛰드 진저슈가 오버나이트 립 마스크',
+      desc: '잠들기 전 입술에 얹어 두는 오버나이트 립 마스크 15g이에요. 올리브영 판매가 9,900원(정가 11,000원 · 10g당 6,600원)이고, 쿠팡 파트너스 링크는 아직 없어 올리브영 쇼핑 큐레이터 링크로 연결돼요.',
+      size: 15, su: 'g',
+      product: '에뛰드 진저슈가 오버나이트 립 마스크, 15g, 1개',
+      price: 9900,
+      oy: [{ url: 'https://oy.run/bjeHk1DGP21YuX', product: '에뛰드 진저슈가 오버나이트 립 마스크 15g', price: 9900, size: 15, su: 'g', gift: '' }],
+      effect: '오버나이트 립 마스크가 잠든 사이 입술을 덮어요',
+      feelPoint: '15g 9,900원(정가 11,000원) · 10g당 6,600원',
+      acts: [], care: [], kit: []
+    },
+    {
+      id: 'lip-torriden-solidin-essence', cmp: 'lip-care', ing: '세라마이드 립 에센스',
+      head: '립 에센스',
+      short: '토리든 솔리드인 립 에센스', feel: '솔리드인 세라마이드 립 에센스 11ml + 컬러 립 3ml',
+      brief: '토리든 솔리드인 세라마이드 립 에센스 어워즈 한정기획',
+      desc: '토리든 솔리드인 세라마이드 립 에센스 11ml 어워즈 한정기획(+컬러 립 3ml)이에요. 올리브영 판매가 8,000원(정가 10,000원 · 10ml당 7,273원, 에센스 11ml 기준)이고, 쿠팡 파트너스 링크는 아직 없어 올리브영 쇼핑 큐레이터 링크로 연결돼요.',
+      size: 11, su: 'ml', gift: '컬러 립 3ml',
+      product: '토리든 솔리드인 세라마이드 립 에센스 11ml 어워즈 한정기획 (+컬러 립 3ml), 1개',
+      price: 8000,
+      oy: [{ url: 'https://oy.run/wMmVqWrc1hObxy', product: '토리든 솔리드인 세라마이드 립 에센스 11ml 어워즈 한정기획 (+컬러 립 3ml)', price: 8000, size: 11, su: 'ml', gift: '컬러 립 3ml' }],
+      effect: '세라마이드 립 에센스가 입술에 보습막을 올려요',
+      feelPoint: '에센스 11ml + 컬러 립 3ml 기획 · 8,000원(정가 10,000원) · 10ml당 7,273원',
+      acts: [], care: [], kit: []
+    },
+    {
+      id: 'lip-romand-juicy-oil', cmp: 'lip-care', ing: '립 오일',
+      head: '립 오일',
+      short: '롬앤 쥬시 플래시 립 오일', feel: '쥬시 플래시 립 오일 · 4.5g',
+      brief: '롬앤 쥬시 플래시 립 오일',
+      desc: '롬앤 쥬시 플래시 립 오일 4.5g이에요. 올리브영 판매가 10,900원(정가 14,000원 · 10g당 24,222원)이고, 쿠팡 파트너스 링크는 아직 없어 올리브영 쇼핑 큐레이터 링크로 연결돼요.',
+      size: 4.5, su: 'g',
+      product: '롬앤 쥬시 플래시 립 오일, 4.5g, 1개',
+      price: 10900,
+      oy: [{ url: 'https://oy.run/4PKb0V10oUcMIl', product: '롬앤 쥬시 플래시 립 오일 4.5g', price: 10900, size: 4.5, su: 'g', gift: '' }],
+      effect: '립 오일이 입술에 윤기와 유분막을 더해요',
+      feelPoint: '4.5g 10,900원(정가 14,000원) · 10g당 24,222원',
+      acts: [], care: [], kit: []
+    },
+    {
+      id: 'ampoule-n-centella-shot', cmp: 'beta-glucan', ing: '베타글루칸·글리세린 시카 진정 앰플',
+      head: '베타글루칸',
+      short: '앰플엔 센텔카밍샷 시카진정앰플', feel: '전성분 6번째 베타-글루칸 · 3번째 글리세린 · 100ml',
+      brief: '앰플엔 센텔카밍샷 시카진정앰플',
+      desc: '앰플엔 센텔카밍샷 시카진정앰플 100ml예요. 전성분 3번째가 글리세린, 6번째가 베타-글루칸이에요. 올리브영 판매가 19,900원(정가 23,900원 · 10ml당 1,990원)이고, 쿠팡 파트너스 링크는 아직 없어 올리브영 쇼핑 큐레이터 링크로 연결돼요.',
+      size: 100, su: 'ml',
+      product: '앰플엔 센텔카밍샷 시카진정앰플, 100ml, 1개',
+      price: 19900,
+      oy: [{ url: 'https://oy.run/CQIHJ1p8lZ1b5T', product: '앰플엔 센텔카밍샷 시카진정앰플 100ml', price: 19900, size: 100, su: 'ml', gift: '' }],
+      effect: '베타-글루칸과 글리세린이 수분을 잡아 주는 시카 진정 앰플이에요',
+      feelPoint: '전성분 6번째 베타-글루칸 · 3번째 글리세린 · 100ml 10ml당 1,990원',
+      acts: [], care: [], kit: []
+    }
+  ];
+
+  var NC = [
+    {
+      key: 'lip-care', name: '립 케어 5종 비교 — 립밤 · 립 마스크 · 립 에센스 · 립 오일',
+      lead: '입술 건조·각질의 기본은 무향 페트롤라툼 립밤(바세린 립테라피)이고, 저자극 립밤 1+1(바이오더마 아토덤) · 오버나이트 립 마스크(에뛰드) · 세라마이드 립 에센스(토리든) · 립 오일(롬앤)을 10g(10ml)당 값과 함께 비교했어요. 올리브영 4종은 2026-12-31 판매가 기준이에요.',
+      products: [
+        { brand: '바세린', name: '바세린 립테라피 스틱 오리지널', size: '4.8g', price: '2,360원', store: '쿠팡', checked: '2026-12-25', per10: '4,917원', unit: 'g', posText: '전성분 미확인', disclosed: '미확인', note: '페트롤라툼 베이스 · 무색 오리지널(유색 옵션 있음)', texture: '스틱형 립밤', avoid: '페트롤라툼 알러지', pick: '무향 페트롤라툼 립밤 · 4.8g 10g당 4,917원', url: 'https://link.coupang.com/a/jK98Jvtark', linkStore: '쿠팡', effect: '페트롤라툼이 입술 수분 증발을 막아요', feel: '스틱형 4.8g · 유색 옵션 주의 · 1개 2,360원' },
+        { brand: '바이오더마', name: '바이오더마 아토덤 립스틱 1+1 기획', size: '4g×2 (8g)', price: '12,300원', store: '올리브영', checked: '2026-12-31', per10: '15,375원', unit: 'g', posText: '전성분 미확인', disclosed: '미확인', note: '1+1 기획(4g×2) · 정가 20,000원', texture: '스틱형 립밤', avoid: '향료·색소 유무는 구매 전 성분표 확인', pick: '저자극 고보습 립밤 1+1 기획 · 8g 10g당 15,375원', url: 'https://oy.run/RIrlUBmzhDoN4n', linkStore: '올리브영', effect: '저자극·고보습 립스틱이 입술을 덮어요', feel: '1+1 기획(4g×2=8g) 12,300원(정가 20,000원) · 10g당 15,375원' },
+        { brand: '에뛰드', name: '에뛰드 진저슈가 오버나이트 립 마스크', size: '15g', price: '9,900원', store: '올리브영', checked: '2026-12-31', per10: '6,600원', unit: 'g', posText: '전성분 미확인', disclosed: '미확인', note: '정가 11,000원', texture: '오버나이트 립 마스크', avoid: '향료·색소 유무는 구매 전 성분표 확인', pick: '밤새 덮어 두는 립 마스크 · 15g 10g당 6,600원', url: 'https://oy.run/bjeHk1DGP21YuX', linkStore: '올리브영', effect: '오버나이트 립 마스크가 잠든 사이 입술을 덮어요', feel: '15g 9,900원(정가 11,000원) · 10g당 6,600원' },
+        { brand: '토리든', name: '토리든 솔리드인 세라마이드 립 에센스 어워즈 한정기획', size: '11ml (+컬러 립 3ml)', price: '8,000원', store: '올리브영', checked: '2026-12-31', per10: '7,273원', unit: 'ml', posText: '전성분 미확인', disclosed: '미확인', note: '에센스 11ml + 컬러 립 3ml · 정가 10,000원 · 10ml당 값은 에센스 11ml 기준', texture: '립 에센스', avoid: '향료·색소 유무는 구매 전 성분표 확인', pick: '세라마이드 립 에센스 + 컬러 립 3ml 기획 · 8,000원', url: 'https://oy.run/wMmVqWrc1hObxy', linkStore: '올리브영', effect: '세라마이드 립 에센스가 입술에 보습막을 올려요', feel: '에센스 11ml + 컬러 립 3ml 8,000원(정가 10,000원) · 10ml당 7,273원' },
+        { brand: '롬앤', name: '롬앤 쥬시 플래시 립 오일', size: '4.5g', price: '10,900원', store: '올리브영', checked: '2026-12-31', per10: '24,222원', unit: 'g', posText: '전성분 미확인', disclosed: '미확인', note: '정가 14,000원', texture: '립 오일', avoid: '향료·색소 유무는 구매 전 성분표 확인', pick: '윤기를 더하는 립 오일 · 4.5g 10g당 24,222원', url: 'https://oy.run/4PKb0V10oUcMIl', linkStore: '올리브영', effect: '립 오일이 입술에 윤기와 유분막을 더해요', feel: '4.5g 10,900원(정가 14,000원) · 10g당 24,222원' }
+      ]
+    },
+    {
+      key: 'beta-glucan', name: '베타글루칸 보습 앰플·세럼 2종 비교',
+      lead: '앰플엔 센텔카밍샷 시카진정앰플은 전성분 3번째가 글리세린, 6번째가 베타-글루칸인 100ml 앰플(올리브영 19,900원 · 10ml당 1,990원)이고, 기존 베타글루칸 세럼 아이유닉(쿠팡 20,910원 · 50ml 10ml당 4,182원)과 나란히 비교했어요. 아이유닉의 전성분 순위는 확인하지 못해 미확인으로 표시했어요.',
+      products: [
+        { brand: '앰플엔', name: '앰플엔 센텔카밍샷 시카진정앰플', size: '100ml', price: '19,900원', store: '올리브영', checked: '2026-12-31', per10: '1,990원', unit: 'ml', posText: '전성분 6번째(베타-글루칸) · 3번째(글리세린) / 총 개수 미확인', disclosed: '미확인', note: '정가 23,900원', texture: '앰플', avoid: '', pick: '베타-글루칸 6번째 + 글리세린 3번째 · 100ml 10ml당 1,990원', url: 'https://oy.run/CQIHJ1p8lZ1b5T', linkStore: '올리브영', effect: '베타-글루칸과 글리세린이 수분을 잡아 주는 시카 진정 앰플이에요', feel: '100ml 19,900원(정가 23,900원) · 10ml당 1,990원' },
+        { brand: '아이유닉', name: '아이유닉 베타글루칸 파워 모이스처 세럼', size: '50ml', price: '20,910원', store: '쿠팡', checked: '', per10: '4,182원', unit: 'ml', posText: '전성분 미확인', disclosed: '미확인', note: '기존 앱 등록 제품(쿠팡 파트너스 링크)', texture: '점도 있는 보습 세럼', avoid: '', pick: '기존 베타글루칸 세럼 · 50ml 10ml당 4,182원', url: 'https://link.coupang.com/a/jjckBRBUfB', linkStore: '쿠팡', effect: '베타글루칸 보습 세럼', feel: '점도가 있어 피부에 오래 붙어요 · 한 번에 2방울이면 넉넉 · 50ml 20,910원' }
+      ]
+    }
+  ];
+
+  for (var i = 0; i < NS.length; i++) SHOP_LINKS.push(NS[i]);
+  for (var j = 0; j < NC.length; j++) COMPARE.push(NC[j]);
 })();
 
 /* ISG-DATA:KO:END */
