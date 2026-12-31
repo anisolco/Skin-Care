@@ -8135,3 +8135,204 @@ html:not([data-theme]) .tblres-count { color: #B3352A; }
 /* ---------- 새 로고 헤더 아이콘 — 작은 크기에서 크림 스미어가 또렷하게 ---------- */
 .mast-top .mascot.xs { width: 30px; height: 30px; }
 .mast-top .mascot.xs img { object-fit: cover; }
+
+/* ================================================================================
+   2026-12-31 「이 순서 저장」 — 단계별 내 제품 고르기(추천 제품 카드 토글) · 없는 제품 직접 추가
+   기존 토큰(--accent·--surface·--line…)만 써서 테마 4종과 Aa 3단계(--fs)를 따릅니다.
+   ================================================================================ */
+
+/* --- 추천 제품 카드마다 붙는 「내 순서 선택」 토글 --- */
+.ord-pickrow { display: flex; margin-top: 6px; }
+.ord-pickb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 12px 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--round);
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  white-space: nowrap;
+}
+.ord-pickb i { font-style: normal; font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.ord-pickb:active { transform: translateY(1px); }
+.ord-pickb.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ord-pickb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-item.picked > .ord-pickrow .ord-pickb,
+.cpk-i.picked > .ord-pickrow .ord-pickb { box-shadow: 2px 2px 0 var(--hard-shadow); }
+
+/* --- 단계 안 「내 순서 · 이 단계」 요약 + 직접 추가 --- */
+.ord-step {
+  margin-top: 8px;
+  padding: 8px 9px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--rx-bg);
+}
+.ord-step.has { border-color: var(--accent); background: var(--accent-soft); }
+.ord-step-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; }
+.ord-step-k {
+  font-family: var(--mono);
+  font-size: calc(10px * var(--fs));
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.ord-step-cnt { font-size: calc(11px * var(--fs)); font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ord-step.has .ord-step-cnt { color: var(--accent); }
+.ord-step-hint { margin: 4px 0 0; font-size: calc(11px * var(--fs)); line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.ord-chips { list-style: none; display: flex; flex-direction: column; gap: 5px; margin: 6px 0 0; padding: 0; }
+.ord-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 2px 2px 9px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.ord-chip.custom { border-style: dashed; }
+.ord-chip-t {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ord-chip-tag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--butter);
+  color: var(--on-butter);
+  font-style: normal;
+  font-size: calc(9px * var(--fs));
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.ord-chip-x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(15px * var(--fs));
+  line-height: 1;
+  cursor: pointer;
+}
+.ord-chip-x:active { background: var(--accent-soft); }
+.ord-add-tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin-top: 6px;
+  padding: 5px 12px 6px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--round);
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+}
+.ord-add-tog.on { background: var(--accent-soft); border-style: solid; }
+.ord-add-tog:active { transform: translateY(1px); }
+.ord-add-row { display: flex; gap: 6px; margin-top: 6px; }
+.ord-add-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: calc(13px * var(--fs));
+}
+.ord-add-in::placeholder { color: var(--muted); opacity: .8; }
+.ord-add-b {
+  flex: none;
+  min-width: 56px;
+  min-height: 40px;
+  padding: 7px 12px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--round);
+  font-size: calc(13px * var(--fs));
+  font-weight: 700;
+  cursor: pointer;
+}
+.ord-add-b:active { filter: brightness(.96); }
+
+/* --- DAILY ORDER 카드 선택 개수 --- */
+.ord-save-help { margin-top: 4px; }
+.ord-save-cnt { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* --- 제품함 「오늘 바를 순서」 단계별 내 제품 --- */
+.torder-picks { list-style: none; display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0; padding: 0; }
+.torder-pick {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.torder-pick .torder-prod { flex: 1 1 0%; min-width: 0; }
+.torder-tag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  font-size: calc(9.5px * var(--fs));
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.torder-tag.custom { background: var(--butter); border-color: var(--line-strong); color: var(--on-butter); }
+.torder-x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(15px * var(--fs));
+  line-height: 1;
+  cursor: pointer;
+}
+.torder-x:active { background: var(--accent-soft); }

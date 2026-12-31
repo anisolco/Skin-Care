@@ -8,6 +8,7 @@
   var KIT_PREFIX = 'sg_kit_';   /* 내 제품함 — 제품 하나에 키 하나 */
   var RT_PREFIX = 'sg_rt_';     /* 루틴 체크 — 날짜·구역·항목 하나에 키 하나 */
   var ORDER_KEY = 'sg_order';   /* 「이 순서 저장」 — 고민 하나의 5단계 순서(제품·보유·오늘 체크) 한 덩어리 */
+  var ORDER_SEL_KEY = 'sg_order_sel';   /* 2026-12-31 결과 화면에서 단계별로 고른 '내 순서' 제품 초안 (루틴 키 → { 단계: [제품…] }) */
   var TAB_KEY = 'sg_tab';
   var TABS = ['pick', 'table', 'kit', 'log'];
   var RANK = { ok: 0, sensitive: 1, worse: 2, alert: 3 };
@@ -59,6 +60,8 @@
     ing: false,      /* 오늘의 성분 — 자세히 보기 펼침 */
     comboOpen: {},   /* 복합 고민 통합 루틴 — 줄별 「자세히 보기」 추천 제품 펼침 (키 → true) */
     ordPick: '',     /* 오늘 바를 순서 — 제품 바꾸기 열어 둔 단계 번호 ('' = 닫힘) */
+    ordAdd: '',      /* 결과 화면 — 「없는 제품 직접 추가」 입력을 열어 둔 단계 번호 ('' = 닫힘) */
+    ordAddText: '',  /* 그 입력 초안 */
     lvDraft: null,   /* 오늘 기록 네 항목 입력 초안 (null = 저장 값 그대로) */
     deep: '',        /* 바로가기 딥링크 — 펼쳐 보여 줄 COMPARE 키 ('' = 없음, 2026-12-30) */
     deepHit: -1,     /* 바로가기 — 비교 카드 안에서 강조할 제품 index (-1 = 없음) */
@@ -1208,14 +1211,14 @@
 
   function mascot(cls) {
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="logo-anisol-skin.png?v=20261231a" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="logo-anisol-skin.png?v=20261231b" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
   /* 헤더 아이콘 — 크림 스미어만 꽉 차게 자른 크롭(logo-anisol-skin-mark.png).
      시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 로고 전체(full / 크롭)를 그대로 씁니다. */
   function headIcon() {
     return '<span class="mascot xs">' +
-      '<img src="logo-anisol-skin-mark.png?v=20261231a" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="logo-anisol-skin-mark.png?v=20261231b" alt="ANISOL SKIN 로고" decoding="async"></span>';
   }
 
 
@@ -1446,6 +1449,8 @@
     S.stage = 'q1';
     S.saved = [];
     S.comboOpen = {};
+    S.ordAdd = '';
+    S.ordAddText = '';
     S.mycKey = '';   /* 같은 고민 조합을 다시 저장할 수 있게 (2026-12-11) */
     render();
   }
@@ -1473,6 +1478,7 @@
     S.stage = 'q1';
     S.q1cat = '';
     S.idx = 0;
+    S.ordAdd = '';
     render();
   }
 
@@ -5217,7 +5223,7 @@
     return out;
   }
 
-  function comboOtcCardHtml(o) {
+  function comboOtcCardHtml(o, stepN, ordSel) {
     if (!o) return '';
     var meta = [o.ing, o.when, o.use].filter(function (x) { return !!x; }).join(' · ');
     return '<div class="cp-item cp-otc">' +
@@ -5226,13 +5232,14 @@
       (meta ? '<p class="cp-otc-ing">' + esc(meta) + '</p>' : '') +
       (o.key ? '<p class="cp-otc-key">' + esc(o.key) + '</p>' : '') +
       (o.warn ? '<p class="cp-otc-warn">' + esc(o.warn) + '</p>' : '') +
+      (stepN ? ordPickToggleHtml(stepN, 'o:' + o.id, ordSel) : '') +
       '</div>';
   }
 
   /* 줄 하나의 추천 제품 패널 — 링크 제품 + 약국 연고.
      2026-12-23 — 링크 제품이 2개 이상이면 그 줄의 `fit` 프로필(성분 적합도) 순으로 정렬하고
      1위·2위… 배지와 한 줄 이유를 붙입니다. 약국 연고는 순위 대상이 아니며 제품 뒤에 둡니다. */
-  function comboProdsHtml(ln, stepN, cmpSeen, cmpSkip) {
+  function comboProdsHtml(ln, stepN, cmpSeen, cmpSkip, ordSel) {
     cmpSeen = cmpSeen || {};
     cmpSkip = cmpSkip || {};
     var prods = (ln && ln.prods) ? ln.prods : comboKeyShops(ln && ln.keys);
@@ -5267,14 +5274,14 @@
          고민 추천 박스에 같은 비교 키가 이미 나오면(cmpSkip) 이 패널에서는 건너뜁니다. */
       var moreCmp = '';
       if (l.cmp && !cmpSeen[l.cmp] && !cmpSkip[l.cmp]) { cmpSeen[l.cmp] = true; moreCmp = prcMoreHtml(l); }
-      items += '<div class="cp-item">' +
+      items += '<div class="cp-item' + (ordSel && ordSel[String(stepN)] && ordSel[String(stepN)]['p:' + l.id] ? ' picked' : '') + '">' +
         (ranked ? fitRowHtml(i, fitWhy(ln && ln.fit, sorted[i], stepN)) : '') +
-        shopAnchorShort(l) + shopDescHtml(l) + moreCmp + '</div>';
+        shopAnchorShort(l) + shopDescHtml(l) + ordPickToggleHtml(stepN, 'p:' + l.id, ordSel) + moreCmp + '</div>';
     }
     for (i = 0; i < otcToks.length; i++) {
       o = comboOintById(otcToks[i].slice(4));
       if (!o) continue;
-      items += comboOtcCardHtml(o);
+      items += comboOtcCardHtml(o, stepN, ordSel);
       otcN++;
     }
     if (!items) return '';
@@ -5957,7 +5964,7 @@
     return out;
   }
 
-  function comboStepPicksHtml(st, co, cmpSeen) {
+  function comboStepPicksHtml(st, co, cmpSeen, ordSel) {
     cmpSeen = cmpSeen || {};
     var prods = st.pickProds || [], otc = st.pickOtc || [], notes = (co.single ? [] : (st.pickConcerns || []));
     if (!prods.length && !otc.length && !notes.length) return '';
@@ -5979,14 +5986,15 @@
       /* 같은 비교 카드(cmp)는 한 화면에서 한 번만 접어 보여 줍니다 (2026-12-25) */
       var morePick = '';
       if (pp.link.cmp && !cmpSeen[pp.link.cmp]) { cmpSeen[pp.link.cmp] = true; morePick = prcMoreHtml(pp.link); }
-      out.push('<div class="cpk-i">' +
+      out.push('<div class="cpk-i' + (ordSel && ordSel[String(st.n)] && ordSel[String(st.n)]['p:' + pp.link.id] ? ' picked' : '') + '">' +
         (ranked ? fitRowHtml(i, fitWhy(st.fit, sorted[i], st.n)) : '') +
         comboPickChips(pp.chips) +
         '<div class="shop-row">' + shopAnchorShort(pp.link) + shopDescHtml(pp.link) + morePick + '</div>' +
+        ordPickToggleHtml(st.n, 'p:' + pp.link.id, ordSel) +
         '</div>');
     }
     for (i = 0; i < otc.length; i++) {
-      out.push('<div class="cpk-i cpk-otc">' + comboPickChips(otc[i].chips) + comboOtcCardHtml(otc[i].o) + '</div>');
+      out.push('<div class="cpk-i cpk-otc">' + comboPickChips(otc[i].chips) + comboOtcCardHtml(otc[i].o, st.n, ordSel) + '</div>');
     }
     out.push('</div>');
     return out.join('');
@@ -6002,6 +6010,13 @@
     for (i = 0; i < co.steps.length; i++) {
       var pk0 = co.steps[i].pickProds || [];
       for (var pi0 = 0; pi0 < pk0.length; pi0++) if (pk0[pi0].link && pk0[pi0].link.cmp) comboCmpPicks[pk0[pi0].link.cmp] = true;
+    }
+    /* 2026-12-31 — 단계별 「내 순서 선택」 표시. 결과 화면에서 고른 제품(초안)이나 저장된 같은 순서의 선택을 단계마다 표시합니다 */
+    var ordSel = {};
+    for (i = 0; i < co.steps.length; i++) {
+      var opk = ordStepSel(list, co.steps[i].n), omk = {};
+      for (var oi = 0; oi < opk.length; oi++) if (opk[oi] && opk[oi].key) omk[opk[oi].key] = true;
+      ordSel[String(co.steps[i].n)] = omk;
     }
     var picks = [];
     for (i = 0; i < co.concerns.length; i++) picks.push('<span class="combo-pick">' + esc(co.concerns[i]) + '</span>');
@@ -6029,7 +6044,7 @@
         }
         var pid = 'cp-' + s + '-' + l;
         var pOpen = !!(S.comboOpen && S.comboOpen[pid]);
-        var panel = comboProdsHtml(ln, st.n, comboCmpSeen, comboCmpPicks);
+        var panel = comboProdsHtml(ln, st.n, comboCmpSeen, comboCmpPicks, ordSel);
         var moreHtml = '';
         if (panel) {
           var moreTxt = pOpen ? comboPick('접기', 'Hide') : comboPick('자세히 보기', 'See products');
@@ -6051,7 +6066,7 @@
       }
       stepsHtml += '<li class="combo-step">' +
         '<span class="combo-n" aria-hidden="true">' + esc(st.n) + '</span>' +
-        '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + comboStepPicksHtml(st, co, comboCmpSeen) + '</div></li>';
+        '<div class="combo-body"><div class="combo-t">' + esc(st.title) + '</div>' + lines + comboStepPicksHtml(st, co, comboCmpSeen, ordSel) + ordStepSelHtml(list, st) + '</div></li>';
     }
     var notes = '';
     for (n = 0; n < co.notes.length; n++) notes += '<p class="combo-note">' + esc(co.notes[n]) + '</p>';
@@ -7786,27 +7801,186 @@
     }
   }
 
+  /* ---- 2026-12-31 「이 순서 저장」 단계별 내 제품 고르기 · 없는 제품 직접 추가 ------------
+     사용자 요청: "이 순서저장은 아래 제품에서 선택해서 내순서가 저장되게하고 제품이 없는 경우
+     사용자가 추가할수있게해줘."
+     · 결과 화면 5단계 루틴의 추천 제품 카드마다 「내 순서 선택」 토글 (한 단계에 여러 개 가능)
+     · 단계마다 「없는 제품 직접 추가」 — 추천 제품이 없거나 접혀 있어도 늘 보입니다
+     · 고른 제품은 sg_order_sel[루틴키] 초안에 바로 저장되고, 「이 순서 저장」을 누르면
+       sg_order 의 steps[n].picks(여러 개) + choice(첫 번째)로 함께 저장됩니다
+     · 예전 저장본(choice 하나만 있는 형식)은 ordPicksOf 가 그대로 읽습니다. */
+
+  function ordSelAll() {
+    var raw = safeGet(ORDER_SEL_KEY), m = null;
+    if (!raw) return {};
+    try { m = JSON.parse(raw); } catch (e) { m = null; }
+    return (m && typeof m === 'object' && !(m instanceof Array)) ? m : {};
+  }
+
+  function ordSelDraft(key) {
+    var m = ordSelAll(), d = m[key];
+    return (d && typeof d === 'object') ? d : null;
+  }
+
+  function ordSelWrite(key, sel) {
+    var m = ordSelAll(), any = false, k;
+    for (k in sel) if (Object.prototype.hasOwnProperty.call(sel, k)) { any = true; break; }
+    if (any) m[key] = sel; else delete m[key];
+    return safeSet(ORDER_SEL_KEY, JSON.stringify(m));
+  }
+
+  function ordSelDrop(key) {
+    var m = ordSelAll();
+    if (m[key]) { delete m[key]; return safeSet(ORDER_SEL_KEY, JSON.stringify(m)); }
+    return true;
+  }
+
+  /* 저장된 순서의 한 단계에 담긴 내 제품 목록 (예전 형식 choice 하나도 그대로 읽습니다) */
+  function ordPicksOf(st) {
+    if (!st) return [];
+    if (st.picks && st.picks.length) return st.picks.slice();
+    if (st.picks) return [];
+    if (st.choice) return [st.choice];
+    return [];
+  }
+
+  /* 결과 화면 단계 하나의 지금 선택 — 저장 전 초안이 있으면 초안, 없으면 저장된 같은 순서의 그 단계 */
+  function ordStepSel(list, n) {
+    n = String(n);
+    var key = orderKeyOf(list), d = ordSelDraft(key);
+    if (d && Object.prototype.hasOwnProperty.call(d, n)) return (d[n] || []).slice();
+    var o = orderGet();
+    if (o && o.key === key) {
+      var st = ordStepOf(o, n);
+      if (st) return ordPicksOf(st);
+    }
+    return [];
+  }
+
+  /* 토글할 때 초안의 출발점 — 이미 초안이 있으면 복사, 없으면 저장된 같은 순서의 선택을 씨앗으로 */
+  function ordSelStart(list) {
+    var key = orderKeyOf(list), d = ordSelDraft(key), sel = {}, k, i;
+    if (d) {
+      for (k in d) if (Object.prototype.hasOwnProperty.call(d, k)) sel[k] = (d[k] || []).slice();
+      return sel;
+    }
+    var o = orderGet();
+    if (o && o.key === key) {
+      for (i = 0; i < o.steps.length; i++) sel[String(o.steps[i].n)] = ordPicksOf(o.steps[i]).slice();
+    }
+    return sel;
+  }
+
+  function ordSelToggle(list, n, pick) {
+    if (!pick || !pick.key) return false;
+    n = String(n);
+    var key = orderKeyOf(list), sel = ordSelStart(list), arr, at = -1, i;
+    if (!sel[n]) sel[n] = [];
+    arr = sel[n].slice();
+    for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].key === pick.key) { at = i; break; }
+    if (at > -1) arr.splice(at, 1); else arr.push(pick);
+    sel[n] = arr;
+    return ordSelWrite(key, sel);
+  }
+
+  function ordSelAddPick(list, n, pick) {
+    if (!pick || !pick.key) return false;
+    n = String(n);
+    var key = orderKeyOf(list), sel = ordSelStart(list), arr, i;
+    if (!sel[n]) sel[n] = [];
+    arr = sel[n].slice();
+    for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].key === pick.key) return true;
+    arr.push(pick);
+    sel[n] = arr;
+    return ordSelWrite(key, sel);
+  }
+
+  function ordSelRemove(list, n, pkey) {
+    n = String(n);
+    var key = orderKeyOf(list), sel = ordSelStart(list);
+    if (!sel[n]) sel[n] = [];
+    sel[n] = sel[n].filter(function (x) { return x && x.key !== pkey; });
+    return ordSelWrite(key, sel);
+  }
+
+  /* 결과 화면에서 고른 제품의 전체 개수 (DAILY ORDER 카드 「현재 N개 선택」) */
+  function ordSelCount(list) {
+    var co = comboRoutine(list), n = 0, i;
+    if (!co || !co.steps) return 0;
+    for (i = 0; i < co.steps.length; i++) n += ordStepSel(list, co.steps[i].n).length;
+    return n;
+  }
+
+  /* 'p:<제품 id>' · 'o:<연고 id>' → 저장용 선택 객체 */
+  function ordPickFromKey(ckey) {
+    var s = String(ckey || ''), at = s.indexOf(':');
+    if (at < 1) return null;
+    var typ = s.slice(0, at), id = s.slice(at + 1);
+    if (typ === 'p') {
+      var l = shopById(id);
+      if (!l) return null;
+      var nm = ordShopName(l) || l.short || l.product || '';
+      return { key: 'p:' + id, type: 'prod', id: id, name: { ko: nm, en: nm }, why: {}, when: {} };
+    }
+    if (typ === 'o') {
+      var o = comboOintById(id);
+      if (!o) return null;
+      return { key: 'o:' + id, type: 'otc', id: id, name: { ko: o.name || '', en: o.name || '' }, why: {}, when: {} };
+    }
+    return null;
+  }
+
+  function ordCustomPick(name) {
+    var clean = String(name === undefined || name === null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!clean) return null;
+    return { key: 'c:' + hashStr(clean), type: 'custom', id: '', name: { ko: clean, en: clean }, why: {}, when: {} };
+  }
+
+  /* 저장 직전 — 초안의 가벼운 선택 객체를 새로 만든 후보(cands: 한·영 이름·이유·시점)에 맞춰 채웁니다 */
+  function ordResolvePicks(bs, picks) {
+    var out = [], i, j, m, dup;
+    for (i = 0; i < picks.length; i++) {
+      var pk = picks[i];
+      if (!pk || !pk.key) continue;
+      m = null;
+      for (j = 0; j < bs.cands.length; j++) if (bs.cands[j].key === pk.key) { m = bs.cands[j]; break; }
+      if (!m) m = pk;
+      dup = false;
+      for (j = 0; j < out.length; j++) if (out[j].key === m.key) { dup = true; break; }
+      if (!dup) out.push(m);
+    }
+    return out;
+  }
+
   function orderSave(list) {
     var built = orderBuild(list);
     if (!built) return false;
-    var prev = orderGet(), i, ps;
-    if (prev && prev.key === built.key) {
-      for (i = 0; i < built.steps.length; i++) {
-        ps = ordStepOf(prev, built.steps[i].n);
-        if (!ps) continue;
-        built.steps[i].choice = ps.choice || null;
-        built.steps[i].owned = ps.owned !== false;
-      }
-    } else if (prev) {
-      ordClearChecks();   /* 다른 고민의 순서로 바뀌면 오늘 체크도 새로 */
+    var prev = orderGet(), i, ps, n, raw, picks;
+    var same = !!(prev && prev.key === built.key);
+    var d = ordSelDraft(built.key);
+    for (i = 0; i < built.steps.length; i++) {
+      var bs = built.steps[i];
+      n = String(bs.n);
+      ps = same ? ordStepOf(prev, n) : null;
+      raw = null;
+      if (d && Object.prototype.hasOwnProperty.call(d, n)) raw = d[n] || [];
+      else if (ps) raw = ordPicksOf(ps);
+      picks = raw ? ordResolvePicks(bs, raw) : [];
+      bs.picks = picks;
+      bs.choice = picks.length ? picks[0] : null;
+      bs.owned = ps ? ps.owned !== false : true;
     }
-    return safeSet(ORDER_KEY, JSON.stringify(built));
+    if (!same && prev) ordClearChecks();   /* 다른 고민의 순서로 바뀌면 오늘 체크도 새로 */
+    var ok = safeSet(ORDER_KEY, JSON.stringify(built));
+    if (ok) ordSelDrop(built.key);   /* 저장했으니 초안은 비움 — 같은 선택은 저장된 순서에서 다시 읽습니다 */
+    return ok;
   }
 
   function orderClear() {
     ordClearChecks();
     safeRemove(ORDER_KEY);
     S.ordPick = '';
+    S.ordAdd = '';
     return true;
   }
 
@@ -7820,35 +7994,101 @@
   }
 
   function ordCurrent(st) {
-    if (!st) return null;
-    if (st.choice) return st.choice;
-    var dk = st.defKey ? (st.defKey[LANG] || st.defKey.ko || st.defKey.en || '') : '';
-    var i;
-    if (dk) for (i = 0; i < st.cands.length; i++) if (st.cands[i].key === dk) return st.cands[i];
-    return st.cands.length ? st.cands[0] : null;
+    var pk = ordPicksOf(st);
+    return pk.length ? pk[0] : null;
   }
 
-  function ordSetChoice(n, key) {
+  /* 제품함 「제품 고르기·바꾸기」 — 저장된 순서의 한 단계에 제품을 더하거나 뺍니다 (여러 개 가능) */
+  function ordOrderTogglePick(n, ckey) {
     var o = orderGet(), st = o ? ordStepOf(o, n) : null;
     if (!st) return false;
-    for (var i = 0; i < st.cands.length; i++) {
-      if (st.cands[i].key === key) {
-        st.choice = st.cands[i];
-        st.owned = true;
-        return safeSet(ORDER_KEY, JSON.stringify(o));
-      }
-    }
-    return false;
-  }
-
-  function ordSetCustom(n, name) {
-    var o = orderGet(), st = o ? ordStepOf(o, n) : null;
-    if (!st) return false;
-    var clean = String(name === undefined || name === null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 40);
-    if (!clean) return false;
-    st.choice = { key: 'c', type: 'custom', id: '', name: { ko: clean, en: clean }, why: {}, when: {} };
+    var pk = null, i, cands = st.cands || [];
+    for (i = 0; i < cands.length; i++) if (cands[i].key === ckey) { pk = cands[i]; break; }
+    if (!pk) pk = ordPickFromKey(ckey);
+    if (!pk) return false;
+    var arr = ordPicksOf(st), at = -1;
+    for (i = 0; i < arr.length; i++) if (arr[i].key === pk.key) { at = i; break; }
+    if (at > -1) arr.splice(at, 1); else arr.push(pk);
+    st.picks = arr;
+    st.choice = arr.length ? arr[0] : null;
     st.owned = true;
     return safeSet(ORDER_KEY, JSON.stringify(o));
+  }
+
+  function ordOrderAddCustom(n, name) {
+    var o = orderGet(), st = o ? ordStepOf(o, n) : null;
+    if (!st) return false;
+    var pk = ordCustomPick(name);
+    if (!pk) return false;
+    var arr = ordPicksOf(st), i, has = false;
+    for (i = 0; i < arr.length; i++) if (arr[i].key === pk.key) { has = true; break; }
+    if (!has) arr.push(pk);
+    st.picks = arr;
+    st.choice = arr.length ? arr[0] : null;
+    st.owned = true;
+    return safeSet(ORDER_KEY, JSON.stringify(o));
+  }
+
+  function ordOrderRemovePick(n, pkey) {
+    var o = orderGet(), st = o ? ordStepOf(o, n) : null;
+    if (!st) return false;
+    var arr = ordPicksOf(st).filter(function (x) { return x && x.key !== pkey; });
+    st.picks = arr;
+    st.choice = arr.length ? arr[0] : null;
+    return safeSet(ORDER_KEY, JSON.stringify(o));
+  }
+
+  /* 예전 이름 — 검수·호환용 (하나 고르기 → 이제 토글·추가) */
+  function ordSetChoice(n, key) { return ordOrderTogglePick(n, key); }
+  function ordSetCustom(n, name) { return ordOrderAddCustom(n, name); }
+
+  /* 결과 화면 — 추천 제품 카드마다 붙는 「내 순서 선택」 토글 버튼 */
+  function ordPickToggleHtml(stepN, ckey, sel) {
+    var on = !!(sel && sel[String(stepN)] && sel[String(stepN)][ckey]);
+    return '<div class="ord-pickrow"><button type="button" class="ord-pickb' + (on ? ' on' : '') + '"' +
+      ' data-act="ord-sel" data-val="' + esc(String(stepN) + '|' + ckey) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      (on ? '✓ ' + esc(comboPick('선택됨', 'Selected')) : '<i aria-hidden="true">+</i> ' + esc(comboPick('내 순서 선택', 'Select'))) +
+      '</button></div>';
+  }
+
+  /* 결과 화면 — 단계마다 보이는 내 순서 요약 + 「없는 제품 직접 추가」 */
+  function ordStepSelHtml(list, st) {
+    var n = String(st.n), picks = ordStepSel(list, n), open = (S.ordAdd === n), out = [];
+    var cntTxt = picks.length
+      ? comboPick(picks.length + '개 선택', picks.length + ' selected')
+      : comboPick('아직 선택 없음', 'None picked yet');
+    out.push('<div class="ord-step' + (picks.length ? ' has' : '') + '">');
+    out.push('<div class="ord-step-top"><span class="ord-step-k">' + esc(comboPick('내 순서 · 이 단계', 'My order · this step')) + '</span>' +
+      '<span class="ord-step-cnt">' + esc(cntTxt) + '</span></div>');
+    if (picks.length) {
+      out.push('<ul class="ord-chips">');
+      for (var i = 0; i < picks.length; i++) {
+        var pk = picks[i];
+        if (!pk) continue;
+        var nm = ordText(pk.name, LANG) || pk.id || comboPick('제품', 'Product');
+        var isCus = pk.type === 'custom';
+        out.push('<li class="ord-chip' + (isCus ? ' custom' : '') + '">' +
+          '<span class="ord-chip-t">' + esc(nm) + '</span>' +
+          (isCus ? '<em class="ord-chip-tag">' + esc(comboPick('직접 추가', 'Custom')) + '</em>' : '') +
+          '<button type="button" class="ord-chip-x" data-act="ord-sel-rm" data-val="' + esc(n + '|' + pk.key) + '"' +
+          ' aria-label="' + esc(nm + ' ' + comboPick('빼기', 'remove')) + '">×</button></li>');
+      }
+      out.push('</ul>');
+    } else {
+      out.push('<p class="ord-step-hint">' + esc(comboPick('위 추천 제품에서 「내 순서 선택」을 누르거나, 없는 제품은 직접 추가해 보세요.', 'Tap “Select” on a recommended product above, or add your own.')) + '</p>');
+    }
+    out.push('<button type="button" class="ord-add-tog' + (open ? ' on' : '') + '" data-act="ord-add-tog" data-val="' + esc(n) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      (open ? '▴ ' : '+ ') + esc(comboPick('없는 제품 직접 추가', 'Add my own product')) + '</button>');
+    if (open) {
+      out.push('<div class="ord-add-row">' +
+        '<input id="ordAdd-' + esc(n) + '" class="ord-add-in" type="text" maxlength="40" autocomplete="off"' +
+        ' placeholder="' + esc(comboPick('제품명 입력 (예: 집에 쓰는 수분크림)', 'Product name (e.g. my moisturizer)')) + '"' +
+        ' value="' + esc(S.ordAddText || '') + '">' +
+        '<button type="button" class="ord-add-b" data-act="ord-add-go" data-val="' + esc(n) + '">' + esc(comboPick('추가', 'Add')) + '</button>' +
+        '</div>');
+    }
+    out.push('</div>');
+    return out.join('');
   }
 
   /* 결과 화면의 「이 순서 저장」 카드 — 원래 펼친 5단계 루틴(맞춤 스킨케어 루틴) 바로 위에 슬림하게.
@@ -7857,6 +8097,10 @@
     var key = orderKeyOf(list);
     var o = orderGet();
     var same = !!(o && o.key === key);
+    var cnt = ordSelCount(list);
+    var cntTxt = comboPick('현재 ' + cnt + '개 선택', cnt + ' selected');
+    var pickTip = comboPick('아래 단계에서 내 제품을 고르거나 직접 추가해 저장하세요', 'Pick or add your own products in the steps below, then save');
+    var updTip = comboPick('아래 단계에서 내 제품을 고르거나 직접 추가해 순서를 업데이트하세요', 'Pick or add your own products in the steps below to update the order');
     var out = [];
     out.push('<section class="ord-save' + (same ? ' on' : '') + '" aria-label="' + esc(comboPick('이 순서 저장', 'Save this order')) + '">');
     out.push('<div class="ord-save-top"><span class="ord-save-k">DAILY ORDER</span>' +
@@ -7866,6 +8110,8 @@
     } else if (o) {
       out.push('<p class="ord-save-s">' + esc(comboPick('제품함에 다른 순서가 저장돼 있어요. 저장하면 이 순서로 바뀌어요.', 'Another order is saved in My Shelf. Saving will replace it.')) + '</p>');
     }
+    out.push('<p class="ord-save-s ord-save-help">' + esc(same ? updTip : pickTip) +
+      ' <b class="ord-save-cnt">(' + esc(cntTxt) + ')</b></p>');
     out.push('<div class="ord-save-btns">');
     if (same) {
       out.push('<button type="button" class="ord-b solid" data-act="ord-view">' + esc(comboPick('저장된 순서 보기', 'View saved order')) + '</button>');
@@ -7879,25 +8125,26 @@
   }
 
   function ordChooserHtml(st) {
-    var cur = ordCurrent(st);
+    var picks = ordPicksOf(st), on = {}, i;
+    for (i = 0; i < picks.length; i++) if (picks[i] && picks[i].key) on[picks[i].key] = true;
     var out = ['<div class="torder-choose">'];
-    out.push('<p class="torder-choose-h">' + esc(comboPick('이 단계 추천 제품', 'Recommended for this step')) + '</p>');
+    out.push('<p class="torder-choose-h">' + esc(comboPick('이 단계 제품 고르기 · 여러 개 선택할 수 있어요', 'Pick products for this step · you can pick more than one')) + '</p>');
     out.push('<div class="torder-opts">');
-    for (var i = 0; i < st.cands.length; i++) {
-      var c = st.cands[i], on = !!(cur && cur.key === c.key);
+    for (i = 0; i < st.cands.length; i++) {
+      var c = st.cands[i], sel = !!on[c.key];
       var nm = ordText(c.name, LANG) || c.id || '';
-      out.push('<button type="button" class="torder-opt' + (on ? ' on' : '') + '" data-act="ord-select"' +
-        ' data-val="' + esc(st.n + '|' + c.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<b>' + esc(nm) + '</b>' +
+      out.push('<button type="button" class="torder-opt' + (sel ? ' on' : '') + '" data-act="ord-select"' +
+        ' data-val="' + esc(st.n + '|' + c.key) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        '<b>' + (sel ? '✓ ' : '') + esc(nm) + '</b>' +
         (c.type === 'otc' ? '<em>' + esc(comboPick('약국 연고', 'OTC treatment')) + '</em>' : '') + '</button>');
     }
     out.push('</div>');
     out.push('<div class="torder-custom"><label class="torder-cl" for="ordNew-' + esc(st.n) + '">' +
-      esc(comboPick('직접 입력', 'Or type your own')) + '</label>' +
+      esc(comboPick('없는 제품 직접 추가', 'Add my own product')) + '</label>' +
       '<div class="torder-crow"><input id="ordNew-' + esc(st.n) + '" class="torder-input" type="text" maxlength="40" autocomplete="off"' +
-      ' placeholder="' + esc(comboPick('예) 내가 쓰는 크림', 'e.g. my own cream')) + '">' +
+      ' placeholder="' + esc(comboPick('제품명 입력 (예: 집에 쓰는 수분크림)', 'Product name (e.g. my moisturizer)')) + '">' +
       '<button type="button" class="ord-b solid" data-act="ord-custom" data-val="' + esc(st.n) + '">' +
-      esc(comboPick('저장', 'Save')) + '</button></div></div>');
+      esc(comboPick('추가', 'Add')) + '</button></div></div>');
     out.push('</div>');
     return out.join('');
   }
@@ -7934,26 +8181,47 @@
       '</div></div>');
     out.push('<ol class="torder-list">');
     for (i = 0; i < o.steps.length; i++) {
-      var st = o.steps[i], cur = ordCurrent(st), done = ordChecked(today, st.n), owned = st.owned !== false;
-      var name = cur ? (ordText(cur.name, LANG) || cur.id || comboPick('제품', 'Product')) : comboPick('추천 제품 없음', 'No product');
-      var why = cur ? ordText(cur.why, LANG) : '';
-      var when = (cur && cur.when ? ordText(cur.when, LANG) : '') || ordText(st.when, LANG);
+      var st = o.steps[i], picks = ordPicksOf(st), done = ordChecked(today, st.n), owned = st.owned !== false;
       var stepTitle = ordText(st.title, LANG);
+      var lineTxt = ordText(st.line, LANG);
+      var first = picks.length ? picks[0] : null;
+      var why = first ? ordText(first.why, LANG) : '';
+      var when = (first && first.when ? ordText(first.when, LANG) : '') || ordText(st.when, LANG);
+      var openCh = (S.ordPick === st.n);
       out.push('<li class="torder-step' + (done ? ' done' : '') + '">' +
         '<span class="torder-n" aria-hidden="true">' + esc(st.n) + '</span>' +
         '<div class="torder-body">' +
-        '<span class="torder-st">' + esc(stepTitle) + '</span>' +
-        '<b class="torder-prod">' + esc(name) + '</b>' +
-        (why ? '<span class="torder-why">' + esc(why) + '</span>' : '') +
+        '<span class="torder-st">' + esc(stepTitle) + '</span>');
+      if (picks.length) {
+        /* 2026-12-31 — 이 단계에서 고른 내 제품(추천에서 고른 것 · 직접 추가)을 모두 보여 줍니다 */
+        out.push('<ul class="torder-picks">');
+        for (var pi = 0; pi < picks.length; pi++) {
+          var pk = picks[pi];
+          if (!pk) continue;
+          var pnm = ordText(pk.name, LANG) || pk.id || comboPick('제품', 'Product');
+          var isCus = pk.type === 'custom';
+          out.push('<li class="torder-pick' + (isCus ? ' custom' : '') + '">' +
+            '<b class="torder-prod">' + esc(pnm) + '</b>' +
+            '<span class="torder-tag' + (isCus ? ' custom' : '') + '">' + esc(isCus ? comboPick('직접 추가', 'Custom') : comboPick('내 제품', 'My pick')) + '</span>' +
+            '<button type="button" class="torder-x" data-act="ord-krm" data-val="' + esc(st.n + '|' + pk.key) + '"' +
+            ' aria-label="' + esc(pnm + ' ' + comboPick('삭제', 'remove')) + '">×</button></li>');
+        }
+        out.push('</ul>');
+      } else {
+        /* 고른 제품이 없는 단계 — 단계의 일반 추천 문구를 그대로 보여 줍니다 */
+        out.push('<b class="torder-prod">' + esc(lineTxt || comboPick('추천 제품 없음', 'No product')) + '</b>');
+        out.push('<span class="torder-why">' + esc(comboPick('아직 내 제품을 고르지 않았어요 · 아래 「제품 고르기·추가」에서 고르거나 직접 추가하세요', 'No product picked yet · use “Pick · add” below to choose or add one')) + '</span>');
+      }
+      out.push((why ? '<span class="torder-why">' + esc(why) + '</span>' : '') +
         (when ? '<span class="torder-when">' + esc(when) + '</span>' : '') +
         '<div class="torder-tools">' +
         '<button type="button" class="torder-own' + (owned ? ' on' : '') + '" data-act="ord-own" data-val="' + esc(st.n) + '"' +
         ' aria-pressed="' + (owned ? 'true' : 'false') + '">' + (owned ? '✓ ' : '') + esc(comboPick(owned ? '보유 중' : '아직 없음', owned ? 'Using' : 'Not yet')) + '</button>' +
         '<button type="button" class="torder-chg" data-act="ord-pick" data-val="' + esc(st.n) + '"' +
-        ' aria-expanded="' + (S.ordPick === st.n ? 'true' : 'false') + '">' +
-        esc(comboPick(S.ordPick === st.n ? '닫기' : '제품 바꾸기', S.ordPick === st.n ? 'Close' : 'Change product')) + '</button>' +
+        ' aria-expanded="' + (openCh ? 'true' : 'false') + '">' +
+        esc(openCh ? comboPick('닫기', 'Close') : (picks.length ? comboPick('제품 바꾸기·추가', 'Change · add') : comboPick('제품 고르기·추가', 'Pick · add'))) + '</button>' +
         '</div>' +
-        (S.ordPick === st.n ? ordChooserHtml(st) : '') +
+        (openCh ? ordChooserHtml(st) : '') +
         '</div>' +
         '<button type="button" class="torder-check' + (done ? ' on' : '') + '" data-act="ord-check" data-val="' + esc(st.n) + '"' +
         ' aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(stepTitle + ' · ' + comboPick(done ? '완료' : '발랐어요', done ? 'Done' : 'Mark done')) + '">' +
@@ -8639,6 +8907,7 @@
     S.tab = tab;
     S.legal = '';
     S.ordPick = '';
+    S.ordAdd = '';
     /* 연고·성분표 탭은 늘 8개 카테고리 첫 화면에서 시작합니다 (2026-12-17) · 검색어도 비웁니다 (2026-12-22) */
     if (tab === 'table') { S.tbl = ''; S.tblQ = ''; tblClearSel(); }
     try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
@@ -8825,24 +9094,49 @@
       render(true);
       return;
     }
-    if (act === 'ord-select') {
-      var sv = String(val || '').split('|');
-      if (sv.length === 2 && ordSetChoice(sv[0], sv[1])) {
-        S.ordPick = '';
-        render(true);
-        showToast(comboPick('제품을 바꿨어요', 'Product changed'));
+    /* 2026-12-31 — 결과 화면 단계별 「내 순서 선택」 토글 · 직접 추가 · 빼기 */
+    if (act === 'ord-sel') {
+      var ls = resolvedList(), s1 = String(val || ''), b1 = s1.indexOf('|');
+      if (ls.length && b1 > 0) {
+        var pk1 = ordPickFromKey(s1.slice(b1 + 1));
+        if (pk1 && ordSelToggle(ls, s1.slice(0, b1), pk1)) render(true);
       }
+      return;
+    }
+    if (act === 'ord-sel-rm') {
+      var ls2 = resolvedList(), s2 = String(val || ''), b2 = s2.indexOf('|');
+      if (ls2.length && b2 > 0 && ordSelRemove(ls2, s2.slice(0, b2), s2.slice(b2 + 1))) render(true);
+      return;
+    }
+    if (act === 'ord-add-tog') {
+      var an = String(val || '');
+      if (S.ordAdd === an) S.ordAdd = '';
+      else { S.ordAdd = an; S.ordAddText = ''; }
+      render(true);
+      return;
+    }
+    if (act === 'ord-add-go') {
+      ordAddGoFromInput(val);
+      return;
+    }
+    if (act === 'ord-select') {
+      var sv = String(val || ''), sb = sv.indexOf('|');
+      if (sb > 0 && ordOrderTogglePick(sv.slice(0, sb), sv.slice(sb + 1))) render(true);
       return;
     }
     if (act === 'ord-custom') {
       var cin = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('ordNew-' + val) : null;
-      if (ordSetCustom(val, cin ? cin.value : '')) {
-        S.ordPick = '';
+      if (ordOrderAddCustom(val, cin ? cin.value : '')) {
         render(true);
-        showToast(comboPick('제품을 바꿨어요', 'Product changed'));
+        showToast(comboPick('내 순서에 추가했어요', 'Added to your order'));
       } else {
         showToast(comboPick('제품 이름을 적어 주세요', 'Type a product name'));
       }
+      return;
+    }
+    if (act === 'ord-krm') {
+      var kv = String(val || ''), kb = kv.indexOf('|');
+      if (kb > 0 && ordOrderRemovePick(kv.slice(0, kb), kv.slice(kb + 1))) render(true);
       return;
     }
     if (act === 'go-log') {
@@ -9079,11 +9373,29 @@
     showToast(res.dup ? res.name + ' — 이미 제품함에 있어요' : res.name + ' 담았어요');
   }
 
+  /* 2026-12-31 결과 화면 — 「없는 제품 직접 추가」 입력값을 그 단계의 내 순서에 추가 */
+  function ordAddGoFromInput(n) {
+    var el = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('ordAdd-' + n) : null;
+    var raw = el ? el.value : S.ordAddText;
+    var pk = ordCustomPick(raw);
+    if (!pk) { showToast(comboPick('제품 이름을 적어 주세요', 'Type a product name')); return; }
+    var ls = resolvedList();
+    if (!ls.length) return;
+    if (ordSelAddPick(ls, n, pk)) {
+      S.ordAdd = '';
+      S.ordAddText = '';
+      render(true);
+      showToast(comboPick('내 순서에 추가했어요', 'Added to your order'));
+    }
+  }
+
   /* ---------------- boot ---------------- */
 
   function onInput(e) {
     var t = e && e.target;
     if (t && t.id === 'kitNew') S.kitDraft = t.value || '';
+    /* 결과 화면 「없는 제품 직접 추가」 입력 초안 (2026-12-31) */
+    if (t && t.id && t.id.indexOf('ordAdd-') === 0) S.ordAddText = t.value || '';
     /* 연고·성분표 검색 — 글자가 바뀔 때마다 결과를 바로 갱신 (2026-12-22) */
     if (t && t.id === 'tblSearch') { S.tblQ = t.value || ''; tblSearchPaint(); }
   }
@@ -9093,6 +9405,16 @@
     if (!t) return;
     if (e.key === 'Enter' || e.keyCode === 13) {
       if (t.id === 'kitNew') addFromInput();
+      if (t.id && t.id.indexOf('ordAdd-') === 0) ordAddGoFromInput(t.id.slice(7));
+      if (t.id && t.id.indexOf('ordNew-') === 0) {
+        var kn = t.id.slice(7);
+        if (ordOrderAddCustom(kn, t.value || '')) {
+          render(true);
+          showToast(comboPick('내 순서에 추가했어요', 'Added to your order'));
+        } else {
+          showToast(comboPick('제품 이름을 적어 주세요', 'Type a product name'));
+        }
+      }
     }
   }
 
@@ -9243,7 +9565,18 @@
       own: ordToggleOwn,
       current: function (n) { var o = orderGet(), st = o ? ordStepOf(o, n) : null; return st ? ordCurrent(st) : null; },
       setChoice: ordSetChoice,
-      setCustom: ordSetCustom
+      setCustom: ordSetCustom,
+      /* 2026-12-31 단계별 여러 제품 선택 */
+      picks: function (n) { var o = orderGet(), st = o ? ordStepOf(o, n) : null; return st ? ordPicksOf(st) : []; },
+      togglePick: ordOrderTogglePick,
+      addCustom: ordOrderAddCustom,
+      removePick: ordOrderRemovePick,
+      stepSel: ordStepSel,
+      selCount: ordSelCount,
+      selToggle: ordSelToggle,
+      selAdd: ordSelAddPick,
+      selRemove: ordSelRemove,
+      selDrop: ordSelDrop
     },
     /* 검수용 — 다시 찾아오는 화면 (2026-12-12) */
     recap: {
