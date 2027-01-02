@@ -8589,8 +8589,8 @@ html[data-theme="shimmer"] body::before {
 /* 헤더 */
 html[data-theme="shimmer"] .mast-top { border-bottom: 1px solid rgba(188, 146, 86, 0.55); padding-bottom: 8px; }
 html[data-theme="shimmer"] .mast-top .mascot.xs {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border: 2px solid #BC9256;
   border-radius: 50%;
   background: #FFFBF4;
