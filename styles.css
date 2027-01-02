@@ -9079,3 +9079,311 @@ html[data-theme="shimmer"] .prc-btn-oy {
   border-color: rgba(146, 56, 62, 0.55);
   color: #FFF9F0;
 }
+
+/* ================================================================================
+   2027-01-02 v4 — 제품 비교 화면 가독성 4가지: ① 핑크 픽셀(pink) · ② 에디토리얼 키치(kitsch)
+   shimmer v3(a26403a)와 같은 구조를 각 테마 색감으로 옮겼습니다. shimmer 블록은 무변경.
+   ① 배경 위 안내문·각주·제휴 고지 대비 강화 + 하단 고지 박스(.deep-foot)
+   ② 비교 카드 '공개 함량' 값과 부가 설명을 위·아래 두 줄로 분리 (그리드)
+   ③ 10ml당 단가 하이라이트 칩(.prc-per) + '쿠팡에서 보기 →' 전체 폭 틴트 버튼
+   ④ 배경 장식 — pink·kitsch는 도트·광택 그라데이션이 글자 뒤에만 있어 겹침 없음(변경 없음)
+   ================================================================================ */
+
+/* --------------------------------------------------------------------------------
+   ① 핑크 픽셀 (Pink Pixel) — 빈티지 핑크·플럼 잉크. 배경·핑크 액센트는 그대로.
+   -------------------------------------------------------------------------------- */
+/* ① 안내문 · 각주 · 제휴 고지 — 흐린 회보라 #7A6167 → 진한 플럼 잉크 #4B3238 / #553740 */
+html[data-theme="pink"] .mast-p,
+html[data-theme="pink"] .prc-lead,
+html[data-theme="pink"] .prc-count,
+html[data-theme="pink"] .prc-foot,
+html[data-theme="pink"] .shop-note,
+html[data-theme="pink"] .review-note,
+html[data-theme="pink"] .foot-note,
+html[data-theme="pink"] .legal-links,
+html[data-theme="pink"] .legal-link { color: #4B3238; }
+html[data-theme="pink"] .prc-lead { font-size: calc(11px * var(--fs)); line-height: 1.55; font-weight: 500; }
+html[data-theme="pink"] .mast-p { color: #553740; }
+html[data-theme="pink"] .legal-link { font-weight: 600; }
+html[data-theme="pink"] .legal-dot { color: rgba(140, 72, 87, 0.62); }
+html[data-theme="pink"] .prc-pos,
+html[data-theme="pink"] .prc-where,
+html[data-theme="pink"] .prc-note,
+html[data-theme="pink"] .prc-line { color: #5A3A42; }
+/* 작은 핑크 글자도 조금 더 진하게 — 브랜드 라벨·항목 이름·보조 강조 */
+html[data-theme="pink"] .prc-brand { color: #8C4857; }
+html[data-theme="pink"] .prc-line:not(.prc-feel) b { color: #8C4857; }
+
+/* 하단 제휴 고지·참고 기준·의학 면책·약관 — 연한 핑크·화이트 카드 박스로 배경과 분리 */
+html[data-theme="pink"] .deep-foot {
+  margin: 14px 0 0;
+  padding: 14px 14px 12px;
+  border: 1px solid #E3C0C4;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFDFC 0%, #FDF4F5 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 8px 18px -10px rgba(140, 72, 87, 0.26), 0 2px 5px rgba(75, 50, 56, 0.05);
+}
+html[data-theme="pink"] .deep-foot > .shop-note,
+html[data-theme="pink"] .deep-foot > .review-note,
+html[data-theme="pink"] .deep-foot > .foot-note,
+html[data-theme="pink"] .deep-foot > .legal-links { margin-left: 0; margin-right: 0; }
+html[data-theme="pink"] .deep-foot > .shop-note {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.62;
+}
+html[data-theme="pink"] .deep-foot > .review-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #E3C0C4;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.6;
+}
+html[data-theme="pink"] .deep-foot > .foot-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #EBD9D4;
+  line-height: 1.55;
+  font-weight: 600;
+}
+html[data-theme="pink"] .deep-foot > .legal-links {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #EBD9D4;
+}
+
+/* ② 비교 카드 '공개 함량' — 핵심 함량은 윗줄, 부가 설명은 값 칸 아래 줄로 */
+html[data-theme="pink"] .prc-facts { gap: 4px; margin-top: 3px; }
+html[data-theme="pink"] .prc-fact {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: baseline;
+  line-height: 1.5;
+}
+html[data-theme="pink"] .prc-fact .prc-k { flex: initial; }
+html[data-theme="pink"] .prc-fact .prc-note {
+  grid-column: 2;
+  margin-left: 0;
+  padding-top: 1px;
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.5;
+  color: #5A3A42;
+}
+html[data-theme="pink"] .prc-fact:first-child .prc-v {
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.48;
+  color: #3A2329;
+  letter-spacing: -.005em;
+}
+html[data-theme="pink"] .prc-fact + .prc-fact {
+  padding-top: 4px;
+  border-top: 1px solid rgba(168, 96, 111, 0.20);
+}
+@media (max-width: 360px) {
+  html[data-theme="pink"] .prc-fact { grid-template-columns: 52px minmax(0, 1fr); column-gap: 8px; }
+}
+
+/* ③ 10ml당 단가 — 진한 플럼 글자 + 핑크 틴트 칩 */
+html[data-theme="pink"] .prc-fact.prc-per .prc-k { color: #8C4857; font-weight: 700; }
+html[data-theme="pink"] .prc-fact.prc-per .prc-v {
+  justify-self: start;
+  padding: 1px 8px 2px;
+  border-radius: 8px;
+  background: #F6E2E5;
+  box-shadow: inset 0 0 0 1px rgba(168, 96, 111, 0.42);
+  color: #3A2329;
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -.01em;
+}
+
+/* 쿠팡에서 보기 → · 다른 판매처 링크 — 전체 폭 핑크 틴트 버튼 */
+html[data-theme="pink"] .prc-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 40px;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(168, 96, 111, 0.42);
+  border-radius: 10px;
+  background: rgba(168, 96, 111, 0.10);
+  color: #8C4857;
+  font-size: calc(11px * var(--fs));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+html[data-theme="pink"] .prc-btn {
+  min-height: 40px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  font-size: calc(10.5px * var(--fs));
+  font-weight: 700;
+}
+html[data-theme="pink"] .prc-btn-cp {
+  background: rgba(168, 96, 111, 0.10);
+  border-color: rgba(168, 96, 111, 0.42);
+  color: #8C4857;
+}
+html[data-theme="pink"] .prc-btn-oy {
+  background: linear-gradient(180deg, #A8606F 0%, #8C4857 100%);
+  border-color: #8C4857;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------------
+   ② 에디토리얼 키치 (Editorial Kitsch) — 아이보리 종이·블랙 하드 테두리·토마토 레드·버터 하이라이트.
+   -------------------------------------------------------------------------------- */
+/* ① 안내문 · 각주 · 제휴 고지 — 회갈색 #6B5B54 → 짙은 잉크 브라운 #3A2C26 / #2A211F */
+html[data-theme="kitsch"] .mast-p,
+html[data-theme="kitsch"] .prc-lead,
+html[data-theme="kitsch"] .prc-count,
+html[data-theme="kitsch"] .prc-foot,
+html[data-theme="kitsch"] .shop-note,
+html[data-theme="kitsch"] .review-note,
+html[data-theme="kitsch"] .foot-note,
+html[data-theme="kitsch"] .legal-links,
+html[data-theme="kitsch"] .legal-link { color: #3A2C26; }
+html[data-theme="kitsch"] .prc-lead { font-size: calc(11px * var(--fs)); line-height: 1.55; font-weight: 500; }
+html[data-theme="kitsch"] .mast-p { color: #2A211F; }
+html[data-theme="kitsch"] .legal-link { font-weight: 600; }
+html[data-theme="kitsch"] .legal-dot { color: rgba(42, 33, 31, 0.50); }
+html[data-theme="kitsch"] .prc-pos,
+html[data-theme="kitsch"] .prc-where,
+html[data-theme="kitsch"] .prc-note,
+html[data-theme="kitsch"] .prc-line { color: #4A3A32; }
+/* 작은 토마토 레드 글자도 대비 4.5:1 위로 — 딥 토마토 #B3352A */
+html[data-theme="kitsch"] .prc-line:not(.prc-feel) b { color: #B3352A; }
+
+/* 하단 제휴 고지·참고 기준·의학 면책·약관 — 단정한 오프화이트 상자(하드 테두리·구분선) */
+html[data-theme="kitsch"] .deep-foot {
+  margin: 14px 0 0;
+  padding: 13px 14px 12px;
+  border: 1.5px solid #2A211F;
+  border-radius: 14px;
+  background: #FFFDF7;
+  box-shadow: 3px 3px 0 rgba(42, 33, 31, 0.92);
+}
+html[data-theme="kitsch"] .deep-foot > .shop-note,
+html[data-theme="kitsch"] .deep-foot > .review-note,
+html[data-theme="kitsch"] .deep-foot > .foot-note,
+html[data-theme="kitsch"] .deep-foot > .legal-links { margin-left: 0; margin-right: 0; }
+html[data-theme="kitsch"] .deep-foot > .shop-note {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.62;
+}
+html[data-theme="kitsch"] .deep-foot > .review-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(42, 33, 31, 0.42);
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.6;
+}
+html[data-theme="kitsch"] .deep-foot > .foot-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(42, 33, 31, 0.26);
+  line-height: 1.55;
+  font-weight: 600;
+}
+html[data-theme="kitsch"] .deep-foot > .legal-links {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(42, 33, 31, 0.26);
+}
+
+/* ② 비교 카드 '공개 함량' — 핵심 함량은 윗줄, 부가 설명은 값 칸 아래 줄로 */
+html[data-theme="kitsch"] .prc-facts { gap: 4px; margin-top: 3px; }
+html[data-theme="kitsch"] .prc-fact {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: baseline;
+  line-height: 1.5;
+}
+html[data-theme="kitsch"] .prc-fact .prc-k { flex: initial; }
+html[data-theme="kitsch"] .prc-fact .prc-note {
+  grid-column: 2;
+  margin-left: 0;
+  padding-top: 1px;
+  font-size: calc(9.5px * var(--fs));
+  line-height: 1.5;
+  color: #4A3A32;
+}
+html[data-theme="kitsch"] .prc-fact:first-child .prc-v {
+  font-size: calc(10.5px * var(--fs));
+  line-height: 1.48;
+  color: #2A211F;
+  letter-spacing: -.005em;
+}
+html[data-theme="kitsch"] .prc-fact + .prc-fact {
+  padding-top: 4px;
+  border-top: 1px solid rgba(42, 33, 31, 0.14);
+}
+@media (max-width: 360px) {
+  html[data-theme="kitsch"] .prc-fact { grid-template-columns: 52px minmax(0, 1fr); column-gap: 8px; }
+}
+
+/* ③ 10ml당 단가 — 검정 잉크 글자 + 버터 옐로 하이라이트 칩 */
+html[data-theme="kitsch"] .prc-fact.prc-per .prc-k { color: #B3352A; font-weight: 700; }
+html[data-theme="kitsch"] .prc-fact.prc-per .prc-v {
+  justify-self: start;
+  padding: 1px 8px 2px;
+  border-radius: 8px;
+  background: #FCEFC6;
+  box-shadow: inset 0 0 0 1px #E2C87F;
+  color: #2A211F;
+  font-size: calc(11.5px * var(--fs));
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -.01em;
+}
+
+/* 쿠팡에서 보기 → · 다른 판매처 링크 — 전체 폭 토마토 틴트 버튼 */
+html[data-theme="kitsch"] .prc-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 40px;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(217, 68, 54, 0.45);
+  border-radius: 10px;
+  background: rgba(217, 68, 54, 0.10);
+  color: #B3352A;
+  font-size: calc(11px * var(--fs));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+html[data-theme="kitsch"] .prc-btn {
+  min-height: 40px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  font-size: calc(10.5px * var(--fs));
+  font-weight: 700;
+}
+html[data-theme="kitsch"] .prc-btn-cp {
+  background: rgba(217, 68, 54, 0.10);
+  border-color: rgba(217, 68, 54, 0.45);
+  color: #B3352A;
+}
+html[data-theme="kitsch"] .prc-btn-oy {
+  background: linear-gradient(180deg, #D0402F 0%, #A82F25 100%);
+  border-color: #A82F25;
+  color: #FFFDF7;
+}
