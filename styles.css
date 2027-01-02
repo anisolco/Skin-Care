@@ -8665,6 +8665,7 @@ html[data-theme="shimmer"] .tblres-row,
 html[data-theme="shimmer"] .vpanel {
   background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(255, 250, 241, 0.78) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.96);
+  border-top-width: 2px;
   border-bottom-color: rgba(186, 140, 78, 0.62);
   -webkit-backdrop-filter: blur(14px) saturate(1.12);
   backdrop-filter: blur(14px) saturate(1.12);
@@ -8799,6 +8800,7 @@ html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-chil
 html[data-theme="shimmer"] .flags.intro {
   background: linear-gradient(180deg, rgba(255, 252, 246, 0.88) 0%, rgba(255, 246, 236, 0.80) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-top-width: 2px;
   border-bottom-color: rgba(188, 146, 86, 0.55);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
