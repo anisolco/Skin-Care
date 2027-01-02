@@ -8542,6 +8542,8 @@ html[data-theme="shimmer"] {
 html[data-theme="shimmer"] body {
   background-color: #E6D4BA;
   background-image: linear-gradient(180deg, #ECDBC2 0%, #E6D3B8 48%, #DDCDB6 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 /* 빛줄기 · 보케 · 진주빛 반짝임 — 고정 레이어 하나로 가볍게 (스크롤 시 재페인트 없음) */

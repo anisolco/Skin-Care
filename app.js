@@ -1210,7 +1210,7 @@
   function mascot(cls) {
     var pink = shownTheme() === 'pink';
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="' + (pink ? 'silver-heart.jpg?v=20270102a' : 'logo-anisol-skin.png?v=20270102a') + '" alt="' +
+      '<img src="' + (pink ? 'silver-heart.jpg?v=20270102b' : 'logo-anisol-skin.png?v=20270102b') + '" alt="' +
       (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
@@ -1219,7 +1219,7 @@
   function headIcon() {
     var pink = shownTheme() === 'pink';
     return '<span class="mascot xs">' +
-      '<img src="' + (pink ? 'silver-heart-head.jpg?v=20270102a' : 'logo-anisol-skin-mark.png?v=20270102a') + '" alt="' +
+      '<img src="' + (pink ? 'silver-heart-head.jpg?v=20270102b' : 'logo-anisol-skin-mark.png?v=20270102b') + '" alt="' +
       (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
