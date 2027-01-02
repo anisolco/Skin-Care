@@ -8494,13 +8494,13 @@ html[data-theme="shimmer"] {
   --rx-bg: rgba(255, 252, 246, 0.86);
   --bar: rgba(255, 250, 242, 0.84);
   --on-accent: #FFF9F0;
-  --cta-fade: rgba(232, 216, 190, 0.94);
-  --cta-fade-0: rgba(232, 216, 190, 0);
+  --cta-fade: rgba(214, 189, 152, 0.95);
+  --cta-fade-0: rgba(214, 189, 152, 0);
   --on-red: #FFF8EE;
   --cta-hi: #A4494F;
   --cta-lo: #7F2E33;
   --cta-ink: #FFF9F0;
-  --hl: rgba(224, 190, 136, 0.55);
+  --hl: rgba(224, 190, 136, 0.85);
   --cobalt: #6E4A1F;
   --lav: #F1E2C9;
   --hard-line: rgba(255, 250, 240, 0.92);
@@ -8540,13 +8540,15 @@ html[data-theme="shimmer"] {
 
 /* 배경 — 실크 그라데이션(스크롤에 강한 fixed) */
 html[data-theme="shimmer"] body {
-  background-color: #E6D4BA;
-  background-image: linear-gradient(180deg, #ECDBC2 0%, #E6D3B8 48%, #DDCDB6 100%);
+  background-color: #E2CBA6;
+  background-image: linear-gradient(180deg, #F1E3CA 0%, #E9D5B3 46%, #E0C79E 100%);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-/* 빛줄기 · 보케 · 진주빛 반짝임 — 고정 레이어 하나로 가볍게 (스크롤 시 재페인트 없음) */
+/* 빛줄기 · 보케 · 진주빛 십자 반짝임 — 고정 레이어 하나로 가볍게 (스크롤 시 재페인트 없음)
+   2027-01-02 v2 (B안 광채·대비 강화): 장식 레이어를 앱 컬럼 폭(min(100vw, 520px))에 맞춰 가운데 정렬 —
+   넓은 화면에서도 빛줄기·보케·반짝임·브론즈 코너 비네트가 앱 컬럼 안에서 또렷하게 보입니다. */
 html[data-theme="shimmer"] body::before {
   content: "";
   position: fixed;
@@ -8554,36 +8556,27 @@ html[data-theme="shimmer"] body::before {
   z-index: -1;
   pointer-events: none;
   background-repeat: no-repeat;
+  background-size: 520px 100%;
+  background-size: min(100vw, 520px) 100%;
+  background-position: 50% 0;
   background-image:
-    /* 진주빛 반짝임 — 가장자리 여백에만 아주 작게 */
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    radial-gradient(circle, rgba(255, 254, 248, 0.98) 0 1px, rgba(255, 250, 232, 0.55) 2px, rgba(255, 250, 232, 0) 6px),
-    /* 보케 라이트 오브 */
-    radial-gradient(circle 150px at 82% 13%, rgba(255, 248, 228, 0.55) 0%, rgba(255, 248, 228, 0.22) 42%, rgba(255, 248, 228, 0) 72%),
-    radial-gradient(circle 120px at 16% 28%, rgba(255, 248, 228, 0.36) 0%, rgba(255, 248, 228, 0) 70%),
-    radial-gradient(circle 170px at 88% 46%, rgba(255, 248, 228, 0.32) 0%, rgba(255, 248, 228, 0) 72%),
-    radial-gradient(circle 150px at 12% 71%, rgba(255, 248, 228, 0.36) 0%, rgba(255, 248, 228, 0) 72%),
-    radial-gradient(circle 140px at 78% 84%, rgba(255, 248, 228, 0.38) 0%, rgba(255, 248, 228, 0) 72%),
-    radial-gradient(circle 110px at 48% 5%, rgba(255, 248, 228, 0.42) 0%, rgba(255, 248, 228, 0) 70%),
-    /* 브론즈 가장자리 비네트 */
-    radial-gradient(130% 95% at 50% 42%, rgba(140, 100, 58, 0) 52%, rgba(140, 100, 58, 0.17) 100%),
-    /* 대각선 골든 빛줄기 두 가닥 */
-    linear-gradient(112deg, rgba(255, 246, 222, 0) 4%, rgba(255, 246, 222, 0.46) 19%, rgba(255, 246, 222, 0.12) 29%, rgba(255, 246, 222, 0) 38%),
-    linear-gradient(112deg, rgba(255, 243, 214, 0) 47%, rgba(255, 243, 214, 0.30) 60%, rgba(255, 243, 214, 0) 74%);
-  background-size:
-    16px 16px, 16px 16px, 16px 16px, 16px 16px, 16px 16px, 16px 16px, 16px 16px, 16px 16px,
-    auto, auto, auto, auto, auto, auto,
-    auto, auto, auto;
-  background-position:
-    94% 10%, 4% 18%, 96% 44%, 3% 62%, 93% 80%, 6% 90%, 47% 3%, 88% 27%,
-    0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
-    0 0, 0 0, 0 0;
+    /* 진주빛 십자 반짝임 — 가장자리 여백 (SVG 한 겹) */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20520%20945'%20preserveAspectRatio%3D'none'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23FFFDF6'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%3E%3Cg%20transform%3D'translate(492%2070)'%20opacity%3D'0.95'%3E%3Cpath%20d%3D'M-11%200H11M0%20-11V11'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(30%2084)'%20opacity%3D'0.82'%3E%3Cpath%20d%3D'M-8%200H8M0%20-8V8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(500%20300)'%20opacity%3D'0.9'%3E%3Cpath%20d%3D'M-9%200H9M0%20-9V9'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(18%20506)'%20opacity%3D'0.85'%3E%3Cpath%20d%3D'M-9%200H9M0%20-9V9'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%20660)'%20opacity%3D'0.9'%3E%3Cpath%20d%3D'M-10%200H10M0%20-10V10'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(26%20840)'%20opacity%3D'0.82'%3E%3Cpath%20d%3D'M-8%200H8M0%20-8V8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(250%2016)'%20opacity%3D'0.8'%3E%3Cpath%20d%3D'M-7%200H7M0%20-7V7'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(476%20470)'%20opacity%3D'0.72'%3E%3Cpath%20d%3D'M-6%200H6M0%20-6V6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(40%20250)'%20opacity%3D'0.68'%3E%3Cpath%20d%3D'M-6%200H6M0%20-6V6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(472%20878)'%20opacity%3D'0.72'%3E%3Cpath%20d%3D'M-7%200H7M0%20-7V7'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D'%23FFFFFF'%3E%3Ccircle%20cx%3D'492'%20cy%3D'70'%20r%3D'1.9'%20opacity%3D'0.95'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'84'%20r%3D'1.4'%20opacity%3D'0.82'%2F%3E%3Ccircle%20cx%3D'500'%20cy%3D'300'%20r%3D'1.5'%20opacity%3D'0.9'%2F%3E%3Ccircle%20cx%3D'18'%20cy%3D'506'%20r%3D'1.5'%20opacity%3D'0.85'%2F%3E%3Ccircle%20cx%3D'494'%20cy%3D'660'%20r%3D'1.7'%20opacity%3D'0.9'%2F%3E%3Ccircle%20cx%3D'26'%20cy%3D'840'%20r%3D'1.4'%20opacity%3D'0.82'%2F%3E%3Ccircle%20cx%3D'250'%20cy%3D'16'%20r%3D'1.4'%20opacity%3D'0.8'%2F%3E%3Ccircle%20cx%3D'476'%20cy%3D'470'%20r%3D'1.4'%20opacity%3D'0.72'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'250'%20r%3D'1.4'%20opacity%3D'0.68'%2F%3E%3Ccircle%20cx%3D'472'%20cy%3D'878'%20r%3D'1.4'%20opacity%3D'0.72'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    /* 밝고 부드러운 보케 라이트 오브 */
+    radial-gradient(circle 170px at 86% 10%, rgba(255, 251, 236, 0.92) 0%, rgba(255, 248, 226, 0.51) 38%, rgba(255, 248, 226, 0) 100%),
+    radial-gradient(circle 105px at 46% 2%, rgba(255, 251, 236, 0.59) 0%, rgba(255, 251, 236, 0.235) 45%, rgba(255, 251, 236, 0) 100%),
+    radial-gradient(circle 120px at 6% 26%, rgba(255, 248, 226, 0.55) 0%, rgba(255, 248, 226, 0.215) 45%, rgba(255, 248, 226, 0) 100%),
+    radial-gradient(circle 160px at 94% 46%, rgba(255, 246, 220, 0.63) 0%, rgba(255, 246, 220, 0.24) 45%, rgba(255, 246, 220, 0) 100%),
+    radial-gradient(circle 140px at 6% 70%, rgba(255, 248, 228, 0.61) 0%, rgba(255, 248, 228, 0.24) 45%, rgba(255, 248, 228, 0) 100%),
+    radial-gradient(circle 150px at 84% 84%, rgba(255, 248, 226, 0.67) 0%, rgba(255, 248, 226, 0.275) 45%, rgba(255, 248, 226, 0) 100%),
+    /* 대각선 샴페인-골드 빛줄기 두 가닥 */
+    linear-gradient(104deg, rgba(255, 247, 224, 0) 10%, rgba(255, 249, 232, 0.88) 25%, rgba(255, 246, 220, 0.38) 36%, rgba(255, 246, 220, 0) 50%),
+    linear-gradient(104deg, rgba(255, 245, 218, 0) 44%, rgba(255, 246, 220, 0.59) 57%, rgba(255, 245, 218, 0) 70%),
+    /* 깊은 브론즈 코너 비네트 */
+    radial-gradient(112% 88% at 50% 44%, rgba(146, 104, 56, 0) 46%, rgba(124, 86, 44, 0.31) 100%),
+    radial-gradient(62% 34% at 100% 0%, rgba(140, 98, 52, 0.17) 0%, rgba(140, 98, 52, 0) 70%),
+    radial-gradient(62% 34% at 0% 100%, rgba(140, 98, 52, 0.24) 0%, rgba(140, 98, 52, 0) 70%),
+    linear-gradient(180deg, rgba(150, 106, 58, 0) 58%, rgba(150, 106, 58, 0.18) 100%);
 }
 
 /* 헤더 */
@@ -8614,6 +8607,26 @@ html[data-theme="shimmer"] .lang-btn {
 html[data-theme="shimmer"] .view-btn:hover,
 html[data-theme="shimmer"] .lang-btn:hover { color: #92383E; border-color: rgba(188, 146, 86, 0.8); }
 html[data-theme="shimmer"] .view-btn.on { color: #92383E; border-color: rgba(146, 56, 62, 0.45); background: var(--accent-soft); }
+html[data-theme="shimmer"] .qback {
+  border: 1.5px solid rgba(224, 190, 136, 0.85);
+  background: rgba(255, 252, 246, 0.82);
+  color: #201611;
+  box-shadow: 0 4px 10px rgba(102, 68, 34, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-theme="shimmer"] .prog i { background: rgba(188, 146, 86, 0.32); }
+html[data-theme="shimmer"] .prog i.on { background: linear-gradient(90deg, #A04248, #92383E); }
+html[data-theme="shimmer"] .cat-lead { color: #201611; font-weight: 700; letter-spacing: .06em; }
+html[data-theme="shimmer"] .cta-reset {
+  border: 1.5px solid rgba(232, 204, 154, 0.9);
+  background: rgba(255, 252, 246, 0.84);
+  color: #201611;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(102, 68, 34, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 
 /* 프로스트 글라스 카드 — 상단 유리 림 + 골드 하단 테두리 + 브론즈 드롭 섀도우 */
 html[data-theme="shimmer"] .rc-ing,
@@ -8643,17 +8656,15 @@ html[data-theme="shimmer"] .rank-card,
 html[data-theme="shimmer"] .catcard,
 html[data-theme="shimmer"] .tblres-row,
 html[data-theme="shimmer"] .vpanel {
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.90) 0%, rgba(255, 251, 244, 0.78) 100%);
-  border: 1px solid rgba(255, 250, 240, 0.95);
-  border-bottom-color: rgba(188, 146, 86, 0.52);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 28px rgba(102, 68, 34, 0.16);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(255, 250, 241, 0.78) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(186, 140, 78, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(224, 190, 136, 0.30), 0 16px 30px -8px rgba(104, 68, 30, 0.30), 0 4px 10px rgba(104, 68, 30, 0.12);
 }
 
-/* 선택 · 활성 상태 — 버건디 로즈 */
-html[data-theme="shimmer"] .catcard.on,
-html[data-theme="shimmer"] .catcard:active,
+/* 선택 · 활성 상태 — 버건디 로즈 (카테고리 카드는 아래 '에스프레소 글라스' 규칙) */
 html[data-theme="shimmer"] .tblcat.on,
 html[data-theme="shimmer"] .tblcat:active,
 html[data-theme="shimmer"] .ingchip.on,
@@ -8686,40 +8697,146 @@ html[data-theme="shimmer"] .done {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 28px rgba(102, 68, 34, 0.14);
 }
 
-/* 오늘의 성분 카드 · 아이콘 · 태그 */
+/* 오늘의 성분 카드 — 에스프레소 아이콘 + 샴페인 골드 태그 (B안 대비 강화) */
 html[data-theme="shimmer"] .rc-ico {
-  border: 1.5px solid rgba(188, 146, 86, 0.55);
-  background: linear-gradient(160deg, #F8EBCF 0%, #E7C894 100%);
-  color: #5C3E1C;
-  box-shadow: 0 4px 10px rgba(102, 68, 34, 0.18);
+  border: 1.5px solid rgba(224, 190, 136, 0.78);
+  background: linear-gradient(160deg, #33251B 0%, #201611 58%, #19110D 100%);
+  color: #E9C98F;
+  box-shadow: 0 6px 14px rgba(32, 22, 17, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
-html[data-theme="shimmer"] .rc-tag { border-color: rgba(188, 146, 86, 0.45); }
-html[data-theme="shimmer"] .rc-toggle { border-top-color: rgba(188, 146, 86, 0.35); }
+html[data-theme="shimmer"] .rc-k { color: #201611; font-weight: 700; }
+html[data-theme="shimmer"] .rc-en { color: #7A5226; font-weight: 600; }
+html[data-theme="shimmer"] .rc-tag {
+  border: 1px solid rgba(255, 248, 232, 0.9);
+  border-bottom-color: rgba(176, 136, 76, 0.65);
+  background: linear-gradient(180deg, #F6E3BC 0%, #E0BE88 100%);
+  color: #201611;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(104, 68, 30, 0.14);
+}
+html[data-theme="shimmer"] .rc-tag:nth-child(2n) {
+  border-color: rgba(224, 190, 136, 0.55);
+  background: linear-gradient(180deg, #2E2118 0%, #201611 100%);
+  color: #EED3A0;
+}
+html[data-theme="shimmer"] .rc-toggle { border-top-color: rgba(188, 146, 86, 0.42); color: #201611; font-weight: 700; }
+html[data-theme="shimmer"] .rc-desc { border-top-color: rgba(188, 146, 86, 0.40); }
 html[data-theme="shimmer"] .cat-emoji {
-  border-color: rgba(188, 146, 86, 0.45);
+  border-color: rgba(224, 190, 136, 0.62);
   background: linear-gradient(160deg, #FFF7E8 0%, #F1DFC2 100%);
+  box-shadow: 0 2px 5px rgba(104, 68, 30, 0.12);
 }
 html[data-theme="shimmer"] .catcard:nth-child(2n) .cat-emoji { background: linear-gradient(160deg, #FBF0D8 0%, #EBD3A4 100%); }
-html[data-theme="shimmer"] .cat-n { border-color: rgba(188, 146, 86, 0.40); background: rgba(255, 252, 246, 0.66); }
+html[data-theme="shimmer"] .cat-n {
+  border-color: rgba(224, 190, 136, 0.78);
+  background: rgba(255, 246, 226, 0.78);
+  color: #4A3524;
+}
 
-/* 하단 고정 CTA — 버건디 로즈 + 골드 테두리 */
-html[data-theme="shimmer"] .cta-btn,
-html[data-theme="shimmer"] .cta-btn:disabled {
-  border: 2px solid rgba(232, 204, 154, 0.82);
+/* 카테고리 카드 — 선택되면 딥 에스프레소 글라스 + 샴페인 골드 (B안 '01 · ACTIVE' 카드) */
+html[data-theme="shimmer"] .catcard.on,
+html[data-theme="shimmer"] .catcard:active {
+  background: linear-gradient(160deg, rgba(50, 36, 27, 0.94) 0%, rgba(32, 22, 17, 0.93) 52%, rgba(25, 17, 13, 0.95) 100%);
+  border-color: rgba(232, 204, 154, 0.66);
+  border-bottom-color: rgba(224, 190, 136, 0.92);
+  color: #FFF7E6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(224, 190, 136, 0.22), 0 16px 30px -8px rgba(58, 34, 14, 0.44), 0 4px 12px rgba(32, 22, 17, 0.26);
+}
+html[data-theme="shimmer"] .catcard.on .cat-name,
+html[data-theme="shimmer"] .catcard:active .cat-name { color: #FFF7E6; }
+html[data-theme="shimmer"] .catcard.on .cat-hint,
+html[data-theme="shimmer"] .catcard:active .cat-hint { color: #E6D2B4; }
+html[data-theme="shimmer"] .catcard.on .cat-n,
+html[data-theme="shimmer"] .catcard:active .cat-n {
+  border-color: rgba(224, 190, 136, 0.62);
+  background: rgba(224, 190, 136, 0.14);
+  color: #F3DCAE;
+}
+html[data-theme="shimmer"] .catcard.on .cat-emoji,
+html[data-theme="shimmer"] .catcard:active .cat-emoji {
+  border-color: rgba(255, 246, 224, 0.7);
+  background: linear-gradient(160deg, #F8E7C2 0%, #E0BE88 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="shimmer"] .catcard.on .cat-badge,
+html[data-theme="shimmer"] .catcard:active .cat-badge {
+  border-color: rgba(224, 190, 136, 0.55);
+  background: rgba(224, 190, 136, 0.16);
+  color: #F3DCAE;
+}
+html[data-theme="shimmer"] .catcard.on .cat-sel,
+html[data-theme="shimmer"] .catcard:active .cat-sel { background: #E0BE88; color: #201611; }
+
+/* 아무 카테고리도 고르지 않았을 때는 첫 카드(피부)가 대표 에스프레소 카드 — :has() 미지원 기기에서는 그냥 유리 카드 */
+html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-child {
+  background: linear-gradient(160deg, rgba(50, 36, 27, 0.94) 0%, rgba(32, 22, 17, 0.93) 52%, rgba(25, 17, 13, 0.95) 100%);
+  border-color: rgba(232, 204, 154, 0.66);
+  border-bottom-color: rgba(224, 190, 136, 0.92);
+  color: #FFF7E6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(224, 190, 136, 0.22), 0 16px 30px -8px rgba(58, 34, 14, 0.44), 0 4px 12px rgba(32, 22, 17, 0.26);
+}
+html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-child .cat-name { color: #FFF7E6; }
+html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-child .cat-hint { color: #E6D2B4; }
+html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-child .cat-n {
+  border-color: rgba(224, 190, 136, 0.62);
+  background: rgba(224, 190, 136, 0.14);
+  color: #F3DCAE;
+}
+html[data-theme="shimmer"] .catgrid:not(:has(.catcard.on)) > .catcard:first-child .cat-emoji {
+  border-color: rgba(255, 246, 224, 0.7);
+  background: linear-gradient(160deg, #F8E7C2 0%, #E0BE88 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* 안전 안내(RED FLAG) — 에스프레소 헤더 바 + 샴페인 골드 배지 (B안 TIP 바와 같은 대비) */
+html[data-theme="shimmer"] .flags.intro {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.88) 0%, rgba(255, 246, 236, 0.80) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom-color: rgba(188, 146, 86, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), 0 14px 28px -8px rgba(104, 68, 30, 0.24);
+}
+html[data-theme="shimmer"] .flags.intro .flags-top {
+  background: linear-gradient(180deg, #2E2118 0%, #201611 100%);
+  color: #FFF6E4;
+}
+html[data-theme="shimmer"] .flags.intro .flags-k {
+  border: 0;
+  padding: 1px 7px;
+  background: linear-gradient(180deg, #F0D8A8 0%, #E0BE88 100%);
+  color: #201611;
+  font-weight: 700;
+  opacity: 1;
+}
+html[data-theme="shimmer"] .flags.intro .flags-h { color: #FFF6E4; font-weight: 600; }
+html[data-theme="shimmer"] .flags.intro .flag-grp-k { border-color: rgba(166, 51, 44, 0.40); background: rgba(255, 252, 246, 0.9); }
+
+/* 하단 고정 CTA — 버건디 로즈 + 골드 테두리 (비활성이어도 로즈 브론즈 톤 유지, 활성은 더 진하고 쨍하게) */
+html[data-theme="shimmer"] .cta-btn {
+  border: 2px solid rgba(232, 204, 154, 0.86);
   border-radius: 16px;
-  box-shadow: 0 10px 22px rgba(102, 40, 44, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  transition: transform .1s ease, box-shadow .15s ease, background .15s ease;
 }
 html[data-theme="shimmer"] .cta-btn:not(:disabled) {
-  background: linear-gradient(180deg, #A04248 0%, #92383E 55%, #863136 100%);
+  background: linear-gradient(180deg, #AC4B52 0%, #92383E 52%, #7C2C32 100%);
   color: #FFF9F0;
+  box-shadow: 0 14px 26px rgba(102, 40, 44, 0.34), 0 3px 6px rgba(102, 40, 44, 0.22), inset 0 1.5px 0 rgba(255, 226, 198, 0.44), inset 0 -2px 0 rgba(62, 18, 22, 0.30);
+  text-shadow: 0 1px 0 rgba(62, 18, 22, 0.28);
 }
 html[data-theme="shimmer"] .cta-btn:disabled {
-  background: rgba(255, 252, 246, 0.78);
-  border-color: rgba(188, 146, 86, 0.40);
-  color: var(--muted);
-  box-shadow: none;
+  background: linear-gradient(180deg, #946863 0%, #805552 55%, #744B48 100%);
+  border-color: rgba(224, 190, 136, 0.62);
+  color: rgba(255, 246, 232, 0.9);
+  opacity: 1;
+  box-shadow: 0 10px 20px rgba(78, 44, 36, 0.24), inset 0 1px 0 rgba(255, 236, 214, 0.32);
 }
-html[data-theme="shimmer"] .cta-btn:active { box-shadow: 0 4px 10px rgba(102, 40, 44, 0.22); }
+html[data-theme="shimmer"] .cta-btn:not(:disabled):active {
+  transform: scale(.99);
+  box-shadow: 0 5px 12px rgba(102, 40, 44, 0.28), inset 0 1px 0 rgba(255, 226, 198, 0.30);
+}
 
 /* 하단 탭바 — 프로스트 글라스 + 골드 상단 선 + 활성 탭 버건디 */
 html[data-theme="shimmer"] .tabbar {
@@ -8734,7 +8851,7 @@ html[data-theme="shimmer"] .tabbar {
   backdrop-filter: blur(16px) saturate(1.15);
   box-shadow: 0 -8px 24px rgba(102, 68, 34, 0.10);
 }
-html[data-theme="shimmer"] .tab[aria-current="page"] { color: #92383E; }
+html[data-theme="shimmer"] .tab[aria-current="page"] { color: #92383E; font-weight: 700; }
 html[data-theme="shimmer"] .tab[aria-current="page"] span { border-bottom-color: #92383E; }
 
 /* 제품 비교 · 딥링크 · 뒤로가기 */
