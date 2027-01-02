@@ -3,7 +3,7 @@
 `miniapps/skin-guide/`(피클 미니앱)를 인스타 팔로워 등 불특정 다수가 브라우저에서 바로 쓰는
 **정적 웹사이트**로 옮긴 패키지입니다. 지금은 피부 고민 65가지 · 결과 카드 175개 · 성분 54종 · 약국 연고 20종(영어 17종)을 담고 있습니다. 서버·백엔드 없이 GitHub Pages 같은 정적 호스팅에 그대로 올리면 동작합니다.
 
-## 컬러 테마 3종 정리 — 핑크 픽셀 · 에디토리얼 키치 · 골드 쉬머 글라스 (2027-01-02, `?v=20270102b`)
+## 컬러 테마 3종 정리 — 핑크 픽셀 · 에디토리얼 키치 · 골드 쉬머 글라스 (2027-01-02, `?v=20270102c`)
 
 - **요청**: `"맨처음 핑크 픽셀이랑 그다음 키치스타일 그다음 오늘꺼 이렇게 3가지로해줘."` — `Aa` 패널의 컬러 테마를 정확히 3개 버튼으로 정리했습니다.
 - **3종**
@@ -13,7 +13,8 @@
 - **제거·폴백**: `cream`(크림 화이트)·`sage`(세이지 그린)·`dark`(다크 모드) 버튼과 CSS 변수 블록을 삭제했습니다. `THEME_LEVELS = ['pink','kitsch','shimmer']`, 기본 `kitsch`. 저장된 `sg_theme`이 셋이 아니면(예전 `cream`·`sage`·`dark`) `index.html` `<head>` 스크립트가 본문 전에 `data-theme="kitsch"`로 열고, `app.js`의 `readPref`도 빈 값 → `shownTheme()`이 `kitsch`를 돌려줍니다. `applyView()`는 항상 `data-theme`을 붙이므로 기기 다크 모드 `@media (prefers-color-scheme: dark)` 변수 블록이 `pink`·`kitsch`·`shimmer`를 덮지 않습니다(`html[data-theme]` 특이도 0,1,1 > `:root` 0,1,0). 세 라이트 테마의 고민 썸네일(`--th-*`)도 라이트 값으로 고정했습니다.
 - **바꾸지 않은 것**: `data.js` 무변경(md5 `8761cd5275ddb36cddb52599e1884a01`), 제품·가격·제품 링크·딥링크·기능 무변경, `에디토리얼 키치` 스타일·글자 크기 3단계·영어판 로직 무변경.
 - **검증**(라이브 `https://anisolco.github.io/Skin-Care/?lang=ko&v=20270102b`): `Aa` 패널 버튼이 정확히 3개(핑크 픽셀·에디토리얼 키치·골드 쉬머 글라스 / EN `Pink Pixel`·`Editorial kitsch`·`Gold Shimmer Glass`), 3종 전환·새로고침 유지 확인. `pink` 계산값이 git 원본과 일치(배경 `rgb(250,243,240)`, 카드 `rgb(255,253,252)`·테두리 `1px rgb(235,217,212)`, 탭바 `2px rgb(235,217,212)`·체커 없음, 헤더 `silver-heart-head.jpg`, 메타 테마색 `#FAF3F0`). `kitsch` 계산값 무변경(종이 `#FBF6EB`, 카드 `2px rgb(42,33,31)`·반경 14/16px·`3px 3px 0 rgb(42,33,31)` 섀도우, 탭바 체커보드, 헤더 `logo-anisol-skin-mark.png`). `shimmer` 홈·비교(`?cmp=retinol`)·연고·성분표 검색·결과 화면을 스크린샷으로 확인. 첫 배포(`20270102a`, `6165a65`)에서 배경 그라데이션이 `body`의 옛 `background-size: 14px 14px`를 물려받아 14px 가로 줄무늬가 보여 `background-size: 100% 100%; background-repeat: no-repeat`를 넣어 고쳤습니다(`20270102b`, `a20cae0`). 실기기(390px 폭·다크 모드 기기)·미니앱 화면은 이번에 직접 보지 못했습니다.
-- **캐시**: `20261231b` → `20270102b` (`index.html`·`en/index.html`·`privacy.html`·`manifest.json`·`sw.js` 머리말·`app.js` 로고 `?v=`).
+- **헤더 넘침 방지**: 골드 쉬머 헤더 로고(`.mast-top .mascot.xs`)를 30px로 유지해 390px 폭에서 헤더 한 줄 합(357.9px ≤ 358px)이 넘치지 않게 했습니다(`20270102c`, `6d0ae33`).
+- **캐시**: `20261231b` → `20270102c` (`index.html`·`en/index.html`·`privacy.html`·`manifest.json`·`sw.js` 머리말·`app.js` 로고 `?v=`).
 - **파일**: `miniapps/skin-guide/`·`releases/skin-guide-web/`의 `index.html`(헤드 스크립트), `app.js`(테마 목록·기본값·`shownTheme`/`applyView`·`mascot`/`headIcon`·패널), `i18n.js`(라벨), `styles.css`(옛 테마 제거 + 핑크 픽셀·골드 쉬머 글라스 블록), `silver-heart.jpg`·`silver-heart-head.jpg`(복원).
 
 ## 「이 순서 저장」 — 단계별 내 제품 선택 · 없는 제품 직접 추가 (2026-12-31, `?v=20261231b`)
