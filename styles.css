@@ -8578,6 +8578,13 @@ html[data-theme="shimmer"] body::before {
     radial-gradient(62% 34% at 0% 100%, rgba(140, 98, 52, 0.24) 0%, rgba(140, 98, 52, 0) 70%),
     linear-gradient(180deg, rgba(150, 106, 58, 0) 58%, rgba(150, 106, 58, 0.18) 100%);
 }
+/* 넓은 화면(태블릿·PC)에서는 장식 레이어 좌우 끝을 부드럽게 흐려 앱 컬럼 밖 베이스와 이어지게 */
+@media (min-width: 600px) {
+  html[data-theme="shimmer"] body::before {
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 260px), #000 calc(50% - 230px), #000 calc(50% + 230px), transparent calc(50% + 260px));
+    mask-image: linear-gradient(90deg, transparent calc(50% - 260px), #000 calc(50% - 230px), #000 calc(50% + 230px), transparent calc(50% + 260px));
+  }
+}
 
 /* 헤더 */
 html[data-theme="shimmer"] .mast-top { border-bottom: 1px solid rgba(188, 146, 86, 0.55); padding-bottom: 8px; }
@@ -8827,9 +8834,9 @@ html[data-theme="shimmer"] .cta-btn:not(:disabled) {
   text-shadow: 0 1px 0 rgba(62, 18, 22, 0.28);
 }
 html[data-theme="shimmer"] .cta-btn:disabled {
-  background: linear-gradient(180deg, #946863 0%, #805552 55%, #744B48 100%);
-  border-color: rgba(224, 190, 136, 0.62);
-  color: rgba(255, 246, 232, 0.9);
+  background: linear-gradient(180deg, #8F5C5C 0%, #7D4C4E 55%, #704246 100%);
+  border-color: rgba(232, 204, 154, 0.58);
+  color: rgba(255, 246, 232, 0.92);
   opacity: 1;
   box-shadow: 0 10px 20px rgba(78, 44, 36, 0.24), inset 0 1px 0 rgba(255, 236, 214, 0.32);
 }
