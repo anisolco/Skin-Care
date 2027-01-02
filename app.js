@@ -1210,7 +1210,7 @@
   function mascot(cls) {
     var pink = shownTheme() === 'pink';
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="' + (pink ? 'silver-heart.jpg?v=20270102g' : 'logo-anisol-skin.png?v=20270102g') + '" alt="' +
+      '<img src="' + (pink ? 'silver-heart.jpg?v=20270102h' : 'logo-anisol-skin.png?v=20270102h') + '" alt="' +
       (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
@@ -1219,7 +1219,7 @@
   function headIcon() {
     var pink = shownTheme() === 'pink';
     return '<span class="mascot xs">' +
-      '<img src="' + (pink ? 'silver-heart-head.jpg?v=20270102g' : 'logo-anisol-skin-mark.png?v=20270102g') + '" alt="' +
+      '<img src="' + (pink ? 'silver-heart-head.jpg?v=20270102h' : 'logo-anisol-skin-mark.png?v=20270102h') + '" alt="' +
       (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
@@ -2077,9 +2077,10 @@
     return UI.shop.cmpPer;
   }
 
-  function prcFact(k, v, cls) {
+  function prcFact(k, v, cls, factCls) {
     if (!v) return '';
-    return '<span class="prc-fact">' +
+    /* factCls(2027-01-02): shimmer 테마에서 10ml당 단가 행만 골라 강조하려고 붙이는 행 클래스 `prc-per` */
+    return '<span class="prc-fact' + (factCls ? ' ' + factCls : '') + '">' +
       '<span class="prc-k">' + esc(k) + '</span>' +
       '<b class="prc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></span>';
   }
@@ -2165,7 +2166,7 @@
       : '<div class="prc-card' + (hit ? ' is-hit' : '') + '">';
     return open + head +
       facts +
-      prcFact(prcPerLabel(p), esc(prcPerText(p))) +
+      prcFact(prcPerLabel(p), esc(prcPerText(p)), '', 'prc-per') +
       prcFact(UI.shop.cmpPrice, esc(p.price + (p.size ? ' · ' + p.size : ''))) +
       '</span>' +
       (p.altNone ? '<span class="prc-alt-none">' + esc(p.altNone) + '</span>' : '') +
@@ -7059,9 +7060,9 @@
       out.push('<button type="button" class="deepmore" data-act="deep-ing" data-val="' + esc(ing.cat + ':' + ing.item.id) + '">' +
         esc(lvFill(d.more || '{name} 성분 자세히 보기 →', ['name', ing.item.name])) + '</button>');
     }
-    out.push(shopNoteHtml());
-    out.push(reviewNoteHtml());
-    out.push(footNote());
+    /* 하단 제휴 고지·참고 기준·의학 면책·약관은 한 블록으로 묶습니다 — shimmer 테마에서
+       프로스트 크림 박스 하나로 감싸 배경 광채와 분리하고(2027-01-02), 다른 테마는 그대로입니다. */
+    out.push('<div class="deep-foot">' + shopNoteHtml() + reviewNoteHtml() + footNote() + '</div>');
     out.push('</section>');
     return '<div class="view deep-view">' + out.join('') + '</div>';
   }
