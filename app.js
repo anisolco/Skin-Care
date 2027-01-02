@@ -309,17 +309,19 @@
     });
   }
 
-  /* ---------------- 맞춤 보기 — 글자 크기 3단계 · 컬러 테마 4종 (2026-12-10) ----------------
+  /* ---------------- 맞춤 보기 — 글자 크기 3단계 · 컬러 테마 3종 (2026-12-10 · 2027-01-02 3종 정리) ----------------
      기기마다 따로 남는 설정이라 localStorage(sg_font · sg_theme)에 저장하고,
-     화면은 html의 data-fs · data-theme 으로 바꿉니다. 저장 값이 없으면 예전처럼
-     기기 다크 모드 설정을 그대로 따릅니다. */
+     화면은 html의 data-fs · data-theme 으로 바꿉니다. 컬러 테마는
+     ① 핑크 픽셀(예전 기본 빈티지 핑크 픽셀) ② 에디토리얼 키치(기본) ③ 골드 쉬머 글라스 3종이며,
+     저장 값이 없거나 예전 cream·sage·dark 값이 남아 있으면 기본값 kitsch(에디토리얼 키치)로 엽니다. */
   var FONT_KEY = 'sg_font';
   var THEME_KEY = 'sg_theme';
   var FONT_LEVELS = ['md', 'lg', 'xl'];
-  var THEME_LEVELS = ['kitsch', 'cream', 'sage', 'dark'];
+  var THEME_LEVELS = ['pink', 'kitsch', 'shimmer'];
+  var DEFAULT_THEME = 'kitsch';
   var VIEW_FONT = 'md';
   var VIEW_THEME = '';
-  var THEME_PAPER = { kitsch: '#FBF6EB', cream: '#FBF8F2', sage: '#F4F6F1', dark: '#1B1512' };
+  var THEME_PAPER = { pink: '#FAF3F0', kitsch: '#FBF6EB', shimmer: '#ECDBC2' };
 
   function readPref(key, allowed) {
     var v = null;
@@ -327,15 +329,9 @@
     return (v && allowed.indexOf(v) > -1) ? v : '';
   }
 
-  function systemDark() {
-    try {
-      return !!(window && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    } catch (e) { return false; }
-  }
-
-  /* 화면에 실제로 적용 중인 테마 — 저장 값이 없으면 기기 설정을 따릅니다 */
+  /* 화면에 실제로 적용 중인 테마 — 저장 값이 없거나 쓸 수 없는 값이면 기본 kitsch */
   function shownTheme() {
-    return VIEW_THEME || (systemDark() ? 'dark' : 'kitsch');
+    return VIEW_THEME || DEFAULT_THEME;
   }
 
   function applyView() {
@@ -343,15 +339,15 @@
     var h = document.documentElement;
     if (VIEW_FONT && VIEW_FONT !== 'md') h.setAttribute('data-fs', VIEW_FONT);
     else h.removeAttribute('data-fs');
-    if (VIEW_THEME) h.setAttribute('data-theme', VIEW_THEME);
-    else h.removeAttribute('data-theme');
-    /* 주소창 색 — 고른 테마의 종이색에 맞춥니다 (저장 값이 없으면 원래 값으로) */
+    /* data-theme 은 항상 붙입니다 — 기기 다크 모드(@media)가 고른 테마를 덮지 않게 */
+    h.setAttribute('data-theme', shownTheme());
+    /* 주소창 색 — 고른 테마의 종이색에 맞춥니다 */
     if (typeof document.querySelectorAll === 'function') {
       var metas = document.querySelectorAll('meta[name="theme-color"]');
       for (var i = 0; i < metas.length; i++) {
         var meta = metas[i];
         if (!meta.getAttribute('data-base')) meta.setAttribute('data-base', meta.getAttribute('content') || '');
-        meta.setAttribute('content', VIEW_THEME ? (THEME_PAPER[VIEW_THEME] || '') : meta.getAttribute('data-base'));
+        meta.setAttribute('content', THEME_PAPER[shownTheme()] || meta.getAttribute('data-base'));
       }
     }
   }
@@ -380,7 +376,7 @@
       '<span aria-hidden="true">Aa</span></button>';
   }
 
-  /* 맞춤 보기 시트 — 글자 크기 3단계 + 컬러 테마 4종 */
+  /* 맞춤 보기 시트 — 글자 크기 3단계 + 컬러 테마 3종 (핑크 픽셀 · 에디토리얼 키치 · 골드 쉬머 글라스) */
   function viewPanel() {
     function fsBtn(val, label, cls) {
       var on = (VIEW_FONT || 'md') === val;
@@ -404,8 +400,8 @@
       '<div class="vp-fs">' + fsBtn('md', '보통', 'vp-a-md') + fsBtn('lg', '크게', 'vp-a-lg') +
       fsBtn('xl', '아주 크게', 'vp-a-xl') + '</div>' +
       '<p class="vpanel-k">컬러 테마</p>' +
-      '<div class="vp-th">' + thBtn('kitsch', '에디토리얼 키치') + thBtn('cream', '크림 화이트') +
-      thBtn('sage', '세이지 그린') + thBtn('dark', '다크 모드') + '</div>' +
+      '<div class="vp-th">' + thBtn('pink', '핑크 픽셀') + thBtn('kitsch', '에디토리얼 키치') +
+      thBtn('shimmer', '골드 쉬머 글라스') + '</div>' +
       '<p class="vpanel-note">고른 설정은 이 기기에 저장돼요.</p>' +
       '</div></div>';
   }
@@ -1206,19 +1202,25 @@
   var CHECKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.4 9.8 17.2 19 7.4"/></svg>';
   var MARK = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>';
 
-  /* 대표 로고 (ANISOL SKIN) — 헤더·시작 카드·완료 배너 (2026-12-30 볼드 산세리프 크림 스미어) */
+  /* 대표 로고 — 테마에 따라 그림을 바꿉니다.
+     핑크 픽셀: 예전 빈티지 핑크 픽셀 테마의 픽셀 캐릭터(거울 프레임 silver-heart.jpg · 헤더 크롭 silver-heart-head.jpg)
+     에디토리얼 키치·골드 쉬머 글라스: 2026-12-30 볼드 산세리프 크림 스미어 로고 */
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z"/></svg>';
 
   function mascot(cls) {
+    var pink = shownTheme() === 'pink';
     return '<span class="mascot' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="logo-anisol-skin.png?v=20261231b" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="' + (pink ? 'silver-heart.jpg?v=20270102a' : 'logo-anisol-skin.png?v=20270102a') + '" alt="' +
+      (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
-  /* 헤더 아이콘 — 크림 스미어만 꽉 차게 자른 크롭(logo-anisol-skin-mark.png).
+  /* 헤더 아이콘 — 핑크 픽셀은 픽셀 캐릭터 얼굴 크롭, 나머지는 크림 스미어 크롭(logo-anisol-skin-mark.png).
      시작/완료 카드·파비콘·PWA 아이콘·og 이미지는 로고 전체(full / 크롭)를 그대로 씁니다. */
   function headIcon() {
+    var pink = shownTheme() === 'pink';
     return '<span class="mascot xs">' +
-      '<img src="logo-anisol-skin-mark.png?v=20261231b" alt="ANISOL SKIN 로고" decoding="async"></span>';
+      '<img src="' + (pink ? 'silver-heart-head.jpg?v=20270102a' : 'logo-anisol-skin-mark.png?v=20270102a') + '" alt="' +
+      (pink ? '픽셀 캐릭터' : 'ANISOL SKIN 로고') + '" decoding="async"></span>';
   }
 
 

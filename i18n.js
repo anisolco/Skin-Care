@@ -435,9 +435,8 @@ var ISG_EN_DICT = {
   '아주 크게': 'XL',
   '컬러 테마': 'Theme',
   '에디토리얼 키치': 'Editorial kitsch',
-  '크림 화이트': 'Cream white',
-  '세이지 그린': 'Sage green',
-  '다크 모드': 'Dark',
+  '핑크 픽셀': 'Pink Pixel',
+  '골드 쉬머 글라스': 'Gold Shimmer Glass',
   '닫기': 'Close',
   '고른 설정은 이 기기에 저장돼요.': 'Your display settings are saved on this device.',
   '의학적 판단·처방을 대신하지 않아요. 심하게 곪거나 아물지 않으면 피부과에 가 주세요.':
